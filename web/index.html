@@ -334,13 +334,6 @@
                 </div>
             </div>
 
-            <!-- ========================================================
-                 OSD MEDIA STATUS POPUP (Play, Pause, Fast-forward, Rewind)
-                 ======================================================== -->
-            <div id="osd-media-badge" class="osd-media-badge hidden">
-                <span id="osd-media-icon" class="osd-media-icon">PLAY</span>
-                <span id="osd-media-text" class="osd-media-text">REPRODUZINDO</span>
-            </div>
         </div>
     </div>
 
@@ -460,12 +453,6 @@
 
         <!-- Actions -->
         <div class="modal-actions login-actions">
-            <button type="button" class="btn-modal btn-modal-demo" id="btn-login-demo" title="Carregar canais abertos e públicos de teste">
-                <img src="icons/tv.png" alt="" class="btn-inline-icon"> Testar Canais Demo
-            </button>
-            <button type="button" class="btn-modal btn-modal-test" id="btn-login-test" title="Verificar autenticação, canais, VOD e EPG">
-                Testar Conexão
-            </button>
             <button type="button" class="btn-modal btn-modal-cancel hidden" id="btn-login-cancel">
                 Voltar à TV
             </button>
@@ -517,6 +504,35 @@
                 <div id="vod-status" class="vod-status">Selecione uma categoria.</div>
                 <div id="vod-grid" class="vod-grid"></div>
             </main>
+        </div>
+
+        <!-- Player de VOD independente da TV ao vivo -->
+        <div id="vod-player-screen" class="vod-player-screen">
+            <video id="vod-video" playsinline></video>
+            <div class="vod-player-topbar">
+                <div class="vod-player-title" id="vod-player-title">Reproduzindo</div>
+                <button type="button" class="btn-close-modal" id="btn-close-vod-player" title="Voltar ao catálogo">
+                    <svg class="ui-icon"><use href="#icon-close"></use></svg>
+                </button>
+            </div>
+            <div class="vod-player-controls" id="vod-player-controls">
+                <button type="button" class="vod-player-btn" data-vod-player="rewind" title="Retroceder 10s">
+                    <svg class="ui-icon"><use href="#icon-rewind"></use></svg>
+                    <span>10s</span>
+                </button>
+                <button type="button" class="vod-player-btn" data-vod-player="play" title="Play / Pause">
+                    <svg class="ui-icon" id="vod-player-play-icon"><use href="#icon-play"></use></svg>
+                    <span id="vod-player-play-label">Pausar</span>
+                </button>
+                <button type="button" class="vod-player-btn" data-vod-player="forward" title="Avançar 10s">
+                    <svg class="ui-icon"><use href="#icon-forward"></use></svg>
+                    <span>10s</span>
+                </button>
+                <button type="button" class="vod-player-btn" data-vod-player="back" title="Voltar ao catálogo">
+                    <svg class="ui-icon"><use href="#icon-close"></use></svg>
+                    <span>Catálogo</span>
+                </button>
+            </div>
         </div>
     </div>
 

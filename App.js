@@ -5,6 +5,7 @@ import {
   StatusBar,
   BackHandler,
   Platform,
+  AppState,
 } from 'react-native';
 import { WebView } from 'react-native-webview';
 import * as ScreenOrientation from 'expo-screen-orientation';
@@ -34,14 +35,18 @@ export default function App() {
 
     configureDisplay();
 
-    // Re-hide navigation bar if app regains focus
-    const interval = setInterval(() => {
+    // Re-hide a barra de navegação apenas quando o app volta ao primeiro plano.
+    // Antes era um timer de 4s rodando para sempre, o que causava microtravadas.
+    const hideNavigationBar = () => {
       if (Platform.OS === 'android') {
         NavigationBar.setVisibilityAsync('hidden').catch(() => {});
       }
-    }, 4000);
+    };
+    const appStateSubscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') hideNavigationBar();
+    });
 
-    return () => clearInterval(interval);
+    return () => appStateSubscription.remove();
   }, []);
 
   // 2. Helper to dispatch remote control keys into the Frutiger Aero player

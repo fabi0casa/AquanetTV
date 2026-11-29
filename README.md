@@ -7,15 +7,18 @@ Este projeto não possui mais áudio de interface, emojis, player de vídeos ext
 ## Recursos
 
 - Provedores IPTV: Xtream Codes, EzhomeTech, FastoCloud e listas M3U/M3U8 com EPG XMLTV opcional.
-- Canais de demonstração para testar o aplicativo sem credenciais.
+- Servidor Xtream falso incluso para testes completos (canais, logos, EPG futura, filmes e séries).
 - Até 9999 canais, com numeração de 3 ou 4 dígitos e sintonia direta pelo teclado numérico.
 - Guia EPG com janela de canais (virtualização), linha do tempo de 3 horas e detalhes do programa.
 - Mini guia lateral com navegação rápida.
 - Favoritos persistidos e playlists por categoria do provedor, além de "Todos os Canais" e "Favoritos".
-- Catálogo VOD do provedor (filmes e séries) quando a conta Xtream oferece suporte.
+- Catálogo VOD do provedor (filmes e séries) em tela independente, com player próprio e sem manter o canal ao vivo tocando ao fundo.
 - Lembretes de programação com estrela no guia e popup interno no horário do programa.
 - Filtro CRT desligado no primeiro uso, com estado salvo e reaplicado ao abrir o app.
-- Configuração de controle remoto com teste de teclas e remapeamento.
+- Configuração de controle remoto com teste de teclas, remapeamento por ação, restauração individual e detecção de conflitos.
+- Navegação completa por controle remoto em login, guia, playlists, VOD, configurações e popup de lembrete.
+- Placeholder `icons/tv.png` para canais sem logo ou com logo quebrado.
+- Otimizações para TV Box/Smart TV: canvas limitado a 10–24 FPS, ruído pré-gerado, guia com janela de 16 canais, EPG carregada em lote e sem animações/desfoques pesados.
 - Persistência de conta, playlist ativa, último canal, volume, mudo, CRT, favoritos, lembretes e mapa do controle.
 - Reprodução HLS com hls.js embutido no APK (funciona sem CDN).
 
@@ -52,6 +55,13 @@ Dentro do VOD:
 - Vermelho: alterna entre Filmes e Séries.
 - Azul, Voltar: fecha o catálogo.
 
+Dentro do player de VOD:
+
+- OK ou Play/Pause: pausa/retoma o título.
+- Esquerda/direita: retrocede/avança 10 segundos.
+- Voltar, Azul ou o botão Catálogo: volta ao catálogo (o título para de tocar).
+- Ao fechar o catálogo, o canal ao vivo anterior é sintonizado novamente.
+
 ## Provedores
 
 ### Xtream Codes
@@ -74,11 +84,15 @@ O repositório inclui um servidor de teste local:
 npm run mock
 ```
 
-Credenciais: usuário `demo`, senha `demo`.
+Credenciais: usuário `usuario`, senha `123`.
 
 - API: `http://localhost:8099/player_api.php`
 - Lista M3U: `http://localhost:8099/playlist.m3u`
 - EPG XMLTV: `http://localhost:8099/epg.xml`
+
+O servidor inclui 14 canais com logo, EPG de 24 horas com programas futuros para testar lembretes, 12 filmes, 6 séries com temporadas e episódios, e pôsteres gerados localmente. Ele escuta em `0.0.0.0` e imprime o IP da rede local — use esse endereço no TV Box/Smart TV (por exemplo, `http://192.168.0.10:8099`).
+
+Os streams redirecionam para vídeos públicos de exemplo (HLS para canais e MP4 para VOD). É necessário internet apenas para a reprodução; a API, as logos, o EPG e os pôsteres são servidos localmente.
 
 Teste automatizado do servidor falso:
 
@@ -97,8 +111,9 @@ XTREAM_URL=http://host:8080 XTREAM_USER=usuario XTREAM_PASS=senha npm run test:x
 Abra Configurações > Controle Remoto.
 
 - "Testar Botões": mostra o nome e o código da tecla detectada e a ação atribuída.
-- "Remapear": escolha uma ação e pressione a tecla desejada.
-- "Restaurar Padrão": limpa o mapa personalizado.
+- "Remapear": escolha uma ação e pressione a tecla desejada. Se a tecla já estiver em outra ação, o conflito é removido automaticamente.
+- "Padrão" (em cada linha): restaura somente aquela ação.
+- "Restaurar Padrão": limpa todo o mapa personalizado.
 
 O mapa é salvo localmente e aplicado imediatamente. Escape/Voltar cancela o teste ou o remapeamento.
 
@@ -146,6 +161,7 @@ O `bundle:web` embute HTML, CSS, JavaScript, ícones e hls.js em `bundledHtml.js
 ## Limitações conhecidas
 
 - O catálogo VOD depende do provedor oferecer as APIs Xtream de filmes e séries.
+- Em alguns TV Boxes o teclado nativo do Android TV pode não abrir ao selecionar um campo de login; nesse caso, conecte um teclado USB/Bluetooth ou use o aplicativo do celular como controle.
 - Lembretes aparecem apenas com o aplicativo aberto; não há notificação do sistema.
 - O filtro CRT e a reprodução HLS usam recursos do WebView.
 - Credenciais são armazenadas localmente no dispositivo.

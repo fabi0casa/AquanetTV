@@ -5,29 +5,29 @@
 (function () {
     'use strict';
 
-    const GUIDE_WINDOW_SIZE = 40;
+    const GUIDE_WINDOW_SIZE = 16;
     const MINI_WINDOW_SIZE = 60;
 
     const REMOTE_ACTIONS = [
-        { id: 'up', label: 'D-Pad Cima' },
-        { id: 'down', label: 'D-Pad Baixo' },
-        { id: 'left', label: 'D-Pad Esquerda' },
-        { id: 'right', label: 'D-Pad Direita' },
-        { id: 'ok', label: 'OK / Enter' },
-        { id: 'back', label: 'Voltar / Exit' },
-        { id: 'ch_up', label: 'Canal +' },
-        { id: 'ch_down', label: 'Canal -' },
-        { id: 'vol_up', label: 'Volume +' },
-        { id: 'vol_down', label: 'Volume -' },
-        { id: 'mute', label: 'Mudo' },
-        { id: 'info', label: 'INFO' },
-        { id: 'guide', label: 'GUIDE / EPG' },
-        { id: 'play_pause', label: 'Play / Pause' },
-        { id: 'red', label: 'Botão Vermelho' },
-        { id: 'green', label: 'Botão Verde' },
-        { id: 'yellow', label: 'Botão Amarelo' },
-        { id: 'blue', label: 'Botão Azul' },
-        { id: 'settings', label: 'Configurações' }
+        { id: 'up', label: 'D-Pad Cima', hint: 'Navegar para cima / volume +' },
+        { id: 'down', label: 'D-Pad Baixo', hint: 'Navegar para baixo / volume -' },
+        { id: 'left', label: 'D-Pad Esquerda', hint: 'Navegar para a esquerda' },
+        { id: 'right', label: 'D-Pad Direita', hint: 'Navegar para a direita' },
+        { id: 'ok', label: 'OK / Enter', hint: 'Confirmar e abrir' },
+        { id: 'back', label: 'Voltar / Exit', hint: 'Voltar uma tela' },
+        { id: 'ch_up', label: 'Canal +', hint: 'Próximo canal' },
+        { id: 'ch_down', label: 'Canal -', hint: 'Canal anterior' },
+        { id: 'vol_up', label: 'Volume +', hint: 'Aumentar volume' },
+        { id: 'vol_down', label: 'Volume -', hint: 'Diminuir volume' },
+        { id: 'mute', label: 'Mudo', hint: 'Silenciar / restaurar áudio' },
+        { id: 'info', label: 'INFO', hint: 'Mostrar faixa do canal' },
+        { id: 'guide', label: 'GUIDE / EPG', hint: 'Abrir guia de programação' },
+        { id: 'play_pause', label: 'Play / Pause', hint: 'Pausar ou retomar' },
+        { id: 'red', label: 'Botão Vermelho', hint: 'TV: Filmes e Séries' },
+        { id: 'green', label: 'Botão Verde', hint: 'TV: filtro CRT • Guia: agendar' },
+        { id: 'yellow', label: 'Botão Amarelo', hint: 'TV: favoritar • Guia: playlist' },
+        { id: 'blue', label: 'Botão Azul', hint: 'TV: mini guia • Guia: fechar' },
+        { id: 'settings', label: 'Configurações', hint: 'Abrir central de ajustes' }
     ];
 
     function asset(name) {
@@ -37,16 +37,9 @@
         return 'icons/' + name;
     }
 
-    // Fallback minúsculo para logos de canal que falham (evita repetir PNGs grandes no guia).
-    const CHANNEL_LOGO_FALLBACK = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
-        '<rect width="64" height="64" rx="12" fill="#0e2340"/>' +
-        '<rect x="10" y="15" width="44" height="31" rx="5" fill="#16385f" stroke="#3d7cc0" stroke-width="2"/>' +
-        '<path d="M32 46v9M22 55h20" stroke="#3d7cc0" stroke-width="3" stroke-linecap="round"/>' +
-        '</svg>'
-    );
-
-    const CHANNEL_LOGO_ATTR = CHANNEL_LOGO_FALLBACK.replace(/'/g, '%27');
+    // Placeholder padrão para canais sem logo (tv.png é embutido no bundle).
+    const CHANNEL_LOGO_FALLBACK = 'icons/tv.png';
+    const CHANNEL_LOGO_ATTR = CHANNEL_LOGO_FALLBACK;
 
     function padChannel(num) {
         return String(num).padStart(3, '0');
@@ -99,12 +92,18 @@
             this.modalVod = document.getElementById('modal-vod');
             this.modalSettings = document.getElementById('modal-settings');
             this.reminderPopup = document.getElementById('reminder-popup');
+            this.vodPlayerScreen = document.getElementById('vod-player-screen');
+            this.vodVideo = document.getElementById('vod-video');
+            this.vodPlayerTitle = document.getElementById('vod-player-title');
 
             // Estado de canais
             this.channels = [];
             this.providerData = null;
             this.currentChannelIndex = 0;
             this.prevChannelIndex = 0;
+            this._visibleChannelsCache = null;
+            this._visibleChannelsPlaylist = null;
+            this._channelIndexByKey = null;
 
             // Playlists
             this.playlists = [];
@@ -158,6 +157,10 @@
             this.vodFocusIndex = 0;
             this.vodPlaying = false;
             this.vodReturnIndex = 0;
+            this.vodHls = null;
+            this.vodPlayerActive = false;
+            this.activeScreen = 'tv';
+            this.liveSuspended = false;
 
             // Configurações
             this.isSettingsOpen = false;
@@ -169,6 +172,7 @@
             // Lembretes
             this.isReminderOpen = false;
             this.activeReminder = null;
+            this.reminderFocusIndex = 0;
             this.reminderLoop = null;
 
             // Playlist modal
@@ -199,8 +203,8 @@
             // Mapa do controle remoto
             this.remoteMap = this.store.getRemoteMap();
 
-            // Canais demo iniciais (a TV já liga sintonizada)
-            this.loadDemoChannels();
+            // Canal estático inicial (a TV liga no "SEM SINAL" até conectar um provedor)
+            this.loadStaticChannel();
 
             this.applyVolumeToMedia();
             this.init();
@@ -257,20 +261,10 @@
             } catch (e) {}
         }
 
-        loadDemoChannels() {
-            const staticCh = this.normalizeStaticChannel();
-            const raw = (window.DEMO_CHANNELS || []).map((ch, idx) => ({
-                key: `demo:${idx + 1}`,
-                name: ch.name,
-                categoryId: `demo:${ch.category || 'Geral'}`,
-                category: ch.category || 'Geral',
-                logo: ch.logo,
-                streamUrl: ch.streamUrl,
-                tvgId: ch.epgId || ''
-            }));
-            const demo = raw.map((ch, idx) => window.transformGenericChannel(ch, idx + 1, 'demo'));
-            this.channels = [staticCh, ...demo];
+        loadStaticChannel() {
+            this.channels = [this.normalizeStaticChannel()];
             window.CHANNELS_DATA = this.channels;
+            this.invalidateChannelCache();
             this.rebuildPlaylists();
         }
 
@@ -302,6 +296,7 @@
             });
             this.channels = [staticCh, ...channels];
             window.CHANNELS_DATA = this.channels;
+            this.invalidateChannelCache();
             this.rebuildPlaylists();
         }
 
@@ -343,15 +338,42 @@
             return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
         }
 
+        invalidateChannelCache() {
+            this._visibleChannelsCache = null;
+            this._visibleChannelsPlaylist = null;
+            this._channelIndexByKey = null;
+        }
+
+        getChannelIndex(channel) {
+            if (!channel) return -1;
+            if (!this._channelIndexByKey) {
+                this._channelIndexByKey = new Map();
+                this.channels.forEach((ch, idx) => {
+                    if (ch && ch.key) this._channelIndexByKey.set(ch.key, idx);
+                });
+            }
+            const idx = this._channelIndexByKey.get(channel.key);
+            return idx === undefined ? this.channels.indexOf(channel) : idx;
+        }
+
         getVisibleChannels() {
+            if (this._visibleChannelsCache && this._visibleChannelsPlaylist === this.playlistId) {
+                return this._visibleChannelsCache;
+            }
+
+            let visible;
             if (this.playlistId === 'favorites') {
                 const favorites = this.store.getFavorites();
-                return this.channels.filter(ch => ch.number !== 0 && favorites.indexOf(ch.key) !== -1);
+                visible = this.channels.filter(ch => ch.number !== 0 && favorites.indexOf(ch.key) !== -1);
+            } else if (this.playlistId === 'all') {
+                visible = this.channels;
+            } else {
+                visible = this.channels.filter(ch => ch.categoryId === this.playlistId);
             }
-            if (this.playlistId === 'all') {
-                return this.channels;
-            }
-            return this.channels.filter(ch => ch.categoryId === this.playlistId);
+
+            this._visibleChannelsCache = visible;
+            this._visibleChannelsPlaylist = this.playlistId;
+            return visible;
         }
 
         getPlaylistName(id) {
@@ -396,7 +418,6 @@
             this.store.saveSettings({ crt: this.isCRTActive });
             const checkbox = document.getElementById('settings-crt');
             if (checkbox) checkbox.checked = this.isCRTActive;
-            this.showMediaOSD('CRT', this.isCRTActive ? 'Filtro CRT ativado' : 'Filtro CRT desativado');
         }
 
         applyVolumeToMedia() {
@@ -500,15 +521,17 @@
                 this.currentMediaMode = 'canvas';
                 this.tvCanvas.style.display = 'block';
                 this.tvFeed.setChannelType('static');
-                if (this.pipFeed) {
+                if (this.isGuideOpen && this.pipFeed) {
                     this.pipFeed.setChannelType('static');
                     this.pipFeed.setVideoSource(null);
                 }
             } else if (ch.streamUrl || ch.liveUrl) {
                 this.currentMediaMode = 'tv';
                 this.tvCanvas.style.display = 'none';
+                // Não desenha vídeo em canvas escondido: economiza CPU no TV Box.
+                this.tvFeed.stop();
                 this.playIPTVChannel(ch);
-                if (this.pipFeed) {
+                if (this.isGuideOpen && this.pipFeed) {
                     this.pipFeed.setChannelType('iptv');
                     this.pipFeed.setVideoSource(this.customVideo);
                 }
@@ -651,7 +674,7 @@
             this.currentMediaMode = 'canvas';
             this.tvCanvas.style.display = 'block';
             this.tvFeed.setChannelType('static');
-            if (this.pipFeed) {
+            if (this.isGuideOpen && this.pipFeed) {
                 this.pipFeed.setChannelType('static');
                 this.pipFeed.setVideoSource(null);
             }
@@ -689,7 +712,7 @@
                 this.isChannelInNoSignalState = false;
                 this.tvCanvas.style.display = 'none';
                 this.customVideo.style.display = 'block';
-                if (this.pipFeed) {
+                if (this.isGuideOpen && this.pipFeed) {
                     this.pipFeed.setChannelType('iptv');
                     this.pipFeed.setVideoSource(this.customVideo);
                 }
@@ -738,76 +761,148 @@
             }
         }
 
-        playVodVideo(url, title) {
-            if (!this.customVideo || !url) return;
+        setActiveScreen(name) {
+            this.activeScreen = name || 'tv';
+            document.body.setAttribute('data-screen', this.activeScreen);
+        }
+
+        suspendLivePlayback() {
+            if (this.liveSuspended) return;
+            this.liveSuspended = true;
             this.currentTuneToken = (this.currentTuneToken || 0) + 1;
             if (this.channelLoadTimeout) {
                 clearTimeout(this.channelLoadTimeout);
                 this.channelLoadTimeout = null;
             }
+            this.stopVideoElement();
+            if (this.tvFeed) {
+                if (typeof this.tvFeed.stop === 'function') this.tvFeed.stop();
+                else this.tvFeed.setActive(false);
+            }
+            if (this.pipFeed) {
+                if (typeof this.pipFeed.stop === 'function') this.pipFeed.stop();
+                else this.pipFeed.setActive(false);
+            }
+            this.hideLoadingSpinner();
+            this.hideBanner();
+            if (this.tvCanvas) this.tvCanvas.style.display = 'none';
+        }
+
+        resumeLivePlayback() {
+            if (!this.liveSuspended) return;
+            this.liveSuspended = false;
+            this.setActiveScreen('tv');
+            this.tuneChannelByIndex(this.currentChannelIndex, true);
+        }
+
+        stopVodHls() {
+            if (this.vodHls) {
+                try { this.vodHls.destroy(); } catch (e) {}
+                this.vodHls = null;
+            }
+        }
+
+        stopVodVideo() {
+            this.stopVodHls();
+            if (!this.vodVideo) return;
+            this.vodVideo.onplaying = null;
+            this.vodVideo.onerror = null;
+            this.vodVideo.onended = null;
+            try {
+                this.vodVideo.pause();
+                this.vodVideo.removeAttribute('src');
+                this.vodVideo.load();
+            } catch (e) {}
+        }
+
+        openVodPlayer(url, title) {
+            if (!this.vodVideo || !url) return;
             this.vodPlaying = true;
             this.vodReturnIndex = this.currentChannelIndex;
             this.currentMediaMode = 'vod';
-            this.hideLoadingSpinner();
-            this.stopHls();
-            this.tvCanvas.style.display = 'none';
-            this.customVideo.style.display = 'block';
-            this.customVideo.volume = this.volume;
-            this.customVideo.muted = this.isMuted;
+            this.vodPlayerActive = true;
+            this.setActiveScreen('vod');
+            if (this.vodPlayerScreen) this.vodPlayerScreen.classList.add('active');
+            if (this.vodPlayerTitle) this.vodPlayerTitle.innerText = title || 'Reproduzindo';
+            this.vodVideo.volume = this.volume;
+            this.vodVideo.muted = this.isMuted;
+            this.vodVideo.style.display = 'block';
+            this.stopVodHls();
 
-            this.customVideo.onplaying = () => {
-                this.hideLoadingSpinner();
+            this.vodVideo.onplaying = () => {
+                this.updateVodPlayerControls();
             };
-            this.customVideo.onerror = () => {
-                this.vodPlaying = false;
-                this.showMediaOSD('VOD', 'Não foi possível reproduzir este título');
-                this.stopVod(true);
+            this.vodVideo.onerror = () => {
+                const status = document.getElementById('vod-status');
+                if (status) status.innerText = 'Não foi possível reproduzir este título.';
+                this.closeVodPlayer();
             };
-            this.customVideo.onended = () => {
-                this.stopVod(false);
+            this.vodVideo.onended = () => {
+                this.closeVodPlayer();
             };
 
             if (url.indexOf('.m3u8') !== -1 && window.Hls && window.Hls.isSupported()) {
-                this.hls = new window.Hls({ enableWorker: true });
-                this.hls.loadSource(url);
-                this.hls.attachMedia(this.customVideo);
-                this.hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
-                    this.customVideo.play().catch(() => {});
+                this.vodHls = new window.Hls({ enableWorker: true });
+                this.vodHls.loadSource(url);
+                this.vodHls.attachMedia(this.vodVideo);
+                this.vodHls.on(window.Hls.Events.MANIFEST_PARSED, () => {
+                    this.vodVideo.play().catch(() => {});
                 });
-                this.hls.on(window.Hls.Events.ERROR, (event, data) => {
+                this.vodHls.on(window.Hls.Events.ERROR, (event, data) => {
                     if (data && data.fatal) {
-                        this.vodPlaying = false;
-                        this.stopVod(true);
+                        const status = document.getElementById('vod-status');
+                        if (status) status.innerText = 'Não foi possível reproduzir este título.';
+                        this.closeVodPlayer();
                     }
                 });
             } else {
-                this.customVideo.src = url;
-                this.customVideo.play().catch(() => {});
+                this.vodVideo.src = url;
+                this.vodVideo.play().catch(() => {});
             }
 
-            this.showMediaOSD('VOD', title || 'Reproduzindo');
+            this.updateVodPlayerControls();
         }
 
-        stopVod(silent) {
+        closeVodPlayer() {
+            this.stopVodVideo();
             this.vodPlaying = false;
-            this.stopVideoElement();
-            this.currentMediaMode = 'tv';
-            this.tvCanvas.style.display = 'none';
-            const ch = this.channels[this.vodReturnIndex] || this.channels[this.currentChannelIndex];
-            const idx = this.channels.indexOf(ch);
-            this.tuneChannelByIndex(idx === -1 ? 0 : idx, true);
-            if (!silent) this.showMediaOSD('TV', 'Retornando à transmissão');
+            this.vodPlayerActive = false;
+            if (this.vodPlayerScreen) this.vodPlayerScreen.classList.remove('active');
+            this.setActiveScreen('vod');
+            this.updateVodFocus();
+        }
+
+        toggleVodPlayback() {
+            if (!this.vodVideo) return;
+            if (this.vodVideo.paused) {
+                this.vodVideo.play().catch(() => {});
+            } else {
+                this.vodVideo.pause();
+            }
+            this.updateVodPlayerControls();
+        }
+
+        seekVod(delta) {
+            if (!this.vodVideo) return;
+            try {
+                this.vodVideo.currentTime = Math.max(0, this.vodVideo.currentTime + delta);
+            } catch (e) {}
+        }
+
+        updateVodPlayerControls() {
+            const icon = document.getElementById('vod-player-play-icon');
+            const label = document.getElementById('vod-player-play-label');
+            const paused = !this.vodVideo || this.vodVideo.paused;
+            if (icon) {
+                const use = icon.querySelector('use');
+                if (use) use.setAttribute('href', paused ? '#icon-play' : '#icon-pause');
+            }
+            if (label) label.innerText = paused ? 'Reproduzir' : 'Pausar';
         }
 
         togglePlayback() {
-            if (this.vodPlaying && this.customVideo) {
-                if (this.customVideo.paused) {
-                    this.customVideo.play().catch(() => {});
-                    this.showMediaOSD('PLAY', 'Reproduzindo');
-                } else {
-                    this.customVideo.pause();
-                    this.showMediaOSD('PAUSE', 'Pausado');
-                }
+            if (this.vodPlayerActive) {
+                this.toggleVodPlayback();
                 return;
             }
             this.toggleBanner();
@@ -875,15 +970,15 @@
 
             const logoOrb = document.querySelector('.banner-channel-badge .logo-orb');
             if (logoOrb) {
-                const fallbackSvg = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#111827"/><path d="M 50 2 A 48 48 0 0 1 50 98 A 24 24 0 0 1 50 50 A 24 24 0 0 0 50 2" fill="#ffffff"/><circle cx="50" cy="26" r="6" fill="#111827"/><circle cx="50" cy="74" r="6" fill="#ffffff"/></svg>';
+                const fallbackLogo = '<img src="icons/tv.png" alt="">';
                 if (channel.logo) {
-                    logoOrb.innerHTML = `<img src="${escapeHtml(channel.logo)}" alt="">`;
+                    logoOrb.innerHTML = `<img src="${escapeHtml(channel.logo)}" alt="" data-logo-fallback="1">`;
                     const logoImg = logoOrb.querySelector('img');
                     if (logoImg) {
-                        logoImg.onerror = () => { logoOrb.innerHTML = fallbackSvg; };
+                        logoImg.onerror = () => { logoOrb.innerHTML = fallbackLogo; };
                     }
                 } else {
-                    logoOrb.innerHTML = fallbackSvg;
+                    logoOrb.innerHTML = fallbackLogo;
                 }
             }
 
@@ -945,6 +1040,7 @@
             this.updatePlaylistFilterLabel();
             this.epgGuide.classList.remove('hidden');
             this.isGuideOpen = true;
+            this.setActiveScreen('guide');
             this.buildEPGGrid();
             this.updateEPGSelection();
 
@@ -959,6 +1055,8 @@
             if (this.isPlaylistModalOpen) this.closePlaylistModal();
             this.epgGuide.classList.add('hidden');
             this.isGuideOpen = false;
+            if (this.pipFeed) this.pipFeed.stop();
+            this.setActiveScreen('tv');
             const ch = this.channels[this.currentChannelIndex];
             this.bannerChannelKey = ch ? ch.key : null;
             if (ch) this.updateBannerForChannel(ch);
@@ -990,10 +1088,47 @@
             this.guideWindowStart = this.computeWindowStart(this.guideSelectedIndex, this.guideList.length, GUIDE_WINDOW_SIZE);
             const end = Math.min(this.guideList.length, this.guideWindowStart + GUIDE_WINDOW_SIZE);
 
+            const fragment = document.createDocumentFragment();
             for (let i = this.guideWindowStart; i < end; i++) {
                 const row = this.createEPGRow(this.guideList[i], i);
-                if (row) rowsContainer.appendChild(row);
+                if (row) fragment.appendChild(row);
             }
+            rowsContainer.appendChild(fragment);
+
+            this.prefetchVisibleEpg();
+        }
+
+        prefetchVisibleEpg() {
+            if (!this.providerData || this.providerData.providerType !== 'xtream') return;
+            if (!this.guideList.length) return;
+
+            const start = this.guideWindowStart || 0;
+            const end = Math.min(this.guideList.length, start + GUIDE_WINDOW_SIZE);
+            const pending = [];
+
+            for (let i = start; i < end; i++) {
+                const ch = this.guideList[i];
+                if (!ch) continue;
+                if (ch.epg && ch.epg.hasEpg) continue;
+                if (this.epgFetched.has(ch.key)) continue;
+                pending.push(ch);
+            }
+
+            const batch = pending.slice(0, 10);
+            if (!batch.length) return;
+            let remaining = batch.length;
+
+            batch.forEach((ch, i) => {
+                setTimeout(async () => {
+                    if (!this.isGuideOpen) return;
+                    await this.maybeFetchEpg(ch, true);
+                    remaining--;
+                    if (remaining === 0 && this.isGuideOpen) {
+                        this.buildEPGGrid();
+                        this.updateEPGSelection();
+                    }
+                }, 150 + i * 160);
+            });
         }
 
         computeWindowStart(selected, total, size) {
@@ -1139,7 +1274,7 @@
             return row;
         }
 
-        async maybeFetchEpg(ch) {
+        async maybeFetchEpg(ch, silent) {
             if (!this.providerData || this.providerData.providerType !== 'xtream') return;
             if (!ch || !ch.slug || ch.epg && ch.epg.hasEpg) return;
             if (this.epgFetched.has(ch.key)) return;
@@ -1168,7 +1303,7 @@
                     ch.title = currentProg.title;
                     ch.timeSlot = currentProg.timeSlot;
                 }
-                if (this.isGuideOpen) {
+                if (!silent && this.isGuideOpen) {
                     this.buildEPGGrid();
                     this.updateEPGSelection();
                 }
@@ -1208,7 +1343,7 @@
 
             if (row) {
                 row.classList.add('selected');
-                row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                row.scrollIntoView({ block: 'nearest' });
             }
             if (block) block.classList.add('selected');
 
@@ -1248,7 +1383,7 @@
             }
 
             const playingCh = this.channels[this.currentChannelIndex] || ch;
-            if (this.pipFeed) {
+            if (this.isGuideOpen && this.pipFeed) {
                 this.pipFeed.setChannelType(playingCh.type);
                 if (playingCh.type === 'iptv' && this.customVideo) {
                     this.pipFeed.setVideoSource(this.customVideo);
@@ -1413,12 +1548,14 @@
             this.buildMiniGuide();
             if (this.miniGuide) this.miniGuide.classList.remove('hidden');
             this.isMiniGuideOpen = true;
+            this.setActiveScreen('mini-guide');
         }
 
         closeMiniGuide() {
             if (!this.isMiniGuideOpen) return;
             if (this.miniGuide) this.miniGuide.classList.add('hidden');
             this.isMiniGuideOpen = false;
+            this.setActiveScreen('tv');
         }
 
         /* =================================================================
@@ -1455,12 +1592,10 @@
 
         toggleFavoriteCurrent() {
             const ch = this.channels[this.currentChannelIndex];
-            if (!ch || ch.number === 0 || ch.type === 'static') {
-                this.showMediaOSD('FAVORITOS', 'Sintonize um canal para favoritar');
-                return;
-            }
+            if (!ch || ch.number === 0 || ch.type === 'static') return;
 
-            const added = this.store.toggleFavorite(ch.key);
+            this.store.toggleFavorite(ch.key);
+            this.invalidateChannelCache();
             this.rebuildPlaylists();
 
             if (this.isGuideOpen) {
@@ -1470,7 +1605,6 @@
             if (this.isMiniGuideOpen) this.buildMiniGuide();
 
             this.updateBannerForChannel(ch);
-            this.showMediaOSD('FAVORITOS', added ? 'Canal adicionado aos Favoritos' : 'Canal removido dos Favoritos');
         }
 
         setPlaylist(id, options) {
@@ -1478,6 +1612,7 @@
             if (!this.playlists.some(p => p.id === id)) return;
 
             this.playlistId = id;
+            this.invalidateChannelCache();
             this.store.saveSettings({ activePlaylistId: id });
             this.updatePlaylistFilterLabel();
             this.renderPlaylistChips();
@@ -1505,8 +1640,6 @@
                 this.updateEPGSelection();
             }
             if (this.isMiniGuideOpen) this.buildMiniGuide();
-
-            this.showMediaOSD('PLAYLIST', `${this.getPlaylistName()} (${visible.length} canais)`);
         }
 
         openPlaylistModal() {
@@ -1516,12 +1649,14 @@
             this.modalSelectedPlaylist = this.playlistId;
             this.renderPlaylistOptions();
             this.modalPlaylist.classList.add('active');
+            this.setActiveScreen('playlist');
         }
 
         closePlaylistModal() {
             if (!this.modalPlaylist) return;
             this.isPlaylistModalOpen = false;
             this.modalPlaylist.classList.remove('active');
+            this.setActiveScreen(this.isGuideOpen ? 'guide' : 'tv');
         }
 
         renderPlaylistOptions() {
@@ -1630,17 +1765,11 @@
 
         toggleReminderForSelected() {
             const selected = this.getSelectedProgram();
-            if (!selected) {
-                this.showMediaOSD('LEMBRETE', 'Programa sem grade de horários disponível');
-                return;
-            }
+            if (!selected) return;
 
             const { channel, program } = selected;
             const startMs = new Date(program.start).getTime();
-            if (!Number.isFinite(startMs) || startMs < Date.now() - 60 * 1000) {
-                this.showMediaOSD('LEMBRETE', 'Este programa já começou ou não tem horário válido');
-                return;
-            }
+            if (!Number.isFinite(startMs) || startMs < Date.now() - 60 * 1000) return;
 
             const reminder = {
                 channelKey: channel.key,
@@ -1651,17 +1780,17 @@
                 stop: program.stop
             };
 
-            const added = this.store.toggleReminder(reminder);
+            this.store.toggleReminder(reminder);
             this.buildEPGGrid();
             this.updateEPGSelection();
             this.renderRemindersList();
-            this.showMediaOSD('LEMBRETE', added ? 'Programa agendado' : 'Lembrete removido');
         }
 
         showReminderPopup(reminder) {
             if (!this.reminderPopup) return;
             this.activeReminder = reminder;
             this.isReminderOpen = true;
+            this.reminderFocusIndex = 0;
 
             const title = document.getElementById('reminder-title');
             const channel = document.getElementById('reminder-channel');
@@ -1672,9 +1801,27 @@
             if (time) time.innerText = formatDateFull(reminder.start);
 
             this.reminderPopup.classList.remove('hidden');
+            this.reminderFocusIndex = 0;
+            this.applyReminderFocus();
+        }
 
+        applyReminderFocus() {
             const watch = document.getElementById('reminder-watch');
-            if (watch) setTimeout(() => watch.focus(), 30);
+            const dismiss = document.getElementById('reminder-dismiss');
+            if (watch) watch.classList.toggle('remote-focused', this.reminderFocusIndex === 0);
+            if (dismiss) dismiss.classList.toggle('remote-focused', this.reminderFocusIndex === 1);
+            const el = this.reminderFocusIndex === 0 ? watch : dismiss;
+            if (el && el.focus) el.focus();
+        }
+
+        moveReminderFocus(delta) {
+            this.reminderFocusIndex = this.reminderFocusIndex === 0 ? 1 : 0;
+            this.applyReminderFocus();
+        }
+
+        activateReminderFocus() {
+            if (this.reminderFocusIndex === 0) this.watchReminder();
+            else this.hideReminderPopup();
         }
 
         hideReminderPopup() {
@@ -1697,10 +1844,7 @@
             if (!ch) {
                 ch = this.channels.find(item => item.number !== 0 && item.key && item.key.indexOf(key) !== -1);
             }
-            if (!ch) {
-                this.showMediaOSD('LEMBRETE', 'Canal não está mais disponível');
-                return;
-            }
+            if (!ch) return;
             const idx = this.channels.indexOf(ch);
             if (idx !== -1) this.tuneChannelByIndex(idx, play !== false);
         }
@@ -1725,6 +1869,19 @@
 
             const closeBtn = document.getElementById('btn-close-vod');
             if (closeBtn) closeBtn.addEventListener('click', () => this.closeVod());
+
+            const closePlayerBtn = document.getElementById('btn-close-vod-player');
+            if (closePlayerBtn) closePlayerBtn.addEventListener('click', () => this.closeVodPlayer());
+
+            document.querySelectorAll('[data-vod-player]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const action = btn.getAttribute('data-vod-player');
+                    if (action === 'play') this.toggleVodPlayback();
+                    else if (action === 'rewind') this.seekVod(-10);
+                    else if (action === 'forward') this.seekVod(10);
+                    else if (action === 'back') this.closeVodPlayer();
+                });
+            });
 
             document.querySelectorAll('.vod-tab-btn').forEach(btn => {
                 btn.addEventListener('click', () => this.setVodTab(btn.getAttribute('data-vod-tab')));
@@ -1780,12 +1937,14 @@
             this.closeMiniGuide();
             this.closeSettings();
             this.hideBanner();
+            this.suspendLivePlayback();
 
             this.isVodOpen = true;
             this.vodView = 'list';
             this.vodFocusArea = 'categories';
             this.vodFocusIndex = 0;
             this.modalVod.classList.add('active');
+            this.setActiveScreen('vod');
             this.setVodTab(this.vodTab);
 
             const providerType = this.providerData ? this.providerData.providerType : null;
@@ -1796,13 +1955,17 @@
             }
         }
 
-        closeVod() {
+        closeVod(options) {
             if (!this.modalVod) return;
+            this.closeVodPlayer();
             this.modalVod.classList.remove('active');
             this.isVodOpen = false;
             this.vodView = 'list';
             this.vodSeries = null;
             this.vodEpisodes = [];
+            if (!(options && options.keepLiveSuspended)) {
+                this.resumeLivePlayback();
+            }
         }
 
         setVodTab(tab) {
@@ -1985,24 +2148,44 @@
                 const buttons = Array.from(document.querySelectorAll('[data-vod-episode]'));
                 buttons.forEach((btn, idx) => btn.classList.toggle('focused', this.vodFocusArea === 'grid' && idx === this.vodFocusIndex));
                 const target = buttons[this.vodFocusIndex];
-                if (target) target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                if (target) target.scrollIntoView({ block: 'nearest' });
                 return;
             }
 
             const cats = Array.from(document.querySelectorAll('[data-vod-category]'));
             cats.forEach((btn, idx) => btn.classList.toggle('focused', this.vodFocusArea === 'categories' && idx === this.vodFocusIndex));
             if (this.vodFocusArea === 'categories' && cats[this.vodFocusIndex]) {
-                cats[this.vodFocusIndex].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                cats[this.vodFocusIndex].scrollIntoView({ block: 'nearest' });
             }
 
             const cards = Array.from(document.querySelectorAll('.vod-card'));
             cards.forEach((btn, idx) => btn.classList.toggle('focused', this.vodFocusArea === 'grid' && idx === this.vodFocusIndex));
             if (this.vodFocusArea === 'grid' && cards[this.vodFocusIndex]) {
-                cards[this.vodFocusIndex].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                cards[this.vodFocusIndex].scrollIntoView({ block: 'nearest' });
             }
         }
 
         handleVodAction(action) {
+            if (this.vodPlayerActive) {
+                if (action === 'back' || action === 'blue') {
+                    this.closeVodPlayer();
+                    return;
+                }
+                if (action === 'ok' || action === 'play_pause') {
+                    this.toggleVodPlayback();
+                    return;
+                }
+                if (action === 'left') {
+                    this.seekVod(-10);
+                    return;
+                }
+                if (action === 'right') {
+                    this.seekVod(10);
+                    return;
+                }
+                return;
+            }
+
             if (this.vodView === 'episodes') {
                 if (action === 'back' || action === 'blue' || action === 'red') {
                     this.vodView = 'list';
@@ -2094,8 +2277,7 @@
                     cfg.server, cfg.username, cfg.password,
                     movie.stream_id, movie.container_extension || 'mp4'
                 );
-                this.closeVod();
-                this.playVodVideo(url, window.stripEmoji(movie.name || 'Filme'));
+                this.openVodPlayer(url, window.stripEmoji(movie.name || 'Filme'));
                 this.store.saveVodResume(`movie:${movie.stream_id}`, 0);
                 return;
             }
@@ -2117,8 +2299,7 @@
                     ep.id, ep.container || 'mp4'
                 );
                 const title = `${this.vodSeries ? this.vodSeries.name : 'Série'} - T${ep.season}E${ep.number}`;
-                this.closeVod();
-                this.playVodVideo(url, title);
+                this.openVodPlayer(url, title);
             }
         }
 
@@ -2226,9 +2407,10 @@
             if (!this.modalSettings) return;
             this.closeGuide();
             this.closeMiniGuide();
-            this.closeVod();
+            this.closeVod({ keepLiveSuspended: true });
             this.hideBanner();
             this.isSettingsOpen = true;
+            this.setActiveScreen('settings');
             this.modalSettings.classList.add('active');
             this.renderSettingsAccount();
             this.renderRemoteList();
@@ -2244,6 +2426,8 @@
             this.isSettingsOpen = false;
             this.remoteTestMode = false;
             this.remapAction = null;
+            this.setActiveScreen('tv');
+            this.resumeLivePlayback();
         }
 
         setSettingsTab(tab) {
@@ -2308,7 +2492,7 @@
                 return;
             }
 
-            const typeNames = { xtream: 'Xtream Codes', ezhome: 'EzhomeTech', fasto: 'FastoCloud', m3u: 'Lista M3U', demo: 'Demonstração' };
+            const typeNames = { xtream: 'Xtream Codes', ezhome: 'EzhomeTech', fasto: 'FastoCloud', m3u: 'Lista M3U' };
             const lines = [];
             lines.push(`Provedor: ${typeNames[cfg.type] || cfg.type}`);
 
@@ -2341,23 +2525,49 @@
 
             container.innerHTML = REMOTE_ACTIONS.map(action => `
                 <div class="remote-map-row">
-                    <span>${escapeHtml(action.label)}</span>
+                    <div class="remote-map-label">
+                        <span class="remote-map-action">${escapeHtml(action.label)}</span>
+                        <span class="remote-map-hint">${escapeHtml(action.hint || '')}</span>
+                    </div>
                     <span class="remote-map-key">${escapeHtml(this.getBindingLabel(action.id))}</span>
-                    <button type="button" data-remap="${action.id}">Remapear</button>
+                    <div class="remote-map-buttons">
+                        <button type="button" data-remap="${action.id}">Remapear</button>
+                        <button type="button" data-remap-reset="${action.id}">Padrão</button>
+                    </div>
                 </div>
             `).join('');
 
             container.querySelectorAll('[data-remap]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     this.remapAction = btn.getAttribute('data-remap');
+                    this.remoteTestMode = false;
                     const status = document.getElementById('remote-test-status');
                     const label = this.getActionLabel(this.remapAction);
                     if (status) {
                         status.classList.add('active');
-                        status.innerText = `Pressione a nova tecla do controle para a ação "${label}".`;
+                        status.innerText = `Pressione a nova tecla do controle para a ação "${label}". Voltar cancela.`;
                     }
                 });
             });
+
+            container.querySelectorAll('[data-remap-reset]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-remap-reset');
+                    delete this.remoteMap[id];
+                    this.store.saveRemoteMap(this.remoteMap);
+                    this.remapAction = null;
+                    this.renderRemoteList();
+                    const status = document.getElementById('remote-test-status');
+                    if (status) {
+                        status.classList.add('active');
+                        status.innerText = `Ação "${this.getActionLabel(id)}" restaurada para o padrão.`;
+                    }
+                });
+            });
+
+            if (this.isSettingsOpen && this.settingsTab === 'remote') {
+                this.focusSettingsIndex();
+            }
         }
 
         getActionLabel(id) {
@@ -2424,7 +2634,27 @@
                     return true;
                 }
                 const action = this.remapAction;
-                this.remoteMap[action] = { key: key || '', code: Number(code) || 0 };
+                const normalizedKey = String(key || '').toLowerCase();
+                const numericCode = Number(code) || 0;
+
+                // Remove conflito: uma tecla só pode executar uma ação.
+                let customConflict = null;
+                Object.keys(this.remoteMap).forEach(id => {
+                    if (id === action) return;
+                    const binding = this.remoteMap[id];
+                    if (!binding) return;
+                    const sameKey = normalizedKey && binding.key && String(binding.key).toLowerCase() === normalizedKey;
+                    const sameCode = numericCode && Number(binding.code) === numericCode;
+                    if (sameKey || sameCode) {
+                        delete this.remoteMap[id];
+                        customConflict = id;
+                    }
+                });
+
+                const defaultConflict = this.defaultActionFor(key, code);
+                const shadowedDefault = defaultConflict && defaultConflict !== action ? defaultConflict : null;
+
+                this.remoteMap[action] = { key: key || '', code: numericCode };
                 this.store.saveRemoteMap(this.remoteMap);
                 this.remapAction = null;
                 this.renderRemoteList();
@@ -2432,7 +2662,10 @@
                 const status = document.getElementById('remote-test-status');
                 if (status) {
                     status.classList.add('active');
-                    status.innerText = `Ação "${this.getActionLabel(action)}" mapeada para ${key || 'código ' + code}.`;
+                    let message = `Ação "${this.getActionLabel(action)}" mapeada para ${key || 'código ' + code}.`;
+                    if (customConflict) message += ` A tecla foi removida de "${this.getActionLabel(customConflict)}".`;
+                    if (shadowedDefault) message += ` Atenção: esta tecla também é o padrão de "${this.getActionLabel(shadowedDefault)}".`;
+                    status.innerText = message;
                 }
                 return true;
             }
@@ -2473,12 +2706,6 @@
             const connect = document.getElementById('btn-login-connect');
             if (connect) connect.addEventListener('click', () => this.handleLoginConnect());
 
-            const test = document.getElementById('btn-login-test');
-            if (test) test.addEventListener('click', () => this.handleLoginTest());
-
-            const demo = document.getElementById('btn-login-demo');
-            if (demo) demo.addEventListener('click', () => this.handleLoginDemo());
-
             const cancel = document.getElementById('btn-login-cancel');
             if (cancel) cancel.addEventListener('click', () => this.closeLoginModal());
         }
@@ -2507,6 +2734,7 @@
             if (!this.modalLogin) return;
             this.closeSettings();
             this.modalLogin.classList.add('active');
+            this.setActiveScreen('login');
 
             const saved = window.GenericIPTVManager.getSavedConfig();
             if (saved) {
@@ -2537,6 +2765,7 @@
 
         closeLoginModal() {
             if (this.modalLogin) this.modalLogin.classList.remove('active');
+            this.setActiveScreen('tv');
         }
 
         isLoginOpen() {
@@ -2545,8 +2774,20 @@
 
         getLoginFocusables() {
             if (!this.modalLogin) return [];
-            return Array.from(this.modalLogin.querySelectorAll('.login-actions .btn-modal'))
-                .filter(el => el.offsetParent !== null);
+            const items = [];
+            this.modalLogin.querySelectorAll('.login-provider-tabs .login-tab-btn').forEach(el => {
+                if (el.offsetParent !== null) items.push(el);
+            });
+            const panel = this.modalLogin.querySelector('.login-tab-panel.active');
+            if (panel) {
+                panel.querySelectorAll('input').forEach(el => {
+                    if (el.offsetParent !== null) items.push(el);
+                });
+            }
+            this.modalLogin.querySelectorAll('.login-actions .btn-modal').forEach(el => {
+                if (el.offsetParent !== null) items.push(el);
+            });
+            return items;
         }
 
         focusLoginIndex(index) {
@@ -2554,13 +2795,29 @@
             if (!list.length) return;
             this.loginFocusIndex = ((index % list.length) + list.length) % list.length;
             list.forEach((el, idx) => el.classList.toggle('remote-focused', idx === this.loginFocusIndex));
-            list[this.loginFocusIndex].focus();
+            const el = list[this.loginFocusIndex];
+            if (!el) return;
+            if (el.tagName === 'INPUT') {
+                // Navegar não deve abrir o teclado: só o OK abre.
+                if (document.activeElement && document.activeElement !== el && document.activeElement.blur) {
+                    document.activeElement.blur();
+                }
+            } else {
+                el.focus();
+            }
+            el.scrollIntoView({ block: 'nearest' });
         }
 
         activateLoginFocus() {
             const list = this.getLoginFocusables();
             const el = list[this.loginFocusIndex];
-            if (el && typeof el.click === 'function') {
+            if (!el) return false;
+            if (el.tagName === 'INPUT') {
+                el.focus();
+                try { el.select(); } catch (e) {}
+                return true;
+            }
+            if (typeof el.click === 'function') {
                 el.click();
                 return true;
             }
@@ -2622,90 +2879,6 @@
             }
         }
 
-        async handleLoginTest() {
-            const config = this.readLoginConfig();
-            if (!config) return;
-
-            this.showLoginStatus('Testando conexão com o provedor...', 'connecting');
-
-            try {
-                if (config.type === 'xtream') {
-                    const auth = await window.XtreamCodesClient.authenticate(config.server, config.username, config.password);
-                    const categories = await window.XtreamCodesClient.getCategories(config.server, config.username, config.password);
-                    const live = await window.XtreamCodesClient.getLiveStreams(config.server, config.username, config.password);
-
-                    let vodCount = 0;
-                    let seriesCount = 0;
-                    try {
-                        const vod = await window.XtreamCodesClient.getVodStreams(config.server, config.username, config.password);
-                        vodCount = vod.length;
-                    } catch (e) {}
-                    try {
-                        const series = await window.XtreamCodesClient.getSeries(config.server, config.username, config.password);
-                        seriesCount = series.length;
-                    } catch (e) {}
-
-                    let epgCount = 0;
-                    if (live.length) {
-                        try {
-                            const epg = await window.XtreamCodesClient.getShortEpg(config.server, config.username, config.password, live[0].stream_id);
-                            epgCount = epg.length;
-                        } catch (e) {}
-                    }
-
-                    const expiry = auth.userInfo && auth.userInfo.exp_date ? formatUnixDate(auth.userInfo.exp_date) : 'Ilimitado';
-                    this.showLoginStatus(
-                        `Conexão OK. Conta: ${auth.userInfo.status || 'Ativa'} | Válida até: ${expiry} | ` +
-                        `Canais: ${live.length} | Categorias: ${categories.length} | Filmes: ${vodCount} | Séries: ${seriesCount} | ` +
-                        `EPG do 1º canal: ${epgCount} programas.`,
-                        'success'
-                    );
-                    return;
-                }
-
-                if (config.type === 'm3u') {
-                    const text = await window.AquanetHttp.text(config.m3uUrl);
-                    const channels = window.parseM3U(text);
-                    let epgInfo = 'sem EPG configurado';
-                    if (config.epgUrl) {
-                        try {
-                            const xml = await window.AquanetHttp.text(config.epgUrl);
-                            const map = window.parseXMLTV(xml);
-                            epgInfo = `EPG XMLTV com ${map.size} canais`;
-                        } catch (e) {
-                            epgInfo = 'falha ao carregar o EPG XMLTV';
-                        }
-                    }
-                    this.showLoginStatus(`Lista M3U OK: ${channels.length} canais encontrados (${epgInfo}).`, 'success');
-                    return;
-                }
-
-                if (config.type === 'ezhome') {
-                    const live = await window.EzhomeTechClient.getLive(config.server, config.username, config.password);
-                    this.showLoginStatus(`EzhomeTech OK: ${live.length} canais encontrados.`, 'success');
-                    return;
-                }
-
-                if (config.type === 'fasto') {
-                    const live = await window.FastoCloudClient.getStreams(config.server, config.username, config.password);
-                    this.showLoginStatus(`FastoCloud OK: ${live.length} canais encontrados.`, 'success');
-                    return;
-                }
-
-                this.showLoginStatus('Teste disponível para Xtream Codes, EzhomeTech, FastoCloud e listas M3U.', 'info');
-            } catch (err) {
-                this.showLoginStatus(err.message || 'Falha no teste de conexão.', 'error');
-            }
-        }
-
-        async handleLoginDemo() {
-            try {
-                await this.loadIPTVConfig({ type: 'demo' });
-            } catch (err) {
-                this.showLoginStatus(err.message || 'Erro ao carregar canais demo.', 'error');
-            }
-        }
-
         async loadIPTVConfig(config) {
             this.showLoginStatus('Sintonizando satélite e baixando canais...', 'connecting');
             const data = await window.GenericIPTVManager.loadProvider(config);
@@ -2713,9 +2886,7 @@
                 throw new Error('Nenhum canal ativo retornado pelo provedor.');
             }
 
-            if (config.type !== 'demo') {
-                window.GenericIPTVManager.saveConfig(config);
-            }
+            window.GenericIPTVManager.saveConfig(config);
 
             this.vodLoaded = false;
             this.vod = { movieCats: [], movies: [], seriesCats: [], series: [] };
@@ -2728,7 +2899,6 @@
             this.restoreLastChannel();
             this.renderSettingsAccount();
             this.showBanner(6000);
-            this.showMediaOSD('PROVEDOR', `${data.channels.length} canais carregados`);
         }
 
         restoreLastChannel() {
@@ -2768,11 +2938,11 @@
             this.providerData = null;
             this.vodLoaded = false;
             this.vod = { movieCats: [], movies: [], seriesCats: [], series: [] };
-            this.loadDemoChannels();
+            this.loadStaticChannel();
             this.playlistId = 'all';
             this.rebuildPlaylists();
             this.closeSettings();
-            this.tuneChannelByIndex(this.channels.length > 1 ? 1 : 0, true);
+            this.tuneChannelByIndex(0, true);
             this.renderSettingsAccount();
             this.openLoginModal();
         }
@@ -2841,7 +3011,9 @@
             if (!action) return;
 
             if (this.isReminderOpen) {
-                if (action === 'ok' || action === 'play_pause') this.watchReminder();
+                if (action === 'left' || action === 'up') this.moveReminderFocus(-1);
+                else if (action === 'right' || action === 'down') this.moveReminderFocus(1);
+                else if (action === 'ok' || action === 'play_pause') this.activateReminderFocus();
                 else if (action === 'back') this.hideReminderPopup();
                 return;
             }
@@ -2881,14 +3053,12 @@
                     const saved = window.GenericIPTVManager.getSavedConfig();
                     if (saved) this.closeLoginModal();
                     else this.requestExit();
-                } else if (action === 'up') {
+                } else if (action === 'up' || action === 'left') {
                     this.focusLoginIndex(this.loginFocusIndex - 1);
-                } else if (action === 'down') {
+                } else if (action === 'down' || action === 'right') {
                     this.focusLoginIndex(this.loginFocusIndex + 1);
                 } else if (action === 'ok') {
-                    const active = document.activeElement;
-                    const isButton = active && active.tagName === 'BUTTON' && this.modalLogin.contains(active);
-                    if (!isButton || !this.activateLoginFocus()) this.handleLoginConnect();
+                    this.activateLoginFocus();
                 }
                 return;
             }
@@ -2997,7 +3167,9 @@
                 const target = e.target;
                 if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
                     if (e.key === 'Escape') {
-                        this.dispatchRemoteAction('back');
+                        e.preventDefault();
+                        target.blur();
+                        this.focusLoginIndex(this.loginFocusIndex);
                     } else if (e.key === 'Enter' && target.closest && target.closest('#modal-login')) {
                         e.preventDefault();
                         this.handleLoginConnect();
@@ -3045,6 +3217,18 @@
 
         handleRealRemoteKey(key, keyCode) {
             if (this.handleRemoteCapture(key, keyCode)) return;
+
+            const active = document.activeElement;
+            if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) {
+                const inputAction = this.resolveRemoteAction(key, keyCode);
+                if (inputAction === 'back') {
+                    // Voltar dentro de um campo apenas fecha o teclado.
+                    active.blur();
+                    this.focusLoginIndex(this.loginFocusIndex);
+                    return;
+                }
+            }
+
             const action = this.resolveRemoteAction(key, keyCode);
             this.dispatchRemoteAction(action);
         }
@@ -3196,22 +3380,6 @@
                 minHand.setAttribute('x2', (20 + 10 * Math.cos(mRad)).toFixed(1));
                 minHand.setAttribute('y2', (20 + 10 * Math.sin(mRad)).toFixed(1));
             }
-        }
-
-        showMediaOSD(icon, text) {
-            const badge = document.getElementById('osd-media-badge');
-            const iconEl = document.getElementById('osd-media-icon');
-            const textEl = document.getElementById('osd-media-text');
-            if (!badge || !iconEl || !textEl) return;
-
-            iconEl.innerText = icon || '';
-            textEl.innerText = text || '';
-            badge.classList.remove('hidden');
-
-            if (this.mediaOSDTimeout) clearTimeout(this.mediaOSDTimeout);
-            this.mediaOSDTimeout = setTimeout(() => {
-                badge.classList.add('hidden');
-            }, 2200);
         }
 
         renderRemindersList() {

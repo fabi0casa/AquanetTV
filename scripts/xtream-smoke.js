@@ -40,8 +40,8 @@ async function main() {
     if (!base) {
         const port = await findFreePort();
         base = `http://localhost:${port}`;
-        user = 'demo';
-        pass = 'demo';
+        user = 'usuario';
+        pass = '123';
         mock = spawn(process.execPath, [path.join(__dirname, 'xtream-mock.js'), String(port)], {
             stdio: ['ignore', 'pipe', 'pipe']
         });
@@ -77,6 +77,7 @@ async function main() {
 
         const live = await getJson(api('get_live_streams'));
         check('Canais ao vivo', Array.isArray(live) && live.length > 0, `${live.length} canais`);
+        check('Logos dos canais', Array.isArray(live) && live.every(ch => Boolean(ch.stream_icon)), 'todos com stream_icon');
 
         const vodCats = await getJson(api('get_vod_categories'));
         check('Categorias de filmes', Array.isArray(vodCats), `${vodCats.length} categorias`);
@@ -97,17 +98,24 @@ async function main() {
         }
 
         if (live.length) {
-            const epg = await getJson(`${api('get_short_epg')}&stream_id=${encodeURIComponent(live[0].stream_id)}&limit=4`);
+            const epg = await getJson(`${api('get_short_epg')}&stream_id=${encodeURIComponent(live[0].stream_id)}&limit=24`);
             const listings = epg && Array.isArray(epg.epg_listings) ? epg.epg_listings : [];
             check('EPG do primeiro canal', listings.length > 0, `${listings.length} programas`);
+            const nowSec = Math.floor(Date.now() / 1000);
+            const future = listings.filter(item => Number(item.start_timestamp) > nowSec + 60);
+            check('EPG com programas futuros', future.length > 0, `${future.length} programas futuros para agendar`);
 
             const streamUrl = `${base.replace(/\/+$/, '')}/live/${encodeURIComponent(user)}/${encodeURIComponent(pass)}/${live[0].stream_id}.ts`;
-            const streamRes = await fetch(streamUrl, { method: 'GET' });
-            check('Stream do primeiro canal', streamRes.status === 200, `HTTP ${streamRes.status}`);
+            const streamRes = await fetch(streamUrl, { method: 'GET', redirect: 'manual' });
+            check('Stream do primeiro canal', streamRes.status === 302, `HTTP ${streamRes.status} (redirect para vídeo de exemplo)`);
             try {
                 if (streamRes.body && streamRes.body.cancel) await streamRes.body.cancel();
             } catch (e) {}
         }
+
+        const logoUrl = `${base.replace(/\/+$/, '')}/logos/aquanet-news.svg`;
+        const logoRes = await fetch(logoUrl);
+        check('Endpoint de logo', logoRes.status === 200 && String(logoRes.headers.get('content-type')).includes('svg'), `HTTP ${logoRes.status}`);
 
         console.log(failures === 0 ? '\nTodos os testes passaram.' : `\n${failures} teste(s) falharam.`);
         process.exitCode = failures === 0 ? 0 : 1;

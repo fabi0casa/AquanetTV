@@ -560,54 +560,6 @@ class FastoCloudClient {
 }
 
 /**
- * Canais Públicos de Demonstração (Fallback instantâneo sem necessidade de login)
- */
-const DEMO_CHANNELS = [
-    {
-        name: "TV Brasil HD",
-        category: "Nacional / Notícias",
-        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/TV_Brasil_2023.svg/320px-TV_Brasil_2023.svg.png",
-        streamUrl: "https://tvbrasil-stream.ebc.com.br/index.m3u8",
-        epgId: "tvbrasil"
-    },
-    {
-        name: "Record News",
-        category: "Notícias 24h",
-        logo: "https://upload.wikimedia.org/wikipedia/pt/thumb/a/ad/Record_News_2016.png/260px-Record_News_2016.png",
-        streamUrl: "https://stream.recordtv.com.br/recordnews/live.m3u8",
-        epgId: "recordnews"
-    },
-    {
-        name: "Red Bull TV",
-        category: "Esportes Radicais",
-        logo: "https://images.pluto.tv/channels/5e00ee4c3ec3ab00096538b9/colorLogoPNG.png",
-        streamUrl: "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8",
-        epgId: "redbulltv"
-    },
-    {
-        name: "NASA TV HD",
-        category: "Ciência & Espaço",
-        logo: "https://images.pluto.tv/channels/582df5e08b1735bc5d7c80ab/colorLogoPNG.png",
-        streamUrl: "https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8",
-        epgId: "nasatv"
-    },
-    {
-        name: "Euronews Português",
-        category: "Mundo & Notícias",
-        logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Euronews_2016_logo.svg/320px-Euronews_2016_logo.svg.png",
-        streamUrl: "https://euronews-euronews-portugues-1-pt.samsung.wurl.tv/playlist.m3u8",
-        epgId: "euronews"
-    },
-    {
-        name: "Bloomberg TV Live",
-        category: "Economia & Negócios",
-        logo: "https://images.pluto.tv/channels/59b94091a0c4f8db277114b0/colorLogoPNG.png",
-        streamUrl: "https://liveproduseast.global.ssl.fastly.net/us/Channel-HD-AWS-virginia-1/live.m3u8",
-        epgId: "bloomberg"
-    }
-];
-
-/**
  * Transforma item bruto de qualquer provedor em objeto padrão do canal
  */
 function transformGenericChannel(rawCh, index, providerType = 'iptv') {
@@ -749,16 +701,19 @@ class GenericIPTVManager {
         let rawChannels = [];
         let providerCategories = [];
         let meta = {};
-        const type = config.type; // 'xtream' | 'ezhome' | 'fasto' | 'm3u' | 'demo'
+        const type = config.type; // 'xtream' | 'ezhome' | 'fasto' | 'm3u'
 
         switch (type) {
             case 'xtream': {
-                const auth = await XtreamCodesClient.authenticate(config.server, config.username, config.password);
-                const categories = await XtreamCodesClient.getCategories(config.server, config.username, config.password);
+                // Autenticação, categorias e canais em paralelo: menos espera na TV Box.
+                const [auth, categories, streams] = await Promise.all([
+                    XtreamCodesClient.authenticate(config.server, config.username, config.password),
+                    XtreamCodesClient.getCategories(config.server, config.username, config.password),
+                    XtreamCodesClient.getLiveStreams(config.server, config.username, config.password)
+                ]);
                 const catMap = new Map();
                 categories.forEach(c => catMap.set(String(c.category_id), cleanChannelName(c.category_name)));
 
-                const streams = await XtreamCodesClient.getLiveStreams(config.server, config.username, config.password);
                 rawChannels = streams.map(s => {
                     const catId = String(s.category_id || 'general');
                     const catName = catMap.get(catId) || 'Geral';
@@ -845,20 +800,8 @@ class GenericIPTVManager {
                     .map(id => ({ id, name: rawChannels.find(ch => ch.categoryId === id)?.category || id }));
                 break;
             }
-            case 'demo':
             default: {
-                rawChannels = DEMO_CHANNELS.map((ch, idx) => ({
-                    key: `demo:${idx + 1}`,
-                    name: ch.name,
-                    categoryId: `demo:${ch.category || 'Geral'}`,
-                    category: ch.category || 'Geral',
-                    logo: ch.logo,
-                    streamUrl: ch.streamUrl,
-                    tvgId: ch.epgId || ''
-                }));
-                providerCategories = Array.from(new Set(rawChannels.map(ch => ch.categoryId)))
-                    .map(id => ({ id, name: rawChannels.find(ch => ch.categoryId === id)?.category || id }));
-                break;
+                throw new Error('Tipo de provedor não suportado: ' + type);
             }
         }
 
@@ -906,14 +849,15 @@ class TVFeedGenerator {
         this.animationFrameId = null;
         this.frame = 0;
         this.videoSource = null;
-        
-        // Static noise precalculated buffer for high-fps snow
-        this.noiseCanvas = document.createElement('canvas');
-        this.noiseCanvas.width = 320;
-        this.noiseCanvas.height = 240;
-        this.noiseCtx = this.noiseCanvas.getContext('2d');
-        this.noiseImgData = this.noiseCtx.createImageData(320, 240);
-        this.noise32 = new Uint32Array(this.noiseImgData.data.buffer);
+        this.active = false;
+        this.lastFrameTime = 0;
+        this.staticFps = 10;
+        this.streamFps = 24;
+
+        // Ruído pré-gerado em resolução baixa: 4 frames reaproveitados.
+        // Antes eram 76.800 pixels aleatórios por frame em tela cheia.
+        this.noiseFrames = [];
+        this.buildNoiseFrames();
 
         // No Signal alternating images (aquanet-nosignal-1.png & aquanet-nosignal-2.png)
         this.noSignalImg1 = new Image();
@@ -939,6 +883,34 @@ class TVFeedGenerator {
                 new ResizeObserver(() => this.resize()).observe(this.canvas);
             } catch(e) {}
         }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                this.cancelLoop();
+            } else if (this.active) {
+                this.lastFrameTime = 0;
+                this.start();
+            }
+        });
+    }
+
+    buildNoiseFrames() {
+        const w = 160;
+        const h = 120;
+        for (let f = 0; f < 4; f++) {
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const cctx = c.getContext('2d');
+            const img = cctx.createImageData(w, h);
+            const buf = new Uint32Array(img.data.buffer);
+            for (let i = 0; i < buf.length; i++) {
+                const val = (Math.random() * 255) | 0;
+                buf[i] = (0xFF000000 | (val << 16) | (val << 8) | val) >>> 0;
+            }
+            cctx.putImageData(img, 0, 0);
+            this.noiseFrames.push(c);
+        }
     }
 
     setVideoSource(video) {
@@ -956,22 +928,58 @@ class TVFeedGenerator {
 
     setChannelType(type) {
         this.currentType = type;
+        this.active = true;
         if (!this.animationFrameId) {
-            this.loop();
+            this.lastFrameTime = 0;
+            this.start();
         }
     }
 
-    loop() {
-        this.frame++;
-        const width = this.canvas.width || 640;
-        const height = this.canvas.height || 480;
-        const ctx = this.ctx;
+    start() {
+        if (this.animationFrameId || document.hidden) return;
+        this.animationFrameId = requestAnimationFrame((ts) => this.loop(ts));
+    }
 
-        switch (this.currentType) {
-            case 'custom':
-            case 'stream':
-            case 'hls':
-            case 'iptv':
+    stop() {
+        this.active = false;
+        this.cancelLoop();
+    }
+
+    setActive(active) {
+        if (active) {
+            this.active = true;
+            this.start();
+        } else {
+            this.stop();
+        }
+    }
+
+    cancelLoop() {
+        if (this.animationFrameId) {
+            cancelAnimationFrame(this.animationFrameId);
+            this.animationFrameId = null;
+        }
+    }
+
+    loop(timestamp) {
+        this.animationFrameId = null;
+        if (!this.active || document.hidden) return;
+
+        const isStream = this.currentType === 'custom' || this.currentType === 'stream' ||
+            this.currentType === 'hls' || this.currentType === 'iptv';
+        const fps = isStream ? this.streamFps : this.staticFps;
+        const interval = 1000 / fps;
+        const now = typeof timestamp === 'number' ? timestamp : performance.now();
+
+        if (now - this.lastFrameTime >= interval) {
+            this.lastFrameTime = now;
+            this.frame++;
+
+            const width = this.canvas.width || 640;
+            const height = this.canvas.height || 480;
+            const ctx = this.ctx;
+
+            if (isStream) {
                 if (this.videoSource && this.videoSource.readyState >= 2 && !this.videoSource.paused) {
                     try {
                         ctx.drawImage(this.videoSource, 0, 0, width, height);
@@ -981,13 +989,12 @@ class TVFeedGenerator {
                 } else {
                     this.renderStreamPIP(ctx, width, height);
                 }
-                break;
-            case 'static':
-            default:
+            } else {
                 this.renderStatic(ctx, width, height);
+            }
         }
 
-        this.animationFrameId = requestAnimationFrame(() => this.loop());
+        this.animationFrameId = requestAnimationFrame((ts) => this.loop(ts));
     }
 
     renderStreamPIP(ctx, w, h) {
@@ -1018,13 +1025,8 @@ class TVFeedGenerator {
     }
 
     renderStatic(ctx, w, h) {
-        const len = this.noise32.length;
-        for (let i = 0; i < len; i++) {
-            const val = (Math.random() * 255) | 0;
-            this.noise32[i] = (0xFF000000 | (val << 16) | (val << 8) | val) >>> 0;
-        }
-        this.noiseCtx.putImageData(this.noiseImgData, 0, 0);
-        ctx.drawImage(this.noiseCanvas, 0, 0, w, h);
+        const noise = this.noiseFrames[this.frame % this.noiseFrames.length];
+        if (noise) ctx.drawImage(noise, 0, 0, w, h);
 
         if (Math.random() > 0.8) {
             ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
@@ -1097,7 +1099,6 @@ window.FastoCloudClient = FastoCloudClient;
 window.parseM3U = parseM3U;
 window.parseXMLTV = parseXMLTV;
 window.GenericIPTVManager = GenericIPTVManager;
-window.DEMO_CHANNELS = DEMO_CHANNELS;
 window.AquanetHttp = AquanetHttp;
 window.stripEmoji = stripEmoji;
 window.buildChannelKey = buildChannelKey;
