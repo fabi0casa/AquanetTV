@@ -200,6 +200,10 @@
                             <span class="orb-dot orb-blue"></span>
                             <span>Mini Guia</span>
                         </div>
+                        <div class="remote-hint-item profile-hint-menu" id="hint-quick-actions" title="Atalhos do controle (tecla Menu)">
+                            <span class="profile-key-chip">MENU</span>
+                            <span>Atalhos</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -287,6 +291,10 @@
                         <div class="remote-hint-item" id="epg-hint-blue" title="Abrir a central de configurações">
                             <span class="orb-dot orb-blue"></span>
                             <span>Configurações</span>
+                        </div>
+                        <div class="remote-hint-item profile-hint-menu" id="epg-hint-quick-actions" title="Atalhos do controle (tecla Menu)">
+                            <span class="profile-key-chip">MENU</span>
+                            <span>Atalhos</span>
                         </div>
                     </div>
                 </div>
@@ -592,11 +600,40 @@
             </section>
 
             <section class="settings-panel" id="settings-panel-remote">
+                <div class="settings-field-label">Tipo de controle</div>
+                <div class="remote-profile-grid" id="remote-profile-grid"></div>
+                <div class="remote-profile-status" id="remote-profile-status">Perfil ativo: Padrão Aquanet.</div>
+
                 <div class="settings-actions">
+                    <button type="button" class="btn-modal btn-modal-load" id="btn-remote-detect">Detectar Meu Controle</button>
                     <button type="button" class="btn-modal btn-modal-load" id="btn-remote-test">Testar Botões</button>
                     <button type="button" class="btn-modal btn-modal-cancel" id="btn-remote-reset">Restaurar Padrão</button>
                 </div>
+
+                <div class="remote-detect-panel hidden" id="remote-detect-panel">
+                    <div class="remote-detect-head">
+                        <span class="remote-detect-step" id="remote-detect-step">PASSO 1 DE 5</span>
+                        <button type="button" class="remote-detect-close" id="btn-remote-detect-cancel">Cancelar</button>
+                    </div>
+                    <p class="remote-detect-question" id="remote-detect-question">Pressione o botão central (OK) do seu controle.</p>
+                    <p class="remote-detect-help" id="remote-detect-help"></p>
+                    <div class="remote-detect-status" id="remote-detect-status">Aguardando a tecla...</div>
+                    <div class="remote-detect-actions">
+                        <button type="button" class="btn-modal btn-modal-load" id="btn-remote-detect-yes">Pressionei essa tecla</button>
+                        <button type="button" class="btn-modal btn-modal-cancel" id="btn-remote-detect-no">Não tenho esse botão</button>
+                        <button type="button" class="remote-detect-skip" id="btn-remote-detect-skip">Pular</button>
+                    </div>
+                    <div class="remote-detect-result hidden" id="remote-detect-result">
+                        <p class="remote-detect-result-text" id="remote-detect-result-text"></p>
+                        <div class="settings-actions">
+                            <button type="button" class="btn-modal btn-modal-load" id="btn-remote-detect-apply">Aplicar perfil</button>
+                            <button type="button" class="btn-modal btn-modal-cancel" id="btn-remote-detect-keep">Manter atual</button>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="remote-test-status" id="remote-test-status">Pressione "Testar Botões" e depois use o controle remoto.</div>
+                <div class="settings-field-label">Teclas do perfil</div>
                 <div class="settings-remote-list" id="settings-remote-list"></div>
             </section>
 
@@ -607,6 +644,24 @@
                 </div>
                 <p class="settings-help">Os lembretes aparecem como popup enquanto o aplicativo estiver aberto.</p>
             </section>
+        </div>
+    </div>
+
+    <!-- Atalhos para controles sem botões coloridos -->
+    <div id="quick-actions" class="quick-actions hidden" role="dialog" aria-modal="true" aria-labelledby="quick-actions-title">
+        <div class="quick-actions-card">
+            <span class="modal-header-badge">ATALHOS DO CONTROLE</span>
+            <h3 id="quick-actions-title" class="quick-actions-title">O que você quer abrir?</h3>
+            <div class="quick-actions-list" id="quick-actions-list">
+                <button type="button" data-quick-action="vod">Filmes &amp; Séries</button>
+                <button type="button" data-quick-action="playlist">Playlist</button>
+                <button type="button" data-quick-action="favorite">Favoritar</button>
+                <button type="button" data-quick-action="guide">Guia</button>
+                <button type="button" data-quick-action="mini-guide">Mini Guia</button>
+                <button type="button" data-quick-action="settings">Configurações</button>
+            </div>
+            <p class="quick-actions-help">Setas para navegar, OK para abrir, Voltar para fechar.</p>
+            <button type="button" class="btn-modal btn-modal-cancel" id="btn-quick-actions-close">Fechar</button>
         </div>
     </div>
 
@@ -635,6 +690,7 @@
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
     <script src="storage.js"></script>
+    <script src="remoteProfiles.js"></script>
     <script src="channels.js"></script>
     <script src="app.js"></script>
 </body>

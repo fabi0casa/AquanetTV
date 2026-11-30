@@ -10,6 +10,7 @@
         favorites: 'aquanet_favorites_v1',
         reminders: 'aquanet_reminders_v1',
         remote: 'aquanet_remote_map_v1',
+        remoteProfile: 'aquanet_remote_profile_v1',
         provider: 'aquanet_iptv_provider_config',
         vodResume: 'aquanet_vod_resume_v1'
     };
@@ -165,6 +166,43 @@
         saveRemoteMap(map) {
             write(KEYS.remote, map && typeof map === 'object' ? map : {});
             return this.getRemoteMap();
+        },
+
+        getRemoteProfile() {
+            const saved = read(KEYS.remoteProfile, null);
+            const source = saved && typeof saved === 'object' ? saved : {};
+            const overrides = source.overrides && typeof source.overrides === 'object' ? source.overrides : {};
+            const state = {
+                activeId: typeof source.activeId === 'string' && source.activeId ? source.activeId : 'padrao',
+                detectedId: typeof source.detectedId === 'string' ? source.detectedId : null,
+                detectedAt: Number(source.detectedAt) || null,
+                confidence: Number(source.confidence) || 0,
+                overrides: overrides
+            };
+
+            // Primeira execucao com a versao nova: o mapa antigo vira override do perfil padrao.
+            if (!saved) {
+                const legacy = this.getRemoteMap();
+                if (legacy && Object.keys(legacy).length) {
+                    state.overrides.padrao = legacy;
+                }
+                write(KEYS.remoteProfile, state);
+            }
+
+            return state;
+        },
+
+        saveRemoteProfile(state) {
+            const source = state && typeof state === 'object' ? state : {};
+            const next = {
+                activeId: typeof source.activeId === 'string' && source.activeId ? source.activeId : 'padrao',
+                detectedId: typeof source.detectedId === 'string' ? source.detectedId : null,
+                detectedAt: Number(source.detectedAt) || null,
+                confidence: Number(source.confidence) || 0,
+                overrides: source.overrides && typeof source.overrides === 'object' ? source.overrides : {}
+            };
+            write(KEYS.remoteProfile, next);
+            return next;
         },
 
         getProviderConfig() {

@@ -17,12 +17,25 @@ const usedIconNames = [
     'power-unpressed.png'
 ];
 
+// Miniaturas dos controles exibidas na aba CONTROLE REMOTO.
+const usedControllerImages = ['firetv.png', 'generico.png', 'simples.png'];
+
 const icons = {};
 for (const file of usedIconNames) {
     const filePath = path.join(iconsDir, file);
     if (fs.existsSync(filePath)) {
         const buf = fs.readFileSync(filePath);
         icons[file] = `data:image/png;base64,${buf.toString('base64')}`;
+    }
+}
+
+for (const file of usedControllerImages) {
+    const filePath = path.join(webDir, 'controles', file);
+    if (fs.existsSync(filePath)) {
+        const buf = fs.readFileSync(filePath);
+        icons[`controles/${file}`] = `data:image/png;base64,${buf.toString('base64')}`;
+    } else {
+        console.warn('[bundle-web] Imagem de controle não encontrada:', file);
     }
 }
 

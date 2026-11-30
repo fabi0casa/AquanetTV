@@ -37,6 +37,16 @@
         return 'icons/' + name;
     }
 
+    // Miniaturas dos controles (embutidas no bundle como controles/<arquivo>).
+    function profileImage(file) {
+        if (!file) return '';
+        const key = 'controles/' + file;
+        if (window.__AQUANET_ICONS && window.__AQUANET_ICONS[key]) {
+            return window.__AQUANET_ICONS[key];
+        }
+        return key;
+    }
+
     // Placeholder padrão para canais sem logo (tv.png é embutido no bundle).
     const CHANNEL_LOGO_FALLBACK = 'icons/tv.png';
     const CHANNEL_LOGO_ATTR = CHANNEL_LOGO_FALLBACK;
@@ -182,6 +192,10 @@
             this.settingsFocusIndex = 0;
             this.remoteTestMode = false;
             this.remapAction = null;
+            this.isQuickActionsOpen = false;
+            this.quickActionsIndex = 0;
+            this.detectState = null;
+            this.detectAwaitKey = null;
 
             // Lembretes
             this.isReminderOpen = false;
@@ -219,8 +233,14 @@
             this.initialChannelKey = settings.lastChannelKey || null;
             this.providerReady = false;
 
-            // Mapa do controle remoto
-            this.remoteMap = this.store.getRemoteMap();
+            // Perfis do controle remoto: template ativo + overrides do usuário
+            this.remoteProfileState = this.store.getRemoteProfile();
+            this.remoteProfile = (window.AquanetRemoteProfiles && window.AquanetRemoteProfiles.getProfile(this.remoteProfileState.activeId)) || null;
+            if (!this.remoteProfile && window.AquanetRemoteProfiles) {
+                this.remoteProfileState.activeId = window.AquanetRemoteProfiles.FALLBACK_ID;
+                this.remoteProfile = window.AquanetRemoteProfiles.resolveProfile(this.remoteProfileState.activeId);
+            }
+            this.remoteMap = this.getProfileOverrides(this.remoteProfileState.activeId);
 
             // Canal estático inicial (a TV liga no "SEM SINAL" até conectar um provedor)
             this.loadStaticChannel();
@@ -252,6 +272,7 @@
             this.bindLoginModal();
             this.bindTouchControls();
             this.bindRealRemoteListener();
+            this.applyProfileToUI();
 
             this.updateClock();
             setInterval(() => this.updateClock(), 1000);
@@ -2899,6 +2920,27 @@
             const reset = document.getElementById('btn-remote-reset');
             if (reset) reset.addEventListener('click', () => this.resetRemoteMap());
 
+            const detect = document.getElementById('btn-remote-detect');
+            if (detect) detect.addEventListener('click', () => this.startRemoteDetection());
+
+            const detectCancel = document.getElementById('btn-remote-detect-cancel');
+            if (detectCancel) detectCancel.addEventListener('click', () => this.cancelRemoteDetection());
+
+            const detectYes = document.getElementById('btn-remote-detect-yes');
+            if (detectYes) detectYes.addEventListener('click', () => this.answerDetect('yes'));
+
+            const detectNo = document.getElementById('btn-remote-detect-no');
+            if (detectNo) detectNo.addEventListener('click', () => this.answerDetect('no'));
+
+            const detectSkip = document.getElementById('btn-remote-detect-skip');
+            if (detectSkip) detectSkip.addEventListener('click', () => this.answerDetect('unknown'));
+
+            const detectApply = document.getElementById('btn-remote-detect-apply');
+            if (detectApply) detectApply.addEventListener('click', () => this.applyDetectedProfile());
+
+            const detectKeep = document.getElementById('btn-remote-detect-keep');
+            if (detectKeep) detectKeep.addEventListener('click', () => this.cancelRemoteDetection());
+
             const clear = document.getElementById('btn-clear-reminders');
             if (clear) {
                 clear.addEventListener('click', () => {
@@ -2922,6 +2964,7 @@
             this.setActiveScreen('settings');
             this.modalSettings.classList.add('active');
             this.renderSettingsAccount();
+            this.renderRemoteProfiles();
             this.renderRemoteList();
             this.renderRemindersList();
             this.applyVideoFilter();
@@ -2935,6 +2978,8 @@
             this.isSettingsOpen = false;
             this.remoteTestMode = false;
             this.remapAction = null;
+            this.detectAwaitKey = null;
+            this.toggleQuickActions(false);
             this.setActiveScreen('tv');
             this.resumeLivePlayback();
         }
@@ -3032,11 +3077,16 @@
             const container = document.getElementById('settings-remote-list');
             if (!container) return;
 
-            container.innerHTML = REMOTE_ACTIONS.map(action => `
-                <div class="remote-map-row">
+            container.innerHTML = REMOTE_ACTIONS.map(action => {
+                const available = this.isActionAvailable(action.id);
+                const hint = available
+                    ? (action.hint || '')
+                    : `${action.hint || ''} • seu controle não tem esta tecla`;
+                return `
+                <div class="remote-map-row${available ? '' : ' unavailable'}">
                     <div class="remote-map-label">
                         <span class="remote-map-action">${escapeHtml(action.label)}</span>
-                        <span class="remote-map-hint">${escapeHtml(action.hint || '')}</span>
+                        <span class="remote-map-hint">${escapeHtml(hint)}</span>
                     </div>
                     <span class="remote-map-key">${escapeHtml(this.getBindingLabel(action.id))}</span>
                     <div class="remote-map-buttons">
@@ -3044,7 +3094,8 @@
                         <button type="button" data-remap-reset="${action.id}">Padrão</button>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
 
             container.querySelectorAll('[data-remap]').forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -3063,7 +3114,7 @@
                 btn.addEventListener('click', () => {
                     const id = btn.getAttribute('data-remap-reset');
                     delete this.remoteMap[id];
-                    this.store.saveRemoteMap(this.remoteMap);
+                    this.persistRemoteOverrides();
                     this.remapAction = null;
                     this.renderRemoteList();
                     const status = document.getElementById('remote-test-status');
@@ -3079,17 +3130,353 @@
             }
         }
 
+        /* ---------------- Perfis de controle remoto ---------------- */
+
+        getProfileOverrides(profileId) {
+            const state = this.remoteProfileState;
+            if (!state.overrides[profileId] || typeof state.overrides[profileId] !== 'object') {
+                state.overrides[profileId] = {};
+            }
+            return state.overrides[profileId];
+        }
+
+        persistRemoteOverrides() {
+            const id = this.remoteProfileState.activeId;
+            this.remoteProfileState.overrides[id] = this.remoteMap;
+            this.store.saveRemoteProfile(this.remoteProfileState);
+            if (id === 'padrao') {
+                this.store.saveRemoteMap(Object.assign({}, this.remoteMap));
+            }
+        }
+
+        profileHasColors() {
+            const api = window.AquanetRemoteProfiles;
+            if (!api) return true;
+            return api.hasColors(this.remoteProfile);
+        }
+
+        isActionAvailable(actionId) {
+            const api = window.AquanetRemoteProfiles;
+            if (!api) return true;
+            return api.isActionAvailable(this.remoteProfile, actionId);
+        }
+
+        applyRemoteProfile(id, options) {
+            const api = window.AquanetRemoteProfiles;
+            const profile = api && api.getProfile(id);
+            if (!profile) return;
+
+            this.remoteProfileState.activeId = profile.id;
+            this.remoteProfile = profile;
+            this.remoteMap = this.getProfileOverrides(profile.id);
+            this.remoteTestMode = false;
+            this.remapAction = null;
+            this.store.saveRemoteProfile(this.remoteProfileState);
+            if (profile.id === 'padrao') {
+                this.store.saveRemoteMap(Object.assign({}, this.remoteMap));
+            }
+
+            this.applyProfileToUI();
+            this.renderRemoteProfiles();
+            this.renderRemoteList();
+            this.renderRemoteProfileStatus();
+
+            const status = document.getElementById('remote-test-status');
+            if (status && options && options.source === 'detect') {
+                status.classList.add('active');
+                status.innerText = `Perfil "${profile.name}" aplicado. As teclas padrão agora seguem este controle.`;
+            }
+        }
+
+        applyProfileToUI() {
+            const app = document.getElementById('tv-app');
+            if (!app) return;
+            const hasColors = this.profileHasColors();
+            app.classList.toggle('profile-no-colors', !hasColors);
+            app.classList.toggle('profile-colors', hasColors);
+        }
+
+        renderRemoteProfiles() {
+            const grid = document.getElementById('remote-profile-grid');
+            const api = window.AquanetRemoteProfiles;
+            if (!grid || !api) return;
+
+            const activeId = this.remoteProfileState.activeId;
+            const detectedId = this.remoteProfileState.detectedId;
+
+            grid.innerHTML = api.list().map(profile => {
+                const tags = api.capabilityTags(profile)
+                    .map(tag => `<span class="remote-profile-tag${tag.on ? '' : ' off'}">${escapeHtml(tag.label)}</span>`)
+                    .join('');
+                const badges = [];
+                if (profile.id === activeId) badges.push('<span class="remote-profile-badge is-active">ATIVO</span>');
+                if (profile.id === detectedId) badges.push('<span class="remote-profile-badge is-detected">DETECTADO</span>');
+                return `
+                <button type="button" class="remote-profile-card${profile.id === activeId ? ' active' : ''}" data-remote-profile="${profile.id}">
+                    <img class="remote-profile-img" src="${escapeHtml(profileImage(profile.image))}" alt="">
+                    <span class="remote-profile-body">
+                        <span class="remote-profile-head">
+                            <span class="remote-profile-name">${escapeHtml(profile.name)}</span>
+                            ${badges.join('')}
+                        </span>
+                        <span class="remote-profile-desc">${escapeHtml(profile.description)}</span>
+                        <span class="remote-profile-tags">${tags}</span>
+                    </span>
+                </button>`;
+            }).join('');
+
+            grid.querySelectorAll('[data-remote-profile]').forEach(btn => {
+                btn.addEventListener('click', () => this.applyRemoteProfile(btn.getAttribute('data-remote-profile'), { source: 'manual' }));
+            });
+
+            this.renderRemoteProfileStatus();
+        }
+
+        renderRemoteProfileStatus() {
+            const el = document.getElementById('remote-profile-status');
+            const api = window.AquanetRemoteProfiles;
+            if (!el || !api) return;
+
+            const profile = this.remoteProfile || api.resolveProfile(this.remoteProfileState.activeId);
+            if (!profile) return;
+
+            const parts = [`Perfil ativo: ${profile.name}`];
+            if (profile.fallback) parts.push('fallback do app');
+
+            if (this.remoteProfileState.detectedId) {
+                const detected = api.getProfile(this.remoteProfileState.detectedId);
+                if (detected) {
+                    const when = this.remoteProfileState.detectedAt
+                        ? new Date(this.remoteProfileState.detectedAt).toLocaleDateString('pt-BR')
+                        : '';
+                    parts.push(`último detectado: ${detected.name}${when ? ' em ' + when : ''}`);
+                }
+            }
+
+            el.innerText = parts.join(' • ');
+            el.classList.toggle(
+                'needs-review',
+                Boolean(this.remoteProfileState.detectedId && this.remoteProfileState.detectedId !== this.remoteProfileState.activeId)
+            );
+        }
+
+        /* ---------------- Detecção aproximada do controle ---------------- */
+
+        startRemoteDetection() {
+            const api = window.AquanetRemoteProfiles;
+            if (!api) return;
+
+            this.remoteTestMode = false;
+            this.remapAction = null;
+            this.detectState = { index: 0, answers: {}, result: null };
+            this.detectAwaitKey = null;
+
+            const panel = document.getElementById('remote-detect-panel');
+            if (panel) panel.classList.remove('hidden');
+            const result = document.getElementById('remote-detect-result');
+            if (result) result.classList.add('hidden');
+
+            this.renderDetectStep();
+        }
+
+        renderDetectStep() {
+            const api = window.AquanetRemoteProfiles;
+            const panel = document.getElementById('remote-detect-panel');
+            if (!api || !panel || !this.detectState) return;
+
+            const probes = api.probes();
+            const state = this.detectState;
+            if (state.index >= probes.length) {
+                this.finishRemoteDetection();
+                return;
+            }
+
+            const probe = probes[state.index];
+            panel.classList.remove('hidden');
+
+            const step = document.getElementById('remote-detect-step');
+            const question = document.getElementById('remote-detect-question');
+            const help = document.getElementById('remote-detect-help');
+            const status = document.getElementById('remote-detect-status');
+            const result = document.getElementById('remote-detect-result');
+
+            if (step) step.innerText = `PASSO ${state.index + 1} DE ${probes.length}`;
+            if (question) question.innerText = probe.question;
+            if (help) help.innerText = probe.help || '';
+            if (result) result.classList.add('hidden');
+            if (status) {
+                status.classList.add('active');
+                status.innerText = 'Aguardando a tecla... (ou use os botões abaixo)';
+            }
+
+            this.detectAwaitKey = probe.id;
+        }
+
+        answerDetect(verdict, key, code) {
+            const api = window.AquanetRemoteProfiles;
+            if (!api || !this.detectState) return;
+
+            const probes = api.probes();
+            const probe = probes[this.detectState.index];
+            if (!probe) return;
+
+            this.detectState.answers[probe.id] = {
+                verdict: verdict,
+                key: key || null,
+                code: Number(code) || 0
+            };
+            this.detectAwaitKey = null;
+            this.detectState.index += 1;
+            this.renderDetectStep();
+        }
+
+        finishRemoteDetection() {
+            const api = window.AquanetRemoteProfiles;
+            if (!api || !this.detectState) return;
+
+            this.detectAwaitKey = null;
+            const outcome = api.detect(this.detectState.answers, this.remoteProfileState.activeId);
+            this.detectState.result = outcome;
+
+            if (outcome.bestId) {
+                this.remoteProfileState.detectedId = outcome.bestId;
+                this.remoteProfileState.detectedAt = Date.now();
+                this.remoteProfileState.confidence = outcome.confidence;
+                this.store.saveRemoteProfile(this.remoteProfileState);
+            }
+
+            const best = outcome.applyId ? api.getProfile(outcome.applyId) : null;
+            const current = api.resolveProfile(this.remoteProfileState.activeId);
+
+            const step = document.getElementById('remote-detect-step');
+            const status = document.getElementById('remote-detect-status');
+            const result = document.getElementById('remote-detect-result');
+            const text = document.getElementById('remote-detect-result-text');
+            const apply = document.getElementById('btn-remote-detect-apply');
+
+            if (step) step.innerText = 'RESULTADO';
+            if (status) {
+                status.classList.add('active');
+                status.innerText = 'Detecção concluída.';
+            }
+            if (text) {
+                text.innerText = best
+                    ? `Seu controle parece ser "${best.name}" (${outcome.confidence}% de certeza). O perfil "${current.name}" continua ativo até você confirmar.`
+                    : `Não deu para identificar com segurança. Vamos manter o perfil "${current.name}", que é o comportamento padrão do app.`;
+            }
+            if (apply) apply.classList.toggle('hidden', !best);
+            if (result) result.classList.remove('hidden');
+
+            this.renderRemoteProfiles();
+        }
+
+        applyDetectedProfile() {
+            const outcome = this.detectState && this.detectState.result;
+            if (!outcome || !outcome.applyId) return;
+
+            const id = outcome.applyId;
+            const api = window.AquanetRemoteProfiles;
+            const profile = api && api.getProfile(id);
+
+            this.applyRemoteProfile(id, { source: 'detect' });
+            this.cancelRemoteDetection({ silent: true });
+
+            const status = document.getElementById('remote-test-status');
+            if (status && profile) {
+                status.classList.add('active');
+                status.innerText = `Perfil "${profile.name}" aplicado. As teclas padrão agora seguem este controle.`;
+            }
+        }
+
+        cancelRemoteDetection(options) {
+            this.detectAwaitKey = null;
+            this.detectState = null;
+
+            const panel = document.getElementById('remote-detect-panel');
+            if (panel) panel.classList.add('hidden');
+            const result = document.getElementById('remote-detect-result');
+            if (result) result.classList.add('hidden');
+
+            if (!options || !options.silent) {
+                const status = document.getElementById('remote-test-status');
+                if (status) {
+                    status.classList.remove('active');
+                    status.innerText = 'Detecção cancelada.';
+                }
+            }
+        }
+
+        /* ---------------- Atalhos (controles sem botões coloridos) ---------------- */
+
+        toggleQuickActions(force) {
+            const el = document.getElementById('quick-actions');
+            if (!el) return;
+
+            const shouldOpen = typeof force === 'boolean' ? force : el.classList.contains('hidden');
+            el.classList.toggle('hidden', !shouldOpen);
+            this.isQuickActionsOpen = shouldOpen;
+
+            if (shouldOpen) {
+                this.quickActionsIndex = 0;
+                this.focusQuickAction(0);
+            }
+        }
+
+        getQuickActionButtons() {
+            const list = document.getElementById('quick-actions-list');
+            if (!list) return [];
+            return Array.from(list.querySelectorAll('[data-quick-action]'));
+        }
+
+        focusQuickAction(index) {
+            const buttons = this.getQuickActionButtons();
+            if (!buttons.length) return;
+            this.quickActionsIndex = (index + buttons.length) % buttons.length;
+            buttons.forEach((btn, i) => btn.classList.toggle('remote-focused', i === this.quickActionsIndex));
+            const current = buttons[this.quickActionsIndex];
+            if (current && typeof current.focus === 'function') current.focus();
+        }
+
+        moveQuickAction(delta) {
+            this.focusQuickAction((this.quickActionsIndex || 0) + delta);
+        }
+
+        activateQuickAction() {
+            const buttons = this.getQuickActionButtons();
+            const btn = buttons[this.quickActionsIndex || 0];
+            if (btn) this.runQuickAction(btn.getAttribute('data-quick-action'));
+        }
+
+        runQuickAction(id) {
+            this.toggleQuickActions(false);
+            switch (id) {
+                case 'vod': this.openVod(); break;
+                case 'playlist': this.openPlaylistModal(); break;
+                case 'favorite': this.toggleFavoriteCurrent(); break;
+                case 'guide': this.toggleGuide(); break;
+                case 'mini-guide': this.toggleMiniGuide(); break;
+                case 'settings': this.openSettings('account'); break;
+                default: break;
+            }
+        }
+
         getActionLabel(id) {
             const action = REMOTE_ACTIONS.find(item => item.id === id);
             return action ? action.label : id;
         }
 
         getBindingLabel(actionId) {
+            if (!this.isActionAvailable(actionId)) return 'Sem tecla';
+
             const binding = this.remoteMap[actionId];
             if (binding) {
                 if (binding.key) return binding.key;
                 if (binding.code) return `Código ${binding.code}`;
             }
+
+            const profileLabels = (this.remoteProfile && this.remoteProfile.keyLabels) || {};
+            if (profileLabels[actionId]) return profileLabels[actionId];
+
             const def = this.defaultBindingFor(actionId);
             return def || 'Padrão';
         }
@@ -3106,6 +3493,7 @@
         }
 
         startRemoteTest() {
+            this.cancelRemoteDetection({ silent: true });
             this.remoteTestMode = true;
             this.remapAction = null;
             const status = document.getElementById('remote-test-status');
@@ -3117,7 +3505,7 @@
 
         resetRemoteMap() {
             this.remoteMap = {};
-            this.store.saveRemoteMap({});
+            this.persistRemoteOverrides();
             this.remoteTestMode = false;
             this.remapAction = null;
             this.renderRemoteList();
@@ -3131,6 +3519,30 @@
         handleRemoteCapture(key, code) {
             const k = String(key || '').toLowerCase();
             const cancelCapture = k === 'escape' || k === 'back' || Number(code) === 4 || Number(code) === 27;
+
+            if (this.detectAwaitKey) {
+                const api = window.AquanetRemoteProfiles;
+                const probeAction = api ? api.actionIdForProbe(this.detectAwaitKey) : null;
+                const detected = probeAction ? this.resolveRemoteAction(key, code) : null;
+
+                // Voltar/Esc cancela a deteccao, exceto no passo que pede justamente a tecla Voltar.
+                if (cancelCapture && probeAction !== 'back') {
+                    this.cancelRemoteDetection();
+                    return true;
+                }
+
+                if (probeAction && detected !== probeAction) {
+                    const status = document.getElementById('remote-detect-status');
+                    if (status) {
+                        status.classList.add('active');
+                        status.innerText = `Tecla "${key || code}" não é a esperada (${this.getActionLabel(probeAction)}). Tente outra tecla ou use os botões abaixo.`;
+                    }
+                    return true;
+                }
+
+                this.answerDetect('yes', key, code);
+                return true;
+            }
 
             if (this.remapAction) {
                 if (cancelCapture) {
@@ -3164,7 +3576,7 @@
                 const shadowedDefault = defaultConflict && defaultConflict !== action ? defaultConflict : null;
 
                 this.remoteMap[action] = { key: key || '', code: numericCode };
-                this.store.saveRemoteMap(this.remoteMap);
+                this.persistRemoteOverrides();
                 this.remapAction = null;
                 this.renderRemoteList();
 
@@ -3530,6 +3942,17 @@
         dispatchRemoteAction(action) {
             if (!action) return;
 
+            if (this.isQuickActionsOpen) {
+                if (action === 'back' || action === 'settings') {
+                    this.toggleQuickActions(false);
+                    return;
+                }
+                if (action === 'up') this.moveQuickAction(-1);
+                else if (action === 'down') this.moveQuickAction(1);
+                else if (action === 'ok' || action === 'play_pause') this.activateQuickAction();
+                return;
+            }
+
             if (this.isReminderOpen) {
                 if (action === 'left' || action === 'up') this.moveReminderFocus(-1);
                 else if (action === 'right' || action === 'down') this.moveReminderFocus(1);
@@ -3662,7 +4085,10 @@
                 case 'green': this.openPlaylistModal(); break;
                 case 'yellow': this.toggleFavoriteCurrent(); break;
                 case 'blue': this.toggleMiniGuide(); break;
-                case 'settings': this.openSettings('account'); break;
+                case 'settings':
+                    if (this.profileHasColors()) this.openSettings('account');
+                    else this.toggleQuickActions(true);
+                    break;
                 default: break;
             }
         }
@@ -3789,7 +4215,21 @@
             bind('hint-green-playlist', () => this.openPlaylistModal());
             bind('hint-options', () => this.toggleFavoriteCurrent());
             bind('hint-mini-guide', () => this.toggleMiniGuide());
-            bind('btn-banner-settings', () => this.openSettings('account'));
+            bind('hint-quick-actions', () => this.toggleQuickActions(true));
+            bind('epg-hint-quick-actions', () => this.toggleQuickActions(true));
+            bind('btn-banner-settings', () => {
+                if (this.profileHasColors()) this.openSettings('account');
+                else this.toggleQuickActions(true);
+            });
+
+            const quickList = document.getElementById('quick-actions-list');
+            if (quickList) {
+                quickList.addEventListener('click', (e) => {
+                    const btn = e.target.closest('[data-quick-action]');
+                    if (btn) this.runQuickAction(btn.getAttribute('data-quick-action'));
+                });
+            }
+            bind('btn-quick-actions-close', () => this.toggleQuickActions(false));
 
             bind('epg-hint-red', () => this.openVod());
             bind('epg-hint-green', () => this.openPlaylistModal());
