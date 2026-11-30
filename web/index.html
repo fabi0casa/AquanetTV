@@ -96,9 +96,6 @@
                 </div>
             </div>
 
-            <!-- CRT Scanlines & Phosphor Bloom Layer -->
-            <div id="crt-layer" class="crt-overlay disabled"></div>
-
             <!-- ========================================================
                  TOP CHANNEL INFO BANNER (OSD - Inspired by Screenshot 1)
                  ======================================================== -->
@@ -581,13 +578,13 @@
 
                 <div class="settings-field-label">Efeito de tela</div>
                 <div class="settings-filter-grid" id="settings-effect-grid">
-                    <button type="button" class="filter-chip active" data-screen-effect="none">Original</button>
+                    <button type="button" class="filter-chip active" data-screen-effect="none">Sem efeito</button>
                     <button type="button" class="filter-chip" data-screen-effect="crt">CRT</button>
                     <button type="button" class="filter-chip" data-screen-effect="ratio43">4:3</button>
                     <button type="button" class="filter-chip" data-screen-effect="vhs">VHS</button>
                     <button type="button" class="filter-chip" data-screen-effect="retro60">TV Anos 60</button>
                 </div>
-                <p class="settings-help">O efeito de tela combina com o filtro de imagem acima. A escolha fica salva para as próximas vezes.</p>
+                <p class="settings-help">Pode ligar vários efeitos ao mesmo tempo (ex.: 4:3 + CRT). Eles cobrem também a interface — barra de canal, guia e menus — e combinam com o filtro de imagem acima.</p>
             </section>
 
             <section class="settings-panel" id="settings-panel-remote">
@@ -625,6 +622,11 @@
             </div>
         </div>
     </div>
+
+    <!-- Camadas de efeito de tela: cobrem toda a interface -->
+    <div id="crt-layer" class="crt-overlay disabled"></div>
+    <div id="vhs-layer" class="fx-layer disabled"></div>
+    <div id="retro60-layer" class="fx-layer disabled"></div>
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>

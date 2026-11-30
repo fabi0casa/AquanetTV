@@ -20,6 +20,7 @@
         crt: false,
         filter: 'none',
         screenEffect: 'none',
+        screenEffects: [],
         lastChannelKey: null,
         lastChannelName: null,
         activePlaylistId: 'all',

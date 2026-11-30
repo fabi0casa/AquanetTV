@@ -305,14 +305,19 @@ html, body {
 /* ===================================================================
    CRT SCANLINES & PHOSPHOR OVERLAY
    =================================================================== */
-.crt-overlay {
-    position: absolute;
+/* Camada de efeito que cobre TODA a interface (vídeo, barra de canal, guia, menus) */
+.crt-overlay,
+.fx-layer {
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 3;
+    z-index: 9000;
     pointer-events: none;
+}
+
+.crt-overlay {
     background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
                 linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
     background-size: 100% 3px, 6px 100%;
@@ -329,9 +334,21 @@ html, body {
    EFEITOS DE TELA (aba Reprodução): CRT, 4:3, VHS e TV Anos 60
    ------------------------------------------------------------------- */
 
-/* Efeitos de sobreposição (CRT, VHS, Anos 60) desenham no #crt-layer */
-.crt-overlay.effect-vhs {
+.fx-layer {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#vhs-layer:not(.disabled) {
     opacity: 0.85;
+}
+
+#retro60-layer:not(.disabled) {
+    opacity: 0.95;
+}
+
+/* VHS: scanlines finas, franja de cor e trilha de tracking */
+#vhs-layer {
     background:
         repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0px, rgba(0, 0, 0, 0.16) 1px, transparent 1px, transparent 3px),
         linear-gradient(90deg, rgba(255, 0, 40, 0.05), rgba(0, 255, 255, 0.04));
@@ -339,7 +356,7 @@ html, body {
     box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.6);
 }
 
-.crt-overlay.effect-vhs::after {
+#vhs-layer::after {
     content: '';
     position: absolute;
     left: 0;
@@ -366,8 +383,7 @@ html, body {
     50% { transform: translate3d(0.7px, -0.7px, 0); }
 }
 
-.crt-overlay.effect-retro60 {
-    opacity: 0.95;
+#retro60-layer {
     border-radius: 28px;
     background: radial-gradient(ellipse at center,
         rgba(255, 240, 205, 0.04) 0%,
@@ -384,14 +400,15 @@ html, body {
 /* Modo 4:3 — caixa 4:3 centralizada com faixas pretas nas laterais */
 #tv-app.effect-ratio43 #custom-video,
 #tv-app.effect-ratio43 #tv-canvas {
-    left: 50%;
-    right: auto;
-    top: 50%;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
     width: calc(100vh * 4 / 3);
     height: 100%;
     max-width: 100%;
     max-height: calc(100vw * 3 / 4);
-    transform: translate(-50%, -50%);
+    margin: auto;
     object-fit: cover;
 }
 
