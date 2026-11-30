@@ -18,6 +18,7 @@
         volume: 0.7,
         muted: false,
         crt: false,
+        filter: 'none',
         lastChannelKey: null,
         lastChannelName: null,
         activePlaylistId: 'all',

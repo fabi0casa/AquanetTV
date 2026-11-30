@@ -195,9 +195,9 @@
                             <span class="orb-dot orb-red"></span>
                             <span>Filmes &amp; Séries</span>
                         </div>
-                        <div class="remote-hint-item" id="hint-green-crt">
+                        <div class="remote-hint-item" id="hint-green-playlist" title="Alternar playlist de canais">
                             <span class="orb-dot orb-green"></span>
-                            <span>CRT TV Mode</span>
+                            <span>Alternar Playlist</span>
                         </div>
                         <div class="remote-hint-item" id="hint-options" title="Favoritar canal atual">
                             <span class="orb-dot orb-yellow"></span>
@@ -291,9 +291,9 @@
                             <span class="orb-dot orb-yellow"></span>
                             <span id="epg-hint-yellow-text">Alternar Playlist</span>
                         </div>
-                        <div class="remote-hint-item" id="epg-hint-blue" title="Fechar Guia e voltar para a TV">
+                        <div class="remote-hint-item" id="epg-hint-blue" title="Abrir a central de configurações">
                             <span class="orb-dot orb-blue"></span>
-                            <span>Fechar (Exit)</span>
+                            <span>Configurações</span>
                         </div>
                     </div>
                 </div>
@@ -566,6 +566,20 @@
             </section>
 
             <section class="settings-panel" id="settings-panel-playback">
+                <div class="settings-field-label">Filtro de imagem</div>
+                <div class="settings-filter-grid" id="settings-filter-grid">
+                    <button type="button" class="filter-chip active" data-video-filter="none">Original</button>
+                    <button type="button" class="filter-chip" data-video-filter="vivid">Vívido</button>
+                    <button type="button" class="filter-chip" data-video-filter="cinema">Cinema</button>
+                    <button type="button" class="filter-chip" data-video-filter="warm">Quente</button>
+                    <button type="button" class="filter-chip" data-video-filter="cool">Frio</button>
+                    <button type="button" class="filter-chip" data-video-filter="night">Noturno</button>
+                    <button type="button" class="filter-chip" data-video-filter="soft">Suave</button>
+                    <button type="button" class="filter-chip" data-video-filter="mono">Preto e Branco</button>
+                </div>
+                <p class="settings-help">O filtro é aplicado na hora ao vídeo e fica salvo para as próximas vezes.</p>
+
+                <div class="settings-field-label">Efeito de tela</div>
                 <label class="settings-check-row">
                     <input type="checkbox" id="settings-crt">
                     <span>Ativar filtro CRT (scanlines e fósforo)</span>

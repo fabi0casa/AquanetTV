@@ -90,6 +90,49 @@ html, body {
     display: none;
 }
 
+/* Filtros de imagem (aba Reprodução das configurações) */
+#tv-app.video-filter-vivid #custom-video,
+#tv-app.video-filter-vivid #tv-canvas,
+#tv-app.video-filter-vivid #vod-video {
+    filter: saturate(1.4) contrast(1.1) brightness(1.02);
+}
+
+#tv-app.video-filter-cinema #custom-video,
+#tv-app.video-filter-cinema #tv-canvas,
+#tv-app.video-filter-cinema #vod-video {
+    filter: contrast(1.15) saturate(1.1) sepia(0.15);
+}
+
+#tv-app.video-filter-warm #custom-video,
+#tv-app.video-filter-warm #tv-canvas,
+#tv-app.video-filter-warm #vod-video {
+    filter: sepia(0.3) saturate(1.2) brightness(1.04);
+}
+
+#tv-app.video-filter-cool #custom-video,
+#tv-app.video-filter-cool #tv-canvas,
+#tv-app.video-filter-cool #vod-video {
+    filter: saturate(1.12) hue-rotate(-12deg) brightness(1.03);
+}
+
+#tv-app.video-filter-night #custom-video,
+#tv-app.video-filter-night #tv-canvas,
+#tv-app.video-filter-night #vod-video {
+    filter: brightness(0.82) contrast(1.14) saturate(1.05);
+}
+
+#tv-app.video-filter-soft #custom-video,
+#tv-app.video-filter-soft #tv-canvas,
+#tv-app.video-filter-soft #vod-video {
+    filter: brightness(1.08) contrast(0.92) saturate(1.05);
+}
+
+#tv-app.video-filter-mono #custom-video,
+#tv-app.video-filter-mono #tv-canvas,
+#tv-app.video-filter-mono #vod-video {
+    filter: grayscale(1) contrast(1.1);
+}
+
 /* ===================================================================
    FRUTIGER AERO CHANNEL LOADING SPINNER (2000s Glossy Aqua UI)
    =================================================================== */
@@ -3228,6 +3271,38 @@ html, body {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
+}
+
+.settings-field-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #8ec5fc;
+}
+
+.settings-filter-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-chip {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #c9e4ff;
+    background: linear-gradient(180deg, #1b3860 0%, #122847 48%, #0b1a32 52%, #132b4d 100%);
+    border: 1.5px solid rgba(130, 180, 240, 0.28);
+    cursor: pointer;
+}
+
+.filter-chip.active {
+    color: #ffffff;
+    background: linear-gradient(180deg, #2e6db5 0%, #1b4d8a 48%, #133968 52%, #1c5292 100%);
+    border-color: #64b5f6;
+    box-shadow: 0 0 10px rgba(100, 181, 246, 0.35);
 }
 
 .settings-check-row {

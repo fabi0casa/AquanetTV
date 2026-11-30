@@ -24,9 +24,9 @@
         { id: 'guide', label: 'GUIDE / EPG', hint: 'Abrir guia de programação' },
         { id: 'play_pause', label: 'Play / Pause', hint: 'Pausar ou retomar' },
         { id: 'red', label: 'Botão Vermelho', hint: 'TV: Filmes e Séries' },
-        { id: 'green', label: 'Botão Verde', hint: 'TV: filtro CRT • Guia: agendar' },
+        { id: 'green', label: 'Botão Verde', hint: 'TV: alternar playlist • Guia: agendar' },
         { id: 'yellow', label: 'Botão Amarelo', hint: 'TV: favoritar • Guia: playlist' },
-        { id: 'blue', label: 'Botão Azul', hint: 'TV: mini guia • Guia: fechar' },
+        { id: 'blue', label: 'Botão Azul', hint: 'TV: mini guia • Guia: configurações' },
         { id: 'settings', label: 'Configurações', hint: 'Abrir central de ajustes' }
     ];
 
@@ -201,6 +201,7 @@
             this.volume = Number.isFinite(settings.volume) ? settings.volume : 0.7;
             this.isMuted = Boolean(settings.muted);
             this.isCRTActive = Boolean(settings.crt);
+            this.videoFilter = settings.filter || 'none';
             this.playlistId = settings.activePlaylistId || 'all';
             this.savedChannelKey = settings.lastChannelKey || null;
             this.initialChannelKey = settings.lastChannelKey || null;
@@ -222,6 +223,7 @@
 
         async init() {
             this.applyCRTState();
+            this.applyVideoFilter();
             this.buildEPGGrid();
             this.buildMiniGuide();
 
@@ -411,6 +413,7 @@
             this.volume = Number.isFinite(settings.volume) ? settings.volume : 0.7;
             this.isMuted = Boolean(settings.muted);
             this.isCRTActive = Boolean(settings.crt);
+            this.videoFilter = settings.filter || 'none';
         }
 
         applyCRTState() {
@@ -424,6 +427,24 @@
             this.store.saveSettings({ crt: this.isCRTActive });
             const checkbox = document.getElementById('settings-crt');
             if (checkbox) checkbox.checked = this.isCRTActive;
+        }
+
+        applyVideoFilter() {
+            const app = document.getElementById('tv-app');
+            if (app) {
+                ['vivid', 'cinema', 'warm', 'cool', 'night', 'soft', 'mono'].forEach(id => {
+                    app.classList.toggle('video-filter-' + id, id === this.videoFilter);
+                });
+            }
+            document.querySelectorAll('#settings-filter-grid [data-video-filter]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-video-filter') === this.videoFilter);
+            });
+        }
+
+        setVideoFilter(id) {
+            this.videoFilter = id || 'none';
+            this.applyVideoFilter();
+            this.store.saveSettings({ filter: this.videoFilter });
         }
 
         applyVolumeToMedia() {
@@ -2574,6 +2595,10 @@
                 });
             }
 
+            document.querySelectorAll('#settings-filter-grid [data-video-filter]').forEach(btn => {
+                btn.addEventListener('click', () => this.setVideoFilter(btn.getAttribute('data-video-filter')));
+            });
+
             const test = document.getElementById('btn-remote-test');
             if (test) test.addEventListener('click', () => this.startRemoteTest());
 
@@ -2607,6 +2632,7 @@
             this.renderRemindersList();
             const crt = document.getElementById('settings-crt');
             if (crt) crt.checked = this.isCRTActive;
+            this.applyVideoFilter();
             this.setSettingsTab(tab || this.settingsTab || 'account');
         }
 
@@ -3271,7 +3297,8 @@
                     case 'left': this.guideMoveHorizontal(-1); break;
                     case 'right': this.guideMoveHorizontal(1); break;
                     case 'ok': case 'play_pause': this.guideSelectCurrent(); break;
-                    case 'back': case 'blue': case 'guide': this.closeGuide(); break;
+                    case 'back': case 'guide': this.closeGuide(); break;
+                    case 'blue': this.openSettings('account'); break;
                     case 'red': this.openVod(); break;
                     case 'green': this.toggleReminderForSelected(); break;
                     case 'yellow': this.openPlaylistModal(); break;
@@ -3339,7 +3366,7 @@
                 case 'guide': this.toggleGuide(); break;
                 case 'play_pause': this.togglePlayback(); break;
                 case 'red': this.openVod(); break;
-                case 'green': this.toggleCRT(); break;
+                case 'green': this.openPlaylistModal(); break;
                 case 'yellow': this.toggleFavoriteCurrent(); break;
                 case 'blue': this.toggleMiniGuide(); break;
                 case 'settings': this.openSettings('account'); break;
@@ -3466,7 +3493,7 @@
             };
 
             bind('hint-red-vod', () => this.openVod());
-            bind('hint-green-crt', () => this.toggleCRT());
+            bind('hint-green-playlist', () => this.openPlaylistModal());
             bind('hint-options', () => this.toggleFavoriteCurrent());
             bind('hint-mini-guide', () => this.toggleMiniGuide());
             bind('btn-banner-settings', () => this.openSettings('account'));
@@ -3474,7 +3501,7 @@
             bind('epg-hint-red', () => this.openVod());
             bind('epg-hint-green', () => this.toggleReminderForSelected());
             bind('epg-hint-yellow', () => this.openPlaylistModal());
-            bind('epg-hint-blue', () => this.closeGuide());
+            bind('epg-hint-blue', () => this.openSettings('account'));
 
             const bar = document.getElementById('epg-playlist-bar');
             if (bar) {
