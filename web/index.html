@@ -580,11 +580,14 @@
                 <p class="settings-help">O filtro é aplicado na hora ao vídeo e fica salvo para as próximas vezes.</p>
 
                 <div class="settings-field-label">Efeito de tela</div>
-                <label class="settings-check-row">
-                    <input type="checkbox" id="settings-crt">
-                    <span>Ativar filtro CRT (scanlines e fósforo)</span>
-                </label>
-                <p class="settings-help">O filtro CRT começa desligado no primeiro uso. A escolha fica salva para as próximas vezes.</p>
+                <div class="settings-filter-grid" id="settings-effect-grid">
+                    <button type="button" class="filter-chip active" data-screen-effect="none">Original</button>
+                    <button type="button" class="filter-chip" data-screen-effect="crt">CRT</button>
+                    <button type="button" class="filter-chip" data-screen-effect="ratio43">4:3</button>
+                    <button type="button" class="filter-chip" data-screen-effect="vhs">VHS</button>
+                    <button type="button" class="filter-chip" data-screen-effect="retro60">TV Anos 60</button>
+                </div>
+                <p class="settings-help">O efeito de tela combina com o filtro de imagem acima. A escolha fica salva para as próximas vezes.</p>
             </section>
 
             <section class="settings-panel" id="settings-panel-remote">

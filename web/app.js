@@ -201,6 +201,7 @@
             this.volume = Number.isFinite(settings.volume) ? settings.volume : 0.7;
             this.isMuted = Boolean(settings.muted);
             this.isCRTActive = Boolean(settings.crt);
+            this.screenEffect = settings.screenEffect || (this.isCRTActive ? 'crt' : 'none');
             this.videoFilter = settings.filter || 'none';
             this.playlistId = settings.activePlaylistId || 'all';
             this.savedChannelKey = settings.lastChannelKey || null;
@@ -222,7 +223,7 @@
          * ================================================================= */
 
         async init() {
-            this.applyCRTState();
+            this.applyScreenEffect();
             this.applyVideoFilter();
             this.buildEPGGrid();
             this.buildMiniGuide();
@@ -413,20 +414,38 @@
             this.volume = Number.isFinite(settings.volume) ? settings.volume : 0.7;
             this.isMuted = Boolean(settings.muted);
             this.isCRTActive = Boolean(settings.crt);
+            this.screenEffect = settings.screenEffect || (this.isCRTActive ? 'crt' : 'none');
             this.videoFilter = settings.filter || 'none';
         }
 
+        applyScreenEffect() {
+            const effects = ['crt', 'ratio43', 'vhs', 'retro60'];
+            const app = document.getElementById('tv-app');
+            if (app) {
+                effects.forEach(id => app.classList.toggle('effect-' + id, id === this.screenEffect));
+            }
+            if (this.crtLayer) {
+                this.crtLayer.classList.toggle('disabled', this.screenEffect === 'none' || this.screenEffect === 'ratio43');
+                effects.forEach(id => this.crtLayer.classList.toggle('effect-' + id, id === this.screenEffect));
+            }
+            document.querySelectorAll('#settings-effect-grid [data-screen-effect]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-screen-effect') === this.screenEffect);
+            });
+        }
+
         applyCRTState() {
-            if (!this.crtLayer) return;
-            this.crtLayer.classList.toggle('disabled', !this.isCRTActive);
+            this.applyScreenEffect();
+        }
+
+        setScreenEffect(id) {
+            this.screenEffect = id || 'none';
+            this.isCRTActive = this.screenEffect === 'crt';
+            this.applyScreenEffect();
+            this.store.saveSettings({ screenEffect: this.screenEffect, crt: this.isCRTActive });
         }
 
         toggleCRT() {
-            this.isCRTActive = !this.isCRTActive;
-            this.applyCRTState();
-            this.store.saveSettings({ crt: this.isCRTActive });
-            const checkbox = document.getElementById('settings-crt');
-            if (checkbox) checkbox.checked = this.isCRTActive;
+            this.setScreenEffect(this.screenEffect === 'crt' ? 'none' : 'crt');
         }
 
         applyVideoFilter() {
@@ -2588,15 +2607,12 @@
             const logout = document.getElementById('btn-settings-logout');
             if (logout) logout.addEventListener('click', () => this.handleLogout());
 
-            const crt = document.getElementById('settings-crt');
-            if (crt) {
-                crt.addEventListener('change', () => {
-                    if (crt.checked !== this.isCRTActive) this.toggleCRT();
-                });
-            }
-
             document.querySelectorAll('#settings-filter-grid [data-video-filter]').forEach(btn => {
                 btn.addEventListener('click', () => this.setVideoFilter(btn.getAttribute('data-video-filter')));
+            });
+
+            document.querySelectorAll('#settings-effect-grid [data-screen-effect]').forEach(btn => {
+                btn.addEventListener('click', () => this.setScreenEffect(btn.getAttribute('data-screen-effect')));
             });
 
             const test = document.getElementById('btn-remote-test');
@@ -2630,9 +2646,8 @@
             this.renderSettingsAccount();
             this.renderRemoteList();
             this.renderRemindersList();
-            const crt = document.getElementById('settings-crt');
-            if (crt) crt.checked = this.isCRTActive;
             this.applyVideoFilter();
+            this.applyScreenEffect();
             this.setSettingsTab(tab || this.settingsTab || 'account');
         }
 

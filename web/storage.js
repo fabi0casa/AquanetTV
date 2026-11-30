@@ -19,6 +19,7 @@
         muted: false,
         crt: false,
         filter: 'none',
+        screenEffect: 'none',
         lastChannelKey: null,
         lastChannelName: null,
         activePlaylistId: 'all',
