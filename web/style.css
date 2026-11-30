@@ -2670,6 +2670,17 @@ html, body {
     display: none !important;
 }
 
+/* Overlays animados: o utilitário .hidden acima mata a transição
+   (display:none impede o slide/fade). Aqui a saída volta a ser suave. */
+.channel-info-banner.hidden,
+.epg-guide-screen.hidden,
+.mini-guide-overlay.hidden,
+.osd-channel-entry.hidden,
+.osd-volume-popup.hidden,
+.floating-remote-launcher.hidden {
+    display: flex !important;
+}
+
 .btn-inline-icon {
     width: 18px;
     height: 18px;

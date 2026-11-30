@@ -862,10 +862,14 @@ class TVFeedGenerator {
         this.staticFps = 24;
         this.streamFps = 24;
 
-        // Ruído pré-gerado em resolução baixa: 4 frames reaproveitados.
+        // Ruído pré-gerado: 8 frames em 320x240 reaproveitados a cada render.
         // Antes eram 76.800 pixels aleatórios por frame em tela cheia.
         this.noiseFrames = [];
         this.buildNoiseFrames();
+
+        // Sprites do "Sem Sinal" com sombra suave renderizada uma única vez
+        // (shadowBlur por frame é caro em TV Box).
+        this.noSignalSprites = new Map();
 
         // No Signal alternating images (aquanet-nosignal-1.png & aquanet-nosignal-2.png)
         this.noSignalImg1 = new Image();
@@ -877,10 +881,11 @@ class TVFeedGenerator {
             ? window.__AQUANET_ICONS['aquanet-nosignal-2.png']
             : 'icons/aquanet-nosignal-2.png';
 
-        // Bouncing state for No Signal (velocidade em pixels por segundo).
+        // Bouncing state for No Signal (velocidade em pixels por segundo,
+        // recalculada em resize() para manter o mesmo ritmo em qualquer tela).
         this.bounceBox = {
             x: 80, y: 60,
-            vx: 240, vy: 170,
+            vx: 90, vy: 72,
             w: 360, h: 266
         };
 
@@ -903,9 +908,9 @@ class TVFeedGenerator {
     }
 
     buildNoiseFrames() {
-        const w = 160;
-        const h = 120;
-        for (let f = 0; f < 4; f++) {
+        const w = 320;
+        const h = 240;
+        for (let f = 0; f < 8; f++) {
             const c = document.createElement('canvas');
             c.width = w;
             c.height = h;
@@ -941,6 +946,11 @@ class TVFeedGenerator {
 
         if (this.canvas.width !== nextW) this.canvas.width = nextW;
         if (this.canvas.height !== nextH) this.canvas.height = nextH;
+
+        // Ritmo do logo "Sem Sinal" proporcional à tela (sem parecer acelerado).
+        this.bounceBox.vx = Math.max(40, Math.round(nextW * 0.07));
+        this.bounceBox.vy = Math.max(30, Math.round(nextH * 0.10));
+        if (this.noSignalSprites) this.noSignalSprites.clear();
     }
 
     setChannelType(type) {
@@ -1045,8 +1055,10 @@ class TVFeedGenerator {
     }
 
     renderStatic(ctx, w, h, dt = 0.05) {
-        const noise = this.noiseFrames[this.frame % this.noiseFrames.length];
-        if (noise) ctx.drawImage(noise, 0, 0, w, h);
+        if (this.noiseFrames.length) {
+            const noise = this.noiseFrames[(Math.random() * this.noiseFrames.length) | 0];
+            ctx.drawImage(noise, 0, 0, w, h);
+        }
 
         if (Math.random() > 0.85) {
             ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
@@ -1091,12 +1103,36 @@ class TVFeedGenerator {
                 this.bounceBox.vy = -Math.abs(this.bounceBox.vy);
             }
 
-            // Sombra barata (retângulo semitransparente) em vez de shadowBlur,
-            // que era muito caro em TV Box de baixo desempenho.
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
-            ctx.fillRect(this.bounceBox.x + 6, this.bounceBox.y + 8, this.bounceBox.w, this.bounceBox.h);
-            ctx.drawImage(currentImg, this.bounceBox.x, this.bounceBox.y, this.bounceBox.w, this.bounceBox.h);
+            // Sombra suave pré-renderizada no sprite: visual antigo com custo fixo.
+            const sprite = this.getNoSignalSprite(currentImg, this.bounceBox.w, this.bounceBox.h);
+            if (sprite) {
+                ctx.drawImage(sprite.canvas, this.bounceBox.x - sprite.pad, this.bounceBox.y - sprite.pad);
+            } else {
+                ctx.drawImage(currentImg, this.bounceBox.x, this.bounceBox.y, this.bounceBox.w, this.bounceBox.h);
+            }
         }
+    }
+
+    getNoSignalSprite(img, w, h) {
+        if (!img || !w || !h) return null;
+        const key = `${img === this.noSignalImg1 ? '1' : '2'}:${Math.round(w)}x${Math.round(h)}`;
+        const cached = this.noSignalSprites.get(key);
+        if (cached) return cached;
+
+        const pad = 24;
+        const sprite = document.createElement('canvas');
+        sprite.width = Math.ceil(w + pad * 2);
+        sprite.height = Math.ceil(h + pad * 2);
+        const sctx = sprite.getContext('2d');
+        sctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
+        sctx.shadowBlur = 16;
+        sctx.shadowOffsetX = 4;
+        sctx.shadowOffsetY = 6;
+        sctx.drawImage(img, pad, pad, w, h);
+
+        const entry = { canvas: sprite, pad };
+        this.noSignalSprites.set(key, entry);
+        return entry;
     }
 }
 
