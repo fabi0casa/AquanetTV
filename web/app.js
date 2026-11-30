@@ -3417,9 +3417,21 @@
             this.isQuickActionsOpen = shouldOpen;
 
             if (shouldOpen) {
+                this.syncQuickActions();
                 this.quickActionsIndex = 0;
                 this.focusQuickAction(0);
             }
+        }
+
+        // No guia o atalho útil é agendar o programa selecionado, não favoritar o canal.
+        syncQuickActions() {
+            const list = document.getElementById('quick-actions-list');
+            if (!list) return;
+            const btn = list.querySelector('[data-quick-action="favorite"], [data-quick-action="schedule"]');
+            if (!btn) return;
+            const inGuide = Boolean(this.isGuideOpen);
+            btn.setAttribute('data-quick-action', inGuide ? 'schedule' : 'favorite');
+            btn.innerText = inGuide ? 'Agendar' : 'Favoritar';
         }
 
         getQuickActionButtons() {
@@ -3453,6 +3465,7 @@
                 case 'vod': this.openVod(); break;
                 case 'playlist': this.openPlaylistModal(); break;
                 case 'favorite': this.toggleFavoriteCurrent(); break;
+                case 'schedule': this.toggleReminderForSelected(); break;
                 case 'guide': this.toggleGuide(); break;
                 case 'mini-guide': this.toggleMiniGuide(); break;
                 case 'settings': this.openSettings('account'); break;
@@ -4024,7 +4037,10 @@
                     case 'vol_up': this.volumeUp(); break;
                     case 'vol_down': this.volumeDown(); break;
                     case 'mute': this.toggleMute(); break;
-                    case 'settings': this.openSettings('account'); break;
+                    case 'settings':
+                        if (this.profileHasColors()) this.openSettings('account');
+                        else this.toggleQuickActions(true);
+                        break;
                     default: break;
                 }
                 return;

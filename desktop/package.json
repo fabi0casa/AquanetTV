@@ -1,0 +1,10 @@
+{
+  "name": "aquanet-tv",
+  "version": "1.0.0",
+  "description": "Aquanet TV para Windows",
+  "main": "main.js",
+  "private": true,
+  "devDependencies": {
+    "electron": "^45.5.0"
+  }
+}

@@ -13,3 +13,6 @@ web-build/
 # Android / iOS local builds
 android/
 ios/
+
+# Build do app Windows (index.html gerado)
+desktop/app/

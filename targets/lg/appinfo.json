@@ -1,0 +1,14 @@
+{
+  "id": "com.aquanet.tv",
+  "version": "1.0.0",
+  "vendor": "Aquanet",
+  "type": "web",
+  "main": "index.html",
+  "title": "Aquanet TV",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "resolution": "1920x1080",
+  "bgColor": "#050a14",
+  "disableBackHistoryAPI": true,
+  "handlesRelaunch": true
+}
