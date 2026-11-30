@@ -90,10 +90,6 @@
                     <div class="aero-spinner-ring-inner"></div>
                     <div class="aero-spinner-orb"></div>
                 </div>
-                <div class="aero-loading-badge">
-                    <span class="aero-loading-dot"></span>
-                    <span class="aero-loading-text">Sintonizando...</span>
-                </div>
             </div>
 
             <!-- ========================================================
@@ -280,13 +276,13 @@
                             <span class="orb-dot orb-red"></span>
                             <span>Filmes &amp; Séries</span>
                         </div>
-                        <div class="remote-hint-item" id="epg-hint-green" title="Agendar programa selecionado">
+                        <div class="remote-hint-item" id="epg-hint-green" title="Alternar playlist de canais">
                             <span class="orb-dot orb-green"></span>
-                            <span>Agendar</span>
+                            <span id="epg-hint-green-text">Alternar Playlist</span>
                         </div>
-                        <div class="remote-hint-item" id="epg-hint-yellow" title="Alternar playlist">
+                        <div class="remote-hint-item" id="epg-hint-yellow" title="Agendar programa selecionado">
                             <span class="orb-dot orb-yellow"></span>
-                            <span id="epg-hint-yellow-text">Alternar Playlist</span>
+                            <span id="epg-hint-yellow-text">Agendar</span>
                         </div>
                         <div class="remote-hint-item" id="epg-hint-blue" title="Abrir a central de configurações">
                             <span class="orb-dot orb-blue"></span>
@@ -486,6 +482,14 @@
                     <span class="modal-header-badge">CATÁLOGO DO PROVEDOR</span>
                     <h3 id="vod-title" class="vod-title">Filmes e Séries</h3>
                 </div>
+            </div>
+            <div class="vod-search" id="vod-search">
+                <svg class="vod-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                    <line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+                </svg>
+                <input id="vod-search-input" type="search" placeholder="Pesquisar filme ou série..." autocomplete="off" spellcheck="false">
+                <button type="button" class="vod-search-clear" id="vod-search-clear" title="Limpar pesquisa">x</button>
             </div>
             <div class="vod-tabs" role="tablist">
                 <button type="button" class="vod-tab-btn active" data-vod-tab="movie">FILMES</button>

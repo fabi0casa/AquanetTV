@@ -3037,10 +3037,101 @@ html, body {
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 
+.vod-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 260px;
+    max-width: 460px;
+    margin-left: auto;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(6, 26, 58, 0.9) 0%, rgba(3, 14, 34, 0.95) 100%);
+    border: 2px solid rgba(125, 182, 242, 0.5);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.vod-search:focus-within {
+    border-color: #a6d8ff;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(120, 190, 255, 0.4);
+}
+
+.vod-search-icon {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    color: #8fc4ff;
+}
+
+#vod-search-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #eaf5ff;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+}
+
+#vod-search-input::placeholder {
+    color: #86aad0;
+}
+
+#vod-search-input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.vod-search-clear {
+    display: none;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(160, 200, 240, 0.6);
+    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #b4d6f2 45%, #4c7fb2 100%);
+    color: #0b2654;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.vod-search.has-query .vod-search-clear {
+    display: flex;
+}
+
 .vod-tabs {
     display: flex;
     gap: 8px;
-    margin-left: auto;
+    margin-left: 0;
+}
+
+@media (max-width: 900px) {
+    .vod-header {
+        flex-wrap: wrap;
+        row-gap: 10px;
+    }
+
+    .vod-header-brand {
+        min-width: 0;
+    }
+
+    .vod-search {
+        order: 5;
+        flex: 1 1 100%;
+        max-width: none;
+        margin-left: 0;
+    }
+
+    .vod-tabs {
+        margin-left: auto;
+    }
 }
 
 .vod-tab-btn {

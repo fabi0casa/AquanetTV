@@ -24,8 +24,8 @@
         { id: 'guide', label: 'GUIDE / EPG', hint: 'Abrir guia de programação' },
         { id: 'play_pause', label: 'Play / Pause', hint: 'Pausar ou retomar' },
         { id: 'red', label: 'Botão Vermelho', hint: 'TV: Filmes e Séries' },
-        { id: 'green', label: 'Botão Verde', hint: 'TV: alternar playlist • Guia: agendar' },
-        { id: 'yellow', label: 'Botão Amarelo', hint: 'TV: favoritar • Guia: playlist' },
+        { id: 'green', label: 'Botão Verde', hint: 'Alternar playlist (TV e Guia)' },
+        { id: 'yellow', label: 'Botão Amarelo', hint: 'TV: favoritar • Guia: agendar' },
         { id: 'blue', label: 'Botão Azul', hint: 'TV: mini guia • Guia: configurações' },
         { id: 'settings', label: 'Configurações', hint: 'Abrir central de ajustes' }
     ];
@@ -150,7 +150,7 @@
             this.vodCatsLoaded = false;
             this.vodCatsLoading = false;
             this.vodCatsError = '';
-            this.vod = { movieCats: [], seriesCats: [], items: { movie: {}, series: {} } };
+            this.vod = { movieCats: [], seriesCats: [], items: { movie: {}, series: {} }, searchIndex: { movie: null, series: null } };
             this.vodCategoryId = null;
             this.vodItemsLoading = false;
             this.vodItemsError = '';
@@ -164,6 +164,11 @@
             this.vodFocusIndex = 0;
             this.vodPage = 0;
             this.vodPageSize = 48;
+            this.vodSearch = '';
+            this.vodSearchResults = [];
+            this.vodSearchLoading = null;
+            this.vodSearchError = '';
+            this.vodSearchTimer = null;
             this.vodPlaying = false;
             this.vodReturnIndex = 0;
             this.vodHls = null;
@@ -2014,6 +2019,38 @@
                 btn.addEventListener('click', () => this.setVodTab(btn.getAttribute('data-vod-tab')));
             });
 
+            const searchInput = document.getElementById('vod-search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', () => {
+                    const wrap = document.getElementById('vod-search');
+                    if (wrap) wrap.classList.toggle('has-query', Boolean(searchInput.value.trim()));
+                    this.vodSearch = searchInput.value;
+                    this.vodSearchError = '';
+                    this.vodPage = 0;
+                    this.vodFocusIndex = 0;
+                    clearTimeout(this.vodSearchTimer);
+                    this.vodSearchTimer = setTimeout(() => {
+                        this.applyVodSearch();
+                        this.ensureVodSearchIndex();
+                    }, 200);
+                });
+                searchInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        e.preventDefault();
+                        this.clearVodSearch();
+                        searchInput.blur();
+                    }
+                });
+            }
+
+            const searchClear = document.getElementById('vod-search-clear');
+            if (searchClear) {
+                searchClear.addEventListener('click', () => {
+                    this.clearVodSearch();
+                    if (searchInput) searchInput.focus();
+                });
+            }
+
             const grid = document.getElementById('vod-grid');
             if (grid) {
                 grid.addEventListener('error', (e) => {
@@ -2076,6 +2113,7 @@
             this.vodFocusArea = 'categories';
             this.vodFocusIndex = 0;
             this.vodPage = 0;
+            this.clearVodSearch(true);
             this.modalVod.classList.add('active');
             this.setActiveScreen('vod');
             this.setVodTab(this.vodTab);
@@ -2100,7 +2138,9 @@
         }
 
         setVodTab(tab) {
-            this.vodTab = tab === 'series' ? 'series' : 'movie';
+            const nextTab = tab === 'series' ? 'series' : 'movie';
+            if (nextTab !== this.vodTab) this.clearVodSearch(true);
+            this.vodTab = nextTab;
             this.vodCategoryId = this.firstVodCategoryId(this.vodTab);
             this.vodView = 'list';
             this.vodFocusArea = 'categories';
@@ -2134,13 +2174,18 @@
             return map[String(this.vodCategoryId)] || [];
         }
 
+        getVodDisplayItems() {
+            if (String(this.vodSearch || '').trim()) return this.vodSearchResults || [];
+            return this.getVodAllItems();
+        }
+
         getVodPageCount() {
-            const total = this.getVodAllItems().length;
+            const total = this.getVodDisplayItems().length;
             return Math.max(1, Math.ceil(total / this.vodPageSize));
         }
 
         getVodItems() {
-            const all = this.getVodAllItems();
+            const all = this.getVodDisplayItems();
             const start = this.vodPage * this.vodPageSize;
             return all.slice(start, start + this.vodPageSize);
         }
@@ -2153,6 +2198,85 @@
                 if (cols > 0) return cols;
             }
             return 6;
+        }
+
+        normalizeSearchText(value) {
+            return String(value === undefined || value === null ? '' : value)
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+        }
+
+        getVodSearchIndexItems() {
+            if (!this.vod.searchIndex) this.vod.searchIndex = { movie: null, series: null };
+            const bucket = this.vod.searchIndex[this.vodTab];
+            return Array.isArray(bucket) ? bucket : [];
+        }
+
+        applyVodSearch() {
+            const query = this.normalizeSearchText(this.vodSearch).trim();
+            if (!query) {
+                this.vodSearchResults = [];
+                this.vodPage = 0;
+                this.renderVod();
+                return;
+            }
+            this.vodSearchResults = this.getVodSearchIndexItems().filter(item => {
+                if (!item) return false;
+                return this.normalizeSearchText(item.name || item.title || '').includes(query);
+            });
+            this.vodPage = 0;
+            this.vodFocusIndex = 0;
+            this.vodFocusArea = 'grid';
+            this.renderVod();
+        }
+
+        clearVodSearch(silent) {
+            const hadSearch = Boolean(String(this.vodSearch || '').trim());
+            this.vodSearch = '';
+            this.vodSearchResults = [];
+            this.vodSearchError = '';
+            this.vodPage = 0;
+            const input = document.getElementById('vod-search-input');
+            if (input) input.value = '';
+            const wrap = document.getElementById('vod-search');
+            if (wrap) wrap.classList.remove('has-query');
+            if (!silent && hadSearch) this.renderVod();
+        }
+
+        async ensureVodSearchIndex() {
+            const providerType = this.providerData ? this.providerData.providerType : null;
+            if (providerType !== 'xtream') return;
+
+            if (!this.vod.searchIndex) this.vod.searchIndex = { movie: null, series: null };
+            const tab = this.vodTab;
+            if (Array.isArray(this.vod.searchIndex[tab])) {
+                this.applyVodSearch();
+                return;
+            }
+            if (this.vodSearchLoading === tab) return;
+
+            const cfg = this.providerData ? this.providerData.config : null;
+            if (!cfg) return;
+
+            this.vodSearchLoading = tab;
+            this.vodSearchError = '';
+            this.renderVod();
+
+            try {
+                // Um único pedido por aba: o catálogo completo é guardado em
+                // memória e a pesquisa acontece localmente, sem sobrecarregar
+                // o provedor a cada tecla digitada.
+                const items = tab === 'movie'
+                    ? await window.XtreamCodesClient.getVodStreams(cfg.server, cfg.username, cfg.password)
+                    : await window.XtreamCodesClient.getSeries(cfg.server, cfg.username, cfg.password);
+                this.vod.searchIndex[tab] = Array.isArray(items) ? items : [];
+            } catch (e) {
+                this.vodSearchError = e.message || 'Falha ao carregar o catálogo para a pesquisa.';
+            }
+
+            if (this.vodSearchLoading === tab) this.vodSearchLoading = null;
+            if (this.vodTab === tab) this.applyVodSearch();
         }
 
         async loadVodCategories() {
@@ -2232,6 +2356,7 @@
         }
 
         selectVodCategory(catId) {
+            this.clearVodSearch(true);
             this.vodCategoryId = String(catId);
             this.vodView = 'list';
             this.vodFocusArea = 'grid';
@@ -2325,6 +2450,12 @@
             const all = this.getVodAllItems();
             const loadingCurrent = this.vodLoadingCat === `${this.vodTab}:${String(this.vodCategoryId)}`;
 
+            const query = String(this.vodSearch || '').trim();
+            if (query) {
+                this.renderVodSearchResults(status, grid, navEl, isMovie);
+                return;
+            }
+
             if (loadingCurrent) {
                 grid.innerHTML = '';
                 if (navEl) navEl.innerHTML = '';
@@ -2360,24 +2491,90 @@
             status.innerText = `${all.length} ${isMovie ? 'filmes' : 'séries'} • Página ${this.vodPage + 1} de ${pageCount}` +
                 (pageCount > 1 ? ' • use CH+ / CH- para trocar de página' : '');
 
-            grid.innerHTML = items.map((item, idx) => {
-                const focused = this.vodFocusArea === 'grid' && idx === this.vodFocusIndex ? ' focused' : '';
-                const title = window.stripEmoji(item.name || item.title || 'Sem título');
-                const poster = isMovie ? (item.stream_icon || '') : (item.cover || '');
-                const posterHtml = poster
-                    ? `<img src="${escapeHtml(poster)}" alt="" class="vod-poster" loading="lazy" decoding="async">`
-                    : '<div class="vod-poster-fallback">SEM POSTER</div>';
-                const meta = isMovie
-                    ? (item.rating && Number(item.rating) > 0 ? `Nota ${item.rating}` : '')
-                    : (item.releaseDate ? String(item.releaseDate).slice(0, 4) : '');
-                return `
+                        grid.innerHTML = items.map((item, idx) => this.buildVodCardHtml(item, idx, isMovie)).join('');
+
+            if (navEl) {
+                if (pageCount > 1) {
+                    navEl.innerHTML = `
+                        <button type="button" class="vod-page-btn" data-vod-page="prev" ${this.vodPage === 0 ? 'disabled' : ''}>◀ Anterior</button>
+                        <span class="vod-page-label">Página ${this.vodPage + 1} / ${pageCount}</span>
+                        <button type="button" class="vod-page-btn" data-vod-page="next" ${this.vodPage === pageCount - 1 ? 'disabled' : ''}>Próxima ▶</button>
+                    `;
+                } else {
+                    navEl.innerHTML = '';
+                }
+            }
+
+            this.updateVodFocus();
+        }
+
+        buildVodCardHtml(item, idx, isMovie) {
+            const focused = this.vodFocusArea === 'grid' && idx === this.vodFocusIndex ? ' focused' : '';
+            const title = window.stripEmoji(item.name || item.title || 'Sem título');
+            const poster = isMovie ? (item.stream_icon || '') : (item.cover || '');
+            const posterHtml = poster
+                ? `<img src="${escapeHtml(poster)}" alt="" class="vod-poster" loading="lazy" decoding="async">`
+                : '<div class="vod-poster-fallback">SEM POSTER</div>';
+            const meta = isMovie
+                ? (item.rating && Number(item.rating) > 0 ? `Nota ${item.rating}` : '')
+                : (item.releaseDate ? String(item.releaseDate).slice(0, 4) : '');
+            return `
                     <button type="button" class="vod-card${focused}" ${isMovie ? `data-vod-movie="${idx}"` : `data-vod-series="${idx}"`}>
                         ${posterHtml}
                         <div class="vod-card-title">${escapeHtml(title)}</div>
                         ${meta ? `<div class="vod-card-meta">${escapeHtml(meta)}</div>` : ''}
                     </button>
                 `;
-            }).join('');
+        }
+
+        renderVodSearchResults(status, grid, navEl, isMovie) {
+            const query = String(this.vodSearch || '').trim();
+
+            if (this.vodSearchLoading === this.vodTab) {
+                grid.innerHTML = '';
+                if (navEl) navEl.innerHTML = '';
+                status.innerText = 'Carregando catálogo do provedor para a pesquisa...';
+                return;
+            }
+
+            if (this.vodSearchError) {
+                grid.innerHTML = '';
+                if (navEl) navEl.innerHTML = '';
+                status.innerText = `Erro na pesquisa: ${this.vodSearchError}`;
+                return;
+            }
+
+            if (!Array.isArray(this.getVodSearchIndexItems()) || !this.getVodSearchIndexItems().length) {
+                grid.innerHTML = '';
+                if (navEl) navEl.innerHTML = '';
+                status.innerText = 'Carregando catálogo do provedor para a pesquisa...';
+                return;
+            }
+
+            const results = this.vodSearchResults || [];
+            if (!results.length) {
+                grid.innerHTML = '';
+                if (navEl) navEl.innerHTML = '';
+                status.innerText = `Nenhum ${isMovie ? 'filme' : 'série'} encontrado para "${query}".`;
+                return;
+            }
+
+            const pageCount = this.getVodPageCount();
+            if (this.vodPage >= pageCount) this.vodPage = pageCount - 1;
+            if (this.vodPage < 0) this.vodPage = 0;
+
+            const items = this.getVodItems();
+            if (this.vodFocusArea === 'grid' && this.vodFocusIndex >= items.length) {
+                this.vodFocusIndex = Math.max(0, items.length - 1);
+            }
+
+            const foundLabel = results.length === 1
+                ? (isMovie ? 'filme encontrado' : 'série encontrada')
+                : (isMovie ? 'filmes encontrados' : 'séries encontradas');
+            status.innerText = `${results.length} ${foundLabel} • Página ${this.vodPage + 1} de ${pageCount}` +
+                (pageCount > 1 ? ' • use CH+ / CH- para trocar de página' : '');
+
+            grid.innerHTML = items.map((item, idx) => this.buildVodCardHtml(item, idx, isMovie)).join('');
 
             if (navEl) {
                 if (pageCount > 1) {
@@ -3203,7 +3400,7 @@
             this.vodCatsLoaded = false;
             this.vodCatsLoading = false;
             this.vodCatsError = '';
-            this.vod = { movieCats: [], seriesCats: [], items: { movie: {}, series: {} } };
+            this.vod = { movieCats: [], seriesCats: [], items: { movie: {}, series: {} }, searchIndex: { movie: null, series: null } };
             this.vodCategoryId = null;
             this.vodItemsError = '';
             this.vodLoadingCat = null;
@@ -3256,7 +3453,7 @@
             this.vodCatsLoaded = false;
             this.vodCatsLoading = false;
             this.vodCatsError = '';
-            this.vod = { movieCats: [], seriesCats: [], items: { movie: {}, series: {} } };
+            this.vod = { movieCats: [], seriesCats: [], items: { movie: {}, series: {} }, searchIndex: { movie: null, series: null } };
             this.vodCategoryId = null;
             this.vodItemsError = '';
             this.vodLoadingCat = null;
@@ -3396,8 +3593,8 @@
                     case 'back': case 'guide': this.closeGuide(); break;
                     case 'blue': this.openSettings('account'); break;
                     case 'red': this.openVod(); break;
-                    case 'green': this.toggleReminderForSelected(); break;
-                    case 'yellow': this.openPlaylistModal(); break;
+                    case 'green': this.openPlaylistModal(); break;
+                    case 'yellow': this.toggleReminderForSelected(); break;
                     case 'info': this.toggleBanner(); break;
                     case 'ch_up': this.channelUp(); break;
                     case 'ch_down': this.channelDown(); break;
@@ -3595,8 +3792,8 @@
             bind('btn-banner-settings', () => this.openSettings('account'));
 
             bind('epg-hint-red', () => this.openVod());
-            bind('epg-hint-green', () => this.toggleReminderForSelected());
-            bind('epg-hint-yellow', () => this.openPlaylistModal());
+            bind('epg-hint-green', () => this.openPlaylistModal());
+            bind('epg-hint-yellow', () => this.toggleReminderForSelected());
             bind('epg-hint-blue', () => this.openSettings('account'));
 
             const bar = document.getElementById('epg-playlist-bar');
