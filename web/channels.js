@@ -403,8 +403,9 @@ class XtreamCodesClient {
         }
     }
 
-    static async getVodStreams(server, username, password) {
-        const data = await AquanetHttp.json(this.apiUrl(server, username, password, 'get_vod_streams'));
+    static async getVodStreams(server, username, password, categoryId) {
+        const extra = categoryId ? `category_id=${encodeURIComponent(categoryId)}` : '';
+        const data = await AquanetHttp.json(this.apiUrl(server, username, password, 'get_vod_streams', extra));
         return Array.isArray(data) ? data : [];
     }
 
@@ -418,8 +419,9 @@ class XtreamCodesClient {
         }
     }
 
-    static async getSeries(server, username, password) {
-        const data = await AquanetHttp.json(this.apiUrl(server, username, password, 'get_series'));
+    static async getSeries(server, username, password, categoryId) {
+        const extra = categoryId ? `category_id=${encodeURIComponent(categoryId)}` : '';
+        const data = await AquanetHttp.json(this.apiUrl(server, username, password, 'get_series', extra));
         return Array.isArray(data) ? data : [];
     }
 
@@ -480,7 +482,7 @@ class XtreamCodesClient {
         }
     }
 
-    static buildStreamUrl(server, username, password, streamId, container = 'ts') {
+    static buildStreamUrl(server, username, password, streamId, container = 'm3u8') {
         const base = this.sanitizeUrl(server);
         return `${base}/live/${encodeURIComponent(username)}/${encodeURIComponent(password)}/${streamId}.${container}`;
     }
@@ -660,6 +662,7 @@ function transformGenericChannel(rawCh, index, providerType = 'iptv') {
         logo: rawCh.logo || rawCh.stream_icon || rawCh.tvgLogo || "",
         streamUrl: rawCh.streamUrl || rawCh.url || "",
         liveUrl: rawCh.streamUrl || rawCh.url || "",
+        streamUrlTs: rawCh.streamUrlTs || "",
         type: "iptv",
         epg: {
             hasEpg: hasRealEpg
@@ -717,7 +720,10 @@ class GenericIPTVManager {
                 rawChannels = streams.map(s => {
                     const catId = String(s.category_id || 'general');
                     const catName = catMap.get(catId) || 'Geral';
-                    const streamUrl = XtreamCodesClient.buildStreamUrl(config.server, config.username, config.password, s.stream_id);
+                    // HLS (.m3u8) é o formato que o player web consegue tocar.
+                    // .ts (MPEG-TS cru) é mantido apenas como fallback de diagnóstico.
+                    const streamUrl = XtreamCodesClient.buildStreamUrl(config.server, config.username, config.password, s.stream_id, 'm3u8');
+                    const streamUrlTs = XtreamCodesClient.buildStreamUrl(config.server, config.username, config.password, s.stream_id, 'ts');
                     return {
                         key: `x:${s.stream_id}`,
                         name: s.name,
@@ -726,6 +732,7 @@ class GenericIPTVManager {
                         category: catName,
                         logo: s.stream_icon,
                         streamUrl: streamUrl,
+                        streamUrlTs: streamUrlTs,
                         tvgId: s.epg_channel_id || ''
                     };
                 });
@@ -851,7 +858,8 @@ class TVFeedGenerator {
         this.videoSource = null;
         this.active = false;
         this.lastFrameTime = 0;
-        this.staticFps = 10;
+        this.lastRenderTime = 0;
+        this.staticFps = 24;
         this.streamFps = 24;
 
         // Ruído pré-gerado em resolução baixa: 4 frames reaproveitados.
@@ -869,10 +877,10 @@ class TVFeedGenerator {
             ? window.__AQUANET_ICONS['aquanet-nosignal-2.png']
             : 'icons/aquanet-nosignal-2.png';
 
-        // Bouncing state for No Signal
+        // Bouncing state for No Signal (velocidade em pixels por segundo).
         this.bounceBox = {
             x: 80, y: 60,
-            vx: 1.8, vy: 1.4,
+            vx: 240, vy: 170,
             w: 360, h: 266
         };
 
@@ -920,10 +928,19 @@ class TVFeedGenerator {
     resize() {
         if (!this.canvas) return;
         const rect = this.canvas.getBoundingClientRect();
-        if (rect.width && rect.height) {
-            this.canvas.width = rect.width;
-            this.canvas.height = rect.height;
-        }
+        if (!rect.width || !rect.height) return;
+
+        // Limita a resolução interna: em TVs 4K o canvas antes era redesenhado
+        // em 3840x2160 a cada frame. 1280x720 já é mais que suficiente para
+        // ruído/logo e reduz drasticamente o custo de CPU/GPU.
+        const MAX_W = 1280;
+        const MAX_H = 720;
+        const scale = Math.min(1, MAX_W / rect.width, MAX_H / rect.height);
+        const nextW = Math.max(1, Math.round(rect.width * scale));
+        const nextH = Math.max(1, Math.round(rect.height * scale));
+
+        if (this.canvas.width !== nextW) this.canvas.width = nextW;
+        if (this.canvas.height !== nextH) this.canvas.height = nextH;
     }
 
     setChannelType(type) {
@@ -972,7 +989,10 @@ class TVFeedGenerator {
         const now = typeof timestamp === 'number' ? timestamp : performance.now();
 
         if (now - this.lastFrameTime >= interval) {
+            const previousRender = this.lastRenderTime || (now - interval);
+            const dt = Math.min(0.25, Math.max(0.001, (now - previousRender) / 1000));
             this.lastFrameTime = now;
+            this.lastRenderTime = now;
             this.frame++;
 
             const width = this.canvas.width || 640;
@@ -990,7 +1010,7 @@ class TVFeedGenerator {
                     this.renderStreamPIP(ctx, width, height);
                 }
             } else {
-                this.renderStatic(ctx, width, height);
+                this.renderStatic(ctx, width, height, dt);
             }
         }
 
@@ -1024,11 +1044,11 @@ class TVFeedGenerator {
         ctx.fillText('IPTV AO VIVO', cx, cy + 28);
     }
 
-    renderStatic(ctx, w, h) {
+    renderStatic(ctx, w, h, dt = 0.05) {
         const noise = this.noiseFrames[this.frame % this.noiseFrames.length];
         if (noise) ctx.drawImage(noise, 0, 0, w, h);
 
-        if (Math.random() > 0.8) {
+        if (Math.random() > 0.85) {
             ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
             ctx.fillRect(0, Math.random() * h, w, Math.random() * 20 + 5);
         }
@@ -1051,8 +1071,9 @@ class TVFeedGenerator {
 
             this.bounceBox.w = targetW;
             this.bounceBox.h = targetH;
-            this.bounceBox.x += this.bounceBox.vx;
-            this.bounceBox.y += this.bounceBox.vy;
+            // Movimento independente do FPS: a velocidade é por segundo.
+            this.bounceBox.x += this.bounceBox.vx * dt;
+            this.bounceBox.y += this.bounceBox.vy * dt;
 
             if (this.bounceBox.x <= 15) {
                 this.bounceBox.x = 15;
@@ -1070,13 +1091,11 @@ class TVFeedGenerator {
                 this.bounceBox.vy = -Math.abs(this.bounceBox.vy);
             }
 
-            ctx.save();
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
-            ctx.shadowBlur = 16;
-            ctx.shadowOffsetX = 4;
-            ctx.shadowOffsetY = 6;
+            // Sombra barata (retângulo semitransparente) em vez de shadowBlur,
+            // que era muito caro em TV Box de baixo desempenho.
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+            ctx.fillRect(this.bounceBox.x + 6, this.bounceBox.y + 8, this.bounceBox.w, this.bounceBox.h);
             ctx.drawImage(currentImg, this.bounceBox.x, this.bounceBox.y, this.bounceBox.w, this.bounceBox.h);
-            ctx.restore();
         }
     }
 }

@@ -198,7 +198,7 @@ function buildLiveStreams(baseUrl) {
     }));
 }
 
-function buildVodStreams(baseUrl) {
+function buildVodStreams(baseUrl, categoryId) {
     return MOVIES.map((movie, idx) => ({
         num: idx + 1,
         name: movie.name,
@@ -212,10 +212,10 @@ function buildVodStreams(baseUrl) {
         container_extension: 'mp4',
         custom_sid: '',
         direct_source: ''
-    }));
+    })).filter(item => !categoryId || String(item.category_id) === String(categoryId));
 }
 
-function buildSeries(baseUrl) {
+function buildSeries(baseUrl, categoryId) {
     return SERIES.map((serie, idx) => ({
         num: idx + 1,
         name: serie.name,
@@ -233,7 +233,7 @@ function buildSeries(baseUrl) {
         youtube_trailer: '',
         episode_run_time: '45',
         category_id: serie.category_id
-    }));
+    })).filter(item => !categoryId || String(item.category_id) === String(categoryId));
 }
 
 function buildSeriesInfo(seriesId) {
@@ -499,11 +499,11 @@ const server = http.createServer((req, res) => {
     } else if (action === 'get_vod_categories') {
         payload = vodCategories;
     } else if (action === 'get_vod_streams') {
-        payload = buildVodStreams(baseUrl);
+        payload = buildVodStreams(baseUrl, url.searchParams.get('category_id'));
     } else if (action === 'get_series_categories') {
         payload = seriesCategories;
     } else if (action === 'get_series') {
-        payload = buildSeries(baseUrl);
+        payload = buildSeries(baseUrl, url.searchParams.get('category_id'));
     } else if (action === 'get_series_info') {
         payload = buildSeriesInfo(url.searchParams.get('series_id'));
     } else if (action === 'get_vod_info') {
