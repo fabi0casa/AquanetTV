@@ -200,6 +200,7 @@ const AquanetHttp = {
             ok: Boolean(payload.ok),
             status: Number(payload.status) || 0,
             headers: payload.headers || {},
+            url: typeof payload.url === 'string' ? payload.url : '',
             text: typeof payload.body === 'string' ? payload.body : ''
         });
     },

@@ -107,6 +107,8 @@ export default function App() {
             ok: response.ok,
             status: response.status,
             headers,
+            // URL final (após redirects): usada para resolver os segmentos da playlist HLS.
+            url: response.url || '',
             body,
           })
         );

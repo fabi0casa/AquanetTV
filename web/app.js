@@ -138,6 +138,7 @@
             // Mídia
             this.currentMediaMode = 'canvas';
             this.hls = null;
+            this.bridgeManifestUrl = null;
             this.channelLoadTimeout = null;
             this.currentTuneToken = 0;
             this.isChannelInNoSignalState = false;
@@ -717,6 +718,52 @@
                 try { this.hls.destroy(); } catch (e) {}
                 this.hls = null;
             }
+            this.revokeBridgeManifest();
+        }
+
+        /**
+         * Provedores Xtream costumam redirecionar o .m3u8 para um IP com token
+         * (ex.: http://IP/auth/<token>) e alguns navegadores trocam esse redirect
+         * para https, quebrando num certificado inválido. No APK, buscar a
+         * playlist pela ponte nativa evita o bloqueio; os segmentos são
+         * reescritos com URL absoluta para o player carregar direto.
+         */
+        rewriteManifestUris(text, base) {
+            const absolute = (uri) => {
+                try { return new URL(uri, base).href; } catch (e) { return uri; }
+            };
+            return String(text).split(/\r?\n/).map(line => {
+                const trimmed = line.trim();
+                if (!trimmed) return line;
+                if (trimmed.startsWith('#')) {
+                    return line.replace(/URI="([^"]+)"/g, (match, uri) => `URI="${absolute(uri)}"`);
+                }
+                return absolute(trimmed);
+            }).join('\n');
+        }
+
+        async resolvePlayerSource(streamUrl) {
+            const bridge = window.AquanetHttp;
+            if (!bridge || typeof bridge.isNativeAvailable !== 'function' || !bridge.isNativeAvailable()) return streamUrl;
+            if (!/\.m3u8(\?|$)/i.test(streamUrl)) return streamUrl;
+            try {
+                const res = await bridge.request(streamUrl, { timeout: 12000 });
+                const body = res && typeof res.text === 'string' ? res.text : '';
+                if (!res || !res.ok || !/^#EXTM3U/i.test(body.trim())) return streamUrl;
+                const manifest = this.rewriteManifestUris(body, res.url || streamUrl);
+                this.revokeBridgeManifest();
+                this.bridgeManifestUrl = URL.createObjectURL(new Blob([manifest], { type: 'application/vnd.apple.mpegurl' }));
+                return this.bridgeManifestUrl;
+            } catch (e) {
+                console.warn('[Player] Ponte nativa não leu a playlist HLS:', e && e.message);
+                return streamUrl;
+            }
+        }
+
+        revokeBridgeManifest() {
+            if (!this.bridgeManifestUrl) return;
+            try { URL.revokeObjectURL(this.bridgeManifestUrl); } catch (e) {}
+            this.bridgeManifestUrl = null;
         }
 
         stopVideoElement() {
@@ -800,36 +847,45 @@
                 this.displayNoSignalContent();
             };
 
-            if (window.Hls && window.Hls.isSupported()) {
-                this.hls = new window.Hls({
-                    enableWorker: true,
-                    lowLatencyMode: true,
-                    backBufferLength: 60,
-                    manifestLoadingTimeOut: 9000,
-                    levelLoadingTimeOut: 9000,
-                    fragLoadingTimeOut: 12000
-                });
-                this.hls.loadSource(streamUrl);
-                this.hls.attachMedia(this.customVideo);
-                this.hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
-                    if (this.currentTuneToken !== token) return;
-                    this.customVideo.play().catch(() => {});
-                });
-                this.hls.on(window.Hls.Events.ERROR, (event, data) => {
-                    if (this.currentTuneToken !== token) return;
-                    if (!data || !data.fatal) return;
-                    if (data.type === window.Hls.ErrorTypes.MEDIA_ERROR) {
-                        try { this.hls.recoverMediaError(); } catch (e) { this.displayNoSignalContent(); }
-                    } else {
-                        this.displayNoSignalContent();
-                    }
-                });
-            } else {
-                this.customVideo.src = streamUrl;
-                this.customVideo.play().catch(() => {
-                    if (this.currentTuneToken === token) this.displayNoSignalContent();
-                });
-            }
+            const startPlayback = (sourceUrl) => {
+                if (this.currentTuneToken !== token) return;
+
+                if (window.Hls && window.Hls.isSupported()) {
+                    this.hls = new window.Hls({
+                        enableWorker: true,
+                        lowLatencyMode: true,
+                        backBufferLength: 60,
+                        manifestLoadingTimeOut: 9000,
+                        levelLoadingTimeOut: 9000,
+                        fragLoadingTimeOut: 12000
+                    });
+                    this.hls.loadSource(sourceUrl);
+                    this.hls.attachMedia(this.customVideo);
+                    this.hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
+                        if (this.currentTuneToken !== token) return;
+                        this.customVideo.play().catch(() => {});
+                    });
+                    this.hls.on(window.Hls.Events.ERROR, (event, data) => {
+                        if (this.currentTuneToken !== token) return;
+                        if (!data || !data.fatal) return;
+                        console.warn('[Player] Falha no HLS:', data.type, data.details);
+                        if (data.type === window.Hls.ErrorTypes.MEDIA_ERROR) {
+                            try { this.hls.recoverMediaError(); } catch (e) { this.displayNoSignalContent(); }
+                        } else {
+                            this.displayNoSignalContent();
+                        }
+                    });
+                } else {
+                    this.customVideo.src = sourceUrl;
+                    this.customVideo.play().catch(() => {
+                        if (this.currentTuneToken === token) this.displayNoSignalContent();
+                    });
+                }
+            };
+
+            this.resolvePlayerSource(streamUrl)
+                .then(startPlayback)
+                .catch(() => startPlayback(streamUrl));
         }
 
         setActiveScreen(name) {
