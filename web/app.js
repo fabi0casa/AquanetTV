@@ -772,24 +772,64 @@
             const bridge = window.AquanetHttp;
             if (!bridge || typeof bridge.isNativeAvailable !== 'function' || !bridge.isNativeAvailable()) return streamUrl;
             if (!/\.m3u8(\?|$)/i.test(streamUrl)) return streamUrl;
-            try {
-                const res = await bridge.request(streamUrl, { timeout: 12000 });
-                const body = res && typeof res.text === 'string' ? res.text : '';
-                if (!res || !res.ok || !/^#EXTM3U/i.test(body.trim())) return streamUrl;
-                const manifest = this.rewriteManifestUris(body, res.url || streamUrl);
+
+            const criarManifestBlob = (text, base) => {
+                const manifest = this.rewriteManifestUris(text, base);
                 this.revokeBridgeManifest();
                 this.bridgeManifestUrl = URL.createObjectURL(new Blob([manifest], { type: 'application/vnd.apple.mpegurl' }));
                 return this.bridgeManifestUrl;
+            };
+
+            try {
+                const res = await bridge.request(streamUrl, { timeout: 12000 });
+                const body = res && typeof res.text === 'string' ? res.text : '';
+                if (res && res.ok && /^#EXTM3U/i.test(body.trim())) {
+                    return criarManifestBlob(body, res.url || streamUrl);
+                }
             } catch (e) {
                 console.warn('[Player] Ponte nativa não leu a playlist HLS:', e && e.message);
-                return streamUrl;
             }
+
+            // Fallback para WebViews que conseguem buscar o manifest direto,
+            // mesmo quando a ponte nativa falha por causa do certificado do
+            // servidor de stream.
+            try {
+                const res = await fetch(streamUrl, { redirect: 'follow' });
+                const body = await res.text();
+                if (res.ok && /^#EXTM3U/i.test(body.trim())) {
+                    return criarManifestBlob(body, res.url || streamUrl);
+                }
+            } catch (e) {
+                console.warn('[Player] Fallback direto não leu a playlist HLS:', e && e.message);
+            }
+
+            return streamUrl;
         }
 
         revokeBridgeManifest() {
             if (!this.bridgeManifestUrl) return;
             try { URL.revokeObjectURL(this.bridgeManifestUrl); } catch (e) {}
             this.bridgeManifestUrl = null;
+        }
+
+        /**
+         * Alguns provedores redirecionam o .m3u8 para um IP literal em HTTPS com
+         * certificado autoassinado. Navegadores/WebViews que não aceitam esse
+         * certificado falham no manifest. Como o mesmo servidor costuma atender
+         * em HTTP, essa é a URL de nova tentativa (uma única vez).
+         */
+        httpFallbackUrl(url) {
+            if (!url || !/^https:\/\//i.test(url)) return null;
+            try {
+                const parsed = new URL(url);
+                const host = parsed.hostname.replace(/^\[|\]$/g, '');
+                const ehIp = /^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.includes(':');
+                if (!ehIp) return null;
+                parsed.protocol = 'http:';
+                return parsed.toString();
+            } catch (e) {
+                return null;
+            }
         }
 
         stopVideoElement() {
@@ -873,7 +913,7 @@
                 this.displayNoSignalContent();
             };
 
-            const startPlayback = (sourceUrl) => {
+            const startPlayback = (sourceUrl, permitirFallback = true) => {
                 if (this.currentTuneToken !== token) return;
 
                 if (window.Hls && window.Hls.isSupported()) {
@@ -895,6 +935,21 @@
                         if (this.currentTuneToken !== token) return;
                         if (!data || !data.fatal) return;
                         console.warn('[Player] Falha no HLS:', data.type, data.details);
+
+                        // Fallback para APK/IPK e navegadores que não aceitam o
+                        // certificado autoassinado do servidor de stream.
+                        if (permitirFallback && data.details === window.Hls.ErrorDetails.MANIFEST_LOAD_ERROR) {
+                            const retryUrl = this.httpFallbackUrl(data.url || '');
+                            if (retryUrl) {
+                                let origem = 'servidor do provedor';
+                                try { origem = new URL(retryUrl).origin; } catch (e) {}
+                                console.warn('[Player] Nova tentativa em HTTP:', origem);
+                                this.stopHls();
+                                startPlayback(retryUrl, false);
+                                return;
+                            }
+                        }
+
                         if (data.type === window.Hls.ErrorTypes.MEDIA_ERROR) {
                             try { this.hls.recoverMediaError(); } catch (e) { this.displayNoSignalContent(); }
                         } else {
@@ -902,10 +957,35 @@
                         }
                     });
                 } else {
-                    this.customVideo.src = sourceUrl;
-                    this.customVideo.play().catch(() => {
-                        if (this.currentTuneToken === token) this.displayNoSignalContent();
-                    });
+                    // Player nativo (LG webOS, Safari): não há hls.js, então o
+                    // próprio navegador carrega a playlist. Se o servidor só
+                    // responder em HTTP e o navegador recusar o certificado,
+                    // refaz a reprodução em HTTP uma única vez.
+                    const iniciarNativo = (url, podeFallback) => {
+                        if (this.currentTuneToken !== token) return;
+                        this.customVideo.onerror = () => {
+                            if (this.currentTuneToken !== token) return;
+                            if (podeFallback) {
+                                const retryUrl = this.httpFallbackUrl(url);
+                                if (retryUrl) {
+                                    let origem = 'servidor do provedor';
+                                    try { origem = new URL(retryUrl).origin; } catch (e) {}
+                                    console.warn('[Player] Nova tentativa em HTTP (player nativo):', origem);
+                                    try {
+                                        this.customVideo.pause();
+                                        this.customVideo.removeAttribute('src');
+                                        this.customVideo.load();
+                                    } catch (e) {}
+                                    iniciarNativo(retryUrl, false);
+                                    return;
+                                }
+                            }
+                            this.displayNoSignalContent();
+                        };
+                        this.customVideo.src = url;
+                        this.customVideo.play().catch(() => {});
+                    };
+                    iniciarNativo(sourceUrl, permitirFallback);
                 }
             };
 
@@ -1254,6 +1334,7 @@
         prefetchVisibleEpg() {
             if (!this.providerData || this.providerData.providerType !== 'xtream') return;
             if (!this.guideList.length) return;
+            if (window.XtreamCodesClient && window.XtreamCodesClient.isEpgThrottled && window.XtreamCodesClient.isEpgThrottled()) return;
 
             const start = this.guideWindowStart || 0;
             const end = Math.min(this.guideList.length, start + GUIDE_WINDOW_SIZE);
@@ -1267,20 +1348,25 @@
                 pending.push(ch);
             }
 
-            const batch = pending.slice(0, 10);
+            // Lote pequeno e espaçado: provedores Xtream costumam limitar a
+            // quantidade de consultas de EPG por minuto (HTTP 429).
+            const batch = pending.slice(0, 3);
             if (!batch.length) return;
             let remaining = batch.length;
 
             batch.forEach((ch, i) => {
                 setTimeout(async () => {
-                    if (!this.isGuideOpen) return;
+                    if (!this.isGuideOpen) {
+                        remaining--;
+                        return;
+                    }
                     await this.maybeFetchEpg(ch, true);
                     remaining--;
                     if (remaining === 0 && this.isGuideOpen) {
                         this.buildEPGGrid();
                         this.updateEPGSelection();
                     }
-                }, 150 + i * 160);
+                }, 400 + i * 700);
             });
         }
 

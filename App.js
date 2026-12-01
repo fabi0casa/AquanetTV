@@ -132,7 +132,13 @@ export default function App() {
         originWhitelist={['*']}
         source={{
           html: BUNDLED_HTML,
-          baseUrl: 'https://localhost',
+          // Origem HTTP (e não https): no WebView do Android, uma página HTTPS
+          // promove os streams HTTP do provedor para HTTPS. O servidor de
+          // stream usa certificado autoassinado e o WebView cancela a conexão
+          // (onReceivedSslError -> handler.cancel()), resultando em "SEM SINAL".
+          // Com origem HTTP esse upgrade não acontece; a ponte nativa continua
+          // sendo usada para as chamadas de API.
+          baseUrl: 'http://localhost',
         }}
         style={styles.webView}
         containerStyle={styles.container}

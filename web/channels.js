@@ -338,7 +338,17 @@ function parseXMLTV(xmlString) {
 /**
  * Cliente Xtream Codes API
  */
+// Alguns provedores limitam a quantidade de consultas de EPG e respondem 429.
+// Quando isso acontece, paramos temporariamente de pedir EPG para não piorar
+// o bloqueio e não atrapalhar a reprodução do canal.
+const EPG_COOLDOWN_MS = 60000;
+let epgBloqueadoAte = 0;
+
 class XtreamCodesClient {
+    static isEpgThrottled() {
+        return Date.now() < epgBloqueadoAte;
+    }
+
     static sanitizeUrl(url) {
         if (!url) return '';
         let clean = url.trim();
@@ -453,9 +463,11 @@ class XtreamCodesClient {
     }
 
     static async getShortEpg(server, username, password, streamId) {
+        if (this.isEpgThrottled()) return [];
         try {
             const data = await AquanetHttp.json(
-                this.apiUrl(server, username, password, 'get_short_epg', `stream_id=${encodeURIComponent(streamId)}&limit=24`)
+                this.apiUrl(server, username, password, 'get_short_epg', `stream_id=${encodeURIComponent(streamId)}&limit=24`),
+                { timeout: 15000 }
             );
             const listings = data && Array.isArray(data.epg_listings) ? data.epg_listings : [];
             return listings.map(item => {
@@ -478,7 +490,12 @@ class XtreamCodesClient {
                 };
             }).filter(Boolean);
         } catch (e) {
-            console.warn('[Xtream] Falha ao carregar EPG do canal:', streamId, e);
+            if (/HTTP\s*429/i.test(String(e && e.message))) {
+                epgBloqueadoAte = Date.now() + EPG_COOLDOWN_MS;
+                console.warn('[Xtream] EPG limitado pelo provedor (429). Pausando consultas por 60s.');
+            } else {
+                console.warn('[Xtream] Falha ao carregar EPG do canal:', streamId, e);
+            }
             return [];
         }
     }

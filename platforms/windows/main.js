@@ -9,7 +9,7 @@
 // localStorage continue na mesma origem entre execuções, preservando as escolhas
 // do usuário e a playlist IPTV.
 
-const { app, BrowserWindow, protocol } = require('electron');
+const { app, BrowserWindow, protocol, session } = require('electron');
 const fs = require('fs');
 const path = require('path');
 
@@ -42,6 +42,41 @@ protocol.registerSchemesAsPrivileged([
         }
     }
 ]);
+
+// Servidores de stream de provedores IPTV costumam usar um IP literal com
+// certificado autoassinado. O Chromium promove o redirecionamento HTTP para
+// HTTPS e, sem essa exceção, o hls.js falha com ERR_CERT_AUTHORITY_INVALID e o
+// app mostra "SEM SINAL".
+//
+// A exceção vale apenas para IPs literais e para o domínio do provedor usado
+// por este app; qualquer outro domínio continua com a validação normal do
+// Chromium (callback -3 = decisão padrão).
+const DOMINIOS_DO_PROVEDOR = ['newlive7.top'];
+
+function ehEnderecoIp(hostname) {
+    if (!hostname) return false;
+    let host = hostname;
+    if (host.startsWith('[') && host.endsWith(']')) host = host.slice(1, -1);
+    return /^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.includes(':');
+}
+
+function ehDominioDoProvedor(hostname) {
+    if (!hostname) return false;
+    const host = String(hostname).toLowerCase().replace(/\.$/, '');
+    return DOMINIOS_DO_PROVEDOR.some(dominio => host === dominio || host.endsWith(`.${dominio}`));
+}
+
+function aceitarCertificadoDoProvedor() {
+    session.defaultSession.setCertificateVerifyProc((request, callback) => {
+        const host = request.hostname;
+        const doProvedor = ehEnderecoIp(host) || ehDominioDoProvedor(host);
+        if (doProvedor && request.errorCode !== 0) {
+            callback(0);
+            return;
+        }
+        callback(-3);
+    });
+}
 
 function registrarProtocolo() {
     protocol.handle('aquanet', async (request) => {
@@ -112,6 +147,7 @@ function criarJanela() {
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 app.whenReady().then(() => {
+    aceitarCertificadoDoProvedor();
     registrarProtocolo();
     criarJanela();
 
