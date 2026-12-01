@@ -1,47 +1,80 @@
 // Aquanet TV - app nativo do Windows (Electron).
 //
-// A interface é servida por um servidor local em 127.0.0.1 e o Chromium roda com
-// webSecurity desligado: assim as APIs do provedor e os segmentos HLS podem ser
-// carregados sem as restrições de CORS que bloqueiam o app no navegador.
+// A interface é servida por um protocolo próprio e estável (aquanet://app), e o
+// Chromium roda com webSecurity desligado: assim as APIs do provedor e os
+// segmentos HLS podem ser carregados sem as restrições de CORS que bloqueiam o
+// app no navegador.
+//
+// O protocolo fixo (em vez de http://127.0.0.1:<porta aleatória>) garante que o
+// localStorage continue na mesma origem entre execuções, preservando as escolhas
+// do usuário e a playlist IPTV.
 
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, protocol } = require('electron');
 const fs = require('fs');
-const http = require('http');
 const path = require('path');
 
 const appDir = path.join(__dirname, 'app');
+const ORIGIN = 'aquanet://app';
 const TIPOS = {
     '.html': 'text/html; charset=utf-8',
     '.js': 'text/javascript; charset=utf-8',
     '.css': 'text/css; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
     '.png': 'image/png',
     '.jpg': 'image/jpeg',
-    '.svg': 'image/svg+xml'
+    '.jpeg': 'image/jpeg',
+    '.gif': 'image/gif',
+    '.webp': 'image/webp',
+    '.svg': 'image/svg+xml',
+    '.ico': 'image/x-icon'
 };
 
-function iniciarServidor() {
-    return new Promise((resolve, reject) => {
-        const servidor = http.createServer((req, res) => {
-            const caminho = decodeURIComponent(String(req.url || '/').split('?')[0]);
-            const relativo = caminho === '/' ? 'index.html' : caminho.replace(/^\/+/, '');
-            const arquivo = path.join(appDir, relativo);
+// Precisa ser chamado antes de app.whenReady(): torna o esquema "padrão"
+// (com origem própria) e seguro, habilitando localStorage/sessionStorage.
+protocol.registerSchemesAsPrivileged([
+    {
+        scheme: 'aquanet',
+        privileges: {
+            standard: true,
+            secure: true,
+            supportFetchAPI: true,
+            stream: true
+        }
+    }
+]);
 
-            if (!arquivo.startsWith(appDir) || !fs.existsSync(arquivo) || !fs.statSync(arquivo).isFile()) {
-                res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-                res.end('Arquivo não encontrado');
-                return;
+function registrarProtocolo() {
+    protocol.handle('aquanet', async (request) => {
+        let caminho;
+        try {
+            caminho = decodeURIComponent(new URL(request.url).pathname || '/');
+        } catch (err) {
+            caminho = '/';
+        }
+
+        const relativo = caminho === '/' ? 'index.html' : caminho.replace(/^\/+/, '');
+        const arquivo = path.join(appDir, relativo);
+        const rel = path.relative(appDir, arquivo);
+
+        if (rel.startsWith('..') || path.isAbsolute(rel) || !fs.existsSync(arquivo) || !fs.statSync(arquivo).isFile()) {
+            return new Response('Arquivo não encontrado', {
+                status: 404,
+                headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+            });
+        }
+
+        const dados = await fs.promises.readFile(arquivo);
+        return new Response(dados, {
+            status: 200,
+            headers: {
+                'Content-Type': TIPOS[path.extname(arquivo).toLowerCase()] || 'application/octet-stream'
             }
-
-            res.writeHead(200, { 'Content-Type': TIPOS[path.extname(arquivo).toLowerCase()] || 'application/octet-stream' });
-            fs.createReadStream(arquivo).pipe(res);
         });
-
-        servidor.on('error', reject);
-        servidor.listen(0, '127.0.0.1', () => resolve(servidor));
     });
 }
 
-function criarJanela(porta) {
+function criarJanela() {
+    const iconPath = path.join(appDir, 'icon.ico');
     const janela = new BrowserWindow({
         width: 1280,
         height: 720,
@@ -51,6 +84,7 @@ function criarJanela(porta) {
         backgroundColor: '#050a14',
         autoHideMenuBar: true,
         show: false,
+        icon: fs.existsSync(iconPath) ? iconPath : undefined,
         webPreferences: {
             // Sem CORS e sem bloqueio de conteúdo misto: o provedor IPTV é acessado direto.
             webSecurity: false,
@@ -72,17 +106,17 @@ function criarJanela(porta) {
     });
 
     janela.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
-    janela.loadURL(`http://127.0.0.1:${porta}/index.html`);
+    janela.loadURL(`${ORIGIN}/index.html`);
 }
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
-app.whenReady().then(async () => {
-    const servidor = await iniciarServidor();
-    criarJanela(servidor.address().port);
+app.whenReady().then(() => {
+    registrarProtocolo();
+    criarJanela();
 
     app.on('activate', () => {
-        if (BrowserWindow.getAllWindows().length === 0) criarJanela(servidor.address().port);
+        if (BrowserWindow.getAllWindows().length === 0) criarJanela();
     });
 });
 

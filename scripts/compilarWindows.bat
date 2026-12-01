@@ -31,6 +31,9 @@ if not exist "platforms\windows\app" mkdir "platforms\windows\app"
 node scripts\export-html.js "platforms\windows\app\index.html"
 if errorlevel 1 goto :erro
 
+rem Icone usado na janela e no executavel.
+copy /y "assets\icon.ico" "platforms\windows\app\icon.ico" >nul
+
 echo [3/4] Preparando o Electron ^(Chromium^)...
 pushd platforms\windows
 if not exist "node_modules\electron\package.json" (
@@ -53,7 +56,7 @@ if not "!NPM_EXIT!"=="0" (
 )
 
 echo [4/4] Empacotando o executavel...
-call npx --yes @electron/packager@20 platforms\windows AquanetTV --platform=win32 --arch=x64 --out=dist --overwrite --app-version=1.0.0 --icon=assets\icon.ico
+call npx --yes @electron/packager@20 platforms\windows AquanetTV --platform=win32 --arch=x64 --out=dist --overwrite --app-version=1.0.0 --icon="%CD%\assets\icon.ico"
 if errorlevel 1 (
     echo [ERRO] O empacotamento com @electron/packager falhou.
     goto :erro
