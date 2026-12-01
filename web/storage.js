@@ -29,7 +29,8 @@
         activePlaylistId: 'all',
         lastGuideTab: 'all',
         notificationsEnabled: true,
-        firstRunDone: false
+        firstRunDone: false,
+        theme: 'aquanet'
     };
 
     function safeParse(raw, fallback) {

@@ -58,6 +58,12 @@ html = html.replace(
     `<style>\n${fs.readFileSync(path.join(webDir, 'style.css'), 'utf-8')}\n</style>`
 );
 
+// Tema DORFic: fica sempre carregado, mas so vale quando o <html> tem a classe theme-dorfic.
+html = html.replace(
+    '<link rel="stylesheet" href="style-dorfic.css">',
+    `<style>\n${fs.readFileSync(path.join(webDir, 'style-dorfic.css'), 'utf-8')}\n</style>`
+);
+
 // Injeta o mapa de ícones antes de qualquer script local.
 const iconMapScript = `<script>window.__AQUANET_ICONS = ${JSON.stringify(icons)};window.aquanetAsset = function (name) { return (window.__AQUANET_ICONS && window.__AQUANET_ICONS[name]) || ('icons/' + name); };</script>`;
 html = html.replace('</head>', `${iconMapScript}\n</head>`);

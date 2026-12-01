@@ -4392,3 +4392,147 @@ html, body {
 #tv-app.profile-no-colors .profile-hint-menu {
     display: flex;
 }
+
+/* ===================================================================
+   TEMAS (aba Temas das configurações)
+   =================================================================== */
+.theme-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.theme-card {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    background: linear-gradient(180deg, rgba(27, 56, 96, 0.85) 0%, rgba(11, 26, 50, 0.92) 100%);
+    border: 1.5px solid rgba(130, 180, 240, 0.22);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.theme-card:hover {
+    border-color: rgba(130, 200, 255, 0.55);
+    background: linear-gradient(180deg, rgba(33, 68, 116, 0.9) 0%, rgba(13, 31, 58, 0.95) 100%);
+}
+
+.theme-card.remote-focused,
+.theme-card:focus {
+    outline: 2px solid #00d2ff;
+    outline-offset: 2px;
+}
+
+.theme-card.active {
+    border-color: #64b5f6;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 0 10px rgba(100, 181, 246, 0.3);
+}
+
+.theme-preview {
+    position: relative;
+    flex: 0 0 132px;
+    height: 78px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35);
+}
+
+.theme-preview-aquanet {
+    background: linear-gradient(160deg, #1b4b9b 0%, #0d2f6c 55%, #050f26 100%);
+}
+
+.theme-preview-aquanet::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 34%;
+    background: linear-gradient(180deg, #dcebfa 0%, #85b0df 100%);
+}
+
+.theme-preview-aquanet::after {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 12px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(120, 180, 255, 0.55);
+    box-shadow: 0 -14px 0 rgba(255, 255, 255, 0.28);
+}
+
+.theme-preview-dorfic {
+    background: radial-gradient(120% 120% at 10% 0%, #fff3a8 0%, #ffc21e 30%, #ff7a00 62%, #e63a05 100%);
+}
+
+.theme-preview-dorfic::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(70, 18, 0, 0.28) 100%);
+}
+
+.theme-preview-dorfic::after {
+    content: '';
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 16px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 -12px 0 rgba(255, 255, 255, 0.55), 0 -24px 0 rgba(255, 255, 255, 0.35);
+}
+
+.theme-card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+}
+
+.theme-card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.theme-card-name {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    color: #eaf4ff;
+}
+
+.theme-card-badge {
+    display: none;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    color: #05230f;
+    background: #38ef7d;
+}
+
+.theme-card.active .theme-card-badge {
+    display: inline-block;
+}
+
+.theme-card-desc {
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #9dbcd8;
+}

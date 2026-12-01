@@ -6,6 +6,7 @@
     <link rel="shortcut icon" href="icons/aquanet-nosignal-1.png">
     <title>Aquanet TV</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style-dorfic.css">
 </head>
 <body>
 
@@ -568,6 +569,7 @@
         <div class="settings-tabs" role="tablist">
             <button type="button" class="settings-tab-btn active" data-settings-tab="account">CONTA</button>
             <button type="button" class="settings-tab-btn" data-settings-tab="playback">REPRODUÇÃO</button>
+            <button type="button" class="settings-tab-btn" data-settings-tab="themes">TEMAS</button>
             <button type="button" class="settings-tab-btn" data-settings-tab="remote">CONTROLE REMOTO</button>
             <button type="button" class="settings-tab-btn" data-settings-tab="reminders">LEMBRETES</button>
         </div>
@@ -608,6 +610,34 @@
                     <button type="button" class="filter-chip" data-screen-effect="retro60">TV Anos 60</button>
                 </div>
                 <p class="settings-help">Pode ligar vários efeitos ao mesmo tempo (ex.: 4:3 + CRT). Eles cobrem também a interface — barra de canal, guia e menus — e combinam com o filtro de imagem acima.</p>
+            </section>
+
+            <section class="settings-panel" id="settings-panel-themes">
+                <div class="settings-field-label">Tema da interface</div>
+                <div class="theme-grid" id="theme-grid">
+                    <button type="button" class="theme-card active" data-theme-choice="aquanet" aria-pressed="true">
+                        <span class="theme-preview theme-preview-aquanet" aria-hidden="true"></span>
+                        <span class="theme-card-body">
+                            <span class="theme-card-head">
+                                <span class="theme-card-name">Aquanet Padrão</span>
+                                <span class="theme-card-badge">ATIVO</span>
+                            </span>
+                            <span class="theme-card-desc">Visual Frutiger Aero azul, com a barra de informações no topo da tela.</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="theme-card" data-theme-choice="dorfic" aria-pressed="false">
+                        <span class="theme-preview theme-preview-dorfic" aria-hidden="true"></span>
+                        <span class="theme-card-body">
+                            <span class="theme-card-head">
+                                <span class="theme-card-name">DORFic</span>
+                                <span class="theme-card-badge">ATIVO</span>
+                            </span>
+                            <span class="theme-card-desc">Visual âmbar com vidro, ondas de luz e a barra de informações flutuando no rodapé.</span>
+                        </span>
+                    </button>
+                </div>
+                <p class="settings-help">O tema muda apenas a aparência do aplicativo. Canais, contas e ajustes continuam os mesmos, e a troca é imediata.</p>
             </section>
 
             <section class="settings-panel" id="settings-panel-remote">

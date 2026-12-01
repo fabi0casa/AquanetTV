@@ -229,6 +229,7 @@
                 : (settings.screenEffect && settings.screenEffect !== 'none' ? [settings.screenEffect] : (this.isCRTActive ? ['crt'] : []));
             this.screenEffect = this.screenEffects[0] || 'none';
             this.videoFilter = settings.filter || 'none';
+            this.themeId = settings.theme === 'dorfic' ? 'dorfic' : 'aquanet';
             this.playlistId = settings.activePlaylistId || 'all';
             this.savedChannelKey = settings.lastChannelKey || null;
             this.initialChannelKey = settings.lastChannelKey || null;
@@ -246,6 +247,7 @@
             // Canal estático inicial (a TV liga no "SEM SINAL" até conectar um provedor)
             this.loadStaticChannel();
 
+            this.applyTheme();
             this.applyVolumeToMedia();
             this.init();
         }
@@ -519,6 +521,36 @@
             this.videoFilter = id || 'none';
             this.applyVideoFilter();
             this.store.saveSettings({ filter: this.videoFilter });
+        }
+
+        /* -----------------------------------------------------------------
+         * TEMAS (aba Temas das configurações)
+         * O style.css ("Aquanet Padrão") continua sendo a base estrutural;
+         * o style-dorfic.css reescreve a aparência quando a classe
+         * theme-dorfic está no <html>. Novos temas seguem o mesmo caminho.
+         * ----------------------------------------------------------------- */
+
+        applyTheme() {
+            const theme = this.themeId === 'dorfic' ? 'dorfic' : 'aquanet';
+            this.themeId = theme;
+            const root = document.documentElement;
+            if (!root) return;
+            root.classList.toggle('theme-dorfic', theme === 'dorfic');
+            root.setAttribute('data-theme', theme);
+            document.querySelectorAll('#theme-grid [data-theme-choice]').forEach(card => {
+                const active = card.getAttribute('data-theme-choice') === theme;
+                card.classList.toggle('active', active);
+                card.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+        }
+
+        setTheme(id) {
+            const next = id === 'dorfic' ? 'dorfic' : 'aquanet';
+            if (next === this.themeId) return;
+            this.themeId = next;
+            this.applyTheme();
+            this.store.saveSettings({ theme: this.themeId });
+            this.focusSettingsIndex();
         }
 
         applyVolumeToMedia() {
@@ -3060,6 +3092,10 @@
                 btn.addEventListener('click', () => this.toggleScreenEffect(btn.getAttribute('data-screen-effect')));
             });
 
+            document.querySelectorAll('#theme-grid [data-theme-choice]').forEach(card => {
+                card.addEventListener('click', () => this.setTheme(card.getAttribute('data-theme-choice')));
+            });
+
             const test = document.getElementById('btn-remote-test');
             if (test) test.addEventListener('click', () => this.startRemoteTest());
 
@@ -3115,6 +3151,7 @@
             this.renderRemindersList();
             this.applyVideoFilter();
             this.applyScreenEffect();
+            this.applyTheme();
             this.setSettingsTab(tab || this.settingsTab || 'account');
         }
 
@@ -3175,7 +3212,7 @@
         }
 
         moveSettingsTab(delta) {
-            const order = ['account', 'playback', 'remote', 'reminders'];
+            const order = ['account', 'playback', 'themes', 'remote', 'reminders'];
             let idx = order.indexOf(this.settingsTab);
             if (idx === -1) idx = 0;
             idx = (idx + delta + order.length) % order.length;
