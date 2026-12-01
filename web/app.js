@@ -3302,6 +3302,15 @@
             return api.hasColors(this.remoteProfile);
         }
 
+        /**
+         * Fire TV e TV Box Simples: as setas laterais sempre trocam de canal,
+         * sem navegar na prévia do banner nem esperar OK.
+         */
+        profileZapsWithArrows() {
+            const id = (this.remoteProfileState && this.remoteProfileState.activeId) || '';
+            return id === 'firetv' || id === 'simples';
+        }
+
         isActionAvailable(actionId) {
             const api = window.AquanetRemoteProfiles;
             if (!api) return true;
@@ -4398,6 +4407,12 @@
                 switch (action) {
                     case 'up': this.miniGuideMoveVertical(-1); break;
                     case 'down': this.miniGuideMoveVertical(1); break;
+                    case 'left':
+                        if (this.profileZapsWithArrows()) this.channelDown();
+                        break;
+                    case 'right':
+                        if (this.profileZapsWithArrows()) this.channelUp();
+                        break;
                     case 'ok': case 'play_pause': this.miniGuideSelectCurrent(); break;
                     case 'back': case 'blue': this.closeMiniGuide(); break;
                     default: break;
@@ -4420,11 +4435,11 @@
                     else this.volumeDown();
                     break;
                 case 'left':
-                    if (this.isBannerVisible) this.bannerBrowse(-1);
+                    if (this.isBannerVisible && !this.profileZapsWithArrows()) this.bannerBrowse(-1);
                     else this.channelDown();
                     break;
                 case 'right':
-                    if (this.isBannerVisible) this.bannerBrowse(1);
+                    if (this.isBannerVisible && !this.profileZapsWithArrows()) this.bannerBrowse(1);
                     else this.channelUp();
                     break;
                 case 'ok':
