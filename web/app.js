@@ -160,12 +160,13 @@
             this.vodCatsLoaded = false;
             this.vodCatsLoading = false;
             this.vodCatsError = '';
-            this.vod = { movieCats: [], seriesCats: [], items: { movie: {}, series: {} }, searchIndex: { movie: null, series: null } };
+            this.vod = { movieCats: [], seriesCats: [], items: { movie: {}, series: {} }, searchIndex: { movie: null, series: null }, categoryCounts: { movie: null, series: null } };
             this.vodCategoryId = null;
             this.vodItemsLoading = false;
             this.vodItemsError = '';
             this.vodLoadingCat = null;
             this.vodLoadToken = 0;
+            this.vodCountsLoading = null;
             this.vodView = 'list';
             this.vodSeries = null;
             this.vodEpisodes = [];
@@ -2260,6 +2261,7 @@
             });
             this.renderVod();
             this.ensureVodCategoryLoaded();
+            this.loadVodCategoryCounts();
         }
 
         firstVodCategoryId(tab) {
@@ -2281,6 +2283,59 @@
         getVodAllItems() {
             const map = this.getVodCategoryMap();
             return map[String(this.vodCategoryId)] || [];
+        }
+
+        getVodCategoryCounts() {
+            if (!this.vod.categoryCounts) this.vod.categoryCounts = { movie: null, series: null };
+            return this.vod.categoryCounts;
+        }
+
+        getVodCategoryCount(catId) {
+            const id = String(catId);
+            const map = this.getVodCategoryMap();
+            if (Array.isArray(map[id])) return map[id].length;
+            const counts = this.getVodCategoryCounts()[this.vodTab];
+            if (counts && Object.prototype.hasOwnProperty.call(counts, id)) return counts[id];
+            return null;
+        }
+
+        async loadVodCategoryCounts() {
+            const providerType = this.providerData ? this.providerData.providerType : null;
+            if (providerType !== 'xtream' || !this.vodCatsLoaded) return;
+
+            const tab = this.vodTab;
+            const counts = this.getVodCategoryCounts();
+            if (counts[tab] || this.vodCountsLoading === tab) return;
+
+            const cfg = this.providerData ? this.providerData.config : null;
+            if (!cfg) return;
+
+            this.vodCountsLoading = tab;
+            const vodRef = this.vod;
+
+            try {
+                // Uma única consulta sem filtro de categoria traz o catálogo
+                // inteiro; guardamos apenas o total por categoria (não os itens)
+                // para exibir o indicador sem pesar na memória.
+                const items = tab === 'movie'
+                    ? await window.XtreamCodesClient.getVodStreams(cfg.server, cfg.username, cfg.password)
+                    : await window.XtreamCodesClient.getSeries(cfg.server, cfg.username, cfg.password);
+                if (this.vod !== vodRef) return;
+                const totals = {};
+                (Array.isArray(items) ? items : []).forEach(item => {
+                    const id = item && item.category_id !== undefined && item.category_id !== null
+                        ? String(item.category_id)
+                        : '';
+                    if (!id) return;
+                    totals[id] = (totals[id] || 0) + 1;
+                });
+                counts[tab] = totals;
+            } catch (e) {
+                // Se o provedor falhar, as categorias ficam apenas sem o número.
+            }
+
+            if (this.vodCountsLoading === tab) this.vodCountsLoading = null;
+            if (this.vod === vodRef && this.vodTab === tab) this.renderVod();
         }
 
         getVodDisplayItems() {
@@ -2420,6 +2475,7 @@
             this.vodCatsLoading = false;
             this.renderVod();
             if (this.vodCatsLoaded) this.ensureVodCategoryLoaded();
+            if (this.vodCatsLoaded) this.loadVodCategoryCounts();
         }
 
         async ensureVodCategoryLoaded() {
@@ -2552,7 +2608,9 @@
                 const id = String(cat.category_id);
                 const active = id === String(this.vodCategoryId) ? ' active' : '';
                 const focused = this.vodFocusArea === 'categories' && idx === this.vodFocusIndex ? ' focused' : '';
-                return `<button type="button" class="vod-category-btn${active}${focused}" data-vod-category="${escapeHtml(id)}">${escapeHtml(window.stripEmoji(cat.category_name))}</button>`;
+                const count = this.getVodCategoryCount(id);
+                const countHtml = count === null ? '' : `<span class="vod-category-count">${count}</span>`;
+                return `<button type="button" class="vod-category-btn${active}${focused}" data-vod-category="${escapeHtml(id)}"><span class="vod-category-label">${escapeHtml(window.stripEmoji(cat.category_name))}</span>${countHtml}</button>`;
             }).join('');
 
             const isMovie = this.vodTab === 'movie';
@@ -3913,11 +3971,12 @@
             this.vodCatsLoaded = false;
             this.vodCatsLoading = false;
             this.vodCatsError = '';
-            this.vod = { movieCats: [], seriesCats: [], items: { movie: {}, series: {} }, searchIndex: { movie: null, series: null } };
+            this.vod = { movieCats: [], seriesCats: [], items: { movie: {}, series: {} }, searchIndex: { movie: null, series: null }, categoryCounts: { movie: null, series: null } };
             this.vodCategoryId = null;
             this.vodItemsError = '';
             this.vodLoadingCat = null;
             this.vodLoadToken++;
+            this.vodCountsLoading = null;
             this.epgFetched = new Set();
 
             this.setProviderData(data);
@@ -3966,11 +4025,12 @@
             this.vodCatsLoaded = false;
             this.vodCatsLoading = false;
             this.vodCatsError = '';
-            this.vod = { movieCats: [], seriesCats: [], items: { movie: {}, series: {} }, searchIndex: { movie: null, series: null } };
+            this.vod = { movieCats: [], seriesCats: [], items: { movie: {}, series: {} }, searchIndex: { movie: null, series: null }, categoryCounts: { movie: null, series: null } };
             this.vodCategoryId = null;
             this.vodItemsError = '';
             this.vodLoadingCat = null;
             this.vodLoadToken++;
+            this.vodCountsLoading = null;
             this.loadStaticChannel();
             this.playlistId = 'all';
             this.rebuildPlaylists();

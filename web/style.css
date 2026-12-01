@@ -3192,6 +3192,10 @@ html, body {
 }
 
 .vod-category-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     padding: 9px 12px;
     border-radius: 8px;
     text-align: left;
@@ -3201,6 +3205,27 @@ html, body {
     background: rgba(14, 44, 86, 0.55);
     border: 1px solid rgba(130, 180, 240, 0.18);
     cursor: pointer;
+}
+
+.vod-category-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vod-category-count {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    color: #9fc8ef;
+    background: rgba(120, 180, 240, 0.16);
+}
+
+.vod-category-btn.active .vod-category-count {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.22);
 }
 
 .vod-category-btn:hover {
