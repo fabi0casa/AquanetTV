@@ -364,6 +364,13 @@
             Selecione o provedor de transmissão e insira suas credenciais para sintonizar a grade de canais:
         </p>
 
+        <!-- Contas salvas: sintoniza sem digitar nada de novo -->
+        <div class="login-accounts hidden" id="login-accounts">
+            <div class="login-accounts-label">Contas salvas</div>
+            <div class="login-accounts-list" id="login-accounts-list"></div>
+            <div class="login-accounts-divider"><span>ou sintonize uma nova conta</span></div>
+        </div>
+
         <!-- Provider Selection Tabs -->
         <div class="login-provider-tabs">
             <button type="button" class="login-tab-btn active" data-tab="xtream">
@@ -393,7 +400,7 @@
                 </div>
                 <div class="login-field-group">
                     <label for="xtream-pass">Senha:</label>
-                    <input type="password" id="xtream-pass" placeholder="••••••••" autocomplete="off">
+                    <input type="text" id="xtream-pass" placeholder="Digite a senha" autocomplete="off" autocapitalize="none" spellcheck="false">
                 </div>
             </div>
         </div>
@@ -411,7 +418,7 @@
                 </div>
                 <div class="login-field-group">
                     <label for="ezhome-pass">Senha / Token:</label>
-                    <input type="password" id="ezhome-pass" placeholder="••••••••" autocomplete="off">
+                    <input type="text" id="ezhome-pass" placeholder="Digite a senha ou token" autocomplete="off" autocapitalize="none" spellcheck="false">
                 </div>
             </div>
         </div>
@@ -429,7 +436,7 @@
                 </div>
                 <div class="login-field-group">
                     <label for="fasto-pass">Senha:</label>
-                    <input type="password" id="fasto-pass" placeholder="••••••••" autocomplete="off">
+                    <input type="text" id="fasto-pass" placeholder="Digite a senha" autocomplete="off" autocapitalize="none" spellcheck="false">
                 </div>
             </div>
         </div>
@@ -568,9 +575,13 @@
         <div class="settings-panels">
             <section class="settings-panel active" id="settings-panel-account">
                 <div class="settings-info" id="settings-account-info">Nenhum provedor conectado.</div>
+
+                <div class="settings-field-label">Contas salvas</div>
+                <div class="account-list" id="settings-accounts-list"></div>
+
                 <div class="settings-actions">
-                    <button type="button" class="btn-modal btn-modal-load" id="btn-settings-change-provider">Trocar Provedor / Reconectar</button>
-                    <button type="button" class="btn-modal btn-modal-cancel" id="btn-settings-logout">Remover Conta</button>
+                    <button type="button" class="btn-modal btn-modal-load" id="btn-settings-add-account">+ Adicionar Conta</button>
+                    <button type="button" class="btn-modal btn-modal-cancel" id="btn-settings-logout">Desconectar</button>
                 </div>
             </section>
 

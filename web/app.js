@@ -3041,9 +3041,9 @@
                 btn.addEventListener('click', () => this.setSettingsTab(btn.getAttribute('data-settings-tab')));
             });
 
-            const change = document.getElementById('btn-settings-change-provider');
-            if (change) {
-                change.addEventListener('click', () => {
+            const addAccount = document.getElementById('btn-settings-add-account');
+            if (addAccount) {
+                addAccount.addEventListener('click', () => {
                     this.closeSettings();
                     this.openLoginModal();
                 });
@@ -3184,11 +3184,12 @@
 
         renderSettingsAccount() {
             const el = document.getElementById('settings-account-info');
+            this.renderSettingsAccounts();
             if (!el) return;
 
             const cfg = this.providerData ? this.providerData.config : window.GenericIPTVManager.getSavedConfig();
             if (!cfg) {
-                el.innerText = 'Nenhum provedor conectado. Use "Trocar Provedor / Reconectar" para configurar sua conta.';
+                el.innerText = 'Nenhuma conta conectada agora. Escolha uma conta salva abaixo ou adicione uma nova.';
                 return;
             }
 
@@ -3814,6 +3815,7 @@
             this.closeSettings();
             this.modalLogin.classList.add('active');
             this.setActiveScreen('login');
+            this.renderLoginAccounts();
 
             const saved = window.GenericIPTVManager.getSavedConfig();
             if (saved) {
@@ -3829,7 +3831,7 @@
             }
 
             const cancel = document.getElementById('btn-login-cancel');
-            if (cancel) cancel.classList.toggle('hidden', !saved);
+            if (cancel) cancel.classList.toggle('hidden', !saved && this.store.getAccounts().length === 0);
 
             this.loginFocusIndex = 0;
             this.focusLoginIndex(0);
@@ -3851,9 +3853,199 @@
             return Boolean(this.modalLogin && this.modalLogin.classList.contains('active'));
         }
 
+        /* =================================================================
+         * CONTAS SALVAS
+         * ================================================================= */
+
+        accountTypeLabel(type) {
+            const names = { xtream: 'XTREAM', ezhome: 'EZHOME', fasto: 'FASTO', m3u: 'M3U' };
+            return names[type] || String(type || '').toUpperCase();
+        }
+
+        accountProviderUrl(account) {
+            if (!account) return '';
+            return account.type === 'm3u' ? (account.m3uUrl || '') : (account.server || '');
+        }
+
+        accountConfig(account) {
+            if (!account || !account.type) return null;
+            if (account.type === 'm3u') {
+                return { type: 'm3u', m3uUrl: account.m3uUrl || '', epgUrl: account.epgUrl || '' };
+            }
+            return {
+                type: account.type,
+                server: account.server || '',
+                username: account.username || '',
+                password: account.password || ''
+            };
+        }
+
+        accountPasswordMask() {
+            return '•'.repeat(8);
+        }
+
+        accountCardMarkup(account, activeId) {
+            const isActive = account.id === activeId;
+            const id = escapeHtml(account.id);
+            const url = this.accountProviderUrl(account);
+            const rows = [];
+
+            if (account.username) {
+                rows.push(`
+                <div class="account-card-line">
+                    <span class="account-card-label">Usuário</span>
+                    <span class="account-card-value">${escapeHtml(account.username)}</span>
+                </div>`);
+            }
+
+            if (account.password) {
+                rows.push(`
+                <div class="account-card-line">
+                    <span class="account-card-label">Senha</span>
+                    <span class="account-card-value account-card-password">${escapeHtml(this.accountPasswordMask())}</span>
+                    <button type="button" class="account-card-eye" data-account-reveal="${id}" data-revealed="0" aria-label="Mostrar senha" title="Mostrar senha">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1.8 12S5.6 5.8 12 5.8 22.2 12 22.2 12 18.4 18.2 12 18.2 1.8 12 1.8 12Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>`);
+            }
+
+            const hint = isActive ? 'Conta ativa' : 'Clique para sintonizar esta conta';
+            return `
+            <div class="account-card${isActive ? ' active' : ''}" data-account-connect="${id}" role="button" tabindex="0" aria-label="${escapeHtml(hint)}">
+                <div class="account-card-head">
+                    <span class="account-card-type">${escapeHtml(this.accountTypeLabel(account.type))}</span>
+                    ${isActive ? '<span class="account-card-badge">ATIVA</span>' : ''}
+                </div>
+                <div class="account-card-url" title="${escapeHtml(url)}">${escapeHtml(url || 'Endereço não informado')}</div>
+                ${rows.join('')}
+                <div class="account-card-actions">
+                    <button type="button" class="account-card-btn remove" data-account-remove="${id}">Remover Conta</button>
+                </div>
+            </div>`;
+        }
+
+        renderAccountCards(containerId, emptyText) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const accounts = this.store.getAccounts();
+            const activeId = this.store.getActiveAccountId();
+
+            if (!accounts.length) {
+                container.innerHTML = `<p class="account-empty">${escapeHtml(emptyText || 'Nenhuma conta salva ainda.')}</p>`;
+                return;
+            }
+
+            const sorted = accounts.slice().sort((a, b) => Number(b.lastUsedAt || 0) - Number(a.lastUsedAt || 0));
+            container.innerHTML = sorted.map(account => this.accountCardMarkup(account, activeId)).join('');
+
+            container.querySelectorAll('[data-account-connect]').forEach(card => {
+                const id = card.getAttribute('data-account-connect');
+                card.addEventListener('click', (event) => {
+                    if (event.target.closest('button')) return;
+                    this.switchToAccount(id);
+                });
+                card.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+                        event.preventDefault();
+                        this.switchToAccount(id);
+                    }
+                });
+            });
+            container.querySelectorAll('[data-account-reveal]').forEach(btn => {
+                btn.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    this.toggleAccountPassword(btn);
+                });
+            });
+            container.querySelectorAll('[data-account-remove]').forEach(btn => {
+                btn.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    this.removeAccount(btn.getAttribute('data-account-remove'));
+                });
+            });
+        }
+
+        toggleAccountPassword(btn) {
+            if (!btn) return;
+            const id = btn.getAttribute('data-account-reveal');
+            const account = this.store.getAccounts().find(item => item.id === id);
+            const row = btn.parentElement;
+            const target = row ? row.querySelector('.account-card-password') : null;
+            if (!account || !target) return;
+
+            const shown = btn.getAttribute('data-revealed') === '1';
+            if (shown) {
+                target.textContent = this.accountPasswordMask();
+                target.classList.remove('revealed');
+                btn.setAttribute('data-revealed', '0');
+                btn.setAttribute('aria-label', 'Mostrar senha');
+                btn.setAttribute('title', 'Mostrar senha');
+            } else {
+                target.textContent = account.password || '';
+                target.classList.add('revealed');
+                btn.setAttribute('data-revealed', '1');
+                btn.setAttribute('aria-label', 'Ocultar senha');
+                btn.setAttribute('title', 'Ocultar senha');
+            }
+            btn.classList.toggle('revealed', !shown);
+        }
+
+        renderLoginAccounts() {
+            const wrapper = document.getElementById('login-accounts');
+            const accounts = this.store.getAccounts();
+            if (wrapper) wrapper.classList.toggle('hidden', accounts.length === 0);
+            this.renderAccountCards('login-accounts-list', 'Nenhuma conta salva ainda.');
+        }
+
+        renderSettingsAccounts() {
+            this.renderAccountCards('settings-accounts-list', 'Nenhuma conta salva. Toque em "+ Adicionar Conta" para guardar a primeira.');
+        }
+
+        async switchToAccount(id) {
+            const account = this.store.getAccounts().find(item => item.id === id);
+            if (!account) return;
+            const config = this.accountConfig(account);
+            if (!config) return;
+
+            const name = account.username || this.accountTypeLabel(account.type);
+            this.showLoginStatus(`Sintonizando a conta ${name}...`, 'connecting');
+
+            try {
+                await this.loadIPTVConfig(config, { accountId: account.id });
+            } catch (err) {
+                console.error('[Contas] Falha ao alternar de conta:', err);
+                this.openLoginModal(err.message || 'Não foi possível conectar com esta conta.');
+            }
+        }
+
+        removeAccount(id) {
+            const account = this.store.getAccounts().find(item => item.id === id);
+            if (!account) return;
+
+            const wasActive = this.store.getActiveAccountId() === id;
+            this.store.removeAccount(id);
+
+            if (wasActive) {
+                this.handleLogout();
+                return;
+            }
+
+            this.renderSettingsAccount();
+            this.renderLoginAccounts();
+        }
+
         getLoginFocusables() {
             if (!this.modalLogin) return [];
             const items = [];
+            const accountsBox = document.getElementById('login-accounts-list');
+            if (accountsBox) {
+                accountsBox.querySelectorAll('.account-card, button').forEach(el => {
+                    if (el.offsetParent !== null) items.push(el);
+                });
+            }
             this.modalLogin.querySelectorAll('.login-provider-tabs .login-tab-btn').forEach(el => {
                 if (el.offsetParent !== null) items.push(el);
             });
@@ -3958,12 +4150,16 @@
             }
         }
 
-        async loadIPTVConfig(config) {
+        async loadIPTVConfig(config, options) {
+            const opts = options && typeof options === 'object' ? options : {};
             this.showLoginStatus('Sintonizando satélite e baixando canais...', 'connecting');
             const data = await window.GenericIPTVManager.loadProvider(config);
             if (!data || !data.channels || !data.channels.length) {
                 throw new Error('Nenhum canal ativo retornado pelo provedor.');
             }
+
+            // Guarda a conta (com a senha) e a deixa ativa: os favoritos passam a ser os dela.
+            this.store.upsertAccount(config, opts.accountId);
 
             window.GenericIPTVManager.saveConfig(config);
 
@@ -3981,8 +4177,10 @@
             this.setProviderData(data);
 
             this.closeLoginModal();
+            if (this.isSettingsOpen) this.closeSettings();
             this.restoreLastChannel();
             this.renderSettingsAccount();
+            this.renderLoginAccounts();
             this.showBanner(6000);
         }
 
@@ -4017,6 +4215,8 @@
 
         handleLogout() {
             window.GenericIPTVManager.clearConfig();
+            // A conta continua salva na lista; só deixa de estar ativa.
+            this.store.setActiveAccountId(null);
             this.store.saveSettings({ lastChannelKey: null, lastChannelName: null, activePlaylistId: 'all' });
             this.providerReady = false;
             this.initialChannelKey = null;
@@ -4040,10 +4240,11 @@
         }
 
         async initGenericIPTV() {
-            const saved = window.GenericIPTVManager.getSavedConfig();
+            const account = this.store.getActiveAccount();
+            const saved = (account && this.accountConfig(account)) || window.GenericIPTVManager.getSavedConfig();
             if (saved) {
                 try {
-                    await this.loadIPTVConfig(saved);
+                    await this.loadIPTVConfig(saved, account ? { accountId: account.id } : undefined);
                     return;
                 } catch (err) {
                     console.warn('[IPTV] Provedor salvo falhou na inicialização:', err.message);
