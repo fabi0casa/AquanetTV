@@ -3358,16 +3358,15 @@
                 if (profile.id === activeId) badges.push('<span class="remote-profile-badge is-active">ATIVO</span>');
                 if (profile.id === detectedId) badges.push('<span class="remote-profile-badge is-detected">DETECTADO</span>');
                 return `
-                <button type="button" class="remote-profile-card${profile.id === activeId ? ' active' : ''}" data-remote-profile="${profile.id}">
-                    <img class="remote-profile-img" src="${escapeHtml(profileImage(profile.image))}" alt="">
-                    <span class="remote-profile-body">
-                        <span class="remote-profile-head">
-                            <span class="remote-profile-name">${escapeHtml(profile.name)}</span>
-                            ${badges.join('')}
-                        </span>
-                        <span class="remote-profile-desc">${escapeHtml(profile.description)}</span>
-                        <span class="remote-profile-tags">${tags}</span>
+                <button type="button" class="remote-profile-card${profile.id === activeId ? ' active' : ''}" data-remote-profile="${profile.id}" title="${escapeHtml(profile.description)}">
+                    <span class="remote-profile-figure">
+                        <img class="remote-profile-img" src="${escapeHtml(profileImage(profile.image))}" alt="${escapeHtml(profile.name)}">
                     </span>
+                    <span class="remote-profile-head">
+                        <span class="remote-profile-name">${escapeHtml(profile.name)}</span>
+                        ${badges.join('')}
+                    </span>
+                    <span class="remote-profile-tags">${tags}</span>
                 </button>`;
             }).join('');
 

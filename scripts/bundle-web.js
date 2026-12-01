@@ -21,7 +21,7 @@ const usedIconNames = [
 ];
 
 // Miniaturas dos controles exibidas na aba CONTROLE REMOTO.
-const usedControllerImages = ['firetv.png', 'generico.png', 'simples.png'];
+const usedControllerImages = ['aquanet.png', 'firetv.png', 'generico.png', 'simples.png'];
 
 const icons = {};
 for (const file of usedIconNames) {

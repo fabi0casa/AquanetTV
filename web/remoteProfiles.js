@@ -59,7 +59,7 @@
             id: 'padrao',
             name: 'Padrão Aquanet',
             short: 'Padrão',
-            image: 'generico.png',
+            image: 'aquanet.png',
             description: 'Comportamento atual do app: D-pad, volume, canais e botões coloridos. Use este perfil se você não souber qual é o seu controle.',
             fallback: true,
             capabilities: { colors: true, numbers: true, channel: true, volume: true, media: true },
