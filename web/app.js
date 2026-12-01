@@ -376,7 +376,9 @@
                 if (!map.has(id)) map.set(id, { id, name: ch.category || 'Geral', count: 0 });
                 map.get(id).count += 1;
             });
-            return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+            const compareNames = window.compareChannelGroupNames
+                || ((a, b) => String(a).localeCompare(String(b), 'pt-BR'));
+            return Array.from(map.values()).sort((a, b) => compareNames(a.name, b.name));
         }
 
         invalidateChannelCache() {

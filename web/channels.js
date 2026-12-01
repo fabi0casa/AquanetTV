@@ -105,6 +105,22 @@ function cleanChannelName(rawName) {
         .trim() || 'CANAL';
 }
 
+/**
+ * Ordena nomes de categorias/playlists de canais em ordem alfabética,
+ * colocando as letras primeiro e os nomes que começam com dígitos depois
+ * (ex.: "Canais | Abertos" antes de "24 Canais | DragonBall").
+ * O localeCompare puro coloca números antes de letras, o que deixava a
+ * lista de playlists fora da ordem alfabética esperada.
+ */
+function compareChannelGroupNames(a, b) {
+    const nameA = String(a === undefined || a === null ? '' : a).trim();
+    const nameB = String(b === undefined || b === null ? '' : b).trim();
+    const aStartsWithDigit = /^\d/.test(nameA);
+    const bStartsWithDigit = /^\d/.test(nameB);
+    if (aStartsWithDigit !== bStartsWithDigit) return aStartsWithDigit ? 1 : -1;
+    return nameA.localeCompare(nameB, 'pt-BR', { numeric: true, sensitivity: 'base' });
+}
+
 function buildChannelKey(rawCh, index) {
     if (!rawCh) return `channel-${index}`;
     if (rawCh.key) return String(rawCh.key);
@@ -851,7 +867,7 @@ class GenericIPTVManager {
                 categoryList.push({ id, name: ch ? ch.category : id, count });
             }
         });
-        categoryList.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+        categoryList.sort((a, b) => compareChannelGroupNames(a.name, b.name));
 
         return {
             channels,
@@ -1175,3 +1191,4 @@ window.GenericIPTVManager = GenericIPTVManager;
 window.AquanetHttp = AquanetHttp;
 window.stripEmoji = stripEmoji;
 window.buildChannelKey = buildChannelKey;
+window.compareChannelGroupNames = compareChannelGroupNames;
