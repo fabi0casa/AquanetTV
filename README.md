@@ -144,19 +144,37 @@ npm run prebuild
 npm run android
 ```
 
+Também há atalhos de build em `scripts/`:
+
+- `scripts/compilarAPK.bat`: APK de release em `dist/apk/AquanetTV.apk`.
+- `scripts/compilarLG.bat`: pacote `.ipk` para LG webOS em `dist/LG`.
+- `scripts/compilarWindows.bat`: executável Electron em `dist/AquanetTV-win32-x64`.
+
 O `bundle:web` embute HTML, CSS, JavaScript, ícones e hls.js em `bundledHtml.js`, que é carregado pela WebView sem depender de arquivos externos.
 
 ## Estrutura
 
 - `App.js`: host React Native/WebView, ponte HTTP nativa e tratamento do botão Voltar.
-- `web/index.html`: estrutura da interface.
-- `web/style.css`: visual Frutiger Aero, modais, guia, VOD e configurações.
-- `web/app.js`: controlador principal.
-- `web/channels.js`: clientes IPTV, parser M3U/XMLTV, transformação de canais e feeds do canvas.
-- `web/storage.js`: persistência local.
-- `bundle-web.js`: geração de `bundledHtml.js`.
-- `scripts/xtream-mock.js`: servidor Xtream de teste.
-- `scripts/xtream-smoke.js`: teste automatizado.
+- `index.js`: ponto de entrada do Expo.
+- `assets/`: ícones e splash do app Expo, além do `icon.ico` usado no build do Windows.
+- `web/`: interface (HTML, CSS e JavaScript) embutida na WebView.
+  - `web/index.html`: estrutura da interface.
+  - `web/style.css`: visual Frutiger Aero, modais, guia, VOD e configurações.
+  - `web/app.js`: controlador principal.
+  - `web/channels.js`: clientes IPTV, parser M3U/XMLTV, transformação de canais e feeds do canvas.
+  - `web/storage.js`: persistência local.
+  - `web/remoteProfiles.js`: perfis e detecção de controles remotos.
+  - `web/icons/` e `web/controles/`: imagens embutidas no bundle.
+- `scripts/`: automação de build e testes.
+  - `scripts/bundle-web.js`: geração de `bundledHtml.js`.
+  - `scripts/export-html.js`: exporta o HTML único para LG/Windows.
+  - `scripts/pack-ipk.js` e `scripts/lg-icons.ps1`: empacotamento webOS.
+  - `scripts/xtream-mock.js`: servidor Xtream de teste.
+  - `scripts/xtream-smoke.js`: teste automatizado.
+- `platforms/`: arquivos específicos de cada plataforma.
+  - `platforms/windows/`: app Electron (Windows).
+  - `platforms/webos/`: `appinfo.json` do app LG webOS.
+- `bundledHtml.js`: bundle gerado (não editar manualmente).
 
 ## Limitações conhecidas
 

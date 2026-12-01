@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
-cd /d "%~dp0"
+cd /d "%~dp0.."
 
 echo ============================================
 echo   AQUANET TV - GERAR APK (ANDROID / TV BOX)

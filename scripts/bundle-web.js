@@ -1,7 +1,12 @@
+// Gera bundledHtml.js: embute HTML, CSS, scripts, ícones e hls.js em um único módulo.
+//
+// Uso: npm run bundle:web  (ou node scripts/bundle-web.js)
+
 const fs = require('fs');
 const path = require('path');
 
-const webDir = path.join(__dirname, 'web');
+const rootDir = path.join(__dirname, '..');
+const webDir = path.join(rootDir, 'web');
 const iconsDir = path.join(webDir, 'icons');
 
 const usedIconNames = [
@@ -12,9 +17,7 @@ const usedIconNames = [
     'volume-med.png',
     'volume-min.png',
     'volume-zero.png',
-    'tv.png',
-    'power-pressed.png',
-    'power-unpressed.png'
+    'tv.png'
 ];
 
 // Miniaturas dos controles exibidas na aba CONTROLE REMOTO.
@@ -40,7 +43,7 @@ for (const file of usedControllerImages) {
 }
 
 function inlineIcons(text) {
-    let out = text.split('icons/aquanet-nosignal.png').join('icons/aquanet-nosignal-1.png');
+    let out = text;
     for (const [name, dataUri] of Object.entries(icons)) {
         out = out.split(`icons/${name}`).join(dataUri);
     }
@@ -60,7 +63,7 @@ const iconMapScript = `<script>window.__AQUANET_ICONS = ${JSON.stringify(icons)}
 html = html.replace('</head>', `${iconMapScript}\n</head>`);
 
 // Inline o hls.js local (se instalado) para funcionar offline no APK.
-const hlsPath = path.join(__dirname, 'node_modules', 'hls.js', 'dist', 'hls.min.js');
+const hlsPath = path.join(rootDir, 'node_modules', 'hls.js', 'dist', 'hls.min.js');
 if (fs.existsSync(hlsPath)) {
     const hlsCode = fs.readFileSync(hlsPath, 'utf-8');
     html = html.replace(
@@ -88,5 +91,5 @@ export const BUNDLED_HTML = ${JSON.stringify(html)};
 export default BUNDLED_HTML;
 `;
 
-fs.writeFileSync(path.join(__dirname, 'bundledHtml.js'), bundledJsContent, 'utf-8');
+fs.writeFileSync(path.join(rootDir, 'bundledHtml.js'), bundledJsContent, 'utf-8');
 console.log('bundledHtml.js gerado. Tamanho:', Math.round(bundledJsContent.length / 1024), 'KB');

@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
-cd /d "%~dp0"
+cd /d "%~dp0.."
 
 echo ============================================
 echo   AQUANET TV - GERAR .IPK (LG SMART TV)
@@ -38,9 +38,9 @@ if not exist "!APP!" (
 node scripts\export-html.js "!APP!\index.html"
 if errorlevel 1 goto :erro
 
-copy /y "targets\lg\appinfo.json" "!APP!\appinfo.json" >nul
+copy /y "platforms\webos\appinfo.json" "!APP!\appinfo.json" >nul
 if errorlevel 1 (
-    echo [ERRO] Nao foi possivel copiar targets\lg\appinfo.json.
+    echo [ERRO] Nao foi possivel copiar platforms\webos\appinfo.json.
     goto :erro
 )
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "scripts\lg-icons.ps1" -Source "assets\icon.png" -OutDir "!APP!" >nul 2>&1

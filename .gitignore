@@ -1,7 +1,3 @@
-# Dados gerados dinamicamente e cache local
-api/data/*
-!api/data/.gitkeep
-
 # Dependências
 node_modules/
 .expo/
@@ -15,4 +11,4 @@ android/
 ios/
 
 # Build do app Windows (index.html gerado)
-desktop/app/
+platforms/windows/app/

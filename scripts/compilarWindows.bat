@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
-cd /d "%~dp0"
+cd /d "%~dp0.."
 
 echo ============================================
 echo   AQUANET TV - GERAR APP NATIVO (WINDOWS)
@@ -27,12 +27,12 @@ echo [2/4] Gerando bundle web e o index.html do app Windows...
 call npm run bundle:web
 if errorlevel 1 goto :erro
 
-if not exist "desktop\app" mkdir "desktop\app"
-node scripts\export-html.js "desktop\app\index.html"
+if not exist "platforms\windows\app" mkdir "platforms\windows\app"
+node scripts\export-html.js "platforms\windows\app\index.html"
 if errorlevel 1 goto :erro
 
 echo [3/4] Preparando o Electron ^(Chromium^)...
-pushd desktop
+pushd platforms\windows
 if not exist "node_modules\electron\package.json" (
     call npm install --no-audit --no-fund
     set "NPM_EXIT=!errorlevel!"
@@ -53,7 +53,7 @@ if not "!NPM_EXIT!"=="0" (
 )
 
 echo [4/4] Empacotando o executavel...
-call npx --yes @electron/packager@20 desktop AquanetTV --platform=win32 --arch=x64 --out=dist --overwrite --app-version=1.0.0
+call npx --yes @electron/packager@20 platforms\windows AquanetTV --platform=win32 --arch=x64 --out=dist --overwrite --app-version=1.0.0 --icon=assets\icon.ico
 if errorlevel 1 (
     echo [ERRO] O empacotamento com @electron/packager falhou.
     goto :erro

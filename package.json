@@ -7,7 +7,7 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "bundle:web": "node bundle-web.js",
+    "bundle:web": "node scripts/bundle-web.js",
     "mock": "node scripts/xtream-mock.js",
     "test:xtream": "node scripts/xtream-smoke.js",
     "prebuild": "expo prebuild"
