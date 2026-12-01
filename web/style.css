@@ -4471,29 +4471,35 @@ html, body {
 }
 
 .theme-preview-dorfic {
-    background: radial-gradient(120% 120% at 10% 0%, #fff3a8 0%, #ffc21e 30%, #ff7a00 62%, #e63a05 100%);
+    background:
+        radial-gradient(60% 42% at 86% -10%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(50% 40% at 6% 106%, rgba(255, 232, 150, 0.75) 0%, rgba(255, 232, 150, 0) 66%),
+        linear-gradient(168deg, #ffa515 0%, #ff7900 42%, #ef4a05 78%, #ff8f18 100%);
 }
 
 .theme-preview-dorfic::before {
     content: '';
     position: absolute;
-    inset: 10px;
-    border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(70, 18, 0, 0.28) 100%);
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.16) 0 1px, rgba(255, 255, 255, 0) 1px 9px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, rgba(255, 255, 255, 0) 1px 9px);
+    border-radius: inherit;
 }
 
 .theme-preview-dorfic::after {
     content: '';
     position: absolute;
-    left: 18px;
-    right: 18px;
-    bottom: 16px;
-    height: 5px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 -12px 0 rgba(255, 255, 255, 0.55), 0 -24px 0 rgba(255, 255, 255, 0.35);
+    left: 12px;
+    right: 30px;
+    bottom: 11px;
+    height: 21px;
+    border-radius: 12px 3px 12px 3px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.06) 46%, rgba(196, 62, 6, 0.5) 47%, rgba(120, 32, 0, 0.55) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 10px rgba(120, 40, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.7);
 }
+
 
 .theme-card-body {
     display: flex;

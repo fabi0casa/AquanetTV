@@ -1,160 +1,274 @@
 /*
  * ===================================================================
- * DORFic — tema âmbar de vidro (Aquanet TV)
+ * DORFic — Frutiger Aero laranja (Aquanet TV)
  * -------------------------------------------------------------------
- * Este arquivo é carregado depois de style.css e NÃO apaga o tema
- * original: todas as regras ficam presas a html.theme-dorfic. Quando o
- * usuário escolhe "DORFic" nas configurações, o <html> recebe a classe
- * e a interface inteira passa a usar esta camada (cores, tipografia,
- * superfícies e uma disposição diferente da barra de canal).
+ * Carregado depois de style.css. Nada aqui apaga o tema original: todas
+ * as regras vivem sob html.theme-dorfic.
+ *
+ * A ideia não é "pintar de laranja". É dar matéria à interface:
+ *   • ar de verão em camadas (aurora) atrás de tudo;
+ *   • grade de hélice finíssima, como nas referências;
+ *   • vidro molhado: brilho duro em 47%, sombra interna, rim branco;
+ *   • bolhas e gotas presas nos cantos dos painéis;
+ *   • grão de filme por cima, para o plástico não parecer plástico.
  * ===================================================================
  */
 
 html.theme-dorfic {
-    --d-glow: #fff6bf;
-    --d-amber: #ffb300;
-    --d-amber-soft: #ffd76a;
-    --d-cream: #fff6e2;
-    --d-cream-soft: #ffd8a4;
-    --d-ink: #3a1200;
-    --d-ink-soft: #6d2a00;
-    --d-line: rgba(255, 255, 255, 0.32);
-    --d-line-soft: rgba(255, 255, 255, 0.14);
-    --d-glass: rgba(54, 16, 0, 0.55);
-    --d-glass-strong: rgba(30, 8, 0, 0.88);
-    --d-font: 'Titillium Web', 'Segoe UI', Tahoma, sans-serif;
-    --d-num: 'Rajdhani', 'Titillium Web', 'Segoe UI', monospace;
+    /* Suco de laranja, do sol ao carvão */
+    --d-sun: #ffa000;
+    --d-orange: #ff6a00;
+    --d-flame: #e63a00;
+    --d-amber: #ffc400;
+    --d-honey: #ffe9a6;
+    --d-milk: #fff9f0;
+    --d-ink: #4d1400;
 
-    --osd-font: 'Titillium Web', 'Segoe UI', Tahoma, sans-serif;
-    --osd-num-font: 'Rajdhani', 'Titillium Web', 'Segoe UI', monospace;
+    /* Vidro */
+    --d-rim: rgba(255, 255, 255, 0.58);
+    --d-rim-soft: rgba(255, 255, 255, 0.2);
+    --d-frost: rgba(255, 243, 228, 0.13);
+    --d-glass: rgba(214, 76, 8, 0.6);
+    --d-glass-deep: rgba(126, 32, 0, 0.62);
+    --d-glow: #fff3c4;
+
+    /* Texturas reutilizadas */
+    --d-grid:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.07) 0 1px, rgba(255, 255, 255, 0) 1px 44px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, rgba(255, 255, 255, 0) 1px 44px);
+    --d-grid-fine:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(255, 255, 255, 0) 1px 11px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(255, 255, 255, 0) 1px 11px);
+    --d-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23g)' opacity='0.55'/></svg>");
+    --d-sheen:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 118, 10, 0.16) 47%, rgba(96, 26, 0, 0.26) 100%);
+
+    --d-font: 'Titillium Web', 'Segoe UI Variable Display', 'Segoe UI', Tahoma, sans-serif;
+    --d-num: 'Rajdhani', 'Bahnschrift', 'DIN Alternate', 'Segoe UI', sans-serif;
+
+    --osd-font: var(--d-font);
+    --osd-num-font: var(--d-num);
 }
 
 html.theme-dorfic,
 html.theme-dorfic body {
-    background-color: #f2530a;
-    color: var(--d-cream);
+    background-color: #ff7a00;
+    color: var(--d-milk);
     font-family: var(--d-font);
 }
 
+/* -------------------------------------------------------------------
+   O AR: aurora + grade + um respiro de céu no canto superior
+   ------------------------------------------------------------------- */
 html.theme-dorfic #tv-app {
-    background:
-        radial-gradient(120% 110% at 12% -10%, #fff7c2 0%, #ffdb52 16%, #ffae00 40%, #ff7400 70%, #e23405 100%);
+    background-color: #ff7400;
+    background-image:
+        radial-gradient(58% 42% at 78% -6%, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(46% 34% at 6% 104%, rgba(255, 226, 122, 0.62) 0%, rgba(255, 226, 122, 0) 66%),
+        radial-gradient(70% 52% at 50% 118%, rgba(255, 196, 0, 0.7) 0%, rgba(255, 196, 0, 0) 64%),
+        conic-gradient(from 208deg at 62% 34%, rgba(255, 96, 0, 0) 0deg, rgba(255, 140, 24, 0.55) 58deg, rgba(255, 86, 0, 0) 132deg, rgba(255, 190, 40, 0.42) 214deg, rgba(255, 96, 0, 0) 300deg),
+        linear-gradient(166deg, #ff9a0a 0%, #ff7300 34%, #ef4a05 64%, #ff8a12 100%);
+    background-blend-mode: screen, screen, normal, soft-light, normal;
+}
+
+/* A grade fica "dentro do ar", não por cima da interface */
+html.theme-dorfic #tv-app::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background-image: var(--d-grid), var(--d-grain);
+    background-size: auto, 180px 180px;
+    opacity: 0.5;
+    mix-blend-mode: soft-light;
 }
 
 html.theme-dorfic .tv-screen-wrapper {
     box-shadow: none;
-    background-color: #180400;
+    background-color: #160400;
 }
 
-/* Barras de rolagem quentes */
+/* Vidro sujo de sol: brilho seco em 47% */
+html.theme-dorfic .channel-info-banner,
+html.theme-dorfic .mini-guide-overlay,
+html.theme-dorfic .modal-satellite-login,
+html.theme-dorfic .modal-settings,
+html.theme-dorfic .modal-playlist-selector,
+html.theme-dorfic .quick-actions-card,
+html.theme-dorfic .reminder-card,
+html.theme-dorfic .vod-player-controls {
+    background-image: var(--d-sheen);
+}
+
+/* -------------------------------------------------------------------
+   Barras de rolagem
+   ------------------------------------------------------------------- */
 html.theme-dorfic .epg-grid-body,
 html.theme-dorfic .mini-guide-list,
 html.theme-dorfic .settings-panels,
 html.theme-dorfic .vod-categories,
-html.theme-dorfic .vod-grid {
+html.theme-dorfic .vod-grid,
+html.theme-dorfic .account-list,
+html.theme-dorfic .login-accounts-list {
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 196, 92, 0.75) rgba(48, 12, 0, 0.6);
+    scrollbar-color: rgba(255, 214, 130, 0.8) rgba(120, 34, 0, 0.45);
 }
 
+html.theme-dorfic .settings-panels::-webkit-scrollbar,
+html.theme-dorfic .epg-grid-body::-webkit-scrollbar,
+html.theme-dorfic .mini-guide-list::-webkit-scrollbar,
+html.theme-dorfic .vod-grid::-webkit-scrollbar {
+    width: 9px;
+}
+
+html.theme-dorfic .settings-panels::-webkit-scrollbar-track,
 html.theme-dorfic .epg-grid-body::-webkit-scrollbar-track,
-html.theme-dorfic .mini-guide-list::-webkit-scrollbar-track {
-    background: rgba(48, 12, 0, 0.6);
+html.theme-dorfic .mini-guide-list::-webkit-scrollbar-track,
+html.theme-dorfic .vod-grid::-webkit-scrollbar-track {
+    background: rgba(120, 34, 0, 0.35);
+    border-radius: 999px;
 }
 
+html.theme-dorfic .settings-panels::-webkit-scrollbar-thumb,
 html.theme-dorfic .epg-grid-body::-webkit-scrollbar-thumb,
-html.theme-dorfic .mini-guide-list::-webkit-scrollbar-thumb {
-    background: rgba(255, 196, 92, 0.75);
+html.theme-dorfic .mini-guide-list::-webkit-scrollbar-thumb,
+html.theme-dorfic .vod-grid::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffe9a6, #ff9f00 60%, #ff6a00);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
 }
 
 /* ===================================================================
-   CARREGAMENTO DE CANAL
+   CARREGAMENTO DE CANAL — uma bolha de vidro girando no sol
    =================================================================== */
 html.theme-dorfic .channel-loading-overlay {
-    background: radial-gradient(circle at center, rgba(255, 176, 32, 0.35) 0%, rgba(52, 10, 0, 0.9) 100%);
+    background:
+        radial-gradient(circle at 50% 46%, rgba(255, 240, 200, 0.34) 0%, rgba(255, 150, 30, 0.22) 30%, rgba(96, 22, 0, 0.86) 100%);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
 }
 
 html.theme-dorfic .aero-spinner-ambient {
-    background: radial-gradient(circle, rgba(255, 214, 106, 0.55) 0%, rgba(255, 140, 0, 0.25) 45%, transparent 70%);
+    background: radial-gradient(circle, rgba(255, 226, 150, 0.6) 0%, rgba(255, 138, 0, 0.28) 44%, rgba(255, 138, 0, 0) 72%);
+}
+
+html.theme-dorfic .aero-spinner-container::after {
+    content: '';
+    position: absolute;
+    inset: 14%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.95) 0 3px, rgba(255, 255, 255, 0) 4px),
+        radial-gradient(circle at 70% 78%, rgba(255, 255, 255, 0.5) 0 5px, rgba(255, 255, 255, 0) 6px);
+    pointer-events: none;
 }
 
 html.theme-dorfic .aero-spinner-track {
-    border-color: rgba(255, 255, 255, 0.22);
-    box-shadow: inset 0 0 10px rgba(255, 190, 60, 0.4), 0 0 12px rgba(255, 150, 20, 0.3);
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: inset 0 0 14px rgba(255, 208, 90, 0.45), 0 0 18px rgba(255, 140, 0, 0.35);
 }
 
 html.theme-dorfic .aero-spinner-ring {
     border-top-color: #ffffff;
-    border-right-color: #ffd76a;
-    border-bottom-color: #ff9a00;
-    filter: drop-shadow(0 0 10px rgba(255, 196, 64, 0.9));
+    border-right-color: #ffe9a6;
+    border-bottom-color: #ff8c00;
+    filter: drop-shadow(0 0 12px rgba(255, 200, 70, 0.95));
 }
 
 html.theme-dorfic .aero-spinner-ring-inner {
-    border-top-color: #fff6d0;
-    border-left-color: #ffab00;
-    filter: drop-shadow(0 0 6px rgba(255, 180, 40, 0.8));
+    border-top-color: #fff8dc;
+    border-left-color: #ffa000;
+    filter: drop-shadow(0 0 7px rgba(255, 180, 40, 0.85));
 }
 
 html.theme-dorfic .aero-spinner-orb {
-    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #ffe28a 25%, #ffab00 65%, #a83c00 100%);
-    box-shadow: 0 0 18px rgba(255, 190, 60, 0.9), inset 0 1px 2px #ffffff, inset 0 -2px 5px rgba(60, 15, 0, 0.8);
+    background: radial-gradient(circle at 32% 26%, #ffffff 0%, #ffeb9e 22%, #ffa300 62%, #a83800 100%);
+    box-shadow:
+        0 0 26px rgba(255, 196, 64, 0.95),
+        inset 0 2px 2px #ffffff,
+        inset 0 -3px 6px rgba(70, 18, 0, 0.75);
 }
 
 html.theme-dorfic .aero-loading-badge {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 170, 30, 0.35) 45%, rgba(52, 12, 0, 0.75) 100%);
-    border-color: rgba(255, 255, 255, 0.55);
-    box-shadow: 0 4px 18px rgba(40, 8, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 0 16px rgba(255, 180, 40, 0.35);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 200, 60, 0.22) 46%, rgba(140, 36, 0, 0.6) 47%, rgba(70, 16, 0, 0.72) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    box-shadow:
+        0 8px 26px rgba(70, 14, 0, 0.5),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9),
+        0 0 22px rgba(255, 170, 30, 0.35);
 }
 
 html.theme-dorfic .aero-loading-dot {
-    background: #fff3a8;
-    box-shadow: 0 0 10px #ffe27a;
+    background: #fff6c8;
+    box-shadow: 0 0 12px #ffe27a;
 }
 
 html.theme-dorfic .aero-loading-text {
-    color: #fff8e4;
-    letter-spacing: 2px;
-    text-shadow: 0 1px 3px rgba(40, 8, 0, 0.9);
+    color: #fff9ec;
+    font-family: var(--d-num);
+    font-weight: 700;
+    letter-spacing: 3.2px;
+    text-transform: uppercase;
+    text-shadow: 0 1px 3px rgba(60, 12, 0, 0.85);
 }
 
 /* ===================================================================
-   BARRA DE CANAL — vira um cartão de vidro flutuante no rodapé
+   BARRA DE CANAL — placa de vidro molhado no rodapé esquerdo
    =================================================================== */
 html.theme-dorfic .channel-info-banner {
     top: auto;
-    bottom: 26px;
-    left: 26px;
-    width: min(680px, 68%);
-    border-radius: 26px;
-    border: 1px solid var(--d-line);
-    background:
-        linear-gradient(158deg, rgba(92, 30, 0, 0.72) 0%, rgba(44, 12, 0, 0.88) 55%, rgba(22, 6, 0, 0.93) 100%);
-    box-shadow: 0 26px 64px rgba(44, 8, 0, 0.62), inset 0 1px 1px rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    bottom: 24px;
+    left: 24px;
+    width: min(660px, 66%);
+    border-radius: 30px 10px 30px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background-color: rgba(196, 62, 6, 0.52);
+    background-image:
+        radial-gradient(circle at 90% 84%, rgba(255, 255, 255, 0.5) 0 3px, rgba(255, 255, 255, 0) 4px),
+        radial-gradient(circle at 84% 90%, rgba(255, 255, 255, 0.32) 0 6px, rgba(255, 255, 255, 0) 7px),
+        radial-gradient(circle at 95% 66%, rgba(255, 255, 255, 0.22) 0 2px, rgba(255, 255, 255, 0) 3px),
+        var(--d-sheen);
+    box-shadow:
+        0 24px 60px rgba(84, 20, 0, 0.55),
+        0 2px 0 rgba(255, 255, 255, 0.35) inset,
+        0 0 0 1px rgba(255, 186, 60, 0.35),
+        0 0 48px rgba(255, 150, 20, 0.28);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
     overflow: hidden;
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
 }
 
+/* Faixa de sol atravessando o vidro (bem devagar) */
 html.theme-dorfic .channel-info-banner::after {
     content: '';
     position: absolute;
-    top: 0;
-    left: 8%;
-    width: 84%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+    top: -40%;
+    left: -30%;
+    width: 26%;
+    height: 180%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: rotate(18deg);
     pointer-events: none;
+    animation: dorfic-drift 9s ease-in-out infinite;
+}
+
+@keyframes dorfic-drift {
+    0%, 62% { transform: translateX(0) rotate(18deg); opacity: 0; }
+    72% { opacity: 0.75; }
+    100% { transform: translateX(560%) rotate(18deg); opacity: 0; }
 }
 
 html.theme-dorfic .channel-info-banner.hidden {
-    transform: translateY(calc(100% + 40px));
+    transform: translateY(calc(100% + 34px));
     opacity: 0;
 }
 
 html.theme-dorfic .banner-top-row {
     height: auto;
-    padding: 18px 22px 12px;
+    padding: 18px 24px 10px;
     background: transparent;
     border-bottom: none;
     flex-wrap: wrap;
@@ -168,69 +282,84 @@ html.theme-dorfic .banner-top-row::before {
 
 html.theme-dorfic .banner-channel-badge {
     max-width: none;
-    gap: 14px;
+    gap: 15px;
     z-index: 1;
 }
 
+/* O logo virou uma bolha de vidro com borda de água */
 html.theme-dorfic .logo-orb {
-    width: 54px;
-    height: 54px;
-    background: radial-gradient(circle at 34% 28%, #ffffff 0%, #ffe9a6 42%, #ffb01a 78%, #c04f00 100%);
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    box-shadow: 0 0 24px rgba(255, 196, 64, 0.6), inset 0 2px 3px rgba(255, 255, 255, 0.95);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 30% 22%, #ffffff 0 22%, rgba(255, 255, 255, 0) 60%),
+        radial-gradient(circle at 62% 76%, rgba(255, 240, 190, 0.75) 0 26%, rgba(255, 240, 190, 0) 62%),
+        radial-gradient(circle at 50% 50%, #ffc400 0%, #ff8c00 58%, #c24800 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+        0 0 22px rgba(255, 196, 64, 0.65),
+        0 6px 12px rgba(90, 22, 0, 0.4),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -6px 12px rgba(140, 40, 0, 0.45);
 }
 
 html.theme-dorfic .channel-num-name .ch-num {
     font-family: var(--d-num);
-    font-size: 36px;
+    font-size: 38px;
     font-weight: 700;
-    letter-spacing: 2.5px;
+    font-style: italic;
+    line-height: 0.95;
+    letter-spacing: -0.5px;
     color: #ffffff;
-    text-shadow: 0 0 18px rgba(255, 200, 90, 0.55);
+    text-shadow:
+        0 0 20px rgba(255, 226, 150, 0.7),
+        0 2px 0 rgba(140, 40, 0, 0.5);
 }
 
 html.theme-dorfic .channel-num-name .ch-code {
-    font-size: 12px;
+    font-size: 9.5px;
     font-style: normal;
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 4px;
     text-transform: uppercase;
-    color: var(--d-cream-soft);
+    color: #ffe3b0;
     text-shadow: none;
+    opacity: 0.9;
 }
 
 html.theme-dorfic .banner-audio-lang {
     order: 2;
     margin-left: auto;
-    padding: 4px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--d-line);
+    padding: 4px 12px 4px 11px;
+    border-radius: 4px 14px 4px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.34);
     background: rgba(255, 255, 255, 0.1);
+    font-family: var(--d-num);
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1.6px;
+    letter-spacing: 2.2px;
     text-transform: uppercase;
-    color: #ffe8c2;
+    color: #fff1d2;
     text-shadow: none;
 }
 
 html.theme-dorfic .banner-program-title {
     order: 3;
     flex: 1 1 100%;
-    padding: 11px 0 0;
-    margin-top: 2px;
-    border-top: 1px solid var(--d-line-soft);
+    padding: 12px 0 0;
+    margin-top: 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
     text-align: left;
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 600;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.2px;
     color: #ffffff;
-    text-shadow: 0 2px 6px rgba(30, 6, 0, 0.6);
+    text-shadow: 0 2px 8px rgba(70, 14, 0, 0.55);
 }
 
 html.theme-dorfic .banner-middle-row {
     height: auto;
-    padding: 10px 22px 0;
+    padding: 10px 24px 0;
     background: transparent;
     border-bottom: none;
     box-shadow: none;
@@ -238,15 +367,16 @@ html.theme-dorfic .banner-middle-row {
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    color: var(--d-cream-soft);
-    font-size: 11.5px;
+    color: #ffdcb0;
+    font-family: var(--d-num);
+    font-size: 12px;
 }
 
 html.theme-dorfic .banner-info-segment {
     padding: 3px 12px;
     height: auto;
-    border: 1px solid var(--d-line-soft);
-    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 4px 12px 4px 12px;
     background: rgba(255, 255, 255, 0.07);
     text-shadow: none;
 }
@@ -258,10 +388,10 @@ html.theme-dorfic .banner-info-segment:first-child {
 html.theme-dorfic .banner-time-current,
 html.theme-dorfic .banner-time-slot,
 html.theme-dorfic .banner-rating {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.8px;
-    color: #ffe6b8;
+    letter-spacing: 1px;
+    color: #fff0cd;
 }
 
 html.theme-dorfic .banner-icons-group {
@@ -270,14 +400,15 @@ html.theme-dorfic .banner-icons-group {
 }
 
 html.theme-dorfic .banner-icons-group .skeuo-icon {
-    width: 22px;
-    height: 22px;
-    opacity: 0.9;
+    width: 21px;
+    height: 21px;
+    opacity: 0.92;
+    filter: drop-shadow(0 2px 3px rgba(90, 22, 0, 0.45));
 }
 
 html.theme-dorfic .banner-bottom-row {
     height: auto;
-    padding: 12px 22px 16px;
+    padding: 12px 24px 16px;
     background: transparent;
     border-bottom: none;
     box-shadow: none;
@@ -288,11 +419,12 @@ html.theme-dorfic .banner-bottom-row {
 
 html.theme-dorfic .banner-favorites-tag {
     order: 2;
+    font-family: var(--d-num);
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1.8px;
+    letter-spacing: 2.4px;
     text-transform: uppercase;
-    color: var(--d-cream-soft);
+    color: #ffdfae;
     flex: 1 1 100%;
 }
 
@@ -303,49 +435,61 @@ html.theme-dorfic .banner-remote-hints {
 
 html.theme-dorfic .remote-hint-item {
     padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--d-line-soft);
+    border-radius: 3px 11px 3px 11px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
     background: rgba(255, 255, 255, 0.08);
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.9px;
+    letter-spacing: 1px;
     text-transform: uppercase;
-    color: #ffeac6;
+    color: #fff2d8;
 }
 
 html.theme-dorfic .orb-dot {
     width: 9px;
     height: 9px;
     border: none;
-    box-shadow: 0 0 9px currentColor;
+    box-shadow: 0 0 10px currentColor, inset 0 1px 1px rgba(255, 255, 255, 0.9);
 }
 
 html.theme-dorfic .profile-key-chip {
     font-family: var(--d-num);
-    border-color: var(--d-line);
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff3d6;
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.13);
+    color: #fff6e2;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55);
 }
 
 html.theme-dorfic .banner-tune-hint {
     color: var(--d-glow);
+    font-family: var(--d-num);
+    letter-spacing: 1.4px;
 }
 
 /* ===================================================================
-   MINI GUIA — painel de vidro à direita
+   MINI GUIA — lâmina de vidro à direita, com gotas no canto
    =================================================================== */
 html.theme-dorfic .mini-guide-overlay {
     left: auto;
-    right: 26px;
-    bottom: 26px;
-    width: 460px;
+    right: 24px;
+    bottom: 24px;
+    width: 452px;
     max-height: 58vh;
-    border-radius: 24px;
-    border: 1px solid var(--d-line);
-    background: linear-gradient(160deg, rgba(84, 26, 0, 0.76) 0%, rgba(40, 10, 0, 0.9) 60%, rgba(22, 6, 0, 0.94) 100%);
-    box-shadow: 0 26px 68px rgba(40, 8, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.38);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    border-radius: 10px 30px 10px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    background-color: rgba(196, 62, 6, 0.5);
+    background-image:
+        radial-gradient(circle at 92% 94%, rgba(255, 255, 255, 0.55) 0 4px, rgba(255, 255, 255, 0) 5px),
+        radial-gradient(circle at 86% 88%, rgba(255, 255, 255, 0.3) 0 7px, rgba(255, 255, 255, 0) 8px),
+        var(--d-sheen);
+    box-shadow:
+        0 26px 64px rgba(84, 20, 0, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        0 0 0 1px rgba(255, 186, 60, 0.3),
+        0 0 44px rgba(255, 150, 20, 0.24);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    overflow: hidden;
 }
 
 html.theme-dorfic .mini-guide-overlay.hidden {
@@ -353,20 +497,22 @@ html.theme-dorfic .mini-guide-overlay.hidden {
 }
 
 html.theme-dorfic .mini-guide-header {
-    height: 46px;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0));
-    border-bottom: 1px solid var(--d-line-soft);
+    height: 44px;
+    padding-left: 18px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 78%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    font-family: var(--d-num);
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 2.4px;
+    letter-spacing: 3px;
     text-transform: uppercase;
-    color: #ffe6b4;
+    color: #fff4de;
     text-shadow: none;
 }
 
 html.theme-dorfic .mini-guide-header span[style] {
-    color: rgba(255, 226, 178, 0.65) !important;
-    letter-spacing: 1px;
+    color: rgba(255, 226, 178, 0.7) !important;
+    letter-spacing: 1.4px;
 }
 
 html.theme-dorfic .mini-guide-item {
@@ -376,218 +522,322 @@ html.theme-dorfic .mini-guide-item {
 }
 
 html.theme-dorfic .mini-guide-item.now-playing {
-    background: rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.06);
 }
 
 html.theme-dorfic .mini-guide-item.selected,
 html.theme-dorfic .mini-guide-item:hover {
-    background: linear-gradient(90deg, #ffe27a 0%, #ffab00 72%, #f07a00 100%);
-    border-left: none;
-    box-shadow: 0 0 22px rgba(255, 178, 40, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    background:
+        linear-gradient(90deg, #fff6d0 0%, #ffc400 46%, #ff8a00 100%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -8px 16px rgba(200, 70, 0, 0.25),
+        0 0 20px rgba(255, 170, 30, 0.45);
 }
 
 html.theme-dorfic .mini-guide-item.now-playing.selected {
-    background: linear-gradient(90deg, #fff0a8 0%, #ffc21e 65%, #ff8a00 100%);
-    box-shadow: 0 0 24px rgba(255, 200, 70, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    background: linear-gradient(90deg, #fffbdc 0%, #ffd23c 42%, #ff8f00 100%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.98),
+        0 0 26px rgba(255, 196, 60, 0.55);
 }
 
 html.theme-dorfic .mini-guide-num {
     font-family: var(--d-num);
-    font-size: 19px;
-    color: #ffcf72;
+    font-size: 20px;
+    font-weight: 700;
+    font-style: italic;
+    color: #ffe0a0;
 }
 
 html.theme-dorfic .mini-guide-title {
-    color: #fff0d6;
+    color: #fff4e0;
 }
 
+html.theme-dorfic .mini-guide-prog-text,
 html.theme-dorfic .mini-guide-prog {
-    color: rgba(255, 220, 172, 0.75);
+    color: rgba(255, 226, 178, 0.72);
+    font-family: var(--d-num);
+    letter-spacing: 0.4px;
 }
 
 html.theme-dorfic .mini-guide-item.selected .mini-guide-num,
 html.theme-dorfic .mini-guide-item.selected .mini-guide-title,
-html.theme-dorfic .mini-guide-item.selected .mini-guide-prog {
-    color: var(--d-ink);
+html.theme-dorfic .mini-guide-item.selected .mini-guide-prog,
+html.theme-dorfic .mini-guide-item.selected .mini-guide-prog-text {
+    color: #4a1200;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 html.theme-dorfic .mini-guide-status-badge {
-    background: rgba(255, 255, 255, 0.85);
-    color: #7a2500;
+    background: rgba(255, 255, 255, 0.88);
+    color: #8a2a00;
     text-shadow: none;
-    box-shadow: none;
+    box-shadow: 0 1px 2px rgba(120, 30, 0, 0.25);
 }
 
 html.theme-dorfic .mini-guide-empty {
-    color: rgba(255, 226, 178, 0.7);
+    color: rgba(255, 226, 178, 0.72);
+}
+
+/* Logos e favoritos do mini guia */
+html.theme-dorfic .mini-guide-logo-slot {
+    background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.06) 70%);
+    border-radius: 10px;
+}
+
+html.theme-dorfic .mini-guide-logo,
+html.theme-dorfic .mini-guide-logo-fallback {
+    color: #ffe3b0;
+}
+
+html.theme-dorfic .mini-guide-ch-left {
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+html.theme-dorfic .mini-guide-fav {
+    color: #ffe27a;
+    filter: drop-shadow(0 0 6px rgba(255, 200, 80, 0.6));
 }
 
 /* ===================================================================
-   OSD (canal digitado e volume)
+   OSD — canal digitado e volume
    =================================================================== */
 html.theme-dorfic .osd-channel-entry {
-    background: linear-gradient(180deg, rgba(70, 20, 0, 0.92) 0%, rgba(28, 7, 0, 0.95) 100%);
-    border: 1px solid var(--d-line);
-    border-radius: 16px;
-    color: #fff8e6;
-    box-shadow: 0 14px 40px rgba(40, 8, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    background-color: rgba(198, 64, 6, 0.62);
+    background-image: var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 16px 5px 16px 5px;
+    color: #fff9ec;
+    font-family: var(--d-num);
+    font-weight: 700;
+    letter-spacing: 3px;
+    box-shadow:
+        0 16px 44px rgba(84, 18, 0, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.6),
+        0 0 30px rgba(255, 160, 20, 0.3);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 html.theme-dorfic .osd-cursor-blink {
-    color: var(--d-amber-soft);
+    color: var(--d-honey);
 }
 
-html.theme-dorfic .osd-volume-popup .osd-vol-bar-track {
-    background: rgba(30, 8, 0, 0.55);
-    border: 1px solid var(--d-line-soft);
+html.theme-dorfic .osd-volume-popup .osd-vol-bar-track,
+html.theme-dorfic #vol-bar-fill {
     border-radius: 999px;
 }
 
+html.theme-dorfic .osd-volume-popup .osd-vol-bar-track {
+    background: rgba(92, 24, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: inset 0 2px 5px rgba(60, 12, 0, 0.5);
+}
+
 html.theme-dorfic .osd-vol-bar-fill {
-    background: linear-gradient(180deg, #ffe58a 0%, #ffab00 100%);
-    box-shadow: 0 0 16px rgba(255, 180, 40, 0.6);
+    background: linear-gradient(180deg, #fffbe0 0%, #ffd23c 38%, #ff9f00 78%, #ff6a00 100%);
+    box-shadow: 0 0 18px rgba(255, 180, 40, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.9);
 }
 
 html.theme-dorfic .osd-vol-badge {
-    background: rgba(46, 12, 0, 0.85);
-    border: 1px solid var(--d-line);
-    border-radius: 12px;
+    background-color: rgba(196, 62, 6, 0.6);
+    background-image: var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 14px 4px 14px 4px;
+    box-shadow: 0 12px 32px rgba(70, 16, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.55);
 }
 
 html.theme-dorfic .osd-vol-text {
-    color: #fff0c8;
-    text-shadow: none;
+    color: #fff6e6;
+    text-shadow: 0 1px 2px rgba(70, 14, 0, 0.7);
+    font-family: var(--d-num);
+    letter-spacing: 1.4px;
+}
+
+html.theme-dorfic .osd-vol-text.muted {
+    color: #ffe0a8;
+    text-shadow: 0 1px 2px rgba(70, 14, 0, 0.7);
+}
+
+html.theme-dorfic .osd-vol-icon-bubble {
+    background:
+        radial-gradient(circle at 32% 26%, #ffffff 0 20%, rgba(255, 255, 255, 0) 58%),
+        radial-gradient(circle at 50% 50%, #ffc400 0%, #ff8c00 62%, #b83c00 100%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 14px rgba(255, 190, 60, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.95);
 }
 
 /* ===================================================================
    GUIA DE PROGRAMAÇÃO (EPG)
    =================================================================== */
 html.theme-dorfic .epg-guide-screen {
-    background: radial-gradient(130% 120% at 8% -10%, #ffd643 0%, #ff9f00 38%, #f56005 74%, #cf2c03 100%);
+    background-color: #ff7a00;
+    background-image:
+        radial-gradient(64% 44% at 84% -8%, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(52% 40% at 2% 108%, rgba(255, 230, 140, 0.6) 0%, rgba(255, 230, 140, 0) 66%),
+        conic-gradient(from 190deg at 70% 30%, rgba(255, 120, 0, 0) 0deg, rgba(255, 170, 30, 0.4) 60deg, rgba(255, 90, 0, 0) 140deg),
+        linear-gradient(168deg, #ffa515 0%, #ff7900 38%, #f04c04 72%, #ff8f18 100%);
+}
+
+html.theme-dorfic .epg-guide-screen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: var(--d-grid);
+    opacity: 0.55;
+    mix-blend-mode: soft-light;
 }
 
 html.theme-dorfic .epg-header {
-    height: 150px;
-    padding: 14px 28px 12px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 232, 182, 0.72) 55%, rgba(255, 208, 128, 0.55) 100%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.85);
-    box-shadow: none;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    height: 148px;
+    padding: 14px 26px 12px;
+    background-color: rgba(255, 236, 208, 0.22);
+    background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.16) 55%, rgba(255, 236, 200, 0.1) 100%),
+        radial-gradient(circle at 96% 10%, rgba(255, 255, 255, 0.55) 0 12px, rgba(255, 255, 255, 0) 60px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.62);
+    box-shadow: 0 2px 0 rgba(255, 190, 80, 0.35);
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+}
+
+html.theme-dorfic .epg-header-left {
+    gap: 14px;
+}
+
+html.theme-dorfic .epg-header-titles {
+    min-width: 0;
 }
 
 html.theme-dorfic .epg-header-watermark {
-    color: rgba(150, 60, 0, 0.13);
+    color: rgba(150, 60, 0, 0.12);
     letter-spacing: 2px;
 }
 
 html.theme-dorfic .cyclone-logo {
-    background: rgba(255, 255, 255, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    border-radius: 14px;
-    box-shadow: 0 8px 22px rgba(120, 40, 0, 0.22);
+    background: radial-gradient(circle at 32% 26%, #ffffff 0 26%, rgba(255, 255, 255, 0.4) 60%, rgba(255, 200, 110, 0.3) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 16px 5px 16px 5px;
+    box-shadow: 0 10px 24px rgba(120, 40, 0, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.95);
 }
 
 html.theme-dorfic .epg-network-brand {
-    color: #a8420a;
-    font-size: 12px;
-    letter-spacing: 3px;
+    color: #a83c04;
+    font-family: var(--d-num);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
     text-transform: uppercase;
 }
 
 html.theme-dorfic .epg-show-headline {
-    color: var(--d-ink);
-    font-size: 26px;
-    font-weight: 800;
-    letter-spacing: 1px;
+    color: #4d1400;
+    font-size: 25px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -0.2px;
     text-transform: uppercase;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
 html.theme-dorfic .epg-pip-box {
-    width: 216px;
-    height: 116px;
-    border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 14px 34px rgba(110, 35, 0, 0.35);
+    width: 212px;
+    height: 114px;
+    border-radius: 16px 4px 16px 4px;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+        0 16px 34px rgba(110, 35, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        0 0 0 4px rgba(255, 255, 255, 0.14);
     margin-top: 0;
+    overflow: hidden;
 }
 
 html.theme-dorfic .epg-subbar {
-    height: 36px;
-    background: rgba(50, 12, 0, 0.32);
-    border-bottom: 1px solid var(--d-line-soft);
-    font-size: 12px;
+    height: 34px;
+    background: rgba(120, 34, 0, 0.28);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    font-family: var(--d-num);
+    font-size: 11.5px;
     font-weight: 700;
-    letter-spacing: 1.4px;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    color: #ffe8bd;
+    color: #ffeccf;
     text-shadow: none;
 }
 
 html.theme-dorfic .epg-subbar-item {
-    border-right: 1px solid var(--d-line-soft);
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 html.theme-dorfic .epg-notice-box {
-    background: rgba(60, 16, 0, 0.45);
-    border-bottom: 1px solid var(--d-line-soft);
+    background: rgba(120, 32, 0, 0.34);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     font-size: 14px;
-    line-height: 1.5;
-    color: #ffecd1;
+    line-height: 1.55;
+    color: #fff0dc;
     text-shadow: none;
 }
 
 html.theme-dorfic .epg-playlist-bar {
     background: transparent;
-    border-bottom: 1px solid var(--d-line-soft);
-    padding: 8px 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 8px 26px;
     gap: 8px;
 }
 
 html.theme-dorfic .epg-playlist-chip {
-    border-radius: 999px;
-    border: 1px solid var(--d-line-soft);
+    border-radius: 3px 12px 3px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
     background: rgba(255, 255, 255, 0.08);
-    color: #ffe6bd;
+    color: #ffe8c6;
+    font-family: var(--d-num);
     font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 1.4px;
+    letter-spacing: 1.8px;
     padding: 6px 14px;
     cursor: pointer;
 }
 
 html.theme-dorfic .epg-playlist-chip.active {
-    background: linear-gradient(180deg, #ffe27a, #ffab00);
-    border-color: rgba(255, 255, 255, 0.8);
-    color: var(--d-ink);
+    background: linear-gradient(180deg, #fff8d8 0%, #ffc400 52%, #ff8a00 100%);
+    border-color: rgba(255, 255, 255, 0.85);
+    color: #4a1200;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 0 16px rgba(255, 180, 30, 0.4);
 }
 
 html.theme-dorfic .epg-grid-container {
-    background: rgba(40, 10, 0, 0.34);
+    background: rgba(120, 32, 0, 0.26);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
-html.theme-dorfic .epg-grid-time-row {
-    height: 38px;
-    background: rgba(255, 255, 255, 0.12);
-    border-bottom: 1px solid var(--d-line-soft);
-    color: #ffedc9;
+html.theme-dorfic .epg-grid-time-row,
+html.theme-dorfic .epg-timeline-header-track {
+    background: rgba(255, 245, 228, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff3dd;
+    font-family: var(--d-num);
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 1.2px;
+    letter-spacing: 1.6px;
     text-transform: uppercase;
     text-shadow: none;
 }
 
 html.theme-dorfic .epg-time-date-header {
-    border-right: 1px solid var(--d-line-soft);
-    font-size: 12px;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 11.5px;
 }
 
 html.theme-dorfic .epg-time-slot-header {
-    border-right: 1px solid var(--d-line-soft);
-    color: #ffe0a8;
+    border-right: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffecc9;
     font-size: 12px;
-    letter-spacing: 1px;
+    letter-spacing: 1.4px;
 }
 
 html.theme-dorfic .epg-row {
@@ -595,35 +845,49 @@ html.theme-dorfic .epg-row {
 }
 
 html.theme-dorfic .epg-row:nth-child(even) {
-    background-color: rgba(255, 255, 255, 0.04);
+    background-color: rgba(255, 255, 255, 0.045);
 }
 
 html.theme-dorfic .epg-channel-cell {
-    border-right: 1px solid var(--d-line-soft);
-    background: linear-gradient(90deg, rgba(70, 20, 0, 0.55) 0%, rgba(40, 10, 0, 0.32) 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.16);
+    background: linear-gradient(90deg, rgba(150, 42, 0, 0.45) 0%, rgba(150, 42, 0, 0.12) 100%);
 }
 
 html.theme-dorfic .epg-channel-cell .cell-ch-num {
     font-family: var(--d-num);
     font-size: 19px;
-    color: #ffce6b;
+    font-weight: 700;
+    font-style: italic;
+    color: #ffd98e;
 }
 
 html.theme-dorfic .epg-channel-cell .cell-ch-name {
-    font-size: 15px;
-    color: #fff2da;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #fff5e6;
     text-shadow: none;
 }
 
+html.theme-dorfic .epg-cell-logo-slot {
+    background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 72%);
+    border-radius: 9px;
+}
+
+html.theme-dorfic .epg-cell-logo,
+html.theme-dorfic .epg-cell-logo-fallback,
+html.theme-dorfic .epg-logo-img {
+    color: #ffe1aa;
+}
+
 html.theme-dorfic .epg-row.now-playing .epg-channel-cell {
-    background: linear-gradient(90deg, rgba(255, 196, 64, 0.4) 0%, rgba(70, 20, 0, 0.5) 100%);
-    border-left: 2px solid #ffe27a;
-    box-shadow: inset 0 0 16px rgba(255, 190, 60, 0.35);
+    background: linear-gradient(90deg, rgba(255, 200, 70, 0.42) 0%, rgba(150, 42, 0, 0.3) 100%);
+    border-left: 2px solid #fff2c0;
+    box-shadow: inset 0 0 20px rgba(255, 196, 64, 0.35);
 }
 
 html.theme-dorfic .epg-row.now-playing .cell-ch-num {
-    color: #fff3c2 !important;
-    text-shadow: 0 0 12px rgba(255, 210, 100, 0.9) !important;
+    color: #fffbe8 !important;
+    text-shadow: 0 0 14px rgba(255, 216, 110, 0.95) !important;
 }
 
 html.theme-dorfic .epg-row.now-playing .cell-ch-name::after {
@@ -631,71 +895,92 @@ html.theme-dorfic .epg-row.now-playing .cell-ch-name::after {
     text-shadow: none;
 }
 
+html.theme-dorfic .epg-programs-track {
+    background: transparent;
+}
+
 html.theme-dorfic .epg-program-block {
     padding: 16px 10px 4px;
     border-right: 1px solid rgba(255, 255, 255, 0.12);
-    color: #ffe9c9;
-    font-size: 14px;
+    color: #ffeedb;
+    font-size: 13.5px;
     font-weight: 600;
 }
 
 html.theme-dorfic .epg-program-block.epg-no-info {
-    color: rgba(255, 226, 186, 0.6);
-    font-size: 14px;
+    color: rgba(255, 226, 186, 0.62);
+    font-size: 13.5px;
     font-style: italic;
 }
 
 html.theme-dorfic .epg-program-block:hover {
-    background-color: rgba(255, 255, 255, 0.14);
+    background-color: rgba(255, 255, 255, 0.13);
     color: #ffffff;
 }
 
 html.theme-dorfic .epg-block-time {
     font-family: var(--d-num);
+    letter-spacing: 0.8px;
     color: rgba(255, 236, 204, 0.9);
     text-shadow: none;
 }
 
+html.theme-dorfic .epg-program-arrow {
+    color: rgba(255, 240, 214, 0.55);
+}
+
 html.theme-dorfic .epg-program-block.selected,
 html.theme-dorfic .epg-row.selected .epg-program-block.active-slot {
-    background: linear-gradient(180deg, #fff0a2 0%, #ffc21e 55%, #ff8f00 100%) !important;
-    color: var(--d-ink) !important;
-    border: 1px solid #fff6cf !important;
-    border-radius: 10px;
-    box-shadow: 0 0 22px rgba(255, 176, 30, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    background: linear-gradient(180deg, #fffbe4 0%, #ffd23c 48%, #ff9500 100%) !important;
+    color: #4a1200 !important;
+    border: 1px solid #fffdf0 !important;
+    border-radius: 12px 4px 12px 4px;
+    box-shadow:
+        0 0 24px rgba(255, 176, 30, 0.7),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -10px 18px rgba(200, 70, 0, 0.22);
 }
 
 html.theme-dorfic .epg-program-block.selected .epg-block-time {
-    color: #5c1e00 !important;
+    color: #6b1e00 !important;
     text-shadow: none !important;
     opacity: 1;
 }
 
 html.theme-dorfic .epg-program-block.selected .epg-block-title,
 html.theme-dorfic .epg-program-block.selected .epg-no-info-text {
-    color: var(--d-ink) !important;
+    color: #4a1200 !important;
 }
 
-html.theme-dorfic .epg-fav-star {
+html.theme-dorfic .epg-program-block.selected .epg-program-arrow {
+    color: rgba(74, 18, 0, 0.75);
+}
+
+html.theme-dorfic .epg-fav-star,
+html.theme-dorfic .epg-reminder-star {
     color: #ffe27a;
+    filter: drop-shadow(0 0 6px rgba(255, 200, 80, 0.65));
 }
 
 html.theme-dorfic .epg-empty-state {
-    color: rgba(255, 226, 186, 0.7);
+    color: rgba(255, 226, 186, 0.72);
 }
 
 html.theme-dorfic .epg-bottom-bar {
     height: 42px;
-    background: rgba(30, 8, 0, 0.55);
-    border-top: 1px solid var(--d-line-soft);
+    background: rgba(110, 30, 0, 0.42);
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
     font-size: 11px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
 html.theme-dorfic .epg-channels-filter {
-    color: #ffdd9f;
+    color: #ffe4b4;
+    font-family: var(--d-num);
     font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 1.6px;
+    letter-spacing: 2.2px;
     text-transform: uppercase;
 }
 
@@ -703,49 +988,60 @@ html.theme-dorfic .epg-bottom-hints {
     gap: 10px;
 }
 
+html.theme-dorfic .guide-antenna-icon {
+    filter: drop-shadow(0 0 8px rgba(255, 200, 90, 0.5));
+}
+
 /* ===================================================================
-   BOTÕES, CAMPOS E FOCO (base para todas as telas)
+   BOTÕES, CAMPOS E FOCO — o mesmo vidro em toda a interface
    =================================================================== */
 html.theme-dorfic .btn-modal {
     padding: 9px 18px;
-    border-radius: 999px;
+    border-radius: 4px 14px 4px 14px;
+    font-family: var(--d-num);
     font-size: 11.5px;
-    font-weight: 800;
-    letter-spacing: 1.1px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
     text-transform: uppercase;
 }
 
 html.theme-dorfic .btn-modal-cancel {
     background: rgba(255, 255, 255, 0.1);
-    border: 1px solid var(--d-line);
-    color: #ffeac4;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    color: #fff1d8;
     text-shadow: none;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(90, 20, 0, 0.25);
 }
 
 html.theme-dorfic .btn-modal-cancel:hover {
-    background: rgba(255, 255, 255, 0.18);
-    border-color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.6);
+    color: #ffffff;
 }
 
-html.theme-dorfic .btn-modal-load {
-    background: linear-gradient(180deg, #ffe98f 0%, #ffc21e 52%, #ff9400 100%);
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    color: var(--d-ink);
-    text-shadow: none;
-    box-shadow: 0 6px 18px rgba(120, 40, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+html.theme-dorfic .btn-modal-load,
+html.theme-dorfic .btn-modal-connect {
+    background: linear-gradient(180deg, #fffbe0 0%, #ffd23c 42%, #ff9f00 82%, #ff6a00 100%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    color: #4a1200;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+    box-shadow:
+        0 8px 20px rgba(120, 40, 0, 0.32),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -8px 14px rgba(200, 70, 0, 0.25);
 }
 
-html.theme-dorfic .btn-modal-load:hover {
-    background: linear-gradient(180deg, #fff4b8 0%, #ffcf45 52%, #ffa61b 100%);
+html.theme-dorfic .btn-modal-load:hover,
+html.theme-dorfic .btn-modal-connect:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #ffe27a 42%, #ffb01a 82%, #ff7a00 100%);
     transform: translateY(-1px);
 }
 
 html.theme-dorfic .btn-close-modal {
     background: rgba(255, 255, 255, 0.12);
-    border: 1px solid var(--d-line);
-    color: #ffeac4;
-    box-shadow: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff1d8;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
 }
 
 html.theme-dorfic .btn-close-modal:hover {
@@ -753,6 +1049,21 @@ html.theme-dorfic .btn-close-modal:hover {
     color: #ffffff;
 }
 
+html.theme-dorfic .btn-inline-icon {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    color: #fff0d4;
+    border-radius: 8px;
+}
+
+html.theme-dorfic .btn-switch-provider {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff1d8;
+    border-radius: 4px 12px 4px 12px;
+}
+
+/* Foco: aro branco + halo de sol. Acontece em todo lugar do tema. */
 html.theme-dorfic .btn-modal.remote-focused,
 html.theme-dorfic .login-actions .btn-modal.remote-focused,
 html.theme-dorfic .account-card.remote-focused,
@@ -764,10 +1075,15 @@ html.theme-dorfic .filter-chip.remote-focused,
 html.theme-dorfic .vod-tab-btn.remote-focused,
 html.theme-dorfic .vod-category-btn.focused,
 html.theme-dorfic .vod-card.focused,
-html.theme-dorfic .remote-profile-card.remote-focused {
-    outline: 2px solid var(--d-glow) !important;
-    outline-offset: 3px;
-    box-shadow: 0 0 20px rgba(255, 210, 110, 0.5);
+html.theme-dorfic .vod-page-btn.focused,
+html.theme-dorfic .playlist-card.focused,
+html.theme-dorfic .remote-profile-card.remote-focused,
+html.theme-dorfic .remote-map-row button.remote-focused {
+    outline: 2px solid #fffdf2 !important;
+    outline-offset: 2px;
+    box-shadow:
+        0 0 0 5px rgba(255, 122, 0, 0.45),
+        0 0 26px rgba(255, 190, 60, 0.6) !important;
 }
 
 html.theme-dorfic .settings-panel button:focus,
@@ -775,188 +1091,286 @@ html.theme-dorfic .settings-panel input:focus,
 html.theme-dorfic .settings-tab-btn:focus,
 html.theme-dorfic .login-tab-btn.remote-focused,
 html.theme-dorfic .login-tab-panel input.remote-focused {
-    outline: 2px solid var(--d-glow);
-    outline-offset: 3px;
+    outline: 2px solid #fffdf2;
+    outline-offset: 2px;
 }
 
 /* ===================================================================
    LOGIN
    =================================================================== */
 html.theme-dorfic .modal-satellite-login {
-    background: linear-gradient(160deg, rgba(84, 26, 0, 0.94) 0%, rgba(46, 12, 0, 0.97) 55%, rgba(24, 6, 0, 0.98) 100%);
-    border: 1px solid var(--d-line);
-    border-radius: 28px;
-    box-shadow: 0 34px 90px rgba(40, 6, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.35);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background-color: rgba(198, 64, 6, 0.62);
+    background-image:
+        radial-gradient(circle at 94% 92%, rgba(255, 255, 255, 0.5) 0 4px, rgba(255, 255, 255, 0) 5px),
+        radial-gradient(circle at 88% 86%, rgba(255, 255, 255, 0.28) 0 8px, rgba(255, 255, 255, 0) 9px),
+        radial-gradient(circle at 7% 12%, rgba(255, 255, 255, 0.26) 0 2px, rgba(255, 255, 255, 0) 3px),
+        var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.52);
+    border-radius: 30px 10px 30px 10px;
+    box-shadow:
+        0 34px 90px rgba(84, 18, 0, 0.62),
+        inset 0 1px 1px rgba(255, 255, 255, 0.6),
+        0 0 0 1px rgba(255, 190, 80, 0.35),
+        0 0 60px rgba(255, 150, 20, 0.25);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
 }
 
 html.theme-dorfic .modal-satellite-login::before {
-    height: 26%;
-    background: linear-gradient(180deg, rgba(255, 220, 130, 0.16) 0%, rgba(255, 200, 90, 0) 100%);
-    border-radius: 28px 28px 0 0;
+    height: 22%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 100%);
+    border-radius: 30px 10px 0 0;
+}
+
+html.theme-dorfic .modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding-bottom: 10px;
+}
+
+html.theme-dorfic .modal-header-brand {
+    gap: 12px;
 }
 
 html.theme-dorfic .modal-header-badge {
-    color: var(--d-cream-soft);
-    letter-spacing: 2.4px;
+    color: #ffe1b0;
+    font-family: var(--d-num);
+    letter-spacing: 3px;
+    text-transform: uppercase;
     text-shadow: none;
 }
 
 html.theme-dorfic .modal-login-title {
-    color: #fff8e8;
+    color: #fffaf0;
     font-size: 19px;
     font-weight: 800;
-    letter-spacing: 0.6px;
-    text-shadow: none;
+    letter-spacing: 0.4px;
+    text-shadow: 0 2px 6px rgba(80, 18, 0, 0.5);
 }
 
 html.theme-dorfic .skeuo-icon-small {
-    filter: drop-shadow(0 0 12px rgba(255, 190, 60, 0.45));
+    filter: drop-shadow(0 0 12px rgba(255, 196, 70, 0.55));
 }
 
 html.theme-dorfic .modal-login-clock {
-    background: rgba(0, 0, 0, 0.35);
-    border: 1px solid var(--d-line);
-    border-radius: 10px;
-    color: #ffe6a6;
-    text-shadow: none;
-    box-shadow: none;
+    background: rgba(74, 18, 0, 0.5);
+    border: 1px solid rgba(255, 214, 130, 0.5);
+    border-radius: 4px 12px 4px 12px;
+    color: #fff3c4;
+    font-family: var(--d-num);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255, 200, 80, 0.7);
+    box-shadow: inset 0 2px 6px rgba(60, 12, 0, 0.45);
 }
 
 html.theme-dorfic .modal-login-intro {
-    color: #ffd9a8;
+    color: #ffdcb2;
     font-size: 12.5px;
+    line-height: 1.55;
     letter-spacing: 0.2px;
 }
 
-html.theme-dorfic .login-accounts {
-    border-top: 1px solid var(--d-line-soft);
-    border-bottom: 1px solid var(--d-line-soft);
-    padding: 12px 0;
+html.theme-dorfic .modal-description {
+    color: rgba(255, 226, 190, 0.82);
+    font-size: 12.5px;
+    line-height: 1.55;
 }
 
-html.theme-dorfic .login-accounts-label {
-    color: var(--d-cream-soft);
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-html.theme-dorfic .login-accounts-divider {
-    color: rgba(255, 220, 170, 0.6);
-    font-size: 10.5px;
-    letter-spacing: 1px;
+html.theme-dorfic .login-provider-tabs {
+    gap: 8px;
+    padding-bottom: 2px;
 }
 
 html.theme-dorfic .login-tab-btn {
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid var(--d-line-soft);
-    color: #ffe3ba;
+    border-radius: 4px 14px 4px 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffe6c4;
+    font-family: var(--d-num);
     font-size: 11px;
-    letter-spacing: 1.1px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
 }
 
 html.theme-dorfic .login-tab-btn:hover {
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.16);
     border-color: rgba(255, 255, 255, 0.5);
     color: #ffffff;
 }
 
 html.theme-dorfic .login-tab-btn.active {
-    background: linear-gradient(180deg, #ffe98f 0%, #ffc21e 55%, #ff9400 100%);
-    border-color: rgba(255, 255, 255, 0.8);
-    color: var(--d-ink);
-    box-shadow: 0 0 20px rgba(255, 178, 30, 0.45);
+    background: linear-gradient(180deg, #fffbe0 0%, #ffd23c 44%, #ff9f00 84%, #ff6a00 100%);
+    border-color: rgba(255, 255, 255, 0.85);
+    color: #4a1200;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+    box-shadow: 0 0 20px rgba(255, 176, 30, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.9);
 }
 
 html.theme-dorfic .tab-indicator {
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.35);
 }
 
 html.theme-dorfic .login-tab-btn.active .tab-indicator {
-    color: #8a3200;
+    color: #8a2c00;
     text-shadow: none;
 }
 
 html.theme-dorfic .login-field-group label {
-    color: #ffcd93;
+    color: #ffd49f;
+    font-family: var(--d-num);
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1.6px;
+    letter-spacing: 2.2px;
     text-transform: uppercase;
 }
 
 html.theme-dorfic .login-field-group input,
 html.theme-dorfic .login-field-group select {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid var(--d-line-soft);
-    border-radius: 12px;
-    color: #fff5e4;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 10px 3px 10px 3px;
+    color: #fff8ec;
     font-family: inherit;
     padding: 9px 12px;
-    box-shadow: inset 0 1px 4px rgba(30, 6, 0, 0.35);
+    box-shadow: inset 0 2px 6px rgba(80, 18, 0, 0.35);
 }
 
 html.theme-dorfic .login-field-group input::placeholder {
-    color: rgba(255, 226, 186, 0.45);
+    color: rgba(255, 226, 186, 0.5);
 }
 
 html.theme-dorfic .login-field-group input:focus,
 html.theme-dorfic .login-field-group select:focus {
-    border-color: rgba(255, 220, 140, 0.85);
-    box-shadow: 0 0 0 2px rgba(255, 200, 90, 0.25);
+    border-color: rgba(255, 232, 168, 0.9);
+    box-shadow: inset 0 2px 6px rgba(80, 18, 0, 0.3), 0 0 0 3px rgba(255, 200, 90, 0.28);
+}
+
+html.theme-dorfic .login-row-2col {
+    gap: 12px;
 }
 
 html.theme-dorfic .login-status-box {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid var(--d-line-soft);
-    color: #ffe6bd;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px 3px 10px 3px;
+    color: #ffe8c8;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+html.theme-dorfic .login-status-text {
+    color: #fff0da;
+    font-size: 12px;
+}
+
+html.theme-dorfic .status-orb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 28%, #fff6c0 0%, #ffc400 55%, #d97500 100%);
+    box-shadow: 0 0 10px rgba(255, 190, 60, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+html.theme-dorfic .status-orb.connecting {
+    background: radial-gradient(circle at 34% 28%, #ffffff 0%, #ffe9a6 40%, #ff9f00 100%);
+    box-shadow: 0 0 12px rgba(255, 200, 90, 0.95);
+}
+
+html.theme-dorfic .status-orb.error {
+    background: radial-gradient(circle at 34% 28%, #ffe0d6 0%, #ff5a2a 55%, #b81f00 100%);
+    box-shadow: 0 0 12px rgba(255, 80, 30, 0.9);
+}
+
+html.theme-dorfic .status-orb.success {
+    background: radial-gradient(circle at 34% 28%, #f6ffe0 0%, #b6e04a 50%, #5c8f10 100%);
+    box-shadow: 0 0 12px rgba(180, 230, 80, 0.85);
+}
+
+html.theme-dorfic .login-accounts {
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 12px 0;
+}
+
+html.theme-dorfic .login-accounts-label {
+    color: #ffdcae;
+    font-family: var(--d-num);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+}
+
+html.theme-dorfic .login-accounts-divider {
+    color: rgba(255, 220, 170, 0.65);
+    font-size: 10.5px;
+    letter-spacing: 1px;
 }
 
 /* ===================================================================
    CONTAS SALVAS
    =================================================================== */
+html.theme-dorfic .account-list,
+html.theme-dorfic .login-accounts-list {
+    gap: 8px;
+}
+
 html.theme-dorfic .account-card {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid var(--d-line-soft);
-    border-radius: 16px;
-    box-shadow: none;
+    background-color: rgba(255, 255, 255, 0.07);
+    background-image: var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px 4px 14px 4px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28);
+    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 html.theme-dorfic .account-card:hover {
-    background: rgba(255, 255, 255, 0.13);
+    background-color: rgba(255, 255, 255, 0.14);
     border-color: rgba(255, 255, 255, 0.5);
 }
 
 html.theme-dorfic .account-card.active {
-    border-color: rgba(255, 214, 120, 0.9);
-    box-shadow: 0 0 18px rgba(255, 190, 60, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 226, 150, 0.85);
+    background-color: rgba(255, 196, 64, 0.18);
+    box-shadow:
+        0 0 22px rgba(255, 190, 60, 0.32),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+html.theme-dorfic .account-card-head {
+    gap: 8px;
 }
 
 html.theme-dorfic .account-card-type {
     color: #ffe0a4;
-    border-color: var(--d-line);
+    border-color: rgba(255, 214, 150, 0.45);
     background: rgba(255, 255, 255, 0.08);
-    letter-spacing: 1px;
+    font-family: var(--d-num);
+    letter-spacing: 1.4px;
 }
 
 html.theme-dorfic .account-card-badge {
-    background: #ffe27a;
-    color: #6a2300;
-    letter-spacing: 0.8px;
+    background: linear-gradient(180deg, #fffbdc, #ffc400 70%, #ffa000);
+    color: #4a1200;
+    font-family: var(--d-num);
+    letter-spacing: 1px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
 }
 
 html.theme-dorfic .account-card-url {
-    color: #fff8e8;
+    color: #fffaf0;
     text-shadow: none;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.2px;
+}
+
+html.theme-dorfic .account-card-line {
+    gap: 8px;
 }
 
 html.theme-dorfic .account-card-label {
-    color: rgba(255, 214, 160, 0.7);
-    letter-spacing: 1.2px;
+    color: rgba(255, 214, 160, 0.72);
+    font-family: var(--d-num);
+    letter-spacing: 1.6px;
 }
 
 html.theme-dorfic .account-card-value {
@@ -964,209 +1378,347 @@ html.theme-dorfic .account-card-value {
 }
 
 html.theme-dorfic .account-card-eye {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: var(--d-line);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
     color: #ffe6b8;
+    border-radius: 6px 2px 6px 2px;
 }
 
 html.theme-dorfic .account-card-eye.revealed {
-    background: rgba(255, 200, 90, 0.28);
-    color: #fff6dc;
+    background: rgba(255, 200, 90, 0.3);
+    color: #fff8e0;
 }
 
 html.theme-dorfic .account-card-password {
     color: #ffe6b8;
+    letter-spacing: 2px;
 }
 
 html.theme-dorfic .account-card-btn {
-    border-radius: 999px;
+    border-radius: 3px 11px 3px 11px;
+}
+
+html.theme-dorfic .account-card-actions {
+    gap: 6px;
+    padding-top: 2px;
+}
+
+html.theme-dorfic .account-empty {
+    color: rgba(255, 226, 186, 0.7);
+    border: 1px dashed rgba(255, 255, 255, 0.28);
+    border-radius: 12px 4px 12px 4px;
+    padding: 14px;
+    text-align: center;
+    font-size: 12px;
 }
 
 /* ===================================================================
-   CONFIGURAÇÕES — trilha vertical de abas à esquerda
+   CONFIGURAÇÕES — trilha de abas à esquerda, painel de vidro à direita
    =================================================================== */
 html.theme-dorfic .modal-settings {
-    background: linear-gradient(158deg, rgba(88, 28, 0, 0.95) 0%, rgba(48, 13, 0, 0.97) 52%, rgba(22, 6, 0, 0.98) 100%);
-    border: 1px solid var(--d-line);
-    border-radius: 28px;
-    max-width: 880px;
+    background-color: rgba(198, 64, 6, 0.62);
+    background-image:
+        radial-gradient(circle at 97% 96%, rgba(255, 255, 255, 0.45) 0 4px, rgba(255, 255, 255, 0) 5px),
+        radial-gradient(circle at 92% 90%, rgba(255, 255, 255, 0.24) 0 8px, rgba(255, 255, 255, 0) 9px),
+        var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 30px 10px 30px 10px;
+    max-width: 900px;
     height: min(88vh, 720px);
     padding: 22px 26px;
-    box-shadow: 0 34px 90px rgba(40, 6, 0, 0.72), inset 0 1px 1px rgba(255, 255, 255, 0.32);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+        0 34px 90px rgba(84, 18, 0, 0.62),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        0 0 0 1px rgba(255, 190, 80, 0.3),
+        0 0 60px rgba(255, 150, 20, 0.22);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
 }
 
 html.theme-dorfic .modal-settings.active {
     display: grid;
-    grid-template-columns: 196px minmax(0, 1fr);
+    grid-template-columns: 208px minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
     grid-template-areas:
         'head head'
         'tabs panels';
-    gap: 16px 22px;
+    gap: 14px 22px;
 }
 
 html.theme-dorfic .settings-header {
     grid-area: head;
     align-items: center;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--d-line-soft);
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 html.theme-dorfic .settings-title {
-    color: #fff8e8;
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: 1px;
+    color: #fffaf0;
+    font-size: 20px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.6px;
     text-transform: uppercase;
-    text-shadow: none;
+    text-shadow: 0 2px 8px rgba(80, 18, 0, 0.45);
 }
 
 html.theme-dorfic .settings-tabs {
     grid-area: tabs;
     flex-direction: column;
     flex-wrap: nowrap;
-    gap: 6px;
+    gap: 5px;
     align-content: flex-start;
     padding-right: 14px;
-    border-right: 1px solid var(--d-line-soft);
+    border-right: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 html.theme-dorfic .settings-tab-btn {
     width: 100%;
     text-align: left;
-    padding: 11px 14px;
-    border-radius: 12px;
+    padding: 11px 12px 11px 16px;
+    border-radius: 3px 12px 3px 12px;
     background: transparent;
     border: 1px solid transparent;
-    color: rgba(255, 226, 178, 0.7);
+    color: rgba(255, 226, 178, 0.72);
+    font-family: var(--d-num);
     font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 1.8px;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+/* Marcador de sol à esquerda da aba ativa */
+html.theme-dorfic .settings-tab-btn.active::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 50%;
+    width: 4px;
+    height: 18px;
+    transform: translateY(-50%);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #fffbe0, #ffb01a);
+    box-shadow: 0 0 12px rgba(255, 200, 90, 0.9);
 }
 
 html.theme-dorfic .settings-tab-btn:hover {
-    background: rgba(255, 255, 255, 0.07);
-    color: #ffeecb;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff0d6;
 }
 
 html.theme-dorfic .settings-tab-btn.active {
-    background: linear-gradient(90deg, rgba(255, 214, 110, 0.22) 0%, rgba(255, 255, 255, 0.04) 100%);
-    border-color: var(--d-line-soft);
-    border-left: 3px solid var(--d-amber-soft);
-    color: #fff6dd;
+    background: linear-gradient(90deg, rgba(255, 240, 214, 0.26) 0%, rgba(255, 255, 255, 0.03) 90%);
+    border-color: rgba(255, 255, 255, 0.2);
+    border-left: 1px solid rgba(255, 236, 190, 0.8);
+    color: #fffaf0;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
 }
 
 html.theme-dorfic .settings-panels {
     grid-area: panels;
-    padding-right: 4px;
+    padding-right: 2px;
+}
+
+html.theme-dorfic .settings-panel {
+    gap: 14px;
 }
 
 html.theme-dorfic .settings-info {
     background: rgba(255, 255, 255, 0.07);
-    border: 1px solid var(--d-line-soft);
-    border-radius: 14px;
-    color: #ffe9c9;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px 4px 12px 4px;
+    color: #ffeedd;
 }
 
 html.theme-dorfic .settings-field-label {
-    color: var(--d-cream-soft);
+    color: #ffdcae;
+    font-family: var(--d-num);
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 2.4px;
     text-transform: uppercase;
 }
 
 html.theme-dorfic .settings-help {
-    color: rgba(255, 220, 170, 0.62);
+    color: rgba(255, 220, 178, 0.68);
     font-size: 11px;
-    line-height: 1.55;
-}
-
-html.theme-dorfic .filter-chip {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid var(--d-line-soft);
-    border-radius: 999px;
-    color: #ffe6bd;
-    font-size: 11px;
-    letter-spacing: 0.8px;
-}
-
-html.theme-dorfic .filter-chip.active {
-    background: linear-gradient(180deg, #ffe98f 0%, #ffb91a 60%, #ff9400 100%);
-    border-color: rgba(255, 255, 255, 0.85);
-    color: var(--d-ink);
-    box-shadow: 0 0 16px rgba(255, 180, 30, 0.4);
+    line-height: 1.6;
 }
 
 html.theme-dorfic .settings-actions {
     gap: 8px;
 }
 
+html.theme-dorfic .settings-filter-grid {
+    gap: 8px;
+}
+
+html.theme-dorfic .filter-chip {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 3px 12px 3px 12px;
+    color: #ffe6bd;
+    font-family: var(--d-num);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.24);
+}
+
+html.theme-dorfic .filter-chip:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+html.theme-dorfic .filter-chip.active {
+    background: linear-gradient(180deg, #fffbe0 0%, #ffd23c 44%, #ff9f00 84%, #ff6a00 100%);
+    border-color: rgba(255, 255, 255, 0.85);
+    color: #4a1200;
+    box-shadow: 0 0 18px rgba(255, 176, 30, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+/* Detector de controle remoto */
+html.theme-dorfic .remote-detect-panel {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px 4px 14px 4px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22);
+}
+
+html.theme-dorfic .remote-detect-head {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+html.theme-dorfic .remote-detect-step {
+    color: #ffd9a2;
+    font-family: var(--d-num);
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+}
+
+html.theme-dorfic .remote-detect-close {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff0d4;
+    border-radius: 3px 10px 3px 10px;
+}
+
+html.theme-dorfic .remote-detect-question {
+    color: #fffaf0;
+}
+
+html.theme-dorfic .remote-detect-help {
+    color: rgba(255, 222, 180, 0.7);
+}
+
+html.theme-dorfic .remote-detect-actions {
+    gap: 8px;
+}
+
+html.theme-dorfic .remote-detect-status,
+html.theme-dorfic .remote-detect-result,
+html.theme-dorfic .remote-detect-result-text {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px 3px 10px 3px;
+    color: #ffeedd;
+}
+
 html.theme-dorfic .remote-test-status,
 html.theme-dorfic .remote-profile-status {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--d-line-soft);
-    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px 3px 10px 3px;
     color: #ffe6bd;
 }
 
+html.theme-dorfic .settings-remote-list {
+    gap: 8px;
+}
+
+html.theme-dorfic .remote-profile-grid {
+    gap: 10px;
+}
+
 html.theme-dorfic .remote-profile-card {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid var(--d-line-soft);
-    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.07);
+    background-image: var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px 4px 14px 4px;
 }
 
 html.theme-dorfic .remote-profile-card:hover {
-    background: rgba(255, 255, 255, 0.13);
+    background-color: rgba(255, 255, 255, 0.14);
     border-color: rgba(255, 255, 255, 0.45);
 }
 
 html.theme-dorfic .remote-profile-card.active {
-    border-color: rgba(255, 214, 120, 0.9);
-    box-shadow: 0 0 20px rgba(255, 190, 60, 0.32);
+    border-color: rgba(255, 226, 150, 0.9);
+    background-color: rgba(255, 196, 64, 0.18);
+    box-shadow: 0 0 22px rgba(255, 190, 60, 0.32);
+}
+
+html.theme-dorfic .remote-profile-figure {
+    border-radius: 10px 3px 10px 3px;
+    background: radial-gradient(circle at 50% 30%, rgba(255, 232, 170, 0.3) 0%, rgba(255, 255, 255, 0.02) 74%);
+}
+
+html.theme-dorfic .remote-profile-img {
+    filter: drop-shadow(0 10px 16px rgba(70, 16, 0, 0.5));
 }
 
 html.theme-dorfic .remote-profile-name {
-    color: #fff5e2;
+    color: #fffaf0;
 }
 
 html.theme-dorfic .remote-profile-card.active .remote-profile-name {
-    color: #ffe27a;
+    color: #ffe9a6;
 }
 
 html.theme-dorfic .remote-profile-badge {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.14);
     color: #ffe6b8;
-    border-color: var(--d-line);
+    border-color: rgba(255, 255, 255, 0.28);
+    font-family: var(--d-num);
+}
+
+html.theme-dorfic .remote-profile-tag {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #ffdfb6;
+}
+
+html.theme-dorfic .remote-profile-tag.off {
+    opacity: 0.4;
 }
 
 html.theme-dorfic .remote-map-row {
     background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--d-line-soft);
-    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px 3px 10px 3px;
 }
 
 html.theme-dorfic .remote-map-label {
-    color: #ffedcd;
+    color: #fff0da;
 }
 
 html.theme-dorfic .remote-map-hint {
-    color: rgba(255, 220, 170, 0.6);
+    color: rgba(255, 220, 178, 0.62);
 }
 
 html.theme-dorfic .remote-map-key {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: var(--d-line);
-    color: #fff3d6;
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #fff6e2;
+    font-family: var(--d-num);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
 }
 
 html.theme-dorfic .remote-map-row button {
     background: rgba(255, 255, 255, 0.1);
-    border: 1px solid var(--d-line);
-    border-radius: 999px;
-    color: #ffeac4;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 3px 10px 3px 10px;
+    color: #fff0d4;
 }
 
 html.theme-dorfic .remote-map-row button:hover {
@@ -1178,314 +1730,740 @@ html.theme-dorfic .settings-check-row {
     color: #ffe6bd;
 }
 
+html.theme-dorfic .settings-reminders-list {
+    gap: 8px;
+}
+
 html.theme-dorfic .reminder-row {
     background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--d-line-soft);
-    border-radius: 12px;
-    color: #ffe9c9;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px 3px 10px 3px;
+    color: #ffeedd;
 }
 
 html.theme-dorfic .reminder-row button {
     background: rgba(255, 255, 255, 0.1);
-    border: 1px solid var(--d-line);
-    border-radius: 999px;
-    color: #ffeac4;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 3px 10px 3px 10px;
+    color: #fff0d4;
 }
 
 /* Cartões de tema */
+html.theme-dorfic .theme-grid {
+    gap: 12px;
+}
+
 html.theme-dorfic .theme-card {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid var(--d-line-soft);
-    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.07);
+    background-image: var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px 4px 14px 4px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.26);
 }
 
 html.theme-dorfic .theme-card:hover {
-    background: rgba(255, 255, 255, 0.13);
+    background-color: rgba(255, 255, 255, 0.14);
     border-color: rgba(255, 255, 255, 0.45);
 }
 
 html.theme-dorfic .theme-card.active {
-    border-color: rgba(255, 214, 120, 0.9);
-    box-shadow: 0 0 20px rgba(255, 190, 60, 0.3);
+    border-color: rgba(255, 226, 150, 0.9);
+    background-color: rgba(255, 196, 64, 0.16);
+    box-shadow: 0 0 22px rgba(255, 190, 60, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+html.theme-dorfic .theme-card-head {
+    gap: 8px;
 }
 
 html.theme-dorfic .theme-preview {
     border-color: rgba(255, 255, 255, 0.45);
+    border-radius: 8px 2px 8px 2px;
 }
 
 html.theme-dorfic .theme-card-name {
-    color: #fff5e2;
+    color: #fffaf0;
 }
 
 html.theme-dorfic .theme-card-desc {
-    color: rgba(255, 220, 170, 0.66);
+    color: rgba(255, 220, 178, 0.7);
 }
 
 html.theme-dorfic .theme-card-badge {
-    background: #ffe27a;
-    color: #6a2300;
+    background: linear-gradient(180deg, #fffbdc, #ffc400 70%, #ffa000);
+    color: #4a1200;
+    font-family: var(--d-num);
+    letter-spacing: 1.2px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
 }
 
 /* ===================================================================
    FILMES & SÉRIES (VOD)
    =================================================================== */
 html.theme-dorfic .modal-vod-screen {
-    background: radial-gradient(130% 120% at 10% -10%, #ffd643 0%, #ff9f00 30%, #ef5a05 66%, #b81f00 100%);
+    background-color: #ff7a00;
+    background-image:
+        radial-gradient(60% 42% at 88% -6%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 60%),
+        radial-gradient(48% 36% at 4% 106%, rgba(255, 232, 150, 0.55) 0%, rgba(255, 232, 150, 0) 64%),
+        conic-gradient(from 200deg at 66% 28%, rgba(255, 110, 0, 0) 0deg, rgba(255, 176, 40, 0.42) 64deg, rgba(255, 90, 0, 0) 146deg),
+        linear-gradient(168deg, #ffa515 0%, #ff7900 40%, #ea4604 74%, #ff8f18 100%);
+}
+
+html.theme-dorfic .modal-vod-screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: var(--d-grid);
+    opacity: 0.45;
+    mix-blend-mode: soft-light;
 }
 
 html.theme-dorfic .vod-header {
-    background: linear-gradient(180deg, rgba(92, 28, 0, 0.86) 0%, rgba(46, 12, 0, 0.9) 100%);
-    border-bottom: 1px solid var(--d-line);
-    box-shadow: none;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    position: relative;
+    z-index: 1;
+    background-color: rgba(198, 64, 6, 0.5);
+    background-image: var(--d-sheen);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 6px 24px rgba(84, 18, 0, 0.3);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+html.theme-dorfic .vod-header-brand {
+    gap: 12px;
 }
 
 html.theme-dorfic .vod-header-icon {
-    border-radius: 16px;
-    background: radial-gradient(circle at 34% 28%, #ffffff 0%, #ffe6a0 45%, #ffa000 100%);
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    box-shadow: 0 0 22px rgba(255, 190, 60, 0.45);
-    color: var(--d-ink);
+    border-radius: 14px 4px 14px 4px;
+    background:
+        radial-gradient(circle at 32% 24%, #ffffff 0 24%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(circle at 50% 50%, #ffc400 0%, #ff8c00 60%, #c24800 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 22px rgba(255, 190, 60, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    color: #4a1200;
 }
 
 html.theme-dorfic .vod-title {
-    color: #fff6e2;
+    color: #fffaf0;
+    font-weight: 900;
+    font-style: italic;
     letter-spacing: 0.4px;
-    text-shadow: none;
+    text-shadow: 0 2px 8px rgba(80, 18, 0, 0.45);
+}
+
+html.theme-dorfic .vod-tabs {
+    gap: 8px;
 }
 
 html.theme-dorfic .vod-tab-btn {
-    border-radius: 999px;
+    border-radius: 3px 12px 3px 12px;
     background: rgba(255, 255, 255, 0.08);
-    border: 1px solid var(--d-line-soft);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     color: #ffe3ba;
-    letter-spacing: 1px;
+    font-family: var(--d-num);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+html.theme-dorfic .vod-tab-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
 }
 
 html.theme-dorfic .vod-tab-btn.active {
-    background: linear-gradient(180deg, #ffe98f 0%, #ffb91a 60%, #ff9400 100%);
+    background: linear-gradient(180deg, #fffbe0 0%, #ffd23c 44%, #ff9f00 84%, #ff6a00 100%);
     border-color: rgba(255, 255, 255, 0.85);
-    color: var(--d-ink);
+    color: #4a1200;
+    box-shadow: 0 0 18px rgba(255, 176, 30, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.9);
 }
 
 html.theme-dorfic .vod-search {
-    background: rgba(255, 255, 255, 0.09);
-    border: 1px solid var(--d-line-soft);
-    border-radius: 999px;
-    box-shadow: none;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 4px 14px 4px 14px;
+    box-shadow: inset 0 2px 5px rgba(80, 18, 0, 0.3);
 }
 
 html.theme-dorfic .vod-search:focus-within {
-    border-color: rgba(255, 220, 140, 0.85);
-    box-shadow: 0 0 0 2px rgba(255, 200, 90, 0.25);
+    border-color: rgba(255, 232, 168, 0.9);
+    box-shadow: inset 0 2px 5px rgba(80, 18, 0, 0.25), 0 0 0 3px rgba(255, 200, 90, 0.28);
 }
 
 html.theme-dorfic .vod-search-icon {
-    color: #ffdd9f;
+    color: #ffe0aa;
 }
 
 html.theme-dorfic #vod-search-input {
-    color: #fff5e4;
+    color: #fff8ec;
 }
 
 html.theme-dorfic #vod-search-input::placeholder {
-    color: rgba(255, 226, 186, 0.5);
+    color: rgba(255, 226, 186, 0.55);
 }
 
 html.theme-dorfic .vod-search-clear {
     background: rgba(255, 255, 255, 0.2);
-    border-color: var(--d-line);
-    color: #fff3d6;
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff6e2;
+}
+
+html.theme-dorfic .vod-body {
+    position: relative;
+    z-index: 1;
 }
 
 html.theme-dorfic .vod-categories {
-    background: rgba(40, 10, 0, 0.42);
-    border-right: 1px solid var(--d-line-soft);
+    background: rgba(120, 32, 0, 0.32);
+    border-right: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+html.theme-dorfic .vod-category-label {
+    color: #ffdcae;
+    font-family: var(--d-num);
+    letter-spacing: 2.2px;
 }
 
 html.theme-dorfic .vod-category-btn {
-    border-radius: 12px;
+    border-radius: 3px 11px 3px 11px;
     background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--d-line-soft);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     color: #ffe6bd;
 }
 
 html.theme-dorfic .vod-category-btn:hover {
+    background: rgba(255, 255, 255, 0.13);
     color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.45);
+    border-color: rgba(255, 255, 255, 0.4);
 }
 
 html.theme-dorfic .vod-category-btn.active {
-    background: linear-gradient(90deg, rgba(255, 214, 110, 0.3) 0%, rgba(255, 255, 255, 0.05) 100%);
-    border-color: rgba(255, 214, 120, 0.75);
-    color: #fff8e8;
-    box-shadow: none;
+    background: linear-gradient(90deg, rgba(255, 236, 190, 0.3) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border-color: rgba(255, 226, 150, 0.85);
+    color: #fffaf0;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
 }
 
 html.theme-dorfic .vod-category-count {
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.16);
     color: #ffe6b8;
+    font-family: var(--d-num);
+}
+
+html.theme-dorfic .vod-content {
+    background: transparent;
+}
+
+html.theme-dorfic .vod-grid {
+    gap: 14px;
 }
 
 html.theme-dorfic .vod-card {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid var(--d-line-soft);
-    border-radius: 14px;
+    background-color: rgba(120, 32, 0, 0.3);
+    background-image: var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px 3px 12px 3px;
     color: #fff2dc;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 4px 12px rgba(84, 18, 0, 0.28);
 }
 
 html.theme-dorfic .vod-card:hover,
 html.theme-dorfic .vod-card.focused {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.55);
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+html.theme-dorfic .vod-poster {
+    background: linear-gradient(180deg, rgba(255, 160, 30, 0.3) 0%, rgba(74, 18, 0, 0.6) 100%);
+}
+
+html.theme-dorfic .vod-poster-fallback {
+    background: linear-gradient(180deg, rgba(255, 160, 30, 0.28) 0%, rgba(74, 18, 0, 0.55) 100%);
+    color: #ffd9a0;
 }
 
 html.theme-dorfic .vod-card-title {
-    color: #fff6e4;
+    color: #fff8ec;
 }
 
 html.theme-dorfic .vod-card-meta {
-    color: rgba(255, 220, 170, 0.62);
+    color: rgba(255, 220, 178, 0.68);
+    font-family: var(--d-num);
+}
+
+html.theme-dorfic .vod-status {
+    color: #ffdcb2;
+}
+
+html.theme-dorfic .vod-page-nav {
+    gap: 14px;
+}
+
+html.theme-dorfic .vod-page-btn {
+    border-radius: 3px 12px 3px 12px;
+    background: linear-gradient(180deg, #fffbe0 0%, #ffd23c 44%, #ff9f00 84%, #ff6a00 100%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    color: #4a1200;
+    font-family: var(--d-num);
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 4px 12px rgba(120, 40, 0, 0.3);
+}
+
+html.theme-dorfic .vod-page-btn:disabled {
+    opacity: 0.32;
+    box-shadow: none;
+}
+
+html.theme-dorfic .vod-page-label {
+    color: #ffdcb2;
+    font-family: var(--d-num);
+    letter-spacing: 1px;
+}
+
+html.theme-dorfic .vod-episodes {
+    gap: 8px;
 }
 
 html.theme-dorfic .vod-episode-btn {
+    border-radius: 10px 3px 10px 3px;
     background: rgba(255, 255, 255, 0.07);
-    border: 1px solid var(--d-line-soft);
-    border-radius: 10px;
-    color: #ffe6bd;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff2dc;
 }
 
-html.theme-dorfic .vod-player-controls {
-    background: rgba(46, 12, 0, 0.85);
-    border: 1px solid var(--d-line);
-    border-radius: 22px;
-    box-shadow: 0 16px 40px rgba(30, 6, 0, 0.6);
-}
-
-html.theme-dorfic .vod-player-btn {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid var(--d-line);
-    border-radius: 999px;
-    color: #fff3d6;
-}
-
-html.theme-dorfic .vod-player-btn:hover {
-    background: rgba(255, 255, 255, 0.22);
+html.theme-dorfic .vod-episode-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.45);
     color: #ffffff;
 }
 
+html.theme-dorfic .vod-episode-num {
+    font-family: var(--d-num);
+    color: #ffe27a;
+}
+
+/* Player */
+html.theme-dorfic .vod-player-topbar {
+    background: linear-gradient(180deg, rgba(84, 18, 0, 0.75) 0%, rgba(84, 18, 0, 0) 100%);
+}
+
+html.theme-dorfic .vod-player-title {
+    color: #fffaf0;
+    font-weight: 800;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+html.theme-dorfic .vod-player-controls {
+    background-color: rgba(198, 64, 6, 0.6);
+    background-image: var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px 6px 20px 6px;
+    box-shadow: 0 16px 40px rgba(70, 16, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+html.theme-dorfic .vod-player-btn {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 3px 11px 3px 11px;
+    color: #fff6e6;
+    font-family: var(--d-num);
+    letter-spacing: 1.2px;
+}
+
+html.theme-dorfic .vod-player-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+}
+
+html.theme-dorfic .vod-player-play-icon {
+    color: #ffe27a;
+}
+
+html.theme-dorfic .vod-player-play-label {
+    color: #fff2dc;
+}
+
 /* ===================================================================
-   ATALHOS, LEMBRETES E SELETOR DE PLAYLIST
+   SELETOR DE PLAYLIST
    =================================================================== */
-html.theme-dorfic .quick-actions {
-    background: rgba(40, 8, 0, 0.72);
+html.theme-dorfic .modal-playlist-selector {
+    background-color: rgba(198, 64, 6, 0.64);
+    background-image:
+        radial-gradient(circle at 95% 92%, rgba(255, 255, 255, 0.45) 0 4px, rgba(255, 255, 255, 0) 5px),
+        var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 26px 8px 26px 8px;
+    box-shadow: 0 32px 80px rgba(84, 18, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+html.theme-dorfic .modal-playlist-selector h3,
+html.theme-dorfic .modal-playlist-selector h2,
+html.theme-dorfic .playlist-title {
+    color: #fffaf0;
+}
+
+html.theme-dorfic .playlist-title {
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-shadow: none;
+}
+
+html.theme-dorfic .playlist-modal-quick-hint,
+html.theme-dorfic .playlist-desc {
+    color: rgba(255, 220, 178, 0.7);
+}
+
+html.theme-dorfic .playlist-options-list {
+    gap: 12px;
+}
+
+html.theme-dorfic .playlist-card {
+    background-color: rgba(255, 255, 255, 0.07);
+    background-image: var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px 4px 14px 4px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+html.theme-dorfic .playlist-card::before {
+    height: 42%;
+    border-radius: 13px 3px 0 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+html.theme-dorfic .playlist-card.is-current {
+    background-color: rgba(255, 196, 64, 0.16);
+    border-color: rgba(255, 226, 150, 0.75);
+}
+
+html.theme-dorfic .playlist-card:hover,
+html.theme-dorfic .playlist-card.focused {
+    border-color: #fffdf2 !important;
+    background-color: rgba(255, 226, 150, 0.28) !important;
+    background-image: var(--d-sheen) !important;
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.7),
+        0 0 26px rgba(255, 176, 30, 0.5),
+        0 6px 16px rgba(84, 18, 0, 0.4) !important;
+    transform: translateY(-2px);
+}
+
+html.theme-dorfic .playlist-card-content {
+    gap: 4px;
+}
+
+html.theme-dorfic .playlist-card-title-row {
+    gap: 8px;
+}
+
+html.theme-dorfic .playlist-flag-bubble {
+    background:
+        radial-gradient(circle at 32% 26%, #ffffff 0 26%, rgba(255, 255, 255, 0) 64%),
+        radial-gradient(circle at 50% 50%, #ffd76a 0%, #ff9f00 60%, #c24800 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 6px 12px rgba(84, 18, 0, 0.4), inset 0 2px 3px rgba(255, 255, 255, 0.9);
+}
+
+html.theme-dorfic .playlist-flag-icon {
+    color: #4a1200;
+    filter: none;
+}
+
+html.theme-dorfic .playlist-current-tag {
+    background: rgba(255, 255, 255, 0.9);
+    color: #8a2c00;
+    border: none;
+    font-family: var(--d-num);
+    letter-spacing: 1.2px;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+html.theme-dorfic .playlist-action-badge {
+    font-family: var(--d-num);
+    letter-spacing: 1.2px;
+    border-radius: 3px 9px 3px 9px;
+}
+
+html.theme-dorfic .badge-select-active {
+    background: linear-gradient(180deg, #fffbe0 0%, #ffd23c 48%, #ff9f00 100%);
+    color: #4a1200 !important;
+    border: 1px solid #fffdf0 !important;
+    box-shadow: 0 0 14px rgba(255, 176, 30, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    text-shadow: none !important;
+}
+
+html.theme-dorfic .badge-select-idle,
+html.theme-dorfic .badge-current {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffe6b8;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    text-shadow: none;
+}
+
+/* ===================================================================
+   ATALHOS E LEMBRETES
+   =================================================================== */
+html.theme-dorfic .quick-actions,
+html.theme-dorfic .reminder-popup {
+    background: radial-gradient(80% 70% at 50% 40%, rgba(255, 160, 30, 0.28) 0%, rgba(74, 18, 0, 0.62) 100%);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
 }
 
-html.theme-dorfic .quick-actions-card {
-    background: linear-gradient(160deg, rgba(92, 28, 0, 0.96) 0%, rgba(40, 10, 0, 0.98) 100%);
-    border: 1px solid var(--d-line);
-    border-radius: 24px;
+html.theme-dorfic .quick-actions-card,
+html.theme-dorfic .reminder-card {
+    background-color: rgba(198, 64, 6, 0.68);
+    background-image: var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 24px 8px 24px 8px;
     color: #ffeed2;
-    box-shadow: 0 30px 80px rgba(30, 6, 0, 0.7);
+    box-shadow:
+        0 30px 80px rgba(84, 18, 0, 0.6),
+        inset 0 1px 1px rgba(255, 255, 255, 0.5),
+        0 0 0 1px rgba(255, 190, 80, 0.3);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
 }
 
 html.theme-dorfic .quick-actions-title {
-    color: #fff8e8;
+    color: #fffaf0;
+    font-family: var(--d-num);
     font-size: 13px;
-    letter-spacing: 1.4px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
     text-transform: uppercase;
 }
 
 html.theme-dorfic .quick-actions-list button {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid var(--d-line-soft);
-    border-radius: 12px;
-    color: #ffe9c9;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 3px 11px 3px 11px;
+    color: #ffeedd;
     font-size: 12px;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.4px;
 }
 
 html.theme-dorfic .quick-actions-list button:hover,
 html.theme-dorfic .quick-actions-list button.remote-focused,
 html.theme-dorfic .quick-actions-list button:focus {
-    background: rgba(255, 214, 110, 0.25);
-    border-color: rgba(255, 214, 120, 0.8);
-    color: #fff8e8;
-    outline: 2px solid var(--d-glow);
+    background: rgba(255, 226, 150, 0.22);
+    border-color: rgba(255, 236, 190, 0.85);
+    color: #fffdf6;
+    outline: 2px solid #fffdf2;
     outline-offset: 2px;
 }
 
 html.theme-dorfic .quick-actions-help {
-    color: rgba(255, 220, 170, 0.6);
+    color: rgba(255, 220, 178, 0.65);
     font-size: 10.5px;
 }
 
-html.theme-dorfic .reminder-popup {
-    background: rgba(40, 8, 0, 0.72);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-}
-
-html.theme-dorfic .reminder-card {
-    background: linear-gradient(160deg, rgba(92, 28, 0, 0.96) 0%, rgba(40, 10, 0, 0.98) 100%);
-    border: 1px solid var(--d-line);
-    border-radius: 24px;
-    box-shadow: 0 30px 80px rgba(30, 6, 0, 0.7);
-}
-
 html.theme-dorfic .reminder-icon {
-    background: radial-gradient(circle at 34% 28%, #ffffff 0%, #ffe6a0 45%, #ffa000 100%);
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    color: var(--d-ink);
-    box-shadow: 0 0 22px rgba(255, 190, 60, 0.45);
+    background:
+        radial-gradient(circle at 32% 24%, #ffffff 0 24%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(circle at 50% 50%, #ffc400 0%, #ff8c00 62%, #c24800 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    color: #4a1200;
+    box-shadow: 0 0 22px rgba(255, 190, 60, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.9);
 }
 
 html.theme-dorfic .reminder-title {
-    color: #fff8e8;
+    color: #fffaf0;
+    font-weight: 800;
 }
 
 html.theme-dorfic .reminder-channel,
 html.theme-dorfic .reminder-time {
-    color: #ffdca8;
+    color: #ffdcb0;
+    font-family: var(--d-num);
+    letter-spacing: 0.6px;
 }
 
-html.theme-dorfic .modal-playlist-selector {
-    background: linear-gradient(160deg, rgba(88, 28, 0, 0.96) 0%, rgba(36, 9, 0, 0.98) 100%);
-    border: 1px solid var(--d-line);
-    border-radius: 26px;
-    box-shadow: 0 30px 80px rgba(30, 6, 0, 0.7);
-}
-
-html.theme-dorfic .modal-playlist-selector h3,
-html.theme-dorfic .modal-playlist-selector h2 {
-    color: #fff8e8;
-}
-
-html.theme-dorfic .playlist-options-list button {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid var(--d-line-soft);
-    border-radius: 12px;
-    color: #ffe9c9;
+html.theme-dorfic .reminder-content,
+html.theme-dorfic .reminder-actions {
+    gap: 8px;
 }
 
 /* ===================================================================
-   AJUSTES DE TELA (a barra flutuante e as abas verticais precisam
-   se reorganizar em telas estreitas)
+   CONTROLE REMOTO FÍSICO (quando aparece na tela)
+   =================================================================== */
+html.theme-dorfic .remote-control-panel {
+    background-color: rgba(198, 64, 6, 0.72);
+    background-image:
+        radial-gradient(circle at 14% 8%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 46%),
+        var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 26px 8px 26px 8px;
+    box-shadow:
+        0 20px 50px rgba(74, 16, 0, 0.6),
+        inset 0 1px 1px rgba(255, 255, 255, 0.5),
+        0 0 0 1px rgba(255, 190, 80, 0.3);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+html.theme-dorfic .remote-drag-bar {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+html.theme-dorfic .remote-brand-text {
+    color: #ffe9b0;
+    font-family: var(--d-num);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+html.theme-dorfic .remote-toggle-btn {
+    color: #fff4de;
+}
+
+html.theme-dorfic .remote-led {
+    background: radial-gradient(circle at 34% 28%, #fffbe0 0%, #ffc400 55%, #c25600 100%);
+    box-shadow: 0 0 10px rgba(255, 190, 60, 0.95);
+}
+
+html.theme-dorfic .remote-fn-row {
+    gap: 6px;
+}
+
+html.theme-dorfic .btn-remote-pill {
+    border-radius: 3px 10px 3px 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    color: #fff6e6;
+    font-family: var(--d-num);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 2px 5px rgba(74, 16, 0, 0.3);
+}
+
+html.theme-dorfic .btn-remote-pill:active {
+    background: rgba(255, 226, 150, 0.28);
+    transform: scale(0.95);
+}
+
+html.theme-dorfic .remote-dpad-container {
+    background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.04) 60%, rgba(74, 18, 0, 0.25) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow:
+        0 8px 20px rgba(74, 16, 0, 0.45),
+        inset 0 2px 2px rgba(255, 255, 255, 0.45),
+        inset 0 -8px 18px rgba(120, 32, 0, 0.3);
+}
+
+html.theme-dorfic .dpad-btn {
+    color: #ffeacb;
+}
+
+html.theme-dorfic .dpad-btn:active {
+    color: #ffffff;
+}
+
+html.theme-dorfic .dpad-center-ok {
+    background:
+        radial-gradient(circle at 32% 24%, #ffffff 0 22%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(circle at 50% 50%, #ffc400 0%, #ff8c00 64%, #b83c00 100%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    color: #4a1200;
+    font-family: var(--d-num);
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow:
+        0 5px 12px rgba(74, 16, 0, 0.45),
+        inset 0 2px 2px rgba(255, 255, 255, 0.9);
+}
+
+html.theme-dorfic .rocker-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 14px;
+    box-shadow: inset 0 2px 5px rgba(74, 16, 0, 0.35);
+}
+
+html.theme-dorfic .rocker-label {
+    color: #ffdcae;
+    font-family: var(--d-num);
+    letter-spacing: 1.6px;
+}
+
+html.theme-dorfic .btn-rocker {
+    border-radius: 3px 9px 3px 9px;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff8ec;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+html.theme-dorfic .btn-rocker:active {
+    background: rgba(255, 226, 150, 0.3);
+}
+
+html.theme-dorfic .btn-remote-color {
+    box-shadow:
+        0 3px 6px rgba(74, 16, 0, 0.4),
+        inset 0 2px 2px rgba(255, 255, 255, 0.85),
+        inset 0 -4px 6px rgba(74, 16, 0, 0.35);
+}
+
+html.theme-dorfic .remote-numpad-grid {
+    gap: 6px;
+}
+
+html.theme-dorfic .btn-num {
+    border-radius: 3px 9px 3px 9px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    color: #fff8ec;
+    font-family: var(--d-num);
+    font-weight: 700;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+html.theme-dorfic .btn-num:active {
+    background: rgba(255, 226, 150, 0.28);
+    transform: scale(0.95);
+}
+
+html.theme-dorfic .floating-remote-launcher {
+    background: linear-gradient(180deg, #fffbe0 0%, #ffd23c 44%, #ff9f00 84%, #ff6a00 100%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 4px 14px 4px 14px;
+    box-shadow: 0 10px 26px rgba(74, 16, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    color: #4a1200;
+}
+
+html.theme-dorfic .floating-remote-launcher:hover {
+    box-shadow: 0 14px 30px rgba(120, 40, 0, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.95);
+}
+
+/* ===================================================================
+   TELAS ESTREITAS
    =================================================================== */
 @media (max-width: 1200px) {
     html.theme-dorfic .channel-info-banner {
         left: 16px;
         bottom: 16px;
-        width: min(520px, 88%);
+        width: min(520px, 86%);
     }
 
     html.theme-dorfic .mini-guide-overlay {
         right: 16px;
         bottom: 16px;
-        width: min(420px, 88%);
+        width: min(410px, 86%);
     }
 }
 
@@ -1495,9 +2473,14 @@ html.theme-dorfic .playlist-options-list button {
         width: calc(100% - 32px);
     }
 
+    html.theme-dorfic .channel-info-banner {
+        border-radius: 22px 8px 22px 8px;
+    }
+
     html.theme-dorfic .modal-settings {
         height: auto;
         max-height: 92vh;
+        border-radius: 22px 8px 22px 8px;
     }
 
     html.theme-dorfic .modal-settings.active {
@@ -1510,12 +2493,16 @@ html.theme-dorfic .playlist-options-list button {
         flex-wrap: wrap;
         padding: 0 0 10px;
         border-right: none;
-        border-bottom: 1px solid var(--d-line-soft);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     html.theme-dorfic .settings-tab-btn {
         width: auto;
         border-left: 1px solid transparent;
+    }
+
+    html.theme-dorfic .settings-tab-btn.active::before {
+        display: none;
     }
 
     html.theme-dorfic .settings-panels {
@@ -1527,4 +2514,143 @@ html.theme-dorfic .playlist-options-list button {
         flex-basis: 104px;
         height: 64px;
     }
+
+    html.theme-dorfic .settings-title {
+        font-size: 17px;
+    }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    html.theme-dorfic .channel-info-banner::after {
+        animation: none;
+        opacity: 0;
+    }
+}
+
+/* ===================================================================
+   RETOQUES FINAIS — o que ainda vestia o azul original
+   =================================================================== */
+html.theme-dorfic .crt-overlay {
+    background-image: repeating-linear-gradient(180deg, rgba(120, 40, 0, 0.28) 0 1px, rgba(255, 255, 255, 0.02) 1px 3px);
+    mix-blend-mode: multiply;
+}
+
+html.theme-dorfic .fx-layer {
+    opacity: 0.35;
+}
+
+html.theme-dorfic .modal-actions {
+    gap: 8px;
+    padding-top: 2px;
+}
+
+html.theme-dorfic .modal-provider-switch-box {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px 4px 12px 4px;
+    color: #ffeedd;
+}
+
+html.theme-dorfic .settings-accounts {
+    gap: 8px;
+}
+
+html.theme-dorfic .reminder-set {
+    color: #ffe27a;
+    font-family: var(--d-num);
+    letter-spacing: 1px;
+}
+
+html.theme-dorfic .playlist-card-badges {
+    gap: 6px;
+}
+
+html.theme-dorfic .playlist-flag-img {
+    object-fit: cover;
+}
+
+html.theme-dorfic .remote-power-row,
+html.theme-dorfic .remote-rockers-row,
+html.theme-dorfic .remote-color-row {
+    gap: 8px;
+}
+
+html.theme-dorfic .remote-map-buttons,
+html.theme-dorfic .remote-map-action {
+    gap: 6px;
+}
+
+html.theme-dorfic .remote-detect-skip {
+    color: rgba(255, 224, 180, 0.75);
+    font-family: var(--d-num);
+    letter-spacing: 1.4px;
+}
+
+html.theme-dorfic .remote-profile-head {
+    gap: 6px;
+}
+
+html.theme-dorfic .remote-profile-tags {
+    gap: 4px;
+    opacity: 0.55;
+}
+
+html.theme-dorfic .epg-pip-canvas {
+    background: #2a0a00;
+}
+
+html.theme-dorfic .vod-player-screen {
+    background: #140400;
+}
+
+html.theme-dorfic .osd-vol-icon-img,
+html.theme-dorfic .floating-remote-logo,
+html.theme-dorfic .ui-icon {
+    filter: drop-shadow(0 1px 2px rgba(74, 16, 0, 0.45));
+}
+
+html.theme-dorfic .profile-hint-menu {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 4px 12px 4px 12px;
+    color: #fff3dd;
+}
+
+/* Bolinhas de provedor e estados */
+html.theme-dorfic .orb-red,
+html.theme-dorfic .orb-green,
+html.theme-dorfic .orb-yellow,
+html.theme-dorfic .orb-blue {
+    box-shadow:
+        0 0 9px currentColor,
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        inset 0 -2px 3px rgba(74, 16, 0, 0.35);
+}
+
+html.theme-dorfic .needs-review {
+    color: #ffe27a;
+}
+
+html.theme-dorfic .unavailable,
+html.theme-dorfic .disabled {
+    opacity: 0.42;
+}
+
+html.theme-dorfic .is-detected {
+    border-color: rgba(255, 232, 168, 0.9) !important;
+    box-shadow: 0 0 20px rgba(255, 200, 90, 0.45) !important;
+}
+
+html.theme-dorfic .remove {
+    color: #ffd0b0;
+}
+
+html.theme-dorfic .has-query .vod-search-clear {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+html.theme-dorfic .theme-card-body {
+    gap: 5px;
+}
+
+/* fim do tema DORFic */
