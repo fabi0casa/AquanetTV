@@ -907,13 +907,8 @@ class TVFeedGenerator {
 
         // No Signal alternating images (aquanet-nosignal-1.png & aquanet-nosignal-2.png)
         this.noSignalImg1 = new Image();
-        this.noSignalImg1.src = (typeof window !== 'undefined' && window.__AQUANET_ICONS && window.__AQUANET_ICONS['aquanet-nosignal-1.png'])
-            ? window.__AQUANET_ICONS['aquanet-nosignal-1.png']
-            : 'icons/aquanet-nosignal-1.png';
         this.noSignalImg2 = new Image();
-        this.noSignalImg2.src = (typeof window !== 'undefined' && window.__AQUANET_ICONS && window.__AQUANET_ICONS['aquanet-nosignal-2.png'])
-            ? window.__AQUANET_ICONS['aquanet-nosignal-2.png']
-            : 'icons/aquanet-nosignal-2.png';
+        this.applyThemeAssets();
 
         // Bouncing state for No Signal (velocidade em pixels por segundo,
         // recalculada em resize() para manter o mesmo ritmo em qualquer tela).
@@ -939,6 +934,27 @@ class TVFeedGenerator {
                 this.start();
             }
         });
+    }
+
+    /**
+     * Carrega os logos de "Sem Sinal" do tema ativo: com theme-dorfic no
+     * <html> usa web/icons/dorfic, senão o conjunto original em web/icons.
+     */
+    applyThemeAssets() {
+        const themed = typeof document !== 'undefined' && document.documentElement &&
+            document.documentElement.classList.contains('theme-dorfic');
+        const prefix = themed ? 'dorfic/' : '';
+        const icons = (typeof window !== 'undefined' && window.__AQUANET_ICONS) || {};
+        const pick = (name) => {
+            const key = prefix + name;
+            return icons[key] ? icons[key] : 'icons/' + key;
+        };
+        if (!this.noSignalImg1) this.noSignalImg1 = new Image();
+        if (!this.noSignalImg2) this.noSignalImg2 = new Image();
+        const src1 = pick('aquanet-nosignal-1.png');
+        const src2 = pick('aquanet-nosignal-2.png');
+        if (this.noSignalImg1.getAttribute('src') !== src1) this.noSignalImg1.src = src1;
+        if (this.noSignalImg2.getAttribute('src') !== src2) this.noSignalImg2.src = src2;
     }
 
     buildNoiseFrames() {

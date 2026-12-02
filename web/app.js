@@ -30,11 +30,32 @@
         { id: 'settings', label: 'Configurações', hint: 'Abrir central de ajustes' }
     ];
 
+    // Ícones alternativos do DORFic (web/icons/dorfic). Só entram em cena
+    // quando a classe theme-dorfic está no <html>; o resto continua em icons/.
+    const DORFIC_ICONS = {
+        'aquanet-nosignal-1.png': true,
+        'aquanet-nosignal-2.png': true,
+        'volume-max.png': true,
+        'volume-med.png': true,
+        'volume-min.png': true,
+        'volume-zero.png': true
+    };
+
+    function isDorficTheme() {
+        return !!(typeof document !== 'undefined' && document.documentElement &&
+            document.documentElement.classList.contains('theme-dorfic'));
+    }
+
+    function themeIcon(name) {
+        return (isDorficTheme() && DORFIC_ICONS[name]) ? 'dorfic/' + name : name;
+    }
+
     function asset(name) {
-        if (window.__AQUANET_ICONS && window.__AQUANET_ICONS[name]) {
-            return window.__AQUANET_ICONS[name];
+        const key = themeIcon(name);
+        if (window.__AQUANET_ICONS && window.__AQUANET_ICONS[key]) {
+            return window.__AQUANET_ICONS[key];
         }
-        return 'icons/' + name;
+        return 'icons/' + key;
     }
 
     // Miniaturas dos controles (embutidas no bundle como controles/<arquivo>).
@@ -537,10 +558,28 @@
             if (!root) return;
             root.classList.toggle('theme-dorfic', theme === 'dorfic');
             root.setAttribute('data-theme', theme);
+            this.applyThemeIcons();
             document.querySelectorAll('#theme-grid [data-theme-choice]').forEach(card => {
                 const active = card.getAttribute('data-theme-choice') === theme;
                 card.classList.toggle('active', active);
                 card.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+        }
+
+        // Troca os ícones que vivem no HTML (logo do guia, favicon e volume)
+        // e avisa os geradores de tela para recarregarem o "Sem Sinal".
+        applyThemeIcons() {
+            const logo = asset('aquanet-nosignal-1.png');
+            const favicon = document.querySelector('link[rel="shortcut icon"]');
+            if (favicon && favicon.getAttribute('href') !== logo) {
+                favicon.setAttribute('href', logo);
+            }
+            document.querySelectorAll('.epg-logo-img').forEach(img => {
+                if (img.getAttribute('src') !== logo) img.setAttribute('src', logo);
+            });
+            this.showVolumeIcon();
+            [this.tvFeed, this.pipFeed].forEach(feed => {
+                if (feed && typeof feed.applyThemeAssets === 'function') feed.applyThemeAssets();
             });
         }
 
