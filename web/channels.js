@@ -27,6 +27,9 @@ const CHANNEL_000_STATIC = {
     type: "static"
 };
 
+const streamPipLogo = new Image();
+streamPipLogo.src = 'icons/tv.png';
+
 /**
  * Helper: Formata horários para o formato DirecTV/2000s (ex: 2:30p ou 14:30)
  */
@@ -1078,30 +1081,72 @@ class TVFeedGenerator {
     }
 
     renderStreamPIP(ctx, w, h) {
-        const grad = ctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, '#0a2342');
-        grad.addColorStop(1, '#020b18');
+        // Fundo de tela LCD desligada
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#202328');
+        grad.addColorStop(0.35, '#111317');
+        grad.addColorStop(0.75, '#090b0e');
+        grad.addColorStop(1, '#050607');
+
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
 
         const cx = w / 2;
-        const cy = h / 2 - 8;
+        const cy = h / 2;
 
-        ctx.strokeStyle = '#00d2ff';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.arc(cx, cy, 18, 0.2 * Math.PI, 0.8 * Math.PI, false);
-        ctx.stroke();
+        // Reflexo suave do vidro
+        const reflection = ctx.createLinearGradient(0, 0, w * 0.8, h);
+        reflection.addColorStop(0, 'rgba(255,255,255,0.055)');
+        reflection.addColorStop(0.35, 'rgba(255,255,255,0.012)');
+        reflection.addColorStop(0.7, 'rgba(255,255,255,0)');
+        reflection.addColorStop(1, 'rgba(255,255,255,0.025)');
 
-        ctx.fillStyle = '#00ff88';
-        ctx.beginPath();
-        ctx.arc(cx, cy - 8, 4, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = reflection;
+        ctx.fillRect(0, 0, w, h);
 
-        ctx.fillStyle = '#bad7f5';
-        ctx.font = 'bold 12px "Segoe UI", Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('IPTV AO VIVO', cx, cy + 28);
+        // Vinheta nas bordas
+        const vignette = ctx.createRadialGradient(
+            cx, cy, Math.min(w, h) * 0.15,
+            cx, cy, Math.max(w, h) * 0.75
+        );
+
+        vignette.addColorStop(0, 'rgba(0,0,0,0)');
+        vignette.addColorStop(1, 'rgba(0,0,0,0.48)');
+
+        ctx.fillStyle = vignette;
+        ctx.fillRect(0, 0, w, h);
+
+        // Suavização da imagem
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        // Logo centralizada, discretamente iluminada
+        const logo = streamPipLogo;
+
+        if (logo.complete && logo.naturalWidth > 0) {
+            const maxSize = Math.min(w, h) * 0.32;
+
+            const ratio = Math.min(
+                maxSize / logo.naturalWidth,
+                maxSize / logo.naturalHeight
+            );
+
+            const logoW = logo.naturalWidth * ratio;
+            const logoH = logo.naturalHeight * ratio;
+
+            ctx.save();
+            ctx.globalAlpha = 0.78;
+
+            ctx.drawImage(
+                logo,
+                cx - logoW / 2,
+                cy - logoH / 2,
+                logoW,
+                logoH
+            );
+
+            ctx.restore();
+        }
     }
 
     renderStatic(ctx, w, h, dt = 0.05) {
