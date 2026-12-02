@@ -81,6 +81,12 @@
     }
 }
 
+#modal-playlist-title {
+    color: #64b5f6;
+    font-size: 20px;
+    margin: 0;
+}
+
 .playlist-options-list {
     display: flex;
     flex-direction: column;

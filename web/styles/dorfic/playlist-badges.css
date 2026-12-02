@@ -20,6 +20,15 @@ html.theme-dorfic .badge-current {
     text-shadow: none;
 }
 
-html.theme-dorfic .modal-playlist-title h3 {
-    color:#ff9f00;
+html.theme-dorfic #modal-playlist-title {
+    color: var(--d-glow);
+    font-family: var(--d-num);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.35),
+        0 2px 8px rgba(90, 20, 0, 0.6),
+        0 0 16px rgba(255, 176, 30, 0.35);
 }
