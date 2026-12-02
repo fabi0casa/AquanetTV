@@ -2456,11 +2456,6 @@ html.theme-dorfic .floating-remote-launcher:hover {
 /* ===================================================================
    RETOQUES FINAIS — o que ainda vestia o azul original
    =================================================================== */
-/* O DORFic não aceita varredura CRT na tela cheia: a camada some por inteiro. */
-html.theme-dorfic #crt-layer {
-    display: none !important;
-}
-
 html.theme-dorfic .modal-actions {
     gap: 8px;
     padding-top: 2px;
@@ -2556,21 +2551,6 @@ html.theme-dorfic .needs-review {
 html.theme-dorfic .unavailable,
 html.theme-dorfic .disabled:not(.fx-layer):not(.crt-overlay) {
     opacity: 0.42;
-}
-
-/* Efeito desligado continua desligado: o DORFic não "acende" as camadas de efeito. */
-html.theme-dorfic .fx-layer.disabled,
-html.theme-dorfic .crt-overlay.disabled,
-html.theme-dorfic #crt-layer.disabled,
-html.theme-dorfic #vhs-layer.disabled,
-html.theme-dorfic #retro60-layer.disabled {
-    opacity: 0 !important;
-}
-
-/* Nada de banda varrendo a tela de cima para baixo no DORFic. */
-html.theme-dorfic #vhs-layer::after {
-    content: none !important;
-    animation: none !important;
 }
 
 html.theme-dorfic .is-detected {
