@@ -1,0 +1,101 @@
+html.theme-dorfic .epg-header-left {
+    gap: 14px;
+}
+
+html.theme-dorfic .epg-header-titles {
+    min-width: 0;
+}
+
+html.theme-dorfic .epg-header-watermark {
+    color: rgba(150, 60, 0, 0.12);
+    letter-spacing: 2px;
+}
+
+html.theme-dorfic .cyclone-logo {
+    background:
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 230, 0.75) 0 22%, rgba(255, 255, 230, 0) 62%),
+        linear-gradient(158deg, #ffd5ad 0%, #ffb77f 58%, #f08b50 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 16px 5px 16px 5px;
+    box-shadow:
+        0 10px 24px rgba(180, 100, 50, 0.2),
+        inset 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+html.theme-dorfic .epg-network-brand {
+    color: #a83c04;
+    font-family: var(--d-num);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+html.theme-dorfic .epg-show-headline {
+    color: #4d1400;
+    font-size: 25px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -0.2px;
+    text-transform: uppercase;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+html.theme-dorfic .epg-pip-box {
+    width: 212px;
+    height: 114px;
+    border-radius: 16px 4px 16px 4px;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+        0 16px 34px rgba(110, 35, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        0 0 0 4px rgba(255, 255, 255, 0.14);
+    margin-top: 0;
+    overflow: hidden;
+}
+
+html.theme-dorfic .epg-subbar {
+    height: 34px;
+    background: #cc4500;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    font-family: var(--d-num);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffeccf;
+    text-shadow: none;
+}
+
+html.theme-dorfic .epg-subbar-item {
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+html.theme-dorfic .epg-notice-box {
+    background: #c54100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 14px;
+    line-height: 1.55;
+    color: #fff0dc;
+    text-shadow: none;
+}
+
+html.theme-dorfic .epg-playlist-bar {
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 8px 26px;
+    gap: 8px;
+}
+
+html.theme-dorfic .epg-playlist-chip {
+    border-radius: 3px 12px 3px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #ee6014;
+    color: #ffe8c6;
+    font-family: var(--d-num);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    padding: 6px 14px;
+    cursor: pointer;
+}

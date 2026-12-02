@@ -1,0 +1,110 @@
+.rocker-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #111a27;
+    border-radius: 16px;
+    border: 1.5px solid #374b67;
+    padding: 4px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.rocker-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #8faecc;
+    margin: 2px 0;
+}
+
+.btn-rocker {
+    width: 44px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #374b67 0%, #202e42 100%);
+    border: 1px solid #4f698d;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.btn-rocker:active {
+    background: #141c28;
+}
+
+/* Colored Buttons Row (Red, Green, Yellow, Blue) */
+.remote-color-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 2px 0;
+    justify-items: center;
+    align-items: center;
+}
+
+.btn-remote-color {
+    height: 26px;
+    width: 26px;
+    border-radius: 50%;
+    margin: 0 auto;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.6), inset 0 2px 2px rgba(255, 255, 255, 0.7);
+    transition: transform 0.1s;
+}
+
+.btn-remote-color:active {
+    transform: scale(0.92);
+}
+
+.btn-color-red    { background: radial-gradient(circle at 35% 30%, #ff8585 0%, #e74c3c 60%, #a82315 100%); }
+.btn-color-green  { background: radial-gradient(circle at 35% 30%, #9ff2a8 0%, #2ecc71 60%, #15793e 100%); }
+.btn-color-yellow { background: radial-gradient(circle at 35% 30%, #fff285 0%, #f1c40f 60%, #b38600 100%); }
+.btn-color-blue   { background: radial-gradient(circle at 35% 30%, #85d7ff 0%, #3498db 60%, #185e96 100%); }
+
+/* Numeric Keypad Grid */
+.remote-numpad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.btn-num {
+    height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #2c3a4f 0%, #161e2a 100%);
+    border: 1px solid #415570;
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-family: var(--osd-num-font);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-num:active {
+    background: #0f151f;
+    transform: scale(0.95);
+}
+
+/* Proportional scaling for smaller screens and browser zoom levels */
+@media (max-height: 720px) and (min-width: 769px) {
+    .remote-control-panel {
+        width: 224px;
+        padding: 10px 11px;
+        gap: 7px;
+        border-radius: 18px;
+    }
+    .remote-brand-text { font-size: 12px; }
+    .btn-remote-power { width: 34px; height: 34px; }
+    .btn-remote-pill { height: 26px; font-size: 10px; }
+    .remote-dpad-container { width: 115px; height: 115px; margin: 1px auto; }
+    .dpad-center-ok { width: 42px; height: 42px; font-size: 12px; }
+    .dpad-btn { width: 32px; height: 32px; font-size: 14px; }
+    .rocker-box { padding: 2px; }
+    .btn-rocker { width: 38px; height: 28px; font-size: 13px; }
+    .rocker-label { font-size: 9px; margin: 1px 0; }
+    .btn-remote-color { width: 22px; height: 22px; }
+    .btn-num { height: 26px; font-size: 14px; border-radius: 7px; }
+    .remote-numpad-grid { gap: 5px; }
+}

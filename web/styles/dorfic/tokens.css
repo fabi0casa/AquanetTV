@@ -1,0 +1,102 @@
+/*
+ * ===================================================================
+ * DORFic — Frutiger Aero laranja (Aquanet TV)
+ * -------------------------------------------------------------------
+ * Carregado depois de style.css. Nada aqui apaga o tema original: todas
+ * as regras vivem sob html.theme-dorfic.
+ *
+ * A ideia não é "pintar de laranja". É dar matéria à interface:
+ *   • ar de verão em camadas (aurora) atrás de tudo;
+ *   • grade de hélice finíssima, como nas referências;
+ *   • vidro molhado: brilho duro em 47%, sombra interna, rim branco;
+ *   • bolhas e gotas presas nos cantos dos painéis;
+ *   • grão de filme por cima, para o plástico não parecer plástico.
+ * ===================================================================
+ */
+
+html.theme-dorfic {
+    /* Suco de laranja, do sol ao carvão */
+    --d-sun: #ffa000;
+    --d-orange: #ff6a00;
+    --d-flame: #e63a00;
+    --d-amber: #ffc400;
+    --d-honey: #ffe9a6;
+    --d-milk: #fff9f0;
+    --d-ink: #4d1400;
+
+    /* Vidro */
+    --d-rim: rgba(255, 255, 255, 0.58);
+    --d-rim-soft: rgba(255, 255, 255, 0.2);
+    --d-frost: #ff9c2a;
+    --d-glass: #ee5300;
+    --d-glass-deep: #b63900;
+    --d-glow: #fff3c4;
+
+    /* Texturas reutilizadas */
+    --d-grid:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.07) 0 1px, rgba(255, 255, 255, 0) 1px 44px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, rgba(255, 255, 255, 0) 1px 44px);
+    --d-grid-fine:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(255, 255, 255, 0) 1px 11px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(255, 255, 255, 0) 1px 11px);
+    --d-sheen:
+        linear-gradient(180deg, rgba(255, 226, 176, 0.2) 0%, rgba(255, 170, 60, 0.07) 44%, rgba(255, 110, 0, 0.14) 45%, rgba(104, 24, 0, 0.22) 100%);
+
+    --d-font: 'Titillium Web', 'Segoe UI Variable Display', 'Segoe UI', Tahoma, sans-serif;
+    --d-num: 'Rajdhani', 'Bahnschrift', 'DIN Alternate', 'Segoe UI', sans-serif;
+
+    --osd-font: var(--d-font);
+    --osd-num-font: var(--d-num);
+}
+
+html.theme-dorfic,
+html.theme-dorfic body {
+    background-color: #ff7a00;
+    color: var(--d-milk);
+    font-family: var(--d-font);
+}
+
+/* -------------------------------------------------------------------
+   O AR: aurora + grade + um respiro de céu no canto superior
+   ------------------------------------------------------------------- */
+html.theme-dorfic #tv-app {
+    background-color: #ff7400;
+    background-image:
+        radial-gradient(58% 42% at 78% -6%, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(46% 34% at 6% 104%, rgba(255, 226, 122, 0.62) 0%, rgba(255, 226, 122, 0) 66%),
+        radial-gradient(70% 52% at 50% 118%, rgba(255, 196, 0, 0.7) 0%, rgba(255, 196, 0, 0) 64%),
+        conic-gradient(from 208deg at 62% 34%, rgba(255, 96, 0, 0) 0deg, rgba(255, 140, 24, 0.55) 58deg, rgba(255, 86, 0, 0) 132deg, rgba(255, 190, 40, 0.42) 214deg, rgba(255, 96, 0, 0) 300deg),
+        linear-gradient(166deg, #ff9a0a 0%, #ff7300 34%, #ef4a05 64%, #ff8a12 100%);
+    background-blend-mode: screen, screen, normal, soft-light, normal;
+}
+
+html.theme-dorfic .tv-screen-wrapper {
+    box-shadow: none;
+    background-color: #160400;
+}
+
+/* Vidro sujo de sol: brilho seco em 47% */
+html.theme-dorfic .channel-info-banner,
+html.theme-dorfic .mini-guide-overlay,
+html.theme-dorfic .modal-satellite-login,
+html.theme-dorfic .modal-settings,
+html.theme-dorfic .modal-playlist-selector,
+html.theme-dorfic .quick-actions-card,
+html.theme-dorfic .reminder-card,
+html.theme-dorfic .vod-player-controls {
+    background-image: var(--d-sheen);
+}
+
+/* -------------------------------------------------------------------
+   Barras de rolagem
+   ------------------------------------------------------------------- */
+html.theme-dorfic .epg-grid-body,
+html.theme-dorfic .mini-guide-list,
+html.theme-dorfic .settings-panels,
+html.theme-dorfic .vod-categories,
+html.theme-dorfic .vod-grid,
+html.theme-dorfic .account-list,
+html.theme-dorfic .login-accounts-list {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 214, 130, 0.8) rgba(120, 34, 0, 0.45);
+}

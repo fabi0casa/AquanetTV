@@ -1,0 +1,103 @@
+.epg-guide-screen.hidden {
+    opacity: 0;
+    transform: scale(1.02);
+    pointer-events: none;
+}
+
+/* Guide Header (Glossy curved aero silver-white) */
+.epg-header {
+    position: relative;
+    height: 130px;
+    padding: 14px 28px 10px 28px;
+    background: linear-gradient(180deg, #f7fafd 0%, #d8e9f7 45%, #bedcf3 52%, #cae3f7 100%);
+    border-bottom: 2px solid #5784b8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: inset 0 2px 3px #ffffff, 0 4px 15px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+/* Large translucent "guide" text in background */
+.epg-header-watermark {
+    position: absolute;
+    top: 8px;
+    left: 48%;
+    font-size: 82px;
+    font-weight: 900;
+    color: rgba(125, 160, 195, 0.25);
+    letter-spacing: -2px;
+    pointer-events: none;
+    line-height: 1;
+}
+
+.epg-header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 2;
+}
+
+/* Aquanet TV 3D Aero Logo badge in Guide */
+.cyclone-logo {
+    width: 92px;
+    height: 60px;
+    /* background: linear-gradient(135deg, #094074 0%, #1976d2 100%); */
+    background: linear-gradient(135deg, #eff3f6 0%, #bddeff 100%);
+    border-radius: 6px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 5px;
+    overflow: hidden;
+}
+
+.cyclone-logo .epg-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    user-select: none;
+    pointer-events: none;
+}
+
+.epg-header-titles {
+    display: flex;
+    flex-direction: column;
+}
+
+.epg-network-brand {
+    font-size: 15px;
+    font-weight: 800;
+    color: #071f46;
+    letter-spacing: 0.5px;
+}
+
+.epg-show-headline {
+    font-size: 26px;
+    font-weight: 800;
+    color: #04122e;
+    letter-spacing: 0.5px;
+}
+
+/* Picture-in-Picture (PIP) live video box in Guide */
+.epg-pip-box {
+    width: 250px;
+    height: 140px;
+    border-radius: 2px;
+    border: 5px solid #d2e4f5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 0 4px rgba(0, 0, 0, 0.5);
+    background-color: #000000;
+    position: relative;
+    z-index: 5;
+    overflow: hidden;
+    margin-top: 25px;
+}
+
+.epg-pip-canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

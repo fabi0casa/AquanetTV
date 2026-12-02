@@ -1,0 +1,117 @@
+/* Portrait Mobile specific layout: TV on top, Remote below */
+@media (max-width: 768px) and (orientation: portrait) {
+    #tv-app {
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding: 10px 0;
+        overflow-y: auto;
+    }
+
+    .tv-screen-wrapper {
+        width: 95%;
+        max-height: 34vh;
+        aspect-ratio: 16 / 9;
+        border-radius: 10px;
+        border: 3px solid #203a5e;
+        flex-shrink: 0;
+    }
+
+    .remote-control-panel {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 95%;
+        max-width: 350px;
+        margin: 12px auto 20px auto;
+        padding: 16px 14px;
+        border-radius: 20px;
+        z-index: 40;
+        transform: none !important;
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    .floating-remote-launcher {
+        display: none !important;
+    }
+
+    .epg-pip-box {
+        display: none;
+    }
+
+    .banner-middle-row .banner-icons-group {
+        display: none;
+    }
+
+    .osd-volume-popup {
+        left: 14px;
+        width: 52px;
+        height: 70%;
+        min-height: 120px;
+        max-height: 85%;
+        padding: 10px 5px 8px 5px;
+        gap: 8px;
+        border-radius: 26px;
+    }
+
+    .osd-vol-icon-bubble {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+    }
+
+    .osd-vol-icon-img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .osd-vol-bar-track {
+        flex: 1;
+        min-height: 40px;
+        width: 14px;
+        border-radius: 7px;
+    }
+
+    .osd-vol-badge {
+        min-width: 44px;
+        max-width: 46px;
+        height: 20px;
+        flex-shrink: 0;
+        padding: 2px 3px;
+        border-radius: 8px;
+    }
+
+    .osd-vol-text {
+        font-size: 9px;
+    }
+}
+
+/* ===================================================================
+   GENERIC SATELLITE IPTV LOGIN MODAL (Frutiger Aero 2000s)
+   =================================================================== */
+.remote-control-panel,
+.floating-remote-launcher {
+    display: none !important;
+}
+
+.modal-satellite-login {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 92%;
+    max-width: 600px;
+    max-height: 90vh;
+    background: linear-gradient(180deg, #184282 0%, #113468 45%, #0a234a 52%, #0e2d5c 100%);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    padding: 22px 26px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), inset 0 2px 4px rgba(255, 255, 255, 0.75), inset 0 -2px 4px rgba(0, 0, 0, 0.6);
+    z-index: 150;
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}

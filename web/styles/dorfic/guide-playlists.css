@@ -1,0 +1,102 @@
+html.theme-dorfic .epg-playlist-chip.active {
+    background: linear-gradient(180deg, #fff8d8 0%, #ffc400 52%, #ff8a00 100%);
+    border-color: rgba(255, 255, 255, 0.85);
+    color: #4a1200;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 0 16px rgba(255, 180, 30, 0.4);
+}
+
+html.theme-dorfic .epg-grid-container {
+    background: #ce4500;
+}
+
+html.theme-dorfic .epg-grid-time-row,
+html.theme-dorfic .epg-timeline-header-track {
+    background: #ef6920;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff3dd;
+    font-family: var(--d-num);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    text-shadow: none;
+}
+
+html.theme-dorfic .epg-time-date-header {
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 11.5px;
+}
+
+html.theme-dorfic .epg-time-slot-header {
+    border-right: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffecc9;
+    font-size: 12px;
+    letter-spacing: 1.4px;
+}
+
+html.theme-dorfic .epg-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html.theme-dorfic .epg-row:nth-child(even) {
+    background-color: #ed5a0b;
+}
+
+html.theme-dorfic .epg-channel-cell {
+    border-right: 1px solid rgba(255, 255, 255, 0.16);
+    background: linear-gradient(90deg, rgba(150, 42, 0, 0.45) 0%, rgba(150, 42, 0, 0.12) 100%);
+}
+
+html.theme-dorfic .epg-channel-cell .cell-ch-num {
+    font-family: var(--d-num);
+    font-size: 19px;
+    font-weight: 700;
+    font-style: italic;
+    color: #ffd98e;
+}
+
+html.theme-dorfic .epg-channel-cell .cell-ch-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #fff5e6;
+    text-shadow: none;
+}
+
+html.theme-dorfic .epg-cell-logo-slot {
+    background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 72%);
+    border-radius: 9px;
+}
+
+html.theme-dorfic .epg-cell-logo,
+html.theme-dorfic .epg-cell-logo-fallback,
+html.theme-dorfic .epg-logo-img {
+    color: #ffe1aa;
+}
+
+html.theme-dorfic .epg-row.now-playing .epg-channel-cell {
+    background: linear-gradient(90deg, rgba(255, 200, 70, 0.42) 0%, rgba(150, 42, 0, 0.3) 100%);
+    border-left: 2px solid #fff2c0;
+    box-shadow: inset 0 0 20px rgba(255, 196, 64, 0.35);
+}
+
+html.theme-dorfic .epg-row.now-playing .cell-ch-num {
+    color: #fffbe8 !important;
+    text-shadow: 0 0 14px rgba(255, 216, 110, 0.95) !important;
+}
+
+html.theme-dorfic .epg-row.now-playing .cell-ch-name::after {
+    color: #ffe27a;
+    text-shadow: none;
+}
+
+html.theme-dorfic .epg-programs-track {
+    background: transparent;
+}
+
+html.theme-dorfic .epg-program-block {
+    padding: 16px 10px 4px;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffeedb;
+    font-size: 13.5px;
+    font-weight: 600;
+}

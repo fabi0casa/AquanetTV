@@ -1,0 +1,109 @@
+html.theme-dorfic .account-list,
+html.theme-dorfic .login-accounts-list {
+    gap: 8px;
+}
+
+html.theme-dorfic .account-card {
+    background-color: #ed5e12;
+    background-image: var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px 4px 14px 4px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28);
+    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+html.theme-dorfic .account-card:hover {
+    background-color: #ef6a24;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+html.theme-dorfic .account-card.active {
+    border-color: rgba(255, 226, 150, 0.85);
+    background-color: #ef670c;
+    box-shadow:
+        0 0 22px rgba(255, 190, 60, 0.32),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+html.theme-dorfic .account-card-head {
+    gap: 8px;
+}
+
+html.theme-dorfic .account-card-type {
+    color: #ffe0a4;
+    border-color: rgba(255, 214, 150, 0.45);
+    background: #ee6014;
+    font-family: var(--d-num);
+    letter-spacing: 1.4px;
+}
+
+html.theme-dorfic .account-card-badge {
+    background: linear-gradient(180deg, #fffbdc, #ffc400 70%, #ffa000);
+    color: #4a1200;
+    font-family: var(--d-num);
+    letter-spacing: 1px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+html.theme-dorfic .account-card-url {
+    color: #fffaf0;
+    text-shadow: none;
+    letter-spacing: 0.2px;
+}
+
+html.theme-dorfic .account-card-line {
+    gap: 8px;
+}
+
+html.theme-dorfic .account-card-label {
+    color: rgba(255, 214, 160, 0.72);
+    font-family: var(--d-num);
+    letter-spacing: 1.6px;
+}
+
+html.theme-dorfic .account-card-value {
+    color: #fff2dc;
+}
+
+html.theme-dorfic .account-card-eye {
+    background: #ee671f;
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffe6b8;
+    border-radius: 6px 2px 6px 2px;
+}
+
+html.theme-dorfic .account-card-eye.revealed {
+    background: #f2751b;
+    color: #fff8e0;
+}
+
+html.theme-dorfic .account-card-password {
+    color: #ffe6b8;
+    letter-spacing: 2px;
+}
+
+html.theme-dorfic .account-card-btn {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 3px 11px 3px 11px;
+    cursor: pointer;
+
+    color: #7a3000;
+    background: linear-gradient(
+        180deg,
+        #ffd49a 0%,
+        #ffad52 48%,
+        #ff820f 52%,
+        #ffb45e 100%
+    );
+
+    border: 1.5px solid rgba(230, 106, 10, 0.75);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.9),
+        inset 0 -1px 2px rgba(190, 75, 0, 0.2),
+        0 2px 5px rgba(180, 75, 0, 0.25);
+
+    text-shadow: 0 1px 1px rgba(255, 235, 205, 0.65);
+}

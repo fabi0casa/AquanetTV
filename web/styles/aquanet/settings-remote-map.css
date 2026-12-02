@@ -1,0 +1,104 @@
+.remote-map-label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.remote-map-action {
+    font-weight: 700;
+    color: #eaf6ff;
+}
+
+.remote-map-hint {
+    font-size: 11px;
+    color: #8fb6dc;
+    line-height: 1.3;
+}
+
+.remote-map-key {
+    font-family: var(--osd-num-font);
+    color: #ffbe38;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.remote-map-buttons {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.settings-reminders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.reminder-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(3, 16, 38, 0.55);
+    border: 1px solid rgba(100, 180, 255, 0.18);
+    font-size: 12.5px;
+    color: #d0e7ff;
+}
+
+.reminder-row button {
+    background: transparent;
+    border: 1px solid rgba(255, 120, 120, 0.5);
+    border-radius: 6px;
+    color: #ffb4b4;
+    padding: 3px 8px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* ===================================================================
+   POPUP DE LEMBRETE
+   =================================================================== */
+.reminder-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 6, 16, 0.82);
+}
+
+.reminder-card {
+    width: 92%;
+    max-width: 560px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 24px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #184282 0%, #113468 45%, #0a234a 52%, #0e2d5c 100%);
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), inset 0 2px 4px rgba(255, 255, 255, 0.75);
+    animation: aeroModalPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.reminder-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #cae3f7 40%, #5b8dbd 100%);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    color: #f5a623;
+    font-size: 22px;
+    flex-shrink: 0;
+}

@@ -1,0 +1,79 @@
+/* ===================================================================
+   ATALHOS E LEMBRETES
+   =================================================================== */
+html.theme-dorfic .quick-actions,
+html.theme-dorfic .reminder-popup {
+    background: radial-gradient(80% 70% at 50% 40%, rgba(255, 160, 30, 0.28) 0%, rgba(74, 18, 0, 0.62) 100%);
+}
+
+html.theme-dorfic .quick-actions-card,
+html.theme-dorfic .reminder-card {
+    background-color: #ed4d00;
+    background-image: var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 24px 8px 24px 8px;
+    color: #ffeed2;
+    box-shadow:
+        0 30px 80px rgba(84, 18, 0, 0.6),
+        inset 0 1px 1px rgba(255, 255, 255, 0.5),
+        0 0 0 1px rgba(255, 190, 80, 0.3);
+}
+
+html.theme-dorfic .quick-actions-title {
+    color: #fffaf0;
+    font-family: var(--d-num);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+}
+
+html.theme-dorfic .quick-actions-list button {
+    background: #ee6014;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 3px 11px 3px 11px;
+    color: #ffeedd;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+}
+
+html.theme-dorfic .quick-actions-list button:hover,
+html.theme-dorfic .quick-actions-list button.remote-focused,
+html.theme-dorfic .quick-actions-list button:focus {
+    background: #f07221;
+    border-color: rgba(255, 236, 190, 0.85);
+    color: #fffdf6;
+    outline: 2px solid #fffdf2;
+    outline-offset: 2px;
+}
+
+html.theme-dorfic .quick-actions-help {
+    color: rgba(255, 220, 178, 0.65);
+    font-size: 10.5px;
+}
+
+html.theme-dorfic .reminder-icon {
+    background:
+        radial-gradient(circle at 32% 24%, #ffffff 0 24%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(circle at 50% 50%, #ffc400 0%, #ff8c00 62%, #c24800 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    color: #4a1200;
+    box-shadow: 0 0 22px rgba(255, 190, 60, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+html.theme-dorfic .reminder-title {
+    color: #fffaf0;
+    font-weight: 800;
+}
+
+html.theme-dorfic .reminder-channel,
+html.theme-dorfic .reminder-time {
+    color: #ffdcb0;
+    font-family: var(--d-num);
+    letter-spacing: 0.6px;
+}
+
+html.theme-dorfic .reminder-content,
+html.theme-dorfic .reminder-actions {
+    gap: 8px;
+}

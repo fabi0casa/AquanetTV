@@ -1,0 +1,31 @@
+html.theme-dorfic .remove {
+    color: #ffd0b0;
+}
+
+html.theme-dorfic .has-query .vod-search-clear {
+    background: #ff9442;
+}
+
+html.theme-dorfic .theme-card-body {
+    gap: 5px;
+}
+
+html.theme-dorfic .mini-guide-status-badge {
+    background: #ffcf5c;
+}
+
+/* -------------------------------------------------------------------
+   SEM LUZINHAS — nada pisca, nada pulsa, nada respira na tela
+   ------------------------------------------------------------------- */
+html.theme-dorfic .banner-tune-hint,
+html.theme-dorfic .aero-loading-dot,
+html.theme-dorfic .aero-spinner-ambient,
+html.theme-dorfic .aero-spinner-orb,
+html.theme-dorfic .status-orb,
+html.theme-dorfic .status-orb.connecting,
+html.theme-dorfic .orb-dot,
+html.theme-dorfic .channel-info-banner::after {
+    animation: none !important;
+}
+
+/* fim do tema DORFic */

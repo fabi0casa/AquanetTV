@@ -1,0 +1,106 @@
+.epg-playlist-chip {
+    flex-shrink: 0;
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: #b9d8fa;
+    background: linear-gradient(180deg, #1b3860 0%, #122847 48%, #0b1a32 52%, #132b4d 100%);
+    border: 1px solid rgba(130, 180, 240, 0.25);
+    cursor: pointer;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.epg-playlist-chip:hover {
+    border-color: rgba(160, 210, 255, 0.55);
+    color: #ffffff;
+}
+
+.epg-playlist-chip.active {
+    background: linear-gradient(180deg, #ffd752 0%, #f5a623 48%, #d97706 52%, #f5a623 100%);
+    border-color: #ffe38f;
+    color: #2b1100;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 0 10px rgba(245, 166, 35, 0.55);
+}
+
+.epg-reminder-star {
+    position: absolute;
+    top: 3px;
+    right: 5px;
+    width: 14px;
+    height: 14px;
+    color: #ffd54f;
+    filter: drop-shadow(0 0 4px rgba(255, 213, 79, 0.9));
+    pointer-events: none;
+    z-index: 2;
+}
+
+.epg-program-block.reminder-set {
+    box-shadow: inset 0 0 0 2px rgba(255, 213, 79, 0.55);
+}
+
+/* ===================================================================
+   MODAL DE VOD (FILMES E SÉRIES)
+   =================================================================== */
+.modal-vod-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 170;
+    display: none;
+    flex-direction: column;
+    background: linear-gradient(180deg, #071f46 0%, #03132e 55%, #020b1c 100%);
+}
+
+.modal-vod-screen.active {
+    display: flex;
+}
+
+.vod-player-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: none;
+    background: #000000;
+    align-items: center;
+    justify-content: center;
+}
+
+.vod-player-screen.active {
+    display: flex;
+}
+
+#vod-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000000;
+}
+
+.vod-player-topbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    background: linear-gradient(180deg, rgba(2, 11, 26, 0.92) 0%, rgba(2, 11, 26, 0) 100%);
+}
+
+.vod-player-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    max-width: 80%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

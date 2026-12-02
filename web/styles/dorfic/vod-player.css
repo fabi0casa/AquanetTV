@@ -1,0 +1,108 @@
+html.theme-dorfic .vod-player-btn:hover {
+    background: #ff9442;
+    color: #ffffff;
+}
+
+html.theme-dorfic .vod-player-play-icon {
+    color: #ffe27a;
+}
+
+html.theme-dorfic .vod-player-play-label {
+    color: #fff2dc;
+}
+
+/* ===================================================================
+   SELETOR DE PLAYLIST
+   =================================================================== */
+html.theme-dorfic .modal-playlist-selector {
+    background-color: #ee4e00;
+    background-image:
+        radial-gradient(circle at 95% 92%, rgba(255, 255, 255, 0.45) 0 4px, rgba(255, 255, 255, 0) 5px),
+        var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 26px 8px 26px 8px;
+    box-shadow: 0 32px 80px rgba(84, 18, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+html.theme-dorfic .modal-playlist-selector h3,
+html.theme-dorfic .modal-playlist-selector h2,
+html.theme-dorfic .playlist-title {
+    color: #fffaf0;
+}
+
+html.theme-dorfic .playlist-title {
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-shadow: none;
+}
+
+html.theme-dorfic .playlist-modal-quick-hint,
+html.theme-dorfic .playlist-desc {
+    color: rgba(255, 220, 178, 0.7);
+}
+
+html.theme-dorfic .playlist-options-list {
+    gap: 12px;
+}
+
+html.theme-dorfic .playlist-card {
+    background-color: #ed5e12;
+    background-image: var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px 4px 14px 4px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+html.theme-dorfic .playlist-card::before {
+    height: 42%;
+    border-radius: 13px 3px 0 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+html.theme-dorfic .playlist-card.is-current {
+    background-color: #ef640a;
+    border-color: rgba(255, 226, 150, 0.75);
+}
+
+html.theme-dorfic .playlist-card:hover,
+html.theme-dorfic .playlist-card.focused {
+    border-color: #fffdf2 !important;
+    background-color: #ff8a2e !important;
+    background-image: var(--d-sheen) !important;
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.7),
+        0 0 26px rgba(255, 176, 30, 0.5),
+        0 6px 16px rgba(84, 18, 0, 0.4) !important;
+    transform: translateY(-2px);
+}
+
+html.theme-dorfic .playlist-card-content {
+    gap: 4px;
+}
+
+html.theme-dorfic .playlist-card-title-row {
+    gap: 8px;
+}
+
+html.theme-dorfic .playlist-flag-bubble {
+    background:
+        radial-gradient(circle at 32% 26%, #ffffff 0 26%, rgba(255, 255, 255, 0) 64%),
+        radial-gradient(circle at 50% 50%, #ffd76a 0%, #ff9f00 60%, #c24800 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 6px 12px rgba(84, 18, 0, 0.4), inset 0 2px 3px rgba(255, 255, 255, 0.9);
+}
+
+html.theme-dorfic .playlist-flag-icon {
+    color: #4a1200;
+    filter: none;
+}
+
+html.theme-dorfic .playlist-current-tag {
+    background: #fdeee6;
+    color: #8a2c00;
+    border: none;
+    font-family: var(--d-num);
+    letter-spacing: 1.2px;
+    box-shadow: none;
+    text-shadow: none;
+}

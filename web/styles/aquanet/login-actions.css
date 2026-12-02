@@ -1,0 +1,108 @@
+.login-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.btn-modal-connect {
+    background: linear-gradient(180deg, #3ddc84 0%, #22b865 48%, #16934e 52%, #1eab5c 100%);
+    border: 1.5px solid #0f6334;
+    color: #042611;
+    font-weight: 800;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.btn-modal-connect:hover {
+    background: linear-gradient(180deg, #51e695 0%, #2ed476 48%, #1ba859 52%, #27c36a 100%);
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 2px #ffffff, 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.btn-modal-connect:active {
+    transform: translateY(1px);
+}
+
+.modal-provider-switch-box {
+    margin: 4px 0;
+}
+
+.btn-switch-provider {
+    width: 100%;
+    padding: 8px 12px;
+    background: linear-gradient(180deg, #1f3b60 0%, #152945 100%);
+    border: 1px dashed rgba(100, 180, 255, 0.4);
+    border-radius: 8px;
+    color: #a8d3ff;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-switch-provider:hover {
+    background: linear-gradient(180deg, #2b4e7e 0%, #1d395e 100%);
+    color: #ffffff;
+    border-color: #64b5f6;
+}
+
+/* ===================================================================
+   CORREÇÕES GERAIS / UTILITÁRIOS
+   =================================================================== */
+.hidden {
+    display: none !important;
+}
+
+/* Overlays animados: o utilitário .hidden acima mata a transição
+   (display:none impede o slide/fade). Aqui a saída volta a ser suave. */
+.channel-info-banner.hidden,
+.epg-guide-screen.hidden,
+.mini-guide-overlay.hidden,
+.osd-channel-entry.hidden,
+.osd-volume-popup.hidden,
+.floating-remote-launcher.hidden {
+    display: flex !important;
+}
+
+.btn-inline-icon {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-right: 6px;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+.ui-icon {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    vertical-align: middle;
+    color: currentColor;
+    fill: currentColor;
+}
+
+.modal-description {
+    font-size: 13.5px;
+    color: #bad7f5;
+    margin: 0;
+    line-height: 1.45;
+}
+
+/* ===================================================================
+   BARRA DE PLAYLISTS E FAVORITOS DO GUIA
+   =================================================================== */
+.epg-playlist-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 20px;
+    background: linear-gradient(180deg, rgba(9, 39, 84, 0.9) 0%, rgba(3, 19, 46, 0.95) 100%);
+    border-bottom: 1px solid #134685;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #2672bd #05244c;
+    flex-shrink: 0;
+}

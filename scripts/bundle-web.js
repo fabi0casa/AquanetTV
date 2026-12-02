@@ -53,16 +53,18 @@ function inlineIcons(text) {
 let html = fs.readFileSync(path.join(webDir, 'index.html'), 'utf-8');
 html = inlineIcons(html);
 
-html = html.replace(
-    '<link rel="stylesheet" href="style.css">',
-    `<style>\n${fs.readFileSync(path.join(webDir, 'style.css'), 'utf-8')}\n</style>`
-);
-
-// Tema DORFic: fica sempre carregado, mas so vale quando o <html> tem a classe theme-dorfic.
-html = html.replace(
-    '<link rel="stylesheet" href="style-dorfic.css">',
-    `<style>\n${fs.readFileSync(path.join(webDir, 'style-dorfic.css'), 'utf-8')}\n</style>`
-);
+// Inline todos os estilos locais, na ordem em que aparecem no HTML.
+// Tema DORFic continua sempre carregado; so vale quando o <html> tem a classe theme-dorfic.
+html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (match, href) => {
+    if (/^https?:\/\//i.test(href)) return match;
+    const filePath = path.join(webDir, href);
+    if (!fs.existsSync(filePath)) {
+        console.warn('[bundle-web] Estilo nao encontrado:', href);
+        return match;
+    }
+    const css = inlineIcons(fs.readFileSync(filePath, 'utf-8'));
+    return `<style>\n${css}\n</style>`;
+});
 
 // Injeta o mapa de ícones antes de qualquer script local.
 const iconMapScript = `<script>window.__AQUANET_ICONS = ${JSON.stringify(icons)};window.aquanetAsset = function (name) { return (window.__AQUANET_ICONS && window.__AQUANET_ICONS[name]) || ('icons/' + name); };</script>`;

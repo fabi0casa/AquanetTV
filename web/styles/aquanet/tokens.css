@@ -1,0 +1,104 @@
+/* 
+ * ===================================================================
+ * FRUTIGER AERO 2000s SATELLITE TV & SET-TOP BOX OSD THEME
+ * Inspired by DirecTV / Dish Network / SKY 2007-2009 EPG User Interface
+ * ===================================================================
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,600;0,700;0,900;1,600;1,700&family=Rajdhani:wght@500;600;700&display=swap');
+
+:root {
+    /* Aero Palette */
+    --aero-blue-dark: #071f54;
+    --aero-blue-mid: #0d3b8f;
+    --aero-blue-bright: #1c5fd1;
+    --aero-sky-top: #eff6fc;
+    --aero-sky-mid: #b8d6ee;
+    --aero-sky-dark: #7aa7dc;
+    --aero-accent-amber: #f5a623;
+    --aero-accent-gold: #ffbe38;
+    --aero-border-light: rgba(255, 255, 255, 0.65);
+    --aero-border-blue: #3d80d1;
+    
+    /* Font */
+    --osd-font: 'Titillium Web', 'Segoe UI', -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
+    --osd-num-font: 'Rajdhani', 'Titillium Web', 'Segoe UI', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background-color: #050a14;
+    color: #ffffff;
+    font-family: var(--osd-font);
+    overflow: hidden;
+}
+
+/* ===================================================================
+   MAIN TV APP CONTAINER (Simulates physical or widescreen TV frame)
+   =================================================================== */
+#tv-app {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #0f1c30 0%, #03060a 100%);
+    overflow: hidden;
+}
+
+/* TV Screen Container (True Fullscreen Responsive on all displays and zoom levels) */
+.tv-screen-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    overflow: hidden;
+    display: flex;
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+/* TV Screen Canvas & Media Feeds */
+#tv-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+#custom-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+    display: none;
+}
+
+/* Filtros de imagem (aba Reprodução das configurações) */
+#tv-app.video-filter-vivid #custom-video,
+#tv-app.video-filter-vivid #tv-canvas,
+#tv-app.video-filter-vivid #vod-video {
+    filter: saturate(1.4) contrast(1.1) brightness(1.02);
+}
+
+#tv-app.video-filter-cinema #custom-video,
+#tv-app.video-filter-cinema #tv-canvas,
+#tv-app.video-filter-cinema #vod-video {
+    filter: contrast(1.15) saturate(1.1) sepia(0.15);
+}

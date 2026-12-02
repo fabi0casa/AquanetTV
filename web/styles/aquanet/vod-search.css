@@ -1,0 +1,104 @@
+#vod-search-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #eaf5ff;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+}
+
+#vod-search-input::placeholder {
+    color: #86aad0;
+}
+
+#vod-search-input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.vod-search-clear {
+    display: none;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(160, 200, 240, 0.6);
+    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #b4d6f2 45%, #4c7fb2 100%);
+    color: #0b2654;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.vod-search.has-query .vod-search-clear {
+    display: flex;
+}
+
+.vod-tabs {
+    display: flex;
+    gap: 8px;
+    margin-left: 0;
+}
+
+@media (max-width: 900px) {
+    .vod-header {
+        flex-wrap: wrap;
+        row-gap: 10px;
+    }
+
+    .vod-header-brand {
+        min-width: 0;
+    }
+
+    .vod-search {
+        order: 5;
+        flex: 1 1 100%;
+        max-width: none;
+        margin-left: 0;
+    }
+
+    .vod-tabs {
+        margin-left: auto;
+    }
+}
+
+.vod-tab-btn {
+    padding: 8px 18px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: #b0cfee;
+    background: linear-gradient(180deg, #1b3860 0%, #122847 48%, #0b1a32 52%, #132b4d 100%);
+    border: 1.5px solid rgba(130, 180, 240, 0.25);
+    cursor: pointer;
+}
+
+.vod-tab-btn.active {
+    background: linear-gradient(180deg, #ffd752 0%, #f5a623 48%, #d97706 52%, #f5a623 100%);
+    border-color: #ffe38f;
+    color: #2b1100;
+}
+
+.btn-close-modal {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #e3effa 0%, #b3d2f0 100%);
+    border: 1px solid #1f4a82;
+    color: #0b2654;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: inset 0 1px 1px #ffffff, 0 2px 5px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+}

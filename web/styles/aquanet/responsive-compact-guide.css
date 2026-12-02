@@ -1,0 +1,81 @@
+@media (max-width: 900px) {
+    .epg-time-date-header,
+    .epg-channel-cell {
+        width: 140px;
+        min-width: 140px;
+        padding: 0 8px;
+        font-size: 13px;
+        gap: 6px;
+    }
+
+    .epg-channel-cell .cell-ch-num {
+        width: 28px;
+        min-width: 28px;
+        font-size: 14px;
+    }
+
+    .epg-cell-logo-slot {
+        width: 18px;
+        min-width: 18px;
+        height: 18px;
+    }
+
+    .epg-cell-logo {
+        max-width: 18px;
+        max-height: 18px;
+    }
+
+    .epg-channel-cell .cell-ch-name {
+        font-size: 13px;
+    }
+
+    .epg-program-block {
+        font-size: 13px;
+        padding: 13px 6px 3px 6px;
+    }
+
+    .epg-block-time {
+        font-size: 10px;
+        top: 2px;
+        left: 6px;
+    }
+
+    .epg-cell-logo-fallback,
+    .mini-guide-logo-fallback {
+        max-width: 16px;
+        max-height: 16px;
+    }
+
+    .mini-guide-overlay {
+        width: calc(100vw - 20px);
+        left: 10px;
+        bottom: 15px;
+        max-height: 50vh;
+    }
+
+    .mini-guide-ch-left {
+        flex: 0 0 145px;
+        max-width: 145px;
+        gap: 6px;
+    }
+
+    .mini-guide-num {
+        width: 28px;
+        min-width: 28px;
+        font-size: 14px;
+    }
+
+    .mini-guide-logo-slot {
+        width: 18px;
+        min-width: 18px;
+        height: 18px;
+    }
+
+    .mini-guide-title {
+        font-size: 13px;
+    }
+
+    .mini-guide-prog {
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,101 @@
+@media (prefers-reduced-motion: reduce) {
+    html.theme-dorfic .channel-info-banner::after {
+        opacity: 0;
+    }
+}
+
+/* ===================================================================
+   RETOQUES FINAIS — o que ainda vestia o azul original
+   =================================================================== */
+html.theme-dorfic .modal-actions {
+    gap: 8px;
+    padding-top: 2px;
+}
+
+html.theme-dorfic .modal-provider-switch-box {
+    background: #ed5e12;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px 4px 12px 4px;
+    color: #ffeedd;
+}
+
+html.theme-dorfic .settings-accounts {
+    gap: 8px;
+}
+
+html.theme-dorfic .reminder-set {
+    color: #ffe27a;
+    font-family: var(--d-num);
+    letter-spacing: 1px;
+}
+
+html.theme-dorfic .playlist-card-badges {
+    gap: 6px;
+}
+
+html.theme-dorfic .playlist-flag-img {
+    object-fit: cover;
+}
+
+html.theme-dorfic .remote-power-row,
+html.theme-dorfic .remote-rockers-row,
+html.theme-dorfic .remote-color-row {
+    gap: 8px;
+}
+
+html.theme-dorfic .remote-map-buttons,
+html.theme-dorfic .remote-map-action {
+    gap: 6px;
+}
+
+html.theme-dorfic .remote-detect-skip {
+    color: rgba(255, 224, 180, 0.75);
+    font-family: var(--d-num);
+    letter-spacing: 1.4px;
+}
+
+html.theme-dorfic .remote-profile-head {
+    gap: 6px;
+}
+
+html.theme-dorfic .remote-profile-tags {
+    gap: 4px;
+    opacity: 0.55;
+}
+
+html.theme-dorfic .epg-pip-canvas {
+    background: #2a0a00;
+}
+
+html.theme-dorfic .vod-player-screen {
+    background: #140400;
+}
+
+html.theme-dorfic .osd-vol-icon-img,
+html.theme-dorfic .floating-remote-logo,
+html.theme-dorfic .ui-icon {
+    filter: drop-shadow(0 1px 2px rgba(74, 16, 0, 0.45));
+}
+
+html.theme-dorfic .profile-hint-menu {
+    background: #ee671f;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 4px 12px 4px 12px;
+    color: #fff3dd;
+}
+
+/* Bolinhas de provedor e estados */
+
+html.theme-dorfic .needs-review {
+    color: #ffe27a;
+}
+
+html.theme-dorfic .unavailable,
+html.theme-dorfic .disabled:not(.fx-layer):not(.crt-overlay) {
+    opacity: 0.42;
+}
+
+html.theme-dorfic .is-detected {
+    border-color: rgba(255, 232, 168, 0.9) !important;
+    box-shadow: 0 0 20px rgba(255, 200, 90, 0.45) !important;
+}

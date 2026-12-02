@@ -5,8 +5,80 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <link rel="shortcut icon" href="icons/aquanet-nosignal-1.png">
     <title>Aquanet TV</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="style-dorfic.css">
+    <link rel="stylesheet" href="styles/aquanet/tokens.css">
+    <link rel="stylesheet" href="styles/aquanet/video-filters.css">
+    <link rel="stylesheet" href="styles/aquanet/loading-spinner.css">
+    <link rel="stylesheet" href="styles/aquanet/screen-effects.css">
+    <link rel="stylesheet" href="styles/aquanet/banner.css">
+    <link rel="stylesheet" href="styles/aquanet/banner-details.css">
+    <link rel="stylesheet" href="styles/aquanet/banner-hints.css">
+    <link rel="stylesheet" href="styles/aquanet/guide-shell.css">
+    <link rel="stylesheet" href="styles/aquanet/guide-subbar.css">
+    <link rel="stylesheet" href="styles/aquanet/guide-grid.css">
+    <link rel="stylesheet" href="styles/aquanet/guide-channels.css">
+    <link rel="stylesheet" href="styles/aquanet/guide-programs.css">
+    <link rel="stylesheet" href="styles/aquanet/mini-guide.css">
+    <link rel="stylesheet" href="styles/aquanet/mini-guide-rows.css">
+    <link rel="stylesheet" href="styles/aquanet/osd-volume.css">
+    <link rel="stylesheet" href="styles/aquanet/osd-volume-details.css">
+    <link rel="stylesheet" href="styles/aquanet/remote-dpad.css">
+    <link rel="stylesheet" href="styles/aquanet/remote-rockers.css">
+    <link rel="stylesheet" href="styles/aquanet/remote-compact.css">
+    <link rel="stylesheet" href="styles/aquanet/modal-base.css">
+    <link rel="stylesheet" href="styles/aquanet/playlist-cards.css">
+    <link rel="stylesheet" href="styles/aquanet/playlist-badges.css">
+    <link rel="stylesheet" href="styles/aquanet/responsive-compact-banner.css">
+    <link rel="stylesheet" href="styles/aquanet/responsive-compact-guide.css">
+    <link rel="stylesheet" href="styles/aquanet/responsive-portrait.css">
+    <link rel="stylesheet" href="styles/aquanet/login.css">
+    <link rel="stylesheet" href="styles/aquanet/login-tabs.css">
+    <link rel="stylesheet" href="styles/aquanet/login-actions.css">
+    <link rel="stylesheet" href="styles/aquanet/guide-playlists.css">
+    <link rel="stylesheet" href="styles/aquanet/vod-player.css">
+    <link rel="stylesheet" href="styles/aquanet/vod-search.css">
+    <link rel="stylesheet" href="styles/aquanet/vod-tabs.css">
+    <link rel="stylesheet" href="styles/aquanet/vod-grid.css">
+    <link rel="stylesheet" href="styles/aquanet/vod-episodes.css">
+    <link rel="stylesheet" href="styles/aquanet/accounts.css">
+    <link rel="stylesheet" href="styles/aquanet/account-cards.css">
+    <link rel="stylesheet" href="styles/aquanet/account-lists.css">
+    <link rel="stylesheet" href="styles/aquanet/settings-remote-map.css">
+    <link rel="stylesheet" href="styles/aquanet/reminders.css">
+    <link rel="stylesheet" href="styles/aquanet/vod-episode-buttons.css">
+    <link rel="stylesheet" href="styles/aquanet/remote-profiles.css">
+    <link rel="stylesheet" href="styles/aquanet/remote-detect.css">
+    <link rel="stylesheet" href="styles/aquanet/quick-actions.css">
+    <link rel="stylesheet" href="styles/aquanet/theme-cards.css">
+    <link rel="stylesheet" href="styles/dorfic/tokens.css">
+    <link rel="stylesheet" href="styles/dorfic/scrollbars.css">
+    <link rel="stylesheet" href="styles/dorfic/loading-spinner.css">
+    <link rel="stylesheet" href="styles/dorfic/loading-badge.css">
+    <link rel="stylesheet" href="styles/dorfic/banner.css">
+    <link rel="stylesheet" href="styles/dorfic/banner-hints.css">
+    <link rel="stylesheet" href="styles/dorfic/mini-guide.css">
+    <link rel="stylesheet" href="styles/dorfic/osd-volume.css">
+    <link rel="stylesheet" href="styles/dorfic/osd-volume-bar.css">
+    <link rel="stylesheet" href="styles/dorfic/guide-header.css">
+    <link rel="stylesheet" href="styles/dorfic/guide-playlists.css">
+    <link rel="stylesheet" href="styles/dorfic/guide-programs.css">
+    <link rel="stylesheet" href="styles/dorfic/controls.css">
+    <link rel="stylesheet" href="styles/dorfic/login-modal.css">
+    <link rel="stylesheet" href="styles/dorfic/login-tabs.css">
+    <link rel="stylesheet" href="styles/dorfic/accounts.css">
+    <link rel="stylesheet" href="styles/dorfic/account-actions.css">
+    <link rel="stylesheet" href="styles/dorfic/settings.css">
+    <link rel="stylesheet" href="styles/dorfic/remote-detect.css">
+    <link rel="stylesheet" href="styles/dorfic/settings-remote-map.css">
+    <link rel="stylesheet" href="styles/dorfic/theme-cards.css">
+    <link rel="stylesheet" href="styles/dorfic/vod-tabs.css">
+    <link rel="stylesheet" href="styles/dorfic/vod-cards.css">
+    <link rel="stylesheet" href="styles/dorfic/vod-player.css">
+    <link rel="stylesheet" href="styles/dorfic/playlist-badges.css">
+    <link rel="stylesheet" href="styles/dorfic/reminders-quick-actions.css">
+    <link rel="stylesheet" href="styles/dorfic/remote-panel.css">
+    <link rel="stylesheet" href="styles/dorfic/remote-buttons.css">
+    <link rel="stylesheet" href="styles/dorfic/reduced-motion.css">
+    <link rel="stylesheet" href="styles/dorfic/overrides.css">
 </head>
 <body>
 
@@ -730,9 +802,112 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-    <script src="storage.js"></script>
-    <script src="remoteProfiles.js"></script>
-    <script src="channels.js"></script>
-    <script src="app.js"></script>
+    <script src="store/core.js"></script>
+    <script src="store/settings.js"></script>
+    <script src="store/favorites.js"></script>
+    <script src="store/accounts.js"></script>
+    <script src="store/reminders.js"></script>
+    <script src="store/remote.js"></script>
+    <script src="store/provider.js"></script>
+    <script src="store/vod.js"></script>
+    <script src="remote/profiles-data.js"></script>
+    <script src="remote/scoring.js"></script>
+    <script src="remote/index.js"></script>
+    <script src="iptv/channel-static.js"></script>
+    <script src="iptv/time-format.js"></script>
+    <script src="iptv/text-utils.js"></script>
+    <script src="iptv/http.js"></script>
+    <script src="iptv/m3u.js"></script>
+    <script src="iptv/xmltv.js"></script>
+    <script src="iptv/xtream-client.js"></script>
+    <script src="iptv/xtream-vod.js"></script>
+    <script src="iptv/xtream-urls.js"></script>
+    <script src="iptv/ezhome-client.js"></script>
+    <script src="iptv/fasto-client.js"></script>
+    <script src="iptv/channel-transform.js"></script>
+    <script src="iptv/provider-loaders.js"></script>
+    <script src="iptv/provider-manager.js"></script>
+    <script src="iptv/feed-generator.js"></script>
+    <script src="iptv/feed-theme.js"></script>
+    <script src="iptv/feed-loop.js"></script>
+    <script src="iptv/feed-pip.js"></script>
+    <script src="iptv/feed-static.js"></script>
+    <script src="iptv/exports.js"></script>
+    <script src="app/context.js"></script>
+    <script src="app/controller.js"></script>
+    <script src="app/state-dom.js"></script>
+    <script src="app/state-runtime.js"></script>
+    <script src="app/state-stored.js"></script>
+    <script src="app/lifecycle.js"></script>
+    <script src="app/channel-catalog.js"></script>
+    <script src="app/channel-selection.js"></script>
+    <script src="app/preferences.js"></script>
+    <script src="app/theme.js"></script>
+    <script src="app/volume.js"></script>
+    <script src="app/tuner.js"></script>
+    <script src="app/channel-nav.js"></script>
+    <script src="app/player-source.js"></script>
+    <script src="app/player-live.js"></script>
+    <script src="app/player-hls.js"></script>
+    <script src="app/player-screen.js"></script>
+    <script src="app/vod-player.js"></script>
+    <script src="app/banner.js"></script>
+    <script src="app/guide-core.js"></script>
+    <script src="app/guide-timeline.js"></script>
+    <script src="app/guide-row.js"></script>
+    <script src="app/guide-fetch.js"></script>
+    <script src="app/guide-navigation.js"></script>
+    <script src="app/mini-guide.js"></script>
+    <script src="app/mini-guide-nav.js"></script>
+    <script src="app/dial.js"></script>
+    <script src="app/favorites.js"></script>
+    <script src="app/playlists.js"></script>
+    <script src="app/playlist-modal.js"></script>
+    <script src="app/reminders.js"></script>
+    <script src="app/dom-bindings.js"></script>
+    <script src="app/vod-modal.js"></script>
+    <script src="app/vod-open.js"></script>
+    <script src="app/vod-navigation.js"></script>
+    <script src="app/vod-search.js"></script>
+    <script src="app/vod-data.js"></script>
+    <script src="app/vod-categories.js"></script>
+    <script src="app/vod-render.js"></script>
+    <script src="app/vod-render-categories.js"></script>
+    <script src="app/vod-render-grid.js"></script>
+    <script src="app/vod-cards.js"></script>
+    <script src="app/vod-search-results.js"></script>
+    <script src="app/vod-episodes.js"></script>
+    <script src="app/vod-focus.js"></script>
+    <script src="app/vod-actions.js"></script>
+    <script src="app/vod-play.js"></script>
+    <script src="app/settings-bind.js"></script>
+    <script src="app/settings-navigation.js"></script>
+    <script src="app/settings-account.js"></script>
+    <script src="app/settings-remote-list.js"></script>
+    <script src="app/remote-profile-state.js"></script>
+    <script src="app/remote-profile-ui.js"></script>
+    <script src="app/remote-detect.js"></script>
+    <script src="app/remote-detect-apply.js"></script>
+    <script src="app/quick-actions.js"></script>
+    <script src="app/remote-bindings.js"></script>
+    <script src="app/remote-capture.js"></script>
+    <script src="app/login.js"></script>
+    <script src="app/accounts.js"></script>
+    <script src="app/accounts-cards.js"></script>
+    <script src="app/accounts-lists.js"></script>
+    <script src="app/account-actions.js"></script>
+    <script src="app/login-focus.js"></script>
+    <script src="app/provider.js"></script>
+    <script src="app/keymap.js"></script>
+    <script src="app/dispatch.js"></script>
+    <script src="app/dispatch-guide.js"></script>
+    <script src="app/dispatch-mini-guide.js"></script>
+    <script src="app/dispatch-live.js"></script>
+    <script src="app/keyboard.js"></script>
+    <script src="app/osd-bindings.js"></script>
+    <script src="app/ui-bindings.js"></script>
+    <script src="app/touch.js"></script>
+    <script src="app/touch-gestures.js"></script>
+    <script src="app/boot.js"></script>
 </body>
 </html>

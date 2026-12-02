@@ -1,0 +1,104 @@
+.epg-cell-logo-fallback {
+    max-width: 20px;
+    max-height: 20px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.9;
+    display: block;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+.mini-guide-logo-fallback {
+    max-width: 18px;
+    max-height: 18px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.9;
+    display: block;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+.epg-channel-cell .cell-ch-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+    text-align: left;
+}
+
+.mini-guide-logo {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.epg-programs-track {
+    flex: 1;
+    display: flex;
+    position: relative;
+    min-width: 0;
+}
+
+.epg-program-block {
+    height: 100%;
+    padding: 16px 10px 4px 10px;
+    display: flex;
+    align-items: center;
+    border-right: 2px solid rgba(80, 165, 255, 0.45);
+    color: #cfdfee;
+    font-size: 14.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.15s ease, color 0.15s ease;
+    min-width: 60px;
+    box-sizing: border-box;
+}
+
+.epg-program-block.epg-no-info {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+    border-right: none;
+    color: rgba(185, 215, 245, 0.7);
+    font-style: italic;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 0 12px 0 18px;
+    justify-content: flex-start;
+}
+
+.epg-no-info-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.3px;
+}
+
+.epg-block-time {
+    position: absolute;
+    top: 3px;
+    left: 8px;
+    font-family: var(--osd-num-font);
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+    opacity: 0.9;
+    letter-spacing: 0.3px;
+    line-height: 1;
+    pointer-events: none;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+    background: none;
+    border: none;
+    padding: 0;
+}

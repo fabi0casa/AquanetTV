@@ -1,0 +1,101 @@
+html.theme-dorfic .btn-modal-cancel:hover {
+    background: #ff8f3a;
+    border-color: rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+}
+
+html.theme-dorfic .btn-modal-load,
+html.theme-dorfic .btn-modal-connect {
+    background: linear-gradient(180deg, #fffbe0 0%, #ffd23c 42%, #ff9f00 82%, #ff6a00 100%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    color: #4a1200;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+    box-shadow:
+        0 8px 20px rgba(120, 40, 0, 0.32),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -8px 14px rgba(200, 70, 0, 0.25);
+}
+
+html.theme-dorfic .btn-modal-load:hover,
+html.theme-dorfic .btn-modal-connect:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #ffe27a 42%, #ffb01a 82%, #ff7a00 100%);
+    transform: translateY(-1px);
+}
+
+html.theme-dorfic .btn-close-modal {
+    background: #ee671f;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff1d8;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+html.theme-dorfic .btn-close-modal:hover {
+    background: #ff9442;
+    color: #ffffff;
+}
+
+html.theme-dorfic .btn-inline-icon {
+    background: #ee631a;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    color: #fff0d4;
+    border-radius: 8px;
+}
+
+html.theme-dorfic .btn-switch-provider {
+    background: #ee631a;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff1d8;
+    border-radius: 4px 12px 4px 12px;
+}
+
+/* Foco: aro branco + halo de sol. Acontece em todo lugar do tema. */
+html.theme-dorfic .btn-modal.remote-focused,
+html.theme-dorfic .login-actions .btn-modal.remote-focused,
+html.theme-dorfic .account-card.remote-focused,
+html.theme-dorfic .theme-card.remote-focused,
+html.theme-dorfic .vod-player-btn.remote-focused,
+html.theme-dorfic .quick-actions-list button.remote-focused,
+html.theme-dorfic .settings-panel .remote-focused,
+html.theme-dorfic .filter-chip.remote-focused,
+html.theme-dorfic .vod-tab-btn.remote-focused,
+html.theme-dorfic .vod-category-btn.focused,
+html.theme-dorfic .vod-card.focused,
+html.theme-dorfic .vod-page-btn.focused,
+html.theme-dorfic .playlist-card.focused,
+html.theme-dorfic .remote-profile-card.remote-focused,
+html.theme-dorfic .remote-map-row button.remote-focused {
+    outline: 2px solid #fffdf2 !important;
+    outline-offset: 2px;
+    box-shadow:
+        0 0 0 5px rgba(255, 122, 0, 0.45),
+        0 0 26px rgba(255, 190, 60, 0.6) !important;
+}
+
+html.theme-dorfic .settings-panel button:focus,
+html.theme-dorfic .settings-panel input:focus,
+html.theme-dorfic .settings-tab-btn:focus,
+html.theme-dorfic .login-tab-btn.remote-focused,
+html.theme-dorfic .login-tab-panel input.remote-focused {
+    outline: 2px solid #fffdf2;
+    outline-offset: 2px;
+}
+
+/* ===================================================================
+   LOGIN
+   =================================================================== */
+html.theme-dorfic .modal-satellite-login {
+    background-color: #ef4f00;
+    border: 1px solid rgba(255, 255, 255, 0.52);
+    border-radius: 30px 10px 30px 10px;
+    box-shadow:
+        0 34px 90px rgba(84, 18, 0, 0.62),
+        inset 0 1px 1px rgba(255, 255, 255, 0.6),
+        0 0 0 1px rgba(255, 190, 80, 0.35),
+        0 0 60px rgba(255, 150, 20, 0.25);
+}
+
+html.theme-dorfic .modal-satellite-login::before {
+    height: 22%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 100%);
+    border-radius: 30px 10px 0 0;
+}

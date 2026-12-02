@@ -1,0 +1,101 @@
+/**
+ * Aquanet TV - Controlador: vod-player.
+ */
+(function () {
+    'use strict';
+
+    Object.assign(window.RetroTVController.prototype, {
+            openVodPlayer(url, title) {
+                if (!this.vodVideo || !url) return;
+                this.vodPlaying = true;
+                this.vodReturnIndex = this.currentChannelIndex;
+                this.currentMediaMode = 'vod';
+                this.vodPlayerActive = true;
+                this.setActiveScreen('vod');
+                if (this.vodPlayerScreen) this.vodPlayerScreen.classList.add('active');
+                if (this.vodPlayerTitle) this.vodPlayerTitle.innerText = title || 'Reproduzindo';
+                this.vodVideo.volume = this.volume;
+                this.vodVideo.muted = this.isMuted;
+                this.vodVideo.style.display = 'block';
+                this.stopVodHls();
+    
+                this.vodVideo.onplaying = () => {
+                    this.updateVodPlayerControls();
+                };
+                this.vodVideo.onerror = () => {
+                    const status = document.getElementById('vod-status');
+                    if (status) status.innerText = 'Não foi possível reproduzir este título.';
+                    this.closeVodPlayer();
+                };
+                this.vodVideo.onended = () => {
+                    this.closeVodPlayer();
+                };
+    
+                if (url.indexOf('.m3u8') !== -1 && window.Hls && window.Hls.isSupported()) {
+                    this.vodHls = new window.Hls({ enableWorker: true });
+                    this.vodHls.loadSource(url);
+                    this.vodHls.attachMedia(this.vodVideo);
+                    this.vodHls.on(window.Hls.Events.MANIFEST_PARSED, () => {
+                        this.vodVideo.play().catch(() => {});
+                    });
+                    this.vodHls.on(window.Hls.Events.ERROR, (event, data) => {
+                        if (data && data.fatal) {
+                            const status = document.getElementById('vod-status');
+                            if (status) status.innerText = 'Não foi possível reproduzir este título.';
+                            this.closeVodPlayer();
+                        }
+                    });
+                } else {
+                    this.vodVideo.src = url;
+                    this.vodVideo.play().catch(() => {});
+                }
+    
+                this.updateVodPlayerControls();
+            },
+    
+            closeVodPlayer() {
+                this.stopVodVideo();
+                this.vodPlaying = false;
+                this.vodPlayerActive = false;
+                if (this.vodPlayerScreen) this.vodPlayerScreen.classList.remove('active');
+                this.setActiveScreen('vod');
+                this.updateVodFocus();
+            },
+    
+            toggleVodPlayback() {
+                if (!this.vodVideo) return;
+                if (this.vodVideo.paused) {
+                    this.vodVideo.play().catch(() => {});
+                } else {
+                    this.vodVideo.pause();
+                }
+                this.updateVodPlayerControls();
+            },
+    
+            seekVod(delta) {
+                if (!this.vodVideo) return;
+                try {
+                    this.vodVideo.currentTime = Math.max(0, this.vodVideo.currentTime + delta);
+                } catch (e) {}
+            },
+    
+            updateVodPlayerControls() {
+                const icon = document.getElementById('vod-player-play-icon');
+                const label = document.getElementById('vod-player-play-label');
+                const paused = !this.vodVideo || this.vodVideo.paused;
+                if (icon) {
+                    const use = icon.querySelector('use');
+                    if (use) use.setAttribute('href', paused ? '#icon-play' : '#icon-pause');
+                }
+                if (label) label.innerText = paused ? 'Reproduzir' : 'Pausar';
+            },
+    
+            togglePlayback() {
+                if (this.vodPlayerActive) {
+                    this.toggleVodPlayback();
+                    return;
+                }
+                this.toggleBanner();
+            }
+    });
+})();

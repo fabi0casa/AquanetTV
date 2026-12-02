@@ -1,0 +1,70 @@
+/**
+ * Aquanet TV - Controlador: vod-categories.
+ */
+(function () {
+    'use strict';
+
+    Object.assign(window.RetroTVController.prototype, {
+            async ensureVodCategoryLoaded() {
+                const providerType = this.providerData ? this.providerData.providerType : null;
+                if (providerType !== 'xtream' || !this.vodCatsLoaded) return;
+    
+                const tab = this.vodTab;
+                const catId = String(this.vodCategoryId || '');
+                if (!catId) return;
+    
+                const map = this.getVodCategoryMap();
+                if (map[catId]) return;
+    
+                const key = `${tab}:${catId}`;
+                if (this.vodLoadingCat === key) return;
+    
+                const cfg = this.providerData ? this.providerData.config : null;
+                if (!cfg) return;
+    
+                const token = ++this.vodLoadToken;
+                this.vodLoadingCat = key;
+                this.vodItemsError = '';
+                this.vodPage = 0;
+                this.vodFocusIndex = 0;
+                this.renderVod();
+    
+                try {
+                    let items;
+                    if (tab === 'movie') {
+                        items = await window.XtreamCodesClient.getVodStreams(cfg.server, cfg.username, cfg.password, catId);
+                    } else {
+                        items = await window.XtreamCodesClient.getSeries(cfg.server, cfg.username, cfg.password, catId);
+                    }
+                    if (token !== this.vodLoadToken) return;
+                    map[catId] = Array.isArray(items) ? items : [];
+                } catch (e) {
+                    if (token !== this.vodLoadToken) return;
+                    this.vodItemsError = e.message || 'Falha ao carregar os itens desta categoria.';
+                }
+    
+                this.vodLoadingCat = null;
+                this.renderVod();
+            },
+    
+            selectVodCategory(catId) {
+                this.clearVodSearch(true);
+                this.vodCategoryId = String(catId);
+                this.vodView = 'list';
+                this.vodFocusArea = 'grid';
+                this.vodFocusIndex = 0;
+                this.vodPage = 0;
+                this.renderVod();
+                this.ensureVodCategoryLoaded();
+            },
+    
+            changeVodPage(delta) {
+                const count = this.getVodPageCount();
+                if (count <= 1) return;
+                this.vodPage = Math.min(count - 1, Math.max(0, this.vodPage + delta));
+                this.vodFocusArea = 'grid';
+                this.vodFocusIndex = 0;
+                this.renderVod();
+            }
+    });
+})();

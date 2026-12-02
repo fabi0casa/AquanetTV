@@ -1,0 +1,106 @@
+.vod-episode-btn.focused {
+    border-color: #64b5f6;
+    box-shadow: 0 0 12px rgba(100, 181, 246, 0.35);
+}
+
+.settings-remote-list .remote-map-row button,
+.remote-map-row button {
+    background: transparent;
+    border: 1px solid rgba(120, 190, 255, 0.5);
+    border-radius: 6px;
+    color: #a8d3ff;
+    padding: 3px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.remote-map-row button:hover {
+    border-color: #64b5f6;
+    color: #ffffff;
+}
+
+.settings-remote-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.login-actions .btn-modal.remote-focused,
+.btn-modal.remote-focused {
+    outline: 2px solid #8ec5fc;
+    outline-offset: 2px;
+}
+
+.login-tab-btn.remote-focused,
+.login-tab-panel input.remote-focused {
+    outline: 3px solid #00d2ff;
+    outline-offset: 2px;
+    border-color: #00d2ff;
+    box-shadow: 0 0 14px rgba(0, 210, 255, 0.45);
+}
+
+.settings-panel button:focus,
+.settings-panel input:focus,
+.settings-panel .remote-focused,
+.settings-tab-btn:focus {
+    outline: 2px solid #8ec5fc;
+    outline-offset: 2px;
+}
+
+.vod-body {
+    overflow: hidden;
+}
+
+@media (max-height: 620px) {
+    .playlist-options-list { max-height: 52vh; padding: 6px 4px 12px; }
+    .playlist-card { padding: 10px 14px; gap: 12px; }
+    .playlist-flag-bubble { width: 42px; height: 42px; }
+    .modal-settings { padding: 14px 18px; gap: 10px; }
+    .reminder-card { padding: 16px 18px; }
+    .reminder-actions { flex-direction: row; }
+}
+
+
+/* ===================================================================
+   PERFIS DE CONTROLE REMOTO (templates + deteccao)
+   =================================================================== */
+.remote-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.remote-profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 10px 12px;
+    border-radius: 12px;
+    background: rgba(3, 16, 38, 0.55);
+    border: 1px solid rgba(100, 180, 255, 0.2);
+    color: #d0e7ff;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.remote-profile-card:hover {
+    border-color: rgba(140, 200, 255, 0.5);
+}
+
+.remote-profile-card.active {
+    border-color: #ffbe38;
+    background: rgba(24, 54, 96, 0.7);
+    box-shadow: 0 0 14px rgba(255, 190, 56, 0.22);
+}
+
+.remote-profile-figure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 160px;
+    border-radius: 8px;
+    background: radial-gradient(circle at 50% 30%, rgba(70, 140, 220, 0.26) 0%, rgba(3, 16, 38, 0.05) 72%);
+}

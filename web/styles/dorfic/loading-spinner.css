@@ -1,0 +1,83 @@
+/* ===================================================================
+   CARREGAMENTO DE CANAL — uma bolha de vidro girando no sol
+   =================================================================== */
+   /* =========================================
+      DORFIC — FRUTIGER AERO ORANGE SPINNER
+      Minimalista / Glass / Liquid Orange
+   ========================================= */
+
+   html.theme-dorfic .channel-loading-overlay {
+       background:
+           radial-gradient(ellipse at 50% 42%,
+               rgba(255, 151, 35, 0.20) 0%,
+               rgba(255, 112, 0, 0.10) 42%,
+               rgba(35, 15, 5, 0.94) 100%);
+   }
+
+   html.theme-dorfic .aero-spinner-ambient {
+       background:
+           radial-gradient(circle,
+               rgba(255, 153, 35, 0.35) 0%,
+               rgba(255, 112, 0, 0.15) 45%,
+               transparent 72%);
+   }
+
+   /* Reflexos de vidro */
+   html.theme-dorfic .aero-spinner-container::after {
+       content: '';
+       position: absolute;
+       inset: 12%;
+       border-radius: 50%;
+       background:
+           radial-gradient(ellipse at 32% 20%,
+               rgba(255, 255, 255, 0.8) 0%,
+               rgba(255, 255, 255, 0.15) 12%,
+               transparent 32%);
+       pointer-events: none;
+   }
+
+   /* Base translúcida */
+   html.theme-dorfic .aero-spinner-track {
+       border-color: rgba(255, 255, 255, 0.32);
+       background: rgba(255, 255, 255, 0.045);
+       box-shadow:
+           inset 0 0 12px rgba(255, 255, 255, 0.12),
+           0 0 22px rgba(255, 130, 0, 0.16);
+   }
+
+   /* Anel principal */
+   html.theme-dorfic .aero-spinner-ring {
+       border-top-color: #ffffff;
+       border-right-color: #ffb347;
+       border-bottom-color: #ff7900;
+       border-left-color: transparent;
+       filter:
+           drop-shadow(0 0 5px rgba(255, 157, 45, 0.8))
+           drop-shadow(0 0 12px rgba(255, 115, 0, 0.35));
+   }
+
+   /* Anel interno mais discreto */
+   html.theme-dorfic .aero-spinner-ring-inner {
+       border-top-color: rgba(255, 255, 255, 0.9);
+       border-left-color: #ff9a24;
+       border-right-color: transparent;
+       border-bottom-color: transparent;
+       filter: drop-shadow(0 0 5px rgba(255, 165, 50, 0.5));
+   }
+
+   /* Núcleo líquido */
+   html.theme-dorfic .aero-spinner-orb {
+       background:
+           radial-gradient(circle at 32% 24%,
+               #ffffff 0%,
+               #fff1d6 9%,
+               #ffc16b 24%,
+               #ff8a00 55%,
+               #ed5b00 82%,
+               #c94300 100%);
+       box-shadow:
+           0 0 18px rgba(255, 139, 20, 0.65),
+           0 0 35px rgba(255, 115, 0, 0.25),
+           inset 0 2px 4px rgba(255, 255, 255, 0.9),
+           inset 0 -3px 7px rgba(180, 60, 0, 0.3);
+   }

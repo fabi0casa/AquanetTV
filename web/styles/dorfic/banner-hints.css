@@ -1,0 +1,102 @@
+html.theme-dorfic .banner-bottom-row {
+    height: auto;
+    padding: 12px 24px 16px;
+    background: transparent;
+    border-bottom: none;
+    box-shadow: none;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+}
+
+html.theme-dorfic .banner-favorites-tag {
+    order: 2;
+    font-family: var(--d-num);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: #ffdfae;
+    flex: 1 1 100%;
+}
+
+html.theme-dorfic .banner-remote-hints {
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+html.theme-dorfic .remote-hint-item {
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fff2d8;
+}
+
+html.theme-dorfic .orb-dot {
+    width: 9px;
+    height: 9px;
+    border: none;
+}
+
+html.theme-dorfic .profile-key-chip {
+    font-family: var(--d-num);
+    border-color: rgba(255, 255, 255, 0.28);
+    background: #ee6821;
+    color: #fff6e2;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+/* ===================================================================
+   MINI GUIA — lâmina de vidro à direita, com gotas no canto
+   =================================================================== */
+html.theme-dorfic .mini-guide-overlay {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+    width: 452px;
+    max-height: 58vh;
+    border-radius: 10px 30px 10px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    background-color: #f05100;
+    box-shadow:
+        0 26px 64px rgba(84, 20, 0, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        0 0 0 1px rgba(255, 186, 60, 0.3),
+        0 0 44px rgba(255, 150, 20, 0.24);
+    overflow: hidden;
+}
+
+html.theme-dorfic .mini-guide-overlay.hidden {
+    transform: translateX(30px) scale(0.97);
+}
+
+html.theme-dorfic .mini-guide-header {
+    height: 54px;
+    padding-left: 18px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 78%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    font-family: var(--d-num);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #fff4de;
+    text-shadow: none;
+}
+
+html.theme-dorfic .mini-guide-header span[style] {
+    color: rgba(255, 226, 178, 0.7) !important;
+    letter-spacing: 1.4px;
+}
+
+html.theme-dorfic .mini-guide-item {
+    height: 50px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    border-left: none;
+}
+
+html.theme-dorfic .mini-guide-item.now-playing {
+    background: #ed5c0f;
+}

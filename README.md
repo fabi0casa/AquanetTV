@@ -158,12 +158,13 @@ O `bundle:web` embute HTML, CSS, JavaScript, ícones e hls.js em `bundledHtml.js
 - `index.js`: ponto de entrada do Expo.
 - `assets/`: ícones e splash do app Expo, além do `icon.ico` usado no build do Windows.
 - `web/`: interface (HTML, CSS e JavaScript) embutida na WebView.
-  - `web/index.html`: estrutura da interface.
-  - `web/style.css`: visual Frutiger Aero, modais, guia, VOD e configurações.
-  - `web/app.js`: controlador principal.
-  - `web/channels.js`: clientes IPTV, parser M3U/XMLTV, transformação de canais e feeds do canvas.
-  - `web/storage.js`: persistência local.
-  - `web/remoteProfiles.js`: perfis e detecção de controles remotos.
+  - `web/index.html`: estrutura da interface e ordem de carregamento dos módulos.
+  - `web/styles/aquanet/`: tema padrão (tokens, TV, banner, guia, VOD, modais e configurações).
+  - `web/styles/dorfic/`: overrides do tema DORFic, sempre sob `html.theme-dorfic`.
+  - `web/app/`: controlador principal dividido por responsabilidade (canais, player, guia, VOD, configurações, controle remoto e teclado).
+  - `web/iptv/`: clientes IPTV, parser M3U/XMLTV, transformação de canais e feeds do canvas.
+  - `web/store/`: persistência local (configurações, favoritos, contas, lembretes e VOD).
+  - `web/remote/`: catálogo, pontuação e API dos perfis de controle remoto.
   - `web/icons/` e `web/controles/`: imagens embutidas no bundle.
 - `scripts/`: automação de build e testes.
   - `scripts/bundle-web.js`: geração de `bundledHtml.js`.

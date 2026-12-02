@@ -1,0 +1,100 @@
+html.theme-dorfic .modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding-bottom: 10px;
+}
+
+html.theme-dorfic .modal-header-brand {
+    gap: 12px;
+}
+
+html.theme-dorfic .modal-header-badge {
+    background: linear-gradient(
+        180deg,
+        #ffd49a 0%,
+        #ffad52 48%,
+        #ff820f 52%,
+        #ffb45e 100%
+    );
+    color: #7a2d00;
+    border: 1px solid #e66a0a;
+    border-radius: 6px;
+    font-family: var(--d-num);
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(190, 75, 0, 0.2),
+        0 2px 5px rgba(180, 75, 0, 0.3);
+    text-shadow: 0 1px 1px rgba(255, 235, 205, 0.7);
+}
+
+html.theme-dorfic .modal-login-title {
+    color: #fffaf0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-shadow: 0 2px 6px rgba(80, 18, 0, 0.5);
+}
+
+html.theme-dorfic .skeuo-icon-small {
+    filter: drop-shadow(0 0 12px rgba(255, 196, 70, 0.55));
+}
+
+html.theme-dorfic .modal-login-clock {
+    background: #9b3200;
+    border: 1px solid rgba(255, 214, 130, 0.5);
+    border-radius: 4px 12px 4px 12px;
+    color: #fff3c4;
+    font-family: var(--d-num);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255, 200, 80, 0.7);
+    box-shadow: inset 0 2px 6px rgba(60, 12, 0, 0.45);
+}
+
+html.theme-dorfic .modal-login-intro {
+    color: #ffdcb2;
+    font-size: 12.5px;
+    line-height: 1.55;
+    letter-spacing: 0.2px;
+}
+
+html.theme-dorfic .modal-description {
+    color: rgba(255, 226, 190, 0.82);
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+html.theme-dorfic .login-provider-tabs {
+    gap: 8px;
+    padding-bottom: 2px;
+}
+
+html.theme-dorfic .login-tab-btn {
+    border-radius: 4px 14px 4px 14px;
+    background: #ee6014;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffe6c4;
+    font-family: var(--d-num);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+html.theme-dorfic .login-tab-btn:hover {
+    background: #ef6e29;
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #ffffff;
+}
+
+html.theme-dorfic .login-tab-btn.active {
+    background: linear-gradient(180deg, #fffbe0 0%, #ffd23c 44%, #ff9f00 84%, #ff6a00 100%);
+    border-color: rgba(255, 255, 255, 0.85);
+    color: #4a1200;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+    box-shadow: 0 0 20px rgba(255, 176, 30, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}

@@ -1,0 +1,105 @@
+.epg-grid-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.epg-grid-body::-webkit-scrollbar,
+.mini-guide-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.epg-grid-body::-webkit-scrollbar-track,
+.mini-guide-list::-webkit-scrollbar-track {
+    background: #05244c;
+    border-radius: 4px;
+}
+
+.epg-grid-body::-webkit-scrollbar-thumb,
+.mini-guide-list::-webkit-scrollbar-thumb {
+    background: #2672bd;
+    border-radius: 4px;
+}
+
+.epg-grid-body::-webkit-scrollbar-thumb:hover,
+.mini-guide-list::-webkit-scrollbar-thumb:hover {
+    background: #3988dc;
+}
+
+/* Single Channel Row */
+.epg-row {
+    height: 52px;
+    display: flex;
+    border-bottom: 1px solid #0b417c;
+    position: relative;
+    transition: background 0.15s ease;
+}
+
+.epg-row:nth-child(even) {
+    background-color: rgba(2, 45, 90, 0.4);
+}
+
+/* EPG Row playing indicator (channel currently broadcasting) */
+.epg-row.now-playing .epg-channel-cell {
+    background: linear-gradient(90deg, rgba(0, 180, 255, 0.25) 0%, rgba(10, 50, 110, 0.95) 100%);
+    border-left: 3px solid #00f0ff;
+    box-shadow: inset 0 0 12px rgba(0, 240, 255, 0.3);
+}
+
+.epg-row.now-playing .cell-ch-num {
+    color: #00f0ff !important;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 20px rgba(0, 210, 255, 0.6) !important;
+}
+
+.epg-row.now-playing .cell-ch-name::after {
+    content: ' • NO AR';
+    font-size: 11px;
+    font-weight: 800;
+    color: #00f0ff;
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.85);
+    margin-left: 6px;
+    letter-spacing: 0.5px;
+}
+
+.epg-channel-cell {
+    width: 220px;
+    min-width: 220px;
+    padding: 0 14px 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-right: 2px solid #0b417c;
+    background: linear-gradient(90deg, rgba(8, 40, 85, 0.8) 0%, rgba(4, 25, 58, 0.8) 100%);
+    color: #ffffff;
+    cursor: pointer;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.epg-channel-cell .cell-ch-num {
+    font-family: var(--osd-num-font);
+    font-size: 20px;
+    font-weight: 700;
+    color: #92c5ff;
+    width: 36px;
+    min-width: 36px;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+}
+
+.epg-cell-logo-slot {
+    width: 24px;
+    min-width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.epg-cell-logo {
+    max-width: 24px;
+    max-height: 24px;
+    object-fit: contain;
+}

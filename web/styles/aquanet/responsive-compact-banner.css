@@ -1,0 +1,86 @@
+@media (max-width: 900px) {
+@media (max-width: 900px) {
+    .banner-top-row {
+        height: 52px;
+        padding: 0 12px;
+    }
+
+    .banner-channel-badge .logo-orb {
+        width: 34px;
+        height: 34px;
+    }
+
+    .channel-num-name .ch-num {
+        font-size: 19px;
+    }
+
+    .channel-num-name .ch-code {
+        font-size: 14px;
+    }
+
+    .banner-program-title {
+        font-size: 16px;
+        padding: 0 8px;
+    }
+
+    .banner-audio-lang {
+        font-size: 13px;
+    }
+
+    .banner-middle-row {
+        height: 36px;
+        padding: 0 12px;
+        font-size: 13px;
+    }
+
+    .banner-info-segment {
+        padding: 0 8px;
+    }
+
+    .banner-bottom-row {
+        height: 30px;
+        padding: 0 12px;
+        font-size: 12px;
+    }
+
+    .banner-remote-hints {
+        gap: 12px;
+    }
+
+    .epg-header {
+        height: 95px;
+        padding: 8px 12px;
+    }
+
+    .cyclone-logo {
+        width: 60px;
+        height: 40px;
+        padding: 2px 3px;
+    }
+
+    .epg-network-brand {
+        font-size: 12px;
+    }
+
+    .epg-show-headline {
+        font-size: 17px;
+    }
+
+    .epg-subbar {
+        height: 32px;
+        padding: 0 12px;
+        font-size: 14px;
+    }
+
+    .epg-notice-box {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .epg-pip-box {
+        width: 130px;
+        height: 75px;
+        margin-top: 5px;
+        border-width: 3px;
+    }
+}

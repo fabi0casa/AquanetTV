@@ -1,0 +1,100 @@
+.btn-close-modal:hover {
+    background: #ffffff;
+    color: #000000;
+}
+
+.vod-body {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+}
+
+.vod-categories {
+    width: 230px;
+    min-width: 230px;
+    overflow-y: auto;
+    padding: 10px;
+    background: linear-gradient(180deg, rgba(8, 32, 70, 0.95) 0%, rgba(3, 16, 38, 0.98) 100%);
+    border-right: 2px solid #134685;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.vod-category-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #bad7f5;
+    background: rgba(14, 44, 86, 0.55);
+    border: 1px solid rgba(130, 180, 240, 0.18);
+    cursor: pointer;
+}
+
+.vod-category-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vod-category-count {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    color: #9fc8ef;
+    background: rgba(120, 180, 240, 0.16);
+}
+
+.vod-category-btn.active .vod-category-count {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.vod-category-btn:hover {
+    color: #ffffff;
+    border-color: rgba(160, 210, 255, 0.5);
+}
+
+.vod-category-btn.active {
+    background: linear-gradient(180deg, #2e6db5 0%, #1b4d8a 48%, #133968 52%, #1c5292 100%);
+    border-color: #64b5f6;
+    color: #ffffff;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5), 0 0 10px rgba(100, 181, 246, 0.35);
+}
+
+.vod-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 14px 20px 20px;
+    overflow-y: auto;
+}
+
+.vod-status {
+    font-size: 13px;
+    color: #bad7f5;
+    padding: 6px 2px 12px;
+}
+
+.vod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+}
+
+.vod-page-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 14px 0 4px;
+}

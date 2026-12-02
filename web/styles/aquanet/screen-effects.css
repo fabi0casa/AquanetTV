@@ -1,0 +1,106 @@
+/* Camada de efeito que cobre TODA a interface (vídeo, barra de canal, guia, menus) */
+.crt-overlay,
+.fx-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9000;
+    pointer-events: none;
+}
+
+.crt-overlay {
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+                linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 3px, 6px 100%;
+    box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.7);
+    opacity: 0.85;
+    transition: opacity 0.3s ease;
+}
+
+.crt-overlay.disabled {
+    opacity: 0;
+}
+
+/* -------------------------------------------------------------------
+   EFEITOS DE TELA (aba Reprodução): CRT, 4:3, VHS e TV Anos 60
+   ------------------------------------------------------------------- */
+
+.fx-layer {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#vhs-layer:not(.disabled) {
+    opacity: 0.85;
+}
+
+#retro60-layer:not(.disabled) {
+    opacity: 0.95;
+}
+
+/* VHS: scanlines finas, franja de cor e trilha de tracking */
+#vhs-layer {
+    background:
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0px, rgba(0, 0, 0, 0.16) 1px, transparent 1px, transparent 3px),
+        linear-gradient(90deg, rgba(255, 0, 40, 0.05), rgba(0, 255, 255, 0.04));
+    background-size: 100% 3px, 4px 100%;
+    box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.6);
+}
+
+#vhs-layer::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 18%;
+    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.22), transparent);
+    animation: vhsTracking 7s linear infinite;
+    will-change: transform;
+}
+
+@keyframes vhsTracking {
+    0% { transform: translateY(-20%); }
+    100% { transform: translateY(560%); }
+}
+
+#tv-app.effect-vhs #custom-video,
+#tv-app.effect-vhs #tv-canvas {
+    animation: vhsJitter 0.4s steps(2, end) infinite;
+}
+
+@keyframes vhsJitter {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0.7px, -0.7px, 0); }
+}
+
+#retro60-layer {
+    border-radius: 28px;
+    background: radial-gradient(ellipse at center,
+        rgba(255, 240, 205, 0.04) 0%,
+        rgba(255, 214, 150, 0.1) 55%,
+        rgba(20, 10, 0, 0.62) 100%);
+    box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.85), inset 0 0 30px rgba(255, 220, 160, 0.18);
+}
+
+#tv-app.effect-retro60 #custom-video,
+#tv-app.effect-retro60 #tv-canvas {
+    border-radius: 24px;
+}
+
+/* Modo 4:3 — caixa 4:3 centralizada com faixas pretas nas laterais */
+#tv-app.effect-ratio43 #custom-video,
+#tv-app.effect-ratio43 #tv-canvas {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: calc(100vh * 4 / 3);
+    height: 100%;
+    max-width: 100%;
+    max-height: calc(100vw * 3 / 4);
+    margin: auto;
+    object-fit: cover;
+}

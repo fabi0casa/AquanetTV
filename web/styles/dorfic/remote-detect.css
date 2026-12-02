@@ -1,0 +1,100 @@
+html.theme-dorfic .remote-detect-step {
+    color: #ffd9a2;
+    font-family: var(--d-num);
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+}
+
+html.theme-dorfic .remote-detect-close {
+    background: #ee631a;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff0d4;
+    border-radius: 3px 10px 3px 10px;
+}
+
+html.theme-dorfic .remote-detect-question {
+    color: #fffaf0;
+}
+
+html.theme-dorfic .remote-detect-help {
+    color: rgba(255, 222, 180, 0.7);
+}
+
+html.theme-dorfic .remote-detect-actions {
+    gap: 8px;
+}
+
+html.theme-dorfic .remote-detect-status,
+html.theme-dorfic .remote-detect-result,
+html.theme-dorfic .remote-detect-result-text {
+    background: #ed5e12;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px 3px 10px 3px;
+    color: #ffeedd;
+}
+
+html.theme-dorfic .remote-test-status,
+html.theme-dorfic .remote-profile-status {
+    background: #ed5e12;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px 3px 10px 3px;
+    color: #ffe6bd;
+}
+
+html.theme-dorfic .settings-remote-list {
+    gap: 8px;
+}
+
+html.theme-dorfic .remote-profile-grid {
+    gap: 10px;
+}
+
+html.theme-dorfic .remote-profile-card {
+    background-color: #ed5e12;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px 4px 14px 4px;
+}
+
+html.theme-dorfic .remote-profile-card:hover {
+    background-color: #ef6a24;
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+html.theme-dorfic .remote-profile-card.active {
+    border-color: rgba(255, 226, 150, 0.9);
+    background-color: #ef670c;
+    box-shadow: 0 0 22px rgba(255, 190, 60, 0.32);
+}
+
+html.theme-dorfic .remote-profile-figure {
+    border-radius: 10px 3px 10px 3px;
+    background: radial-gradient(circle at 50% 30%, rgba(255, 232, 170, 0.3) 0%, rgba(255, 255, 255, 0.02) 74%);
+}
+
+html.theme-dorfic .remote-profile-img {
+    filter: drop-shadow(0 10px 16px rgba(70, 16, 0, 0.5));
+}
+
+html.theme-dorfic .remote-profile-name {
+    color: #fffaf0;
+}
+
+html.theme-dorfic .remote-profile-card.active .remote-profile-name {
+    color: #ffe9a6;
+}
+
+html.theme-dorfic .remote-profile-badge {
+    background: #ef6a24;
+    color: #ffe6b8;
+    border-color: rgba(255, 255, 255, 0.28);
+    font-family: var(--d-num);
+}
+
+html.theme-dorfic .remote-profile-tag {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #ffdfb6;
+}
+
+html.theme-dorfic .remote-profile-tag.off {
+    opacity: 0.4;
+}

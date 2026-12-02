@@ -1,0 +1,103 @@
+html.theme-dorfic .epg-program-block.epg-no-info {
+    color: rgba(255, 226, 186, 0.62);
+    font-size: 13.5px;
+    font-style: italic;
+}
+
+html.theme-dorfic .epg-program-block:hover {
+    background-color: #ee6821;
+    color: #ffffff;
+}
+
+html.theme-dorfic .epg-block-time {
+    font-family: var(--d-num);
+    letter-spacing: 0.8px;
+    color: rgba(255, 236, 204, 0.9);
+    text-shadow: none;
+}
+
+html.theme-dorfic .epg-program-arrow {
+    color: rgba(255, 240, 214, 0.55);
+}
+
+html.theme-dorfic .epg-program-block.selected,
+html.theme-dorfic .epg-row.selected .epg-program-block.active-slot {
+    background: linear-gradient(180deg, #fffbe4 0%, #ffd23c 48%, #ff9500 100%) !important;
+    color: #4a1200 !important;
+    border: 1px solid #fffdf0 !important;
+    border-radius: 12px 4px 12px 4px;
+    box-shadow:
+        0 0 24px rgba(255, 176, 30, 0.7),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -10px 18px rgba(200, 70, 0, 0.22);
+}
+
+html.theme-dorfic .epg-program-block.selected .epg-block-time {
+    color: #6b1e00 !important;
+    text-shadow: none !important;
+    opacity: 1;
+}
+
+html.theme-dorfic .epg-program-block.selected .epg-block-title,
+html.theme-dorfic .epg-program-block.selected .epg-no-info-text {
+    color: #4a1200 !important;
+}
+
+html.theme-dorfic .epg-program-block.selected .epg-program-arrow {
+    color: rgba(74, 18, 0, 0.75);
+}
+
+html.theme-dorfic .epg-fav-star,
+html.theme-dorfic .epg-reminder-star {
+    color: #ffe27a;
+    filter: drop-shadow(0 0 6px rgba(255, 200, 80, 0.65));
+}
+
+html.theme-dorfic .epg-empty-state {
+    color: rgba(255, 226, 186, 0.72);
+}
+
+html.theme-dorfic .epg-bottom-bar {
+    height: 42px;
+    background: #b73c00;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 11px;
+}
+
+html.theme-dorfic .epg-channels-filter {
+    color: #ffe4b4;
+    font-family: var(--d-num);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+}
+
+html.theme-dorfic .epg-bottom-hints {
+    gap: 10px;
+}
+
+html.theme-dorfic .guide-antenna-icon {
+    filter: drop-shadow(0 0 8px rgba(255, 200, 90, 0.5));
+}
+
+/* ===================================================================
+   BOTÕES, CAMPOS E FOCO — o mesmo vidro em toda a interface
+   =================================================================== */
+html.theme-dorfic .btn-modal {
+    padding: 9px 18px;
+    border-radius: 4px 14px 4px 14px;
+    font-family: var(--d-num);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+html.theme-dorfic .btn-modal-cancel {
+    background: #ee631a;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    color: #fff1d8;
+    text-shadow: none;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 2px 6px rgba(90, 20, 0, 0.25);
+}

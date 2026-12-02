@@ -1,0 +1,100 @@
+/* ===================================================================
+   TOP CHANNEL INFO BANNER (Recreating Screenshot 1)
+   =================================================================== */
+.channel-info-banner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    transform: translateY(0);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+    pointer-events: auto;
+}
+
+.channel-info-banner.hidden {
+    transform: translateY(-105%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Row 1: Deep Navy/Cobalt Glass Header */
+.banner-top-row {
+    position: relative;
+    height: 64px;
+    padding: 0 28px;
+    background: linear-gradient(180deg, #1b4b9b 0%, #153f86 45%, #0e2f6c 52%, #123c82 100%);
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+/* Gloss specular curve across top */
+.banner-top-row::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -10%;
+    width: 120%;
+    height: 50%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border-radius: 0 0 50% 50% / 0 0 20px 20px;
+    pointer-events: none;
+}
+
+.banner-channel-badge {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 2;
+    flex-shrink: 0;
+    max-width: 48%;
+}
+
+/* 3D Skeuomorphic Yin-Yang / Satellite Logo */
+.logo-orb {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #d8e3ed 45%, #6a829e 85%, #3c4f63 100%);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 2px 2px rgba(255, 255, 255, 0.9), inset 0 -2px 3px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.logo-orb svg {
+    width: 100%;
+    height: 100%;
+}
+
+.logo-orb img {
+    max-width: 82%;
+    max-height: 82%;
+    object-fit: contain;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+}
+
+.channel-num-name {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.channel-num-name .ch-num {
+    font-family: var(--osd-num-font);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+    letter-spacing: 1px;
+}

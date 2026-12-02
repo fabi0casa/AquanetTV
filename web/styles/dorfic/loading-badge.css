@@ -1,0 +1,106 @@
+   /* Badge de carregamento */
+   html.theme-dorfic .aero-loading-badge {
+       background:
+           linear-gradient(145deg,
+               rgba(255, 255, 255, 0.20),
+               rgba(255, 137, 20, 0.16));
+       border: 1px solid rgba(255, 255, 255, 0.48);
+       box-shadow:
+           0 8px 24px rgba(0, 0, 0, 0.22),
+           inset 0 1px 2px rgba(255, 255, 255, 0.65),
+           0 0 18px rgba(255, 130, 0, 0.18);
+       backdrop-filter: blur(12px);
+   }
+
+   /* Indicador */
+   html.theme-dorfic .aero-loading-dot {
+       background: #ffb347;
+       box-shadow:
+           0 0 5px #fff1d6,
+           0 0 12px #ff8a00;
+   }
+
+   /* Texto */
+   html.theme-dorfic .aero-loading-text {
+       color: #fff4e5;
+       font-family: var(--d-num);
+       font-weight: 700;
+       letter-spacing: 2.5px;
+       text-transform: uppercase;
+       text-shadow: 0 1px 4px rgba(90, 35, 0, 0.65);
+   }
+
+/* ===================================================================
+   BARRA DE CANAL — placa de vidro molhado no rodapé esquerdo
+   =================================================================== */
+html.theme-dorfic .channel-info-banner {
+    top: auto;
+    bottom: 24px;
+    left: 24px;
+    width: min(660px, 66%);
+    border-radius: 30px 10px 30px 10px;
+    border: 1px solid rgba(255, 255, 255);
+    background-color: #f25000;
+    box-shadow:
+        0 24px 60px rgba(84, 20, 0, 0.55),
+        0 2px 0 rgba(255, 255, 255, 0.35) inset,
+        0 0 0 1px rgba(255, 186, 60, 0.35),
+        0 0 48px rgba(255, 150, 20, 0.28);
+    overflow: hidden;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+
+/* O sol não corre pela placa: o brilho fica parado, preso no vidro. */
+html.theme-dorfic .channel-info-banner::after {
+    content: '';
+    position: absolute;
+    top: -34%;
+    left: 6%;
+    width: 48%;
+    height: 190%;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.16) 42%, rgba(255, 255, 255, 0) 78%);
+    transform: rotate(18deg);
+    pointer-events: none;
+}
+
+html.theme-dorfic .channel-info-banner.hidden {
+    transform: translateY(calc(100% + 34px));
+    opacity: 0;
+}
+
+html.theme-dorfic .banner-top-row {
+    height: auto;
+    padding: 18px 24px 10px;
+    background: transparent;
+    border-bottom: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+html.theme-dorfic .banner-top-row::before {
+    display: none;
+}
+
+html.theme-dorfic .banner-channel-badge {
+    max-width: none;
+    gap: 15px;
+    z-index: 1;
+}
+
+/* O logo virou uma bolha de vidro fundo, para o logo branco aparecer */
+html.theme-dorfic .logo-orb {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 30% 22%, rgba(255, 255, 230, 0.8) 0 16%, rgba(255, 255, 230, 0) 52%),
+        radial-gradient(circle at 66% 80%, rgba(190, 95, 35, 0.2) 0 26%, rgba(190, 95, 35, 0) 62%),
+        radial-gradient(circle at 50% 50%, #ffd0a3 0%, #ffad70 54%, #f08040 100%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 0 22px rgba(255, 190, 120, 0.75),
+        0 6px 12px rgba(180, 100, 50, 0.2),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -6px 12px rgba(220, 120, 60, 0.2);
+}

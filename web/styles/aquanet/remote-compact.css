@@ -1,0 +1,101 @@
+@media (max-height: 540px) and (min-width: 769px) {
+    .remote-control-panel {
+        width: 198px;
+        padding: 7px 9px;
+        gap: 4px;
+        border-radius: 15px;
+    }
+    .remote-brand-text { font-size: 11px; }
+    .btn-remote-power { width: 28px; height: 28px; }
+    .btn-remote-pill { height: 22px; font-size: 9px; }
+    .remote-dpad-container { width: 95px; height: 95px; }
+    .dpad-center-ok { width: 36px; height: 36px; font-size: 10px; }
+    .dpad-btn { width: 26px; height: 26px; font-size: 11px; }
+    .btn-rocker { width: 32px; height: 22px; font-size: 11px; }
+    .rocker-label { font-size: 8px; margin: 0; }
+    .btn-remote-color { width: 18px; height: 18px; }
+    .btn-num { height: 22px; font-size: 12px; border-radius: 5px; }
+    .remote-numpad-grid { gap: 4px; }
+}
+
+/* Floating Remote Toggle Button (when remote is collapsed on desktop / mobile) */
+.floating-remote-launcher {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    padding: 3px 5px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #383eec 0%, #5c61e2 100%);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), inset 0 2px 2px rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    z-index: 45;
+    opacity: 0.3;
+    transform: translateY(0) scale(1);
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.floating-remote-launcher:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 12px 28px rgba(28, 82, 184, 0.7), inset 0 2px 2px rgba(255, 255, 255, 0.8);
+    opacity: 0.5;
+}
+
+.floating-remote-launcher.hidden {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+    pointer-events: none;
+}
+
+.floating-remote-logo {
+    object-fit: contain;
+    opacity: 0.5;
+    height: 5vh;
+    width: 5vh;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.floating-remote-launcher:hover .floating-remote-logo {
+    opacity: 0.9;
+    transform: scale(1.06);
+}
+
+/* Cabeçalho genérico dos modais */
+.modal-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-header-badge {
+    background: linear-gradient(180deg, #dcebfa 0%, #adcdeb 48%, #85b0df 52%, #b5d8f7 100%);
+    color: #071f46;
+    border: 1px solid #14356e;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    letter-spacing: 1px;
+    box-shadow: inset 0 1px 1px #ffffff, 0 2px 4px rgba(0, 0, 0, 0.35);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn-modal {
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}

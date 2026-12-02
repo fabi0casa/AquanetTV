@@ -1,0 +1,102 @@
+html.theme-dorfic .channel-num-name .ch-num {
+    font-family: var(--d-num);
+    font-size: 38px;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 0.95;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+    text-shadow:
+        0 0 20px rgba(255, 226, 150, 0.7),
+        0 2px 0 rgba(140, 40, 0, 0.5);
+}
+
+html.theme-dorfic .channel-num-name .ch-code {
+    font-size: 9.5px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #ffe3b0;
+    text-shadow: none;
+    opacity: 0.9;
+}
+
+html.theme-dorfic .banner-audio-lang {
+    order: 2;
+    margin-left: auto;
+    padding: 4px 12px 4px 11px;
+    border-radius: 4px 14px 4px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    background: #ee631a;
+    font-family: var(--d-num);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: #fff1d2;
+    text-shadow: none;
+}
+
+html.theme-dorfic .banner-program-title {
+    order: 3;
+    flex: 1 1 100%;
+    padding: 12px 0 0;
+    margin-top: 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    text-align: left;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(70, 14, 0, 0.55);
+}
+
+html.theme-dorfic .banner-middle-row {
+    height: auto;
+    padding: 10px 24px 0;
+    background: transparent;
+    border-bottom: none;
+    box-shadow: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: #ffdcb0;
+    font-family: var(--d-num);
+    font-size: 12px;
+}
+
+html.theme-dorfic .banner-info-segment {
+    padding: 3px 12px;
+    height: auto;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 4px 12px 4px 12px;
+    background: #ed5e12;
+    text-shadow: none;
+}
+
+html.theme-dorfic .banner-info-segment:first-child {
+    padding-left: 12px;
+}
+
+html.theme-dorfic .banner-time-current,
+html.theme-dorfic .banner-time-slot,
+html.theme-dorfic .banner-rating {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff0cd;
+}
+
+html.theme-dorfic .banner-icons-group {
+    gap: 10px;
+    padding-left: 0;
+}
+
+html.theme-dorfic .banner-icons-group .skeuo-icon {
+    width: 21px;
+    height: 21px;
+    opacity: 0.92;
+    filter: drop-shadow(0 2px 3px rgba(90, 22, 0, 0.45));
+}

@@ -1,0 +1,100 @@
+html.theme-dorfic .mini-guide-item.selected,
+html.theme-dorfic .mini-guide-item:hover {
+    background:
+        linear-gradient(90deg, #fff6d0 0%, #ffc400 46%, #ff8a00 100%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -8px 16px rgba(200, 70, 0, 0.25),
+        0 0 20px rgba(255, 170, 30, 0.45);
+}
+
+html.theme-dorfic .mini-guide-item.now-playing.selected {
+    background: linear-gradient(90deg, #fffbdc 0%, #ffd23c 42%, #ff8f00 100%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.98),
+        0 0 26px rgba(255, 196, 60, 0.55);
+}
+
+html.theme-dorfic .mini-guide-num {
+    font-family: var(--d-num);
+    font-size: 20px;
+    font-weight: 700;
+    font-style: italic;
+    color: #ffe0a0;
+}
+
+html.theme-dorfic .mini-guide-title {
+    color: #fff4e0;
+}
+
+html.theme-dorfic .mini-guide-prog-text,
+html.theme-dorfic .mini-guide-prog {
+    color: rgba(255, 226, 178, 0.72);
+    font-family: var(--d-num);
+    letter-spacing: 0.4px;
+}
+
+html.theme-dorfic .mini-guide-item.selected .mini-guide-num,
+html.theme-dorfic .mini-guide-item.selected .mini-guide-title,
+html.theme-dorfic .mini-guide-item.selected .mini-guide-prog,
+html.theme-dorfic .mini-guide-item.selected .mini-guide-prog-text {
+    color: #4a1200;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+html.theme-dorfic .mini-guide-status-badge {
+    background: #ffe0b8;
+    color: #8a2a00;
+    text-shadow: none;
+    box-shadow: 0 1px 2px rgba(120, 30, 0, 0.25);
+}
+
+html.theme-dorfic .mini-guide-empty {
+    color: rgba(255, 226, 178, 0.72);
+}
+
+/* Logos e favoritos do mini guia */
+html.theme-dorfic .mini-guide-logo-slot {
+    background: radial-gradient(circle at 34% 24%, #b33300 0%, #8c2700 64%, #5f1900 100%);
+    border-radius: 10px;
+}
+
+html.theme-dorfic .mini-guide-logo,
+html.theme-dorfic .mini-guide-logo-fallback {
+    color: #ffe3b0;
+}
+
+html.theme-dorfic .mini-guide-ch-left {
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+html.theme-dorfic .mini-guide-fav {
+    color: #ffe27a;
+    filter: drop-shadow(0 0 6px rgba(255, 200, 80, 0.6));
+}
+
+/* ===================================================================
+   OSD — canal digitado e volume
+   =================================================================== */
+html.theme-dorfic .osd-channel-entry {
+    background-color: #ef4f00;
+    background-image: var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 16px 5px 16px 5px;
+    color: #fff9ec;
+    font-family: var(--d-num);
+    font-weight: 700;
+    letter-spacing: 3px;
+    box-shadow:
+        0 16px 44px rgba(84, 18, 0, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.6),
+        0 0 30px rgba(255, 160, 20, 0.3);
+}
+
+html.theme-dorfic .osd-cursor-blink {
+    color: var(--d-honey);
+}
+
+/* =========================================
+   DORFIC — ORANGE AERO VOLUME OSD
+========================================= */

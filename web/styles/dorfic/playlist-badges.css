@@ -1,0 +1,25 @@
+html.theme-dorfic .playlist-action-badge {
+    font-family: var(--d-num);
+    letter-spacing: 1.2px;
+    border-radius: 3px 9px 3px 9px;
+}
+
+html.theme-dorfic .badge-select-active {
+    background: linear-gradient(180deg, #fffbe0 0%, #ffd23c 48%, #ff9f00 100%);
+    color: #4a1200 !important;
+    border: 1px solid #fffdf0 !important;
+    box-shadow: 0 0 14px rgba(255, 176, 30, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    text-shadow: none !important;
+}
+
+html.theme-dorfic .badge-select-idle,
+html.theme-dorfic .badge-current {
+    background: #ef6a24;
+    color: #ffe6b8;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    text-shadow: none;
+}
+
+html.theme-dorfic .modal-playlist-title h3 {
+    color:#ff9f00;
+}

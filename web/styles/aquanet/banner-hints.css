@@ -1,0 +1,103 @@
+/* Row 3: Dark Blue Sub-strip with Colored Remote Button Hints */
+.banner-bottom-row {
+    height: 34px;
+    padding: 0 28px;
+    background: linear-gradient(180deg, #09214d 0%, #051433 100%);
+    border-bottom: 2px solid #040c1e;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.banner-favorites-tag {
+    color: #e1edfc;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.banner-tune-hint {
+    margin-left: 10px;
+    color: #90caf9;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    animation: pulseTuneHint 1.8s infinite ease-in-out;
+}
+
+@keyframes pulseTuneHint {
+    0%, 100% {
+        opacity: 0.85;
+    }
+    50% {
+        opacity: 1;
+        color: #899ff5;
+    }
+}
+
+.banner-remote-hints {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.remote-hint-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.remote-hint-item:hover {
+    opacity: 0.85;
+}
+
+/* 3D Skeuomorphic Colored Orbs (Red, Green, Yellow, Blue) */
+.orb-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6), inset 0 1.5px 2px rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+.orb-yellow {
+    background: radial-gradient(circle at 35% 30%, #fff7a1 0%, #ffcc00 50%, #d49a00 100%);
+}
+
+.orb-blue {
+    background: radial-gradient(circle at 35% 30%, #aae5ff 0%, #1e90ff 50%, #0056b3 100%);
+}
+
+.orb-green {
+    background: radial-gradient(circle at 35% 30%, #b8f7b5 0%, #2ecc71 50%, #178a48 100%);
+}
+
+.orb-red {
+    background: radial-gradient(circle at 35% 30%, #ffb3b3 0%, #e74c3c 50%, #991b0f 100%);
+}
+
+/* ===================================================================
+   FULL SCREEN EPG GUIDE (Recreating Screenshot 2)
+   =================================================================== */
+.epg-guide-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 25;
+    background: linear-gradient(135deg, #02669e 0%, #0278b8 40%, #014382 100%);
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s ease;
+    overflow: hidden;
+}

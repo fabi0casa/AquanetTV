@@ -1,0 +1,50 @@
+/* When focused to switch (the target option!) */
+.playlist-action-badge.badge-select-active {
+    background: linear-gradient(180deg, #ffd752 0%, #f5a623 50%, #b45309 100%);
+    color: #240d00;
+    border: 1px solid #fff08a;
+    font-weight: 800;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 12px rgba(245, 166, 35, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+/* When not focused / idle */
+.playlist-action-badge.badge-select-idle {
+    background: rgba(255, 255, 255, 0.1);
+    color: #bad7f5;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+
+/* When it is the currently playing playlist */
+.playlist-action-badge.badge-current {
+    background: rgba(30, 80, 140, 0.5);
+    color: #aed1f5;
+    border: 1px solid rgba(140, 195, 255, 0.3);
+}
+
+.playlist-desc {
+    font-size: 12px;
+    color: #bad7f5;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.playlist-modal-quick-hint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(180deg, rgba(8, 26, 56, 0.65) 0%, rgba(4, 14, 32, 0.75) 100%);
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 2px 6px rgba(0, 0, 0, 0.4);
+    font-size: 12px;
+    color: #c9e1fa;
+}
+
+.playlist-modal-quick-hint strong {
+    color: #ffde59;
+}

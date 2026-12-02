@@ -1,0 +1,101 @@
+.reminder-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.reminder-title {
+    margin: 6px 0 4px;
+    font-size: 18px;
+    color: #ffffff;
+}
+
+.reminder-channel,
+.reminder-time {
+    margin: 2px 0;
+    font-size: 13px;
+    color: #bad7f5;
+}
+
+.reminder-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* Ajustes para muitas playlists no modal */
+.playlist-options-list {
+    max-height: min(64vh, calc(92vh - 210px));
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 8px 6px 14px;
+    scrollbar-width: thin;
+}
+
+/* ===================================================================
+   AJUSTES FINAIS / ELEMENTOS NOVOS
+   =================================================================== */
+.login-status-box {
+    max-height: 120px;
+    overflow-y: auto;
+    align-items: flex-start;
+}
+
+.login-status-text {
+    white-space: pre-line;
+    line-height: 1.4;
+}
+
+.epg-empty-state,
+.mini-guide-empty {
+    padding: 18px 22px;
+    font-size: 14px;
+    color: #9fc3e8;
+}
+
+.epg-fav-star {
+    width: 13px;
+    height: 13px;
+    color: #ffd54f;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 4px rgba(255, 213, 79, 0.8));
+}
+
+.mini-guide-fav {
+    width: 12px;
+    height: 12px;
+    color: #ffd54f;
+    flex-shrink: 0;
+}
+
+/* Números de canal com 4 dígitos */
+.epg-channel-cell .cell-ch-num {
+    width: 46px;
+    min-width: 46px;
+}
+
+.epg-row.now-playing .cell-ch-num {
+    width: 46px;
+    min-width: 46px;
+}
+
+/* VOD */
+.vod-card-meta {
+    padding: 0 10px 8px;
+    font-size: 11px;
+    color: #9fc3e8;
+    text-align: left;
+}
+
+.vod-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    text-align: left;
+    color: inherit;
+}
+
+.vod-category-btn.focused {
+    outline: 2px solid #64b5f6;
+    outline-offset: 1px;
+}

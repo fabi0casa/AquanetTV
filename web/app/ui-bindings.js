@@ -1,0 +1,112 @@
+/**
+ * Aquanet TV - Controlador: ui-bindings.
+ */
+(function () {
+    'use strict';
+
+    const { escapeHtml, formatDateFull } = window.AquanetAppContext;
+
+    Object.assign(window.RetroTVController.prototype, {
+            togglePower() {
+                this.isPowerOn = !this.isPowerOn;
+    
+                if (this.isPowerOn) {
+                    this.tvCanvas.style.filter = 'none';
+                    if (this.customVideo) this.customVideo.style.visibility = 'visible';
+                    this.tuneChannelByIndex(this.currentChannelIndex, true);
+                    this.showBanner(4000);
+                } else {
+                    this.hideLoadingSpinner();
+                    if (this.channelLoadTimeout) {
+                        clearTimeout(this.channelLoadTimeout);
+                        this.channelLoadTimeout = null;
+                    }
+                    this.hideBanner();
+                    this.closeGuide();
+                    this.closeMiniGuide();
+                    this.closeVod();
+                    this.closeSettings();
+                    this.closePlaylistModal();
+                    this.stopVideoElement();
+                    const ctx = this.tvCanvas.getContext('2d');
+                    ctx.fillStyle = '#000000';
+                    ctx.fillRect(0, 0, this.tvCanvas.width, this.tvCanvas.height);
+                    this.tvCanvas.style.filter = 'brightness(0)';
+                }
+            },
+    
+            updateClock() {
+                const now = new Date();
+                const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                const dayStr = days[now.getDay()];
+                const month = now.getMonth() + 1;
+                const date = now.getDate();
+    
+                let hours = now.getHours();
+                const ampm = hours >= 12 ? 'p' : 'a';
+                hours = hours % 12;
+                hours = hours || 12;
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+    
+                const bannerTimeEl = document.getElementById('banner-current-time');
+                if (bannerTimeEl) bannerTimeEl.innerText = `${dayStr} ${month}/${date} ${hours}:${minutes}${ampm}`;
+    
+                const epgTimeEl = document.getElementById('epg-current-time');
+                if (epgTimeEl) epgTimeEl.innerText = `${dayStr} ${hours}:${minutes}${ampm}`;
+    
+                const epgDateEl = document.getElementById('epg-date-label');
+                if (epgDateEl) {
+                    const ptDays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+                    epgDateEl.innerText = `${ptDays[now.getDay()]} ${String(date).padStart(2, '0')}/${String(month).padStart(2, '0')}`;
+                }
+    
+                const loginClockEl = document.getElementById('modal-login-clock');
+                if (loginClockEl) loginClockEl.innerText = `${hours}:${minutes} ${ampm.toUpperCase()}`;
+    
+                const hourHand = document.getElementById('clock-hour-hand');
+                const minHand = document.getElementById('clock-minute-hand');
+                if (hourHand && minHand) {
+                    const hDeg = ((now.getHours() % 12) + now.getMinutes() / 60) * 30;
+                    const mDeg = now.getMinutes() * 6;
+                    const hRad = (hDeg - 90) * (Math.PI / 180);
+                    const mRad = (mDeg - 90) * (Math.PI / 180);
+                    hourHand.setAttribute('x2', (20 + 7 * Math.cos(hRad)).toFixed(1));
+                    hourHand.setAttribute('y2', (20 + 7 * Math.sin(hRad)).toFixed(1));
+                    minHand.setAttribute('x2', (20 + 10 * Math.cos(mRad)).toFixed(1));
+                    minHand.setAttribute('y2', (20 + 10 * Math.sin(mRad)).toFixed(1));
+                }
+            },
+    
+            renderRemindersList() {
+                const container = document.getElementById('settings-reminders-list');
+                if (!container) return;
+    
+                const reminders = this.store.getReminders()
+                    .slice()
+                    .sort((a, b) => new Date(a.start) - new Date(b.start));
+    
+                if (!reminders.length) {
+                    container.innerHTML = '<div class="settings-help">Nenhum programa agendado.</div>';
+                    return;
+                }
+    
+                container.innerHTML = reminders.map(reminder => `
+                    <div class="reminder-row">
+                        <span>${escapeHtml(reminder.title)}<br><small>${escapeHtml(reminder.channelNumber || '')} ${escapeHtml(reminder.channelName || '')} - ${escapeHtml(formatDateFull(reminder.start))}</small></span>
+                        <button type="button" data-remove-reminder="${escapeHtml(reminder.id)}">Cancelar</button>
+                    </div>
+                `).join('');
+    
+                container.querySelectorAll('[data-remove-reminder]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        this.store.removeReminder(btn.getAttribute('data-remove-reminder'));
+                        this.renderRemindersList();
+                        if (this.isGuideOpen) {
+                            this.buildEPGGrid();
+                            this.updateEPGSelection();
+                        }
+                    });
+                });
+            }
+    });
+})();

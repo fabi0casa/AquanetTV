@@ -1,0 +1,106 @@
+.btn-modal-cancel {
+    background: linear-gradient(180deg, #3b5577 0%, #253952 48%, #1a2839 52%, #233750 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    color: #e2edfa;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), inset 0 -1px 2px rgba(0, 0, 0, 0.4), 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+.btn-modal-cancel:hover {
+    background: linear-gradient(180deg, #4c6c96 0%, #314a6b 48%, #20334a 52%, #2f4766 100%);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-modal-load {
+    background: linear-gradient(180deg, #ffd752 0%, #f5a623 48%, #d97706 52%, #f5a623 100%);
+    border: 1.5px solid #78350f;
+    color: #2b1100;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.95), inset 0 -1px 2px rgba(0, 0, 0, 0.35), 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.btn-modal-load:hover {
+    background: linear-gradient(180deg, #ffe37d 0%, #fbbe47 48%, #ea8c16 52%, #fbbe47 100%);
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 1), 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.btn-modal-load:active {
+    transform: translateY(1px);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* ===================================================================
+   PLAYLIST SELECTOR MODAL (Frutiger Aero 2000s Satellite Dialog)
+   =================================================================== */
+.modal-playlist-selector {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 92%;
+    max-width: 520px;
+    background: linear-gradient(180deg, #184282 0%, #113468 45%, #0a234a 52%, #0e2d5c 100%);
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85), inset 0 2px 3px rgba(255, 255, 255, 0.75), inset 0 -2px 3px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 92vh;
+    overflow: visible;
+}
+
+.modal-playlist-selector::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 45%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.04) 100%);
+    border-radius: 18px 18px 0 0;
+    pointer-events: none;
+}
+
+.modal-playlist-selector.active {
+    display: flex;
+    animation: aeroModalPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes aeroModalPop {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -46%) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.playlist-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 2px;
+}
+
+.playlist-card {
+    position: relative;
+    background: linear-gradient(180deg, rgba(16, 44, 88, 0.75) 0%, rgba(7, 21, 46, 0.88) 100%);
+    border: 1.5px solid rgba(140, 195, 255, 0.22);
+    border-radius: 14px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15), 0 3px 8px rgba(0, 0, 0, 0.35);
+    overflow: visible;
+}
