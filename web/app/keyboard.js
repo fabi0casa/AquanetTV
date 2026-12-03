@@ -75,6 +75,17 @@
             },
     
             handleRealRemoteKey(key, keyCode) {
+                // Teclado da TV aberto: as teclas do controle digitam no campo.
+                if (this.systemKeyboardOpen) {
+                    const virtual = { ok: 'Enter', up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', back: 'Escape' };
+                    this.handleSystemKeyboardKeydown({
+                        key: virtual[this.resolveRemoteAction(key, keyCode)] || key,
+                        keyCode,
+                        preventDefault() {},
+                        stopPropagation() {}
+                    });
+                    return;
+                }
                 if (this.handleRemoteCapture(key, keyCode)) return;
     
                 const active = document.activeElement;

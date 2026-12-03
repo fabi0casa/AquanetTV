@@ -1,14 +1,16 @@
 /**
  * Aquanet TV - Teclado virtual do sistema.
- * Assume qualquer input[type="search"] e os campos de URL do provedor
- * (data-system-keyboard-type="url") e impede o teclado padrão do Android
- * (readonly + inputmode="none"); a digitação vem do teclado da própria TV.
+ * Assume input[type="search"], os campos de URL do provedor
+ * (data-system-keyboard-type="url") e os campos do login, e impede o
+ * teclado padrão do Android (readonly + inputmode="none"); a digitação
+ * vem do teclado da própria TV.
  */
 (function () {
     'use strict';
 
     const PLACEHOLDER = 'Digite para pesquisar';
     const URL_PLACEHOLDER = 'Digite a URL do provedor';
+    const LOGIN_PLACEHOLDER = 'Digite aqui';
 
     Object.assign(window.RetroTVController.prototype, {
         bindSystemKeyboard() {
@@ -48,7 +50,9 @@
         isSystemKeyboardInput(input) {
             if (!input || input.tagName !== 'INPUT') return false;
             if (input.type === 'search') return true;
-            return this.isSystemKeyboardUrlInput(input);
+            if (this.isSystemKeyboardUrlInput(input)) return true;
+            // Usuário/senha/host do login também digitam pelo teclado da TV.
+            return Boolean(input.closest && input.closest('#modal-login'));
         },
 
         attachSystemKeyboardInput(input) {
@@ -106,8 +110,10 @@
             if (!el) return;
 
             const text = this.systemKeyboardValue || '';
-            const isUrl = this.isSystemKeyboardUrlInput(this.systemKeyboardInput);
-            el.textContent = text || (isUrl ? URL_PLACEHOLDER : PLACEHOLDER);
+            const input = this.systemKeyboardInput;
+            const isUrl = this.isSystemKeyboardUrlInput(input);
+            const isSearch = input && input.type === 'search';
+            el.textContent = text || (isUrl ? URL_PLACEHOLDER : (isSearch ? PLACEHOLDER : LOGIN_PLACEHOLDER));
             el.classList.toggle('system-keyboard-placeholder', !text);
         }
     });
