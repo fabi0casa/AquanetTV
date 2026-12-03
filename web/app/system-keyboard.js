@@ -1,0 +1,114 @@
+/**
+ * Aquanet TV - Teclado virtual do sistema.
+ * Assume qualquer input[type="search"] e os campos de URL do provedor
+ * (data-system-keyboard-type="url") e impede o teclado padrão do Android
+ * (readonly + inputmode="none"); a digitação vem do teclado da própria TV.
+ */
+(function () {
+    'use strict';
+
+    const PLACEHOLDER = 'Digite para pesquisar';
+    const URL_PLACEHOLDER = 'Digite a URL do provedor';
+
+    Object.assign(window.RetroTVController.prototype, {
+        bindSystemKeyboard() {
+            if (this.systemKeyboardBound) return;
+            this.systemKeyboardBound = true;
+
+            this.systemKeyboard = document.getElementById('system-keyboard');
+            this.systemKeyboardRows = document.getElementById('system-keyboard-rows');
+            this.systemKeyboardSuggestions = document.getElementById('system-keyboard-suggestions');
+            this.systemKeyboardValueEl = document.getElementById('system-keyboard-value');
+            this.systemKeyboardLabel = document.getElementById('system-keyboard-label');
+            if (!this.systemKeyboard) return;
+
+            this.buildSystemKeyboardKeys();
+
+            document.addEventListener('focusin', (event) => {
+                if (this.isSystemKeyboardInput(event.target)) this.openSystemKeyboard(event.target);
+            });
+
+            document.addEventListener('click', (event) => {
+                const input = event.target && event.target.closest
+                    ? event.target.closest('input')
+                    : null;
+                if (this.isSystemKeyboardInput(input)) this.openSystemKeyboard(input);
+            });
+
+            const done = document.getElementById('system-keyboard-done');
+            if (done) done.addEventListener('click', () => this.closeSystemKeyboard());
+
+            this.systemKeyboard.addEventListener('click', (event) => {
+                if (event.target === this.systemKeyboard) this.closeSystemKeyboard();
+            });
+
+            window.addEventListener('keydown', (event) => this.handleSystemKeyboardKeydown(event), true);
+        },
+
+        isSystemKeyboardInput(input) {
+            if (!input || input.tagName !== 'INPUT') return false;
+            if (input.type === 'search') return true;
+            return this.isSystemKeyboardUrlInput(input);
+        },
+
+        attachSystemKeyboardInput(input) {
+            if (!input || input.dataset.systemKeyboard === '1') return;
+            input.dataset.systemKeyboard = '1';
+            // Sem readonly o Android abriria o teclado do sistema por cima do nosso.
+            input.setAttribute('readonly', 'readonly');
+            input.setAttribute('inputmode', 'none');
+        },
+
+        openSystemKeyboard(input) {
+            if (!this.systemKeyboard || !this.isSystemKeyboardInput(input)) return;
+
+            this.attachSystemKeyboardInput(input);
+            this.systemKeyboardInput = input;
+            this.systemKeyboardValue = input.value || '';
+            // Campo novo (ou reaberto) sempre começa nas minúsculas.
+            this.systemKeyboardLayer = 'lower';
+            this.systemKeyboardOpen = true;
+            this.systemKeyboard.classList.remove('hidden');
+
+            if (this.systemKeyboardLabel) {
+                this.systemKeyboardLabel.innerText = input.getAttribute('placeholder') || 'Pesquisar';
+            }
+            this.buildSystemKeyboardKeys();
+            this.updateSystemKeyboardPreview();
+            // Sem tecla destacada: o OK do controle só age depois que as setas andam.
+            this.systemKeyboardKeyIndex = -1;
+            this.getSystemKeyboardKeys().forEach(key => key.classList.remove('focused'));
+        },
+
+        closeSystemKeyboard() {
+            if (!this.systemKeyboard) return;
+
+            const input = this.systemKeyboardInput;
+            this.systemKeyboardOpen = false;
+            this.systemKeyboard.classList.add('hidden');
+            this.systemKeyboardInput = null;
+            if (input) input.blur();
+        },
+
+        writeSystemKeyboardValue(value) {
+            const input = this.systemKeyboardInput;
+            this.systemKeyboardValue = value;
+            if (input) {
+                input.value = value;
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            this.updateSystemKeyboardPreview();
+            this.updateSystemKeyboardSuggestions();
+        },
+
+        updateSystemKeyboardPreview() {
+            const el = this.systemKeyboardValueEl;
+            if (!el) return;
+
+            const text = this.systemKeyboardValue || '';
+            const isUrl = this.isSystemKeyboardUrlInput(this.systemKeyboardInput);
+            el.textContent = text || (isUrl ? URL_PLACEHOLDER : PLACEHOLDER);
+            el.classList.toggle('system-keyboard-placeholder', !text);
+        }
+    });
+})();

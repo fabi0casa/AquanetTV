@@ -31,6 +31,7 @@
     
             closeVod(options) {
                 if (!this.modalVod) return;
+                if (this.systemKeyboardOpen) this.closeSystemKeyboard();
                 this.closeVodPlayer();
                 this.modalVod.classList.remove('active');
                 this.isVodOpen = false;

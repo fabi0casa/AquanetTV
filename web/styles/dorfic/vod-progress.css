@@ -1,0 +1,41 @@
+html.theme-dorfic .vod-progress {
+    background-color: #e84e00;
+    background-image: var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 16px 5px 16px 5px;
+    box-shadow: 0 12px 30px rgba(84, 18, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+html.theme-dorfic .vod-progress-time {
+    color: #fff3dc;
+    font-family: var(--d-num);
+}
+
+html.theme-dorfic .vod-progress-total {
+    color: rgba(255, 224, 178, 0.75);
+}
+
+html.theme-dorfic .vod-progress-track {
+    background: rgba(70, 16, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: inset 0 2px 4px rgba(38, 8, 0, 0.6);
+}
+
+html.theme-dorfic .vod-progress-track:focus-visible {
+    outline: 2px solid #ffe27a;
+}
+
+html.theme-dorfic .vod-progress-buffer {
+    background: rgba(255, 235, 200, 0.25);
+}
+
+html.theme-dorfic .vod-progress-fill {
+    background: linear-gradient(180deg, #ffe9a6 0%, #ffc400 48%, #ff8f00 52%, #ffd76a 100%);
+    box-shadow: 0 0 10px rgba(255, 176, 30, 0.6);
+}
+
+html.theme-dorfic .vod-progress-thumb {
+    background: radial-gradient(circle at 34% 28%, #fffdf2 0%, #ffe9a6 48%, #ff9f00 100%);
+    border: 1px solid #8a3b00;
+    box-shadow: 0 2px 6px rgba(84, 18, 0, 0.5);
+}

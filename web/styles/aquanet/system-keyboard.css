@@ -1,0 +1,216 @@
+.system-keyboard {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 0 18px;
+    background: rgba(2, 10, 24, 0.5);
+}
+
+.system-keyboard.hidden {
+    display: none;
+}
+
+.system-keyboard-panel {
+    width: min(1080px, 96vw);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px 16px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #2a63b4 0%, #173f7f 42%, #0b2a5a 100%);
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 2px 3px rgba(255, 255, 255, 0.7), inset 0 -2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.system-keyboard-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.system-keyboard-head-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.system-keyboard-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #9ecbff;
+}
+
+.system-keyboard-preview {
+    display: flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 3px 10px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(3, 16, 38, 0.95) 0%, rgba(1, 8, 22, 0.98) 100%);
+    border: 1px solid rgba(140, 195, 255, 0.35);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.65);
+    color: #eaf5ff;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.system-keyboard-value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.system-keyboard-placeholder {
+    color: #7ea6d0;
+}
+
+.system-keyboard-caret {
+    flex: none;
+    width: 2px;
+    height: 17px;
+    margin-left: 2px;
+    background: #8fd3ff;
+    animation: systemKeyboardCaret 1s steps(1) infinite;
+}
+
+@keyframes systemKeyboardCaret {
+    50% { opacity: 0; }
+}
+
+.system-keyboard-done {
+    flex: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 1.5px solid #7a3d00;
+    background: linear-gradient(180deg, #ffd752 0%, #f5a623 48%, #d97706 52%, #f5a623 100%);
+    color: #2b1100;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.95), 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.system-keyboard-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.system-keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+}
+
+.system-keyboard-key {
+    flex: 1 1 0;
+    max-width: 88px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 9px;
+    border: 1px solid #14356e;
+    background: linear-gradient(180deg, #e8f3fd 0%, #c3dcf4 48%, #a2c6e8 52%, #cbe4f9 100%);
+    color: #0a2450;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.95), 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.system-keyboard-key:active,
+.system-keyboard-key.focused {
+    background: linear-gradient(180deg, #bff0ff 0%, #6cc4f2 48%, #2f8fd0 52%, #79c8f2 100%);
+    border-color: #00c8ff;
+    outline: 2px solid #00d2ff;
+    outline-offset: 1px;
+}
+
+.system-keyboard-key-action {
+    flex: 2 1 0;
+    max-width: none;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.system-keyboard-row-actions {
+    margin-top: 2px;
+}
+
+/* O placeholder do campo de URL é longo: corta com reticências. */
+.system-keyboard-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.system-keyboard-suggestions {
+    display: flex;
+    gap: 8px;
+}
+
+.system-keyboard-suggestions.hidden {
+    display: none;
+}
+
+.system-keyboard-suggestion {
+    flex: 1 1 0;
+    min-height: 34px;
+    border-radius: 8px;
+    border: 1px solid #14356e;
+    background: linear-gradient(180deg, #dcf8ff 0%, #a6e2f6 100%);
+    color: #06354f;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.system-keyboard-suggestion:active,
+.system-keyboard-suggestion.focused {
+    border-color: #00c8ff;
+    outline: 2px solid #00d2ff;
+    outline-offset: 1px;
+}
+
+/* O ?123 vira abc na camada de símbolos: sem caixa alta forçada. */
+.system-keyboard-key-symbols {
+    text-transform: none;
+}
+
+.system-keyboard-key-shift.active,
+.system-keyboard-key-symbols.active {
+    background: linear-gradient(180deg, #bff0ff 0%, #6cc4f2 48%, #2f8fd0 52%, #79c8f2 100%);
+    border-color: #00c8ff;
+    color: #062a52;
+}
+
+/* ⌫ apaga 1 caractere; AC limpa tudo: cores diferentes para não confundir. */
+.system-keyboard-key-backspace {
+    border-color: #7a4a00;
+    background: linear-gradient(180deg, #ffe6b0 0%, #f5c15c 48%, #d99a26 52%, #f7cf7e 100%);
+    color: #3a2100;
+    font-size: 15px;
+}
+
+.system-keyboard-key-clear {
+    border-color: #7b1a1a;
+    background: linear-gradient(180deg, #ffd3c8 0%, #f08a72 48%, #d1503a 52%, #f39c85 100%);
+    color: #4a0d00;
+    font-size: 14px;
+}

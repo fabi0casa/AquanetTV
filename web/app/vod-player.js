@@ -18,6 +18,7 @@
                 this.vodVideo.muted = this.isMuted;
                 this.vodVideo.style.display = 'block';
                 this.stopVodHls();
+                this.resetVodProgress();
     
                 this.vodVideo.onplaying = () => {
                     this.updateVodPlayerControls();
@@ -57,6 +58,7 @@
                 this.stopVodVideo();
                 this.vodPlaying = false;
                 this.vodPlayerActive = false;
+                this.resetVodProgress();
                 if (this.vodPlayerScreen) this.vodPlayerScreen.classList.remove('active');
                 this.setActiveScreen('vod');
                 this.updateVodFocus();

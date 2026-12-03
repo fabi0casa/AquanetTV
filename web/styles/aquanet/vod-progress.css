@@ -1,0 +1,93 @@
+.vod-progress {
+    position: absolute;
+    left: 50%;
+    bottom: 92px;
+    transform: translateX(-50%);
+    z-index: 2;
+    width: min(76%, 900px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(20, 52, 96, 0.9) 0%, rgba(6, 22, 48, 0.95) 100%);
+    border: 1px solid rgba(150, 205, 255, 0.35);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+}
+
+.vod-progress-time {
+    flex: none;
+    min-width: 54px;
+    font-family: 'Rajdhani', 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #cfe8ff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.vod-progress-total {
+    text-align: right;
+    color: #9fc4e8;
+}
+
+.vod-progress-track {
+    position: relative;
+    flex: 1 1 auto;
+    height: 10px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(2, 12, 28, 0.85) 100%);
+    border: 1px solid rgba(120, 180, 240, 0.35);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.7);
+    cursor: pointer;
+    touch-action: none;
+}
+
+.vod-progress-track:focus-visible {
+    outline: 2px solid #00d2ff;
+    outline-offset: 3px;
+}
+
+.vod-progress-buffer {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    border-radius: 6px;
+    background: rgba(150, 200, 255, 0.28);
+}
+
+.vod-progress-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #a8ecff 0%, #38b6f0 48%, #1d7fd0 52%, #63c8f5 100%);
+    box-shadow: 0 0 10px rgba(60, 190, 255, 0.65);
+}
+
+.vod-progress-thumb {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    background: radial-gradient(circle at 34% 28%, #ffffff 0%, #cfe9fb 45%, #6ea4cf 100%);
+    border: 1px solid #1b4a7d;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 900px) {
+    .vod-progress {
+        width: 92%;
+        bottom: 84px;
+        gap: 8px;
+        padding: 8px 12px;
+    }
+}

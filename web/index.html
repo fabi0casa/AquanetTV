@@ -35,6 +35,7 @@
     <link rel="stylesheet" href="styles/aquanet/login-actions.css">
     <link rel="stylesheet" href="styles/aquanet/guide-playlists.css">
     <link rel="stylesheet" href="styles/aquanet/vod-player.css">
+    <link rel="stylesheet" href="styles/aquanet/vod-progress.css">
     <link rel="stylesheet" href="styles/aquanet/vod-search.css">
     <link rel="stylesheet" href="styles/aquanet/vod-tabs.css">
     <link rel="stylesheet" href="styles/aquanet/vod-grid.css">
@@ -48,6 +49,7 @@
     <link rel="stylesheet" href="styles/aquanet/remote-profiles.css">
     <link rel="stylesheet" href="styles/aquanet/remote-detect.css">
     <link rel="stylesheet" href="styles/aquanet/quick-actions.css">
+    <link rel="stylesheet" href="styles/aquanet/system-keyboard.css">
     <link rel="stylesheet" href="styles/aquanet/theme-cards.css">
     <link rel="stylesheet" href="styles/dorfic/tokens.css">
     <link rel="stylesheet" href="styles/dorfic/scrollbars.css">
@@ -73,10 +75,12 @@
     <link rel="stylesheet" href="styles/dorfic/vod-tabs.css">
     <link rel="stylesheet" href="styles/dorfic/vod-cards.css">
     <link rel="stylesheet" href="styles/dorfic/vod-player.css">
+    <link rel="stylesheet" href="styles/dorfic/vod-progress.css">
     <link rel="stylesheet" href="styles/dorfic/playlist-badges.css">
     <link rel="stylesheet" href="styles/dorfic/reminders-quick-actions.css">
     <link rel="stylesheet" href="styles/dorfic/remote-panel.css">
     <link rel="stylesheet" href="styles/dorfic/remote-buttons.css">
+    <link rel="stylesheet" href="styles/dorfic/system-keyboard.css">
     <link rel="stylesheet" href="styles/dorfic/reduced-motion.css">
     <link rel="stylesheet" href="styles/dorfic/overrides.css">
 </head>
@@ -464,7 +468,7 @@
         <div class="login-tab-panel active" id="tab-panel-xtream">
             <div class="login-field-group">
                 <label for="xtream-server">Servidor / Host (URL ou IP com Porta):</label>
-                <input type="text" id="xtream-server" placeholder="Ex: http://meu-provedor.com:8080" autocomplete="off" autocapitalize="none">
+                <input type="text" id="xtream-server" placeholder="Ex: http://meu-provedor.com:8080" autocomplete="off" data-system-keyboard-type="url" autocapitalize="none">
             </div>
             <div class="login-row-2col">
                 <div class="login-field-group">
@@ -482,7 +486,7 @@
         <div class="login-tab-panel" id="tab-panel-ezhome">
             <div class="login-field-group">
                 <label for="ezhome-server">Portal / Servidor EzhomeTech:</label>
-                <input type="text" id="ezhome-server" placeholder="Ex: http://portal.ezserver.tv:8000" autocomplete="off" autocapitalize="none">
+                <input type="text" id="ezhome-server" placeholder="Ex: http://portal.ezserver.tv:8000" autocomplete="off" data-system-keyboard-type="url" autocapitalize="none">
             </div>
             <div class="login-row-2col">
                 <div class="login-field-group">
@@ -500,7 +504,7 @@
         <div class="login-tab-panel" id="tab-panel-fasto">
             <div class="login-field-group">
                 <label for="fasto-server">Host FastoCloud:</label>
-                <input type="text" id="fasto-server" placeholder="Ex: http://fastocloud.me:8000" autocomplete="off" autocapitalize="none">
+                <input type="text" id="fasto-server" placeholder="Ex: http://fastocloud.me:8000" autocomplete="off" data-system-keyboard-type="url" autocapitalize="none">
             </div>
             <div class="login-row-2col">
                 <div class="login-field-group">
@@ -518,11 +522,11 @@
         <div class="login-tab-panel" id="tab-panel-m3u">
             <div class="login-field-group">
                 <label for="m3u-url">URL da Lista M3U / M3U8 (Sem necessidade de login):</label>
-                <input type="text" id="m3u-url" placeholder="Ex: https://iptv-org.github.io/iptv/index.m3u" autocomplete="off" autocapitalize="none">
+                <input type="text" id="m3u-url" placeholder="Ex: https://iptv-org.github.io/iptv/index.m3u" autocomplete="off" data-system-keyboard-type="url" autocapitalize="none">
             </div>
             <div class="login-field-group">
                 <label for="m3u-epg-url">URL do Guia EPG (XMLTV - Opcional):</label>
-                <input type="text" id="m3u-epg-url" placeholder="Ex: https://iptv-org.github.io/epg/guides/br.xml" autocomplete="off" autocapitalize="none">
+                <input type="text" id="m3u-epg-url" placeholder="Ex: https://iptv-org.github.io/epg/guides/br.xml" autocomplete="off" data-system-keyboard-type="url" autocapitalize="none">
             </div>
         </div>
 
@@ -576,7 +580,7 @@
                     <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
                     <line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
                 </svg>
-                <input id="vod-search-input" type="search" placeholder="Pesquisar filme ou série..." autocomplete="off" spellcheck="false">
+                <input id="vod-search-input" type="search" placeholder="Pesquisar filme ou série..." autocomplete="off" spellcheck="false" readonly inputmode="none">
                 <button type="button" class="vod-search-clear" id="vod-search-clear" title="Limpar pesquisa">x</button>
             </div>
             <div class="vod-tabs" role="tablist">
@@ -604,6 +608,15 @@
                 <button type="button" class="btn-close-modal" id="btn-close-vod-player" title="Voltar ao catálogo">
                     <svg class="ui-icon"><use href="#icon-close"></use></svg>
                 </button>
+            </div>
+            <div class="vod-progress" id="vod-progress">
+                <span class="vod-progress-time vod-progress-current" id="vod-progress-current">00:00</span>
+                <div class="vod-progress-track" id="vod-progress-track" role="slider" aria-label="Progresso do vídeo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="00:00 de 00:00" tabindex="0">
+                    <div class="vod-progress-buffer" id="vod-progress-buffer"></div>
+                    <div class="vod-progress-fill" id="vod-progress-fill"></div>
+                    <div class="vod-progress-thumb" id="vod-progress-thumb"></div>
+                </div>
+                <span class="vod-progress-time vod-progress-total" id="vod-progress-total">00:00</span>
             </div>
             <div class="vod-player-controls" id="vod-player-controls">
                 <button type="button" class="vod-player-btn" data-vod-player="rewind" title="Retroceder 10s">
@@ -795,6 +808,24 @@
         </div>
     </div>
 
+    <!-- Teclado virtual do sistema (não usa o teclado padrão do Android) -->
+    <div id="system-keyboard" class="system-keyboard hidden" role="dialog" aria-modal="true" aria-label="Teclado na tela">
+        <div class="system-keyboard-panel">
+            <div class="system-keyboard-head">
+                <div class="system-keyboard-head-text">
+                    <span class="system-keyboard-label" id="system-keyboard-label">Pesquisar</span>
+                    <div class="system-keyboard-preview">
+                        <span class="system-keyboard-value system-keyboard-placeholder" id="system-keyboard-value">Digite para pesquisar</span>
+                        <span class="system-keyboard-caret" aria-hidden="true"></span>
+                    </div>
+                </div>
+                <button type="button" class="system-keyboard-done" id="system-keyboard-done">Concluir</button>
+            </div>
+            <div class="system-keyboard-suggestions hidden" id="system-keyboard-suggestions"></div>
+            <div class="system-keyboard-rows" id="system-keyboard-rows"></div>
+        </div>
+    </div>
+
     <!-- Camadas de efeito de tela: cobrem toda a interface -->
     <div id="crt-layer" class="crt-overlay disabled"></div>
     <div id="vhs-layer" class="fx-layer disabled"></div>
@@ -851,6 +882,7 @@
     <script src="app/player-hls.js"></script>
     <script src="app/player-screen.js"></script>
     <script src="app/vod-player.js"></script>
+    <script src="app/vod-progress.js"></script>
     <script src="app/banner.js"></script>
     <script src="app/guide-core.js"></script>
     <script src="app/guide-timeline.js"></script>
@@ -904,6 +936,12 @@
     <script src="app/dispatch-mini-guide.js"></script>
     <script src="app/dispatch-live.js"></script>
     <script src="app/keyboard.js"></script>
+    <script src="app/system-keyboard-layout.js"></script>
+    <script src="app/system-keyboard-keys.js"></script>
+    <script src="app/system-keyboard-focus.js"></script>
+    <script src="app/system-keyboard-layers.js"></script>
+    <script src="app/system-keyboard-suggestions.js"></script>
+    <script src="app/system-keyboard.js"></script>
     <script src="app/osd-bindings.js"></script>
     <script src="app/ui-bindings.js"></script>
     <script src="app/touch.js"></script>

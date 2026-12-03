@@ -1,0 +1,115 @@
+/**
+ * Aquanet TV - Teclado virtual: teclas e digitação.
+ * O foco/navegação pelas setas do controle fica em system-keyboard-focus.js.
+ */
+(function () {
+    'use strict';
+
+    const KEY_SELECTOR = '[data-system-key]';
+    const ROW_STEP = 10;
+    // Controles remotos costumam mandar só o keyCode, sem e.key.
+    const REMOTE_KEYS = {
+        4: 'Escape', 13: 'Enter', 23: 'Enter', 66: 'Enter',
+        19: 'ArrowUp', 20: 'ArrowDown', 21: 'ArrowLeft', 22: 'ArrowRight',
+        67: 'Backspace'
+    };
+
+    Object.assign(window.RetroTVController.prototype, {
+        buildSystemKeyboardKeys() {
+            const rowsEl = this.systemKeyboardRows;
+            if (!rowsEl) return;
+
+            const layout = window.AquanetKeyboardLayout;
+            const layer = this.getSystemKeyboardLayer();
+            rowsEl.innerHTML = '';
+            layout.layers[layer].forEach(chars => {
+                const row = document.createElement('div');
+                row.className = 'system-keyboard-row';
+                Array.from(chars).forEach(ch => {
+                    row.appendChild(this.createSystemKeyboardKey(ch, ch, 'char'));
+                });
+                rowsEl.appendChild(row);
+            });
+
+            const actions = document.createElement('div');
+            actions.className = 'system-keyboard-row system-keyboard-row-actions';
+            layout.actions.forEach(action => {
+                let label = action.label;
+                if (action.id === 'symbols' && layer === 'symbols') label = 'abc';
+                if (action.id === 'shift' && layer === 'upper') label = '⇪';
+
+                const btn = this.createSystemKeyboardKey(action.id, label, 'action');
+                if (action.hint) btn.title = action.hint;
+                // Mostra a camada ativa no próprio botão que a ligou.
+                if ((action.id === 'shift' && layer === 'upper') ||
+                    (action.id === 'symbols' && layer === 'symbols')) {
+                    btn.classList.add('active');
+                }
+                actions.appendChild(btn);
+            });
+            rowsEl.appendChild(actions);
+
+            this.buildSystemKeyboardSuggestions();
+            this.updateSystemKeyboardSuggestions();
+        },
+
+        createSystemKeyboardKey(key, label, kind) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'system-keyboard-key' +
+                (kind === 'action' ? ' system-keyboard-key-action system-keyboard-key-' + key : '');
+            btn.textContent = label;
+            btn.setAttribute('data-system-key', key);
+            btn.addEventListener('click', () => this.pressSystemKeyboardKey(key));
+            return btn;
+        },
+
+        getSystemKeyboardKeys() {
+            if (!this.systemKeyboard) return [];
+            // Sugestões escondidas ficam fora da navegação pelas setas.
+            return Array.from(this.systemKeyboard.querySelectorAll(KEY_SELECTOR))
+                .filter(key => !key.closest('.hidden'));
+        },
+
+        pressSystemKeyboardKey(key) {
+            if (key === 'shift' || key === 'symbols') return this.toggleSystemKeyboardLayer(key);
+            if (key.indexOf('suggest:') === 0) return this.writeSystemKeyboardValue(key.slice(8));
+
+            const value = this.systemKeyboardValue || '';
+            if (key === 'space') return this.writeSystemKeyboardValue(value + ' ');
+            if (key === 'backspace') return this.writeSystemKeyboardValue(value.slice(0, -1));
+            if (key === 'clear') return this.writeSystemKeyboardValue('');
+            return this.writeSystemKeyboardValue(value + key);
+        },
+
+        handleSystemKeyboardKeydown(event) {
+            if (!this.systemKeyboardOpen) return;
+
+            const rawKey = event.key || '';
+            const code = event.keyCode || event.which || 0;
+            const key = rawKey && rawKey !== 'Unidentified' ? rawKey : (REMOTE_KEYS[code] || '');
+            let handled = true;
+
+            if (key === 'Escape') this.closeSystemKeyboard();
+            else if (key === 'Enter') this.activateSystemKeyboardKey();
+            else if (key === 'Backspace') this.pressSystemKeyboardKey('backspace');
+            else if (key === 'ArrowLeft') this.moveSystemKeyboardFocus(-1);
+            else if (key === 'ArrowRight') this.moveSystemKeyboardFocus(1);
+            else if (key === 'ArrowUp') this.moveSystemKeyboardFocus(-ROW_STEP);
+            else if (key === 'ArrowDown') this.moveSystemKeyboardFocus(ROW_STEP);
+            else if (key === ' ') this.pressSystemKeyboardKey('space');
+            else if (key.length === 1 && !event.ctrlKey && !event.altKey && !event.metaKey) {
+                this.pressSystemKeyboardKey(key);
+            } else if (!key && code >= 7 && code <= 16) {
+                this.pressSystemKeyboardKey(String(code - 7));
+            } else {
+                handled = false;
+            }
+
+            if (!handled) return;
+            event.preventDefault();
+            event.stopPropagation();
+            if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+        }
+    });
+})();

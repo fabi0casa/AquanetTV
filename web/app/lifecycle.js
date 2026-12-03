@@ -14,10 +14,12 @@
                 const initialIndex = this.channels.length > 1 ? 1 : 0;
                 this.tuneChannelByIndex(initialIndex, false);
     
+                this.bindSystemKeyboard();
                 this.bindKeyboard();
                 this.bindOSDInteractions();
                 this.bindPlaylistModal();
                 this.bindVodModal();
+                this.bindVodProgress();
                 this.bindChannelLogoFallback();
                 this.bindSettingsModal();
                 this.bindReminderPopup();

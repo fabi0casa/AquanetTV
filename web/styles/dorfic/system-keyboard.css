@@ -1,0 +1,104 @@
+html.theme-dorfic .system-keyboard {
+    background: rgba(38, 8, 0, 0.55);
+}
+
+html.theme-dorfic .system-keyboard-panel {
+    background-color: #e84e00;
+    background-image: var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 20px 6px 20px 6px;
+    box-shadow: 0 24px 60px rgba(84, 18, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+html.theme-dorfic .system-keyboard-label {
+    color: #ffe0b8;
+}
+
+html.theme-dorfic .system-keyboard-preview {
+    background: #7a2400;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 8px 3px 8px 3px;
+    color: #fff6e6;
+    box-shadow: inset 0 2px 5px rgba(38, 8, 0, 0.55);
+}
+
+html.theme-dorfic .system-keyboard-placeholder {
+    color: rgba(255, 222, 180, 0.6);
+}
+
+html.theme-dorfic .system-keyboard-caret {
+    background: #ffe27a;
+}
+
+html.theme-dorfic .system-keyboard-done {
+    background: linear-gradient(180deg, #ffe9a6 0%, #ffc400 48%, #ff8f00 52%, #ffd76a 100%);
+    border-color: #8a3b00;
+    color: #4d1400;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 3px 8px rgba(84, 18, 0, 0.4);
+}
+
+html.theme-dorfic .system-keyboard-key {
+    background: #ff9442;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 8px 3px 8px 3px;
+    color: #fff8ee;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 2px 4px rgba(84, 18, 0, 0.35);
+}
+
+html.theme-dorfic .system-keyboard-key:active,
+html.theme-dorfic .system-keyboard-key.focused {
+    background: #ffd76a;
+    border-color: #fffdf2;
+    color: #4d1400;
+    outline: 2px solid #ffe27a;
+    outline-offset: 1px;
+}
+
+html.theme-dorfic .system-keyboard-suggestions {
+    gap: 8px;
+}
+
+html.theme-dorfic .system-keyboard-suggestion {
+    background: #ffb066;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 8px 3px 8px 3px;
+    color: #4d1400;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 2px 4px rgba(84, 18, 0, 0.35);
+}
+
+html.theme-dorfic .system-keyboard-suggestion:active,
+html.theme-dorfic .system-keyboard-suggestion.focused {
+    background: #ffd76a;
+    border-color: #fffdf2;
+    color: #4d1400;
+    outline: 2px solid #ffe27a;
+    outline-offset: 1px;
+}
+
+html.theme-dorfic .system-keyboard-key-shift.active,
+html.theme-dorfic .system-keyboard-key-symbols.active {
+    background: #ffd76a;
+    border-color: #fffdf2;
+    color: #4d1400;
+}
+
+html.theme-dorfic .system-keyboard-key-backspace {
+    background: #ffcf8a;
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #4d1400;
+}
+
+html.theme-dorfic .system-keyboard-key-clear {
+    background: #e8452a;
+    border-color: rgba(255, 236, 224, 0.65);
+    color: #fff6ec;
+}
+
+html.theme-dorfic .system-keyboard-key-backspace:active,
+html.theme-dorfic .system-keyboard-key-backspace.focused,
+html.theme-dorfic .system-keyboard-key-clear:active,
+html.theme-dorfic .system-keyboard-key-clear.focused {
+    border-color: #fffdf2;
+    outline: 2px solid #fffdf2;
+    outline-offset: 1px;
+}
