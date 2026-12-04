@@ -1,0 +1,29 @@
+html.theme-dorfic .vod-series-banner {
+    background: #c94300;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 12px 3px 12px 3px;
+}
+
+html.theme-dorfic .vod-series-banner-poster {
+    border-radius: 8px 2px 8px 2px;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+html.theme-dorfic .vod-series-banner-badge,
+html.theme-dorfic .vod-season-title {
+    color: #ffe27a;
+    font-family: var(--d-num);
+}
+
+html.theme-dorfic .vod-series-banner-title {
+    color: #fff8ec;
+}
+
+html.theme-dorfic .vod-series-banner-meta {
+    color: #ffdcb2;
+    font-family: var(--d-num);
+}
+
+html.theme-dorfic .vod-series-banner-plot {
+    color: rgba(255, 235, 205, 0.85);
+}

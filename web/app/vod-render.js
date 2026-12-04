@@ -22,6 +22,8 @@
                 return;
             }
 
+            grid.classList.remove('vod-episodes-mode');
+
             const providerType = this.providerData ? this.providerData.providerType : null;
 
             if (providerType !== 'xtream') {
