@@ -55,33 +55,7 @@
     
                 try {
                     const info = await window.XtreamCodesClient.getSeriesInfo(cfg.server, cfg.username, cfg.password, series.series_id);
-                    const episodes = [];
-                    if (info && Array.isArray(info.seasons) && info.seasons.length) {
-                        info.seasons.forEach(season => {
-                            (season.episodes || []).forEach(ep => {
-                                episodes.push({
-                                    id: ep.id,
-                                    title: ep.title || `Episódio ${ep.episode_num || ''}`,
-                                    number: ep.episode_num || episodes.length + 1,
-                                    season: season.season_number || 1,
-                                    container: ep.container_extension || 'mp4'
-                                });
-                            });
-                        });
-                    } else if (info && info.episodes && typeof info.episodes === 'object') {
-                        Object.keys(info.episodes).forEach(key => {
-                            (info.episodes[key] || []).forEach(ep => {
-                                episodes.push({
-                                    id: ep.id,
-                                    title: ep.title || `Episódio ${ep.episode_num || ''}`,
-                                    number: ep.episode_num || episodes.length + 1,
-                                    season: Number(ep.season) || Number(key) || 1,
-                                    container: ep.container_extension || 'mp4'
-                                });
-                            });
-                        });
-                    }
-                    this.vodEpisodes = episodes;
+                    this.vodEpisodes = this.parseSeriesEpisodes(info);
                 } catch (e) {
                     console.warn('[VOD] Falha ao carregar episódios:', e);
                 }

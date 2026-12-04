@@ -23,6 +23,11 @@ const usedIconNames = [
 // Miniaturas dos controles exibidas na aba CONTROLE REMOTO.
 const usedControllerImages = ['aquanet.png', 'firetv.png', 'generico.png', 'simples.png'];
 
+// Ícones alternativos do DORFic, embutidos com o prefixo "dorfic/" para que
+// window.__AQUANET_ICONS["dorfic/<arquivo>"] exista também nas versões compiladas.
+const dorficIconNames = ['aquanet-nosignal-1.png', 'aquanet-nosignal-2.png', 'volume-max.png',
+    'volume-med.png', 'volume-min.png', 'volume-zero.png'];
+
 const icons = {};
 for (const file of usedIconNames) {
     const filePath = path.join(iconsDir, file);
@@ -30,6 +35,15 @@ for (const file of usedIconNames) {
         const buf = fs.readFileSync(filePath);
         icons[file] = `data:image/png;base64,${buf.toString('base64')}`;
     }
+}
+
+for (const file of dorficIconNames) {
+    const filePath = path.join(iconsDir, 'dorfic', file);
+    if (!fs.existsSync(filePath)) {
+        console.warn('[bundle-web] Icone DORFic nao encontrado:', file);
+        continue;
+    }
+    icons[`dorfic/${file}`] = `data:image/png;base64,${fs.readFileSync(filePath).toString('base64')}`;
 }
 
 for (const file of usedControllerImages) {

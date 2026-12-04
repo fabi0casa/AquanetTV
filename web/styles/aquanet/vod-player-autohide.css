@@ -1,0 +1,12 @@
+.vod-player-topbar,
+.vod-progress,
+.vod-player-controls {
+    transition: opacity 0.3s ease;
+}
+
+.vod-player-screen.vod-controls-hidden .vod-player-topbar,
+.vod-player-screen.vod-controls-hidden .vod-progress,
+.vod-player-screen.vod-controls-hidden .vod-player-controls {
+    opacity: 0;
+    pointer-events: none;
+}

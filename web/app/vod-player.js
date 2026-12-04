@@ -52,10 +52,12 @@
                 }
     
                 this.updateVodPlayerControls();
+                this.showVodPlayerControls();
             },
     
             closeVodPlayer() {
                 this.stopVodVideo();
+                this.clearVodPlayerControls();
                 this.vodPlaying = false;
                 this.vodPlayerActive = false;
                 this.resetVodProgress();
@@ -72,6 +74,7 @@
                     this.vodVideo.pause();
                 }
                 this.updateVodPlayerControls();
+                this.showVodPlayerControls();
             },
     
             seekVod(delta) {
@@ -79,6 +82,7 @@
                 try {
                     this.vodVideo.currentTime = Math.max(0, this.vodVideo.currentTime + delta);
                 } catch (e) {}
+                this.showVodPlayerControls();
             },
     
             updateVodPlayerControls() {

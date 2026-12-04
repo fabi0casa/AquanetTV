@@ -20,6 +20,7 @@
                 this.bindPlaylistModal();
                 this.bindVodModal();
                 this.bindVodProgress();
+                this.bindVodPlayerAutohide();
                 this.bindChannelLogoFallback();
                 this.bindSettingsModal();
                 this.bindReminderPopup();

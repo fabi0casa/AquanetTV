@@ -7,6 +7,7 @@
     Object.assign(window.RetroTVController.prototype, {
             handleVodAction(action) {
                 if (this.vodPlayerActive) {
+                    this.showVodPlayerControls();
                     if (action === 'back' || action === 'blue') {
                         this.closeVodPlayer();
                         return;
