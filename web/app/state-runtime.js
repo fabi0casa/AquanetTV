@@ -36,6 +36,7 @@
             this.guideWindowStart = 0;
             this.guideWindowStartMs = 0;
             this.guideWindowEndMs = 0;
+            this.guidePlaylistFocus = -1;
             this.epgFetched = new Set();
 
             // Mini guia

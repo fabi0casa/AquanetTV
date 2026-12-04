@@ -1,0 +1,16 @@
+/* ===================================================================
+   BARRAS DE ROLAGEM — mesmo estilo fino do guia, nos demais contêineres
+   =================================================================== */
+.vod-categories,
+.vod-content,
+.settings-panels,
+.settings-remote-list,
+.settings-reminders-list,
+.login-status-box,
+.modal-satellite-login,
+.account-list,
+.login-accounts-list,
+#tv-app {
+    scrollbar-width: thin;
+    scrollbar-color: #2672bd #05244c;
+}

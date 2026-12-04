@@ -19,6 +19,7 @@
                 if (idx !== -1) this.guideSelectedIndex = idx;
                 if (this.guideSelectedIndex >= this.guideList.length) this.guideSelectedIndex = 0;
                 this.guideSelectedSlotIndex = 0;
+                this.guidePlaylistFocus = -1;
     
                 this.updatePlaylistFilterLabel();
                 this.epgGuide.classList.remove('hidden');
@@ -38,6 +39,7 @@
                 if (this.isPlaylistModalOpen) this.closePlaylistModal();
                 this.epgGuide.classList.add('hidden');
                 this.isGuideOpen = false;
+                this.guidePlaylistFocus = -1;
                 if (this.pipFeed) this.pipFeed.stop();
                 this.setActiveScreen('tv');
                 const ch = this.channels[this.currentChannelIndex];

@@ -17,6 +17,14 @@
     color: #ffffff;
 }
 
+.epg-playlist-chip.focused {
+    border-color: #00d2ff;
+    color: #ffffff;
+    outline: 2px solid rgba(0, 210, 255, 0.7);
+    outline-offset: 1px;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 0 14px rgba(0, 210, 255, 0.55);
+}
+
 .epg-playlist-chip.active {
     background: linear-gradient(180deg, #ffd752 0%, #f5a623 48%, #d97706 52%, #f5a623 100%);
     border-color: #ffe38f;

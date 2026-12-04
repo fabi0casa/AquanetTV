@@ -1,3 +1,12 @@
+html.theme-dorfic .epg-playlist-chip.focused {
+    border-color: #fff3c4;
+    outline: 2px solid #fff3c4;
+    outline-offset: 2px;
+    background: linear-gradient(180deg, #fff3d0 0%, #ffc400 55%, #ff8a00 100%);
+    color: #4d1400;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 0 18px rgba(255, 214, 120, 0.65);
+}
+
 html.theme-dorfic .epg-playlist-chip.active {
     background: linear-gradient(180deg, #fff8d8 0%, #ffc400 52%, #ff8a00 100%);
     border-color: rgba(255, 255, 255, 0.85);
