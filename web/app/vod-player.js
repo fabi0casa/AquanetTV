@@ -5,9 +5,11 @@
     'use strict';
 
     Object.assign(window.RetroTVController.prototype, {
-            openVodPlayer(url, title) {
+            openVodPlayer(url, title, meta) {
                 if (!this.vodVideo || !url) return;
                 this.vodPlaying = true;
+                this.vodPlayingMeta = meta || null;
+                this.vodWatchSavedAt = 0;
                 this.vodReturnIndex = this.currentChannelIndex;
                 this.currentMediaMode = 'vod';
                 this.vodPlayerActive = true;
@@ -29,7 +31,10 @@
                     this.closeVodPlayer();
                 };
                 this.vodVideo.onended = () => {
-                    this.closeVodPlayer();
+                    this.handleVodEnded();
+                };
+                this.vodVideo.onloadedmetadata = () => {
+                    this.resumeVodPosition();
                 };
     
                 if (url.indexOf('.m3u8') !== -1 && window.Hls && window.Hls.isSupported()) {
@@ -56,14 +61,21 @@
             },
     
             closeVodPlayer() {
+                this.saveVodWatchNow();
+                this.hideVodNextOverlay();
                 this.stopVodVideo();
                 this.clearVodPlayerControls();
                 this.vodPlaying = false;
                 this.vodPlayerActive = false;
+                this.vodPlayingMeta = null;
                 this.resetVodProgress();
                 if (this.vodPlayerScreen) this.vodPlayerScreen.classList.remove('active');
                 this.setActiveScreen('vod');
-                this.updateVodFocus();
+                if (this.isVodOpen && (this.vodView === 'episodes' || this.isVodContinueCategory())) {
+                    this.renderVod();
+                } else {
+                    this.updateVodFocus();
+                }
             },
     
             toggleVodPlayback() {

@@ -67,12 +67,13 @@
                 return;
             }
 
-            if (!this.vodCategoryId || !categories.some(c => String(c.category_id) === String(this.vodCategoryId))) {
+            const categoryList = this.getVodCategoryList();
+            if (!this.vodCategoryId || !categoryList.some(c => String(c.category_id) === String(this.vodCategoryId))) {
                 this.vodCategoryId = this.firstVodCategoryId(this.vodTab);
             }
 
-            this.renderVodCategories(catsEl, categories);
-            this.renderVodGrid(status, grid, navEl, categories);
+            this.renderVodCategories(catsEl, categoryList);
+            this.renderVodGrid(status, grid, navEl, categoryList);
         }
     });
 })();

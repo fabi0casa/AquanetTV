@@ -1,0 +1,106 @@
+.vod-next-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 45%, rgba(2, 11, 26, 0.72) 0%, rgba(0, 0, 0, 0.92) 100%);
+}
+
+.vod-next-overlay.hidden {
+    display: none;
+}
+
+.vod-next-box {
+    width: min(520px, 86%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 26px;
+    border-radius: 16px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(20, 52, 96, 0.96) 0%, rgba(6, 22, 48, 0.98) 100%);
+    border: 1px solid rgba(150, 205, 255, 0.45);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+}
+
+.vod-next-eyebrow {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #7ec5ff;
+}
+
+.vod-next-title {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #ffffff;
+}
+
+.vod-next-timer {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px;
+    color: #bad7f5;
+}
+
+.vod-next-count {
+    font-family: var(--osd-num-font);
+    font-size: 34px;
+    font-weight: 800;
+    color: #ffbe38;
+}
+
+.vod-next-seconds {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.vod-next-track {
+    height: 4px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(3, 20, 44, 0.9);
+}
+
+.vod-next-track-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #00d2ff 0%, #64b5f6 100%);
+    transition: width 1s linear;
+}
+
+.vod-next-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.vod-next-btn {
+    padding: 9px 18px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    color: #d6e8fc;
+    background: linear-gradient(180deg, #1b3860 0%, #122847 50%, #0b1a32 100%);
+    border: 1px solid rgba(150, 205, 255, 0.5);
+}
+
+.vod-next-btn-primary {
+    color: #071f46;
+    background: linear-gradient(180deg, #dcebfa 0%, #adcdeb 48%, #85b0df 52%, #b5d8f7 100%);
+    border-color: #14356e;
+}
+
+.vod-next-btn.remote-focused,
+.vod-next-btn:focus {
+    outline: 3px solid #00d2ff;
+    outline-offset: 2px;
+}

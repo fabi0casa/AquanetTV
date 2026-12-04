@@ -85,6 +85,8 @@
             this.vodProgressTrack.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
             this.vodProgressTrack.setAttribute('aria-valuetext',
                 `${this.formatVodTime(current)} de ${this.formatVodTime(duration)}`);
+
+            this.trackVodWatchProgress();
         },
 
         resetVodProgress() {

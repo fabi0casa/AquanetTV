@@ -73,6 +73,11 @@
                     }, true);
     
                     grid.addEventListener('click', (e) => {
+                        const continueCard = e.target.closest('[data-vod-continue]');
+                        if (continueCard) {
+                            this.openVodContinueEntry(continueCard.getAttribute('data-vod-continue'));
+                            return;
+                        }
                         const card = e.target.closest('[data-vod-movie]');
                         if (card) {
                             this.openVodItem('movie', Number(card.getAttribute('data-vod-movie')));
@@ -107,6 +112,8 @@
                         this.changeVodPage(btn.getAttribute('data-vod-page') === 'next' ? 1 : -1);
                     });
                 }
+
+                this.bindVodNextOverlay();
             }
     });
 })();

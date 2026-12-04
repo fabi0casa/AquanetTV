@@ -15,8 +15,15 @@
                         cfg.server, cfg.username, cfg.password,
                         movie.stream_id, movie.container_extension || 'mp4'
                     );
-                    this.openVodPlayer(url, window.stripEmoji(movie.name || 'Filme'));
-                    this.store.saveVodResume(`movie:${movie.stream_id}`, 0);
+                    const title = window.stripEmoji(movie.name || 'Filme');
+                    this.openVodPlayer(url, title, {
+                        key: `movie:${movie.stream_id}`,
+                        kind: 'movie',
+                        title,
+                        poster: movie.stream_icon || '',
+                        streamId: movie.stream_id,
+                        container: movie.container_extension || 'mp4'
+                    });
                     return;
                 }
     
@@ -36,8 +43,21 @@
                         cfg.server, cfg.username, cfg.password,
                         ep.id, ep.container || 'mp4'
                     );
-                    const title = `${this.vodSeries ? this.vodSeries.name : 'Série'} - T${ep.season}E${ep.number}`;
-                    this.openVodPlayer(url, title);
+                    const series = this.vodSeries;
+                    const seriesName = series ? window.stripEmoji(series.name || 'Série') : 'Série';
+                    const title = `${seriesName} - T${ep.season}E${ep.number}`;
+                    this.openVodPlayer(url, title, {
+                        key: `episode:${ep.id}`,
+                        kind: 'episode',
+                        title,
+                        poster: series && series.cover ? series.cover : '',
+                        seriesName,
+                        season: ep.season,
+                        episode: ep.number,
+                        streamId: ep.id,
+                        container: ep.container || 'mp4',
+                        index
+                    });
                 }
             },
     

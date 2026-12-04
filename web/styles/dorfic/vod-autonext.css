@@ -1,0 +1,42 @@
+html.theme-dorfic .vod-next-box {
+    background: #c94300;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 16px 4px 16px 4px;
+}
+
+html.theme-dorfic .vod-next-eyebrow,
+html.theme-dorfic .vod-next-count {
+    color: #ffe27a;
+    font-family: var(--d-num);
+}
+
+html.theme-dorfic .vod-next-title {
+    color: #fff8ec;
+}
+
+html.theme-dorfic .vod-next-seconds {
+    color: #ffdcb2;
+}
+
+html.theme-dorfic .vod-next-track {
+    background: rgba(74, 18, 0, 0.8);
+}
+
+html.theme-dorfic .vod-next-track-fill {
+    background: linear-gradient(90deg, #ffe27a 0%, #ff9f00 100%);
+}
+
+html.theme-dorfic .vod-next-btn {
+    background: #ef6a24;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 3px 11px 3px 11px;
+    color: #fff6e6;
+    font-family: var(--d-num);
+    letter-spacing: 1.2px;
+}
+
+html.theme-dorfic .vod-next-btn-primary {
+    background: linear-gradient(180deg, #fffbe0 0%, #ffd23c 44%, #ff9f00 84%, #ff6a00 100%);
+    border-color: rgba(255, 255, 255, 0.8);
+    color: #4a1200;
+}

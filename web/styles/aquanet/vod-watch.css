@@ -1,0 +1,68 @@
+.vod-card {
+    position: relative;
+}
+
+.vod-card-watched {
+    background: linear-gradient(180deg, rgba(214, 232, 250, 0.3) 0%, rgba(160, 195, 230, 0.12) 100%);
+    border-color: rgba(205, 228, 250, 0.4);
+}
+
+.vod-card-watched .vod-poster,
+.vod-card-watched .vod-poster-fallback {
+    opacity: 0.45;
+    filter: grayscale(0.65);
+}
+
+.vod-card-watched .vod-card-title {
+    color: #dbe9f8;
+}
+
+.vod-watch-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #08243f;
+    background: linear-gradient(180deg, #ffffff 0%, #cfe6fa 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.vod-watch-tag {
+    flex: none;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #08243f;
+    background: linear-gradient(180deg, #ffffff 0%, #cfe6fa 100%);
+}
+
+.vod-episode-watched .vod-episode-name {
+    color: rgba(214, 232, 250, 0.7);
+}
+
+.vod-continue-bar {
+    display: block;
+    height: 4px;
+    background: rgba(3, 20, 44, 0.9);
+}
+
+.vod-continue-bar-fill {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #00d2ff 0%, #64b5f6 100%);
+}
+
+.vod-continue-card .vod-card-meta {
+    padding: 0 10px 10px;
+    font-size: 11px;
+    color: #8fc4ff;
+}

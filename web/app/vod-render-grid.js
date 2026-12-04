@@ -16,6 +16,11 @@
                 return;
             }
 
+            if (this.isVodContinueCategory()) {
+                this.renderVodContinueGrid(status, grid, navEl);
+                return;
+            }
+
             if (loadingCurrent) {
                 grid.innerHTML = '';
                 if (navEl) navEl.innerHTML = '';

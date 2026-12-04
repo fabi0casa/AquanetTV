@@ -17,9 +17,11 @@
             const meta = isMovie
                 ? (item.rating && Number(item.rating) > 0 ? `Nota ${item.rating}` : '')
                 : (item.releaseDate ? String(item.releaseDate).slice(0, 4) : '');
+            const watched = isMovie && item.stream_id !== undefined ? this.isVodWatched(`movie:${item.stream_id}`) : false;
             return `
-                    <button type="button" class="vod-card${focused}" ${isMovie ? `data-vod-movie="${idx}"` : `data-vod-series="${idx}"`}>
+                    <button type="button" class="vod-card${focused}${watched ? ' vod-card-watched' : ''}" ${isMovie ? `data-vod-movie="${idx}"` : `data-vod-series="${idx}"`}>
                         ${posterHtml}
+                        ${watched ? '<span class="vod-watch-badge">Assistido</span>' : ''}
                         <div class="vod-card-title">${escapeHtml(title)}</div>
                         ${meta ? `<div class="vod-card-meta">${escapeHtml(meta)}</div>` : ''}
                     </button>

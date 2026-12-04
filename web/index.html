@@ -42,6 +42,8 @@
     <link rel="stylesheet" href="styles/aquanet/vod-grid.css">
     <link rel="stylesheet" href="styles/aquanet/vod-episodes.css">
     <link rel="stylesheet" href="styles/aquanet/vod-series.css">
+    <link rel="stylesheet" href="styles/aquanet/vod-watch.css">
+    <link rel="stylesheet" href="styles/aquanet/vod-autonext.css">
     <link rel="stylesheet" href="styles/aquanet/accounts.css">
     <link rel="stylesheet" href="styles/aquanet/account-cards.css">
     <link rel="stylesheet" href="styles/aquanet/account-lists.css">
@@ -77,6 +79,8 @@
     <link rel="stylesheet" href="styles/dorfic/vod-tabs.css">
     <link rel="stylesheet" href="styles/dorfic/vod-cards.css">
     <link rel="stylesheet" href="styles/dorfic/vod-series.css">
+    <link rel="stylesheet" href="styles/dorfic/vod-watch.css">
+    <link rel="stylesheet" href="styles/dorfic/vod-autonext.css">
     <link rel="stylesheet" href="styles/dorfic/vod-player.css">
     <link rel="stylesheet" href="styles/dorfic/vod-progress.css">
     <link rel="stylesheet" href="styles/dorfic/playlist-badges.css">
@@ -639,6 +643,23 @@
                     <span>Catálogo</span>
                 </button>
             </div>
+
+            <!-- Próximo episódio automático -->
+            <div id="vod-next-overlay" class="vod-next-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="vod-next-title">
+                <div class="vod-next-box">
+                    <span class="vod-next-eyebrow">PRÓXIMO EPISÓDIO</span>
+                    <div id="vod-next-title" class="vod-next-title">—</div>
+                    <div class="vod-next-timer">
+                        <span id="vod-next-count" class="vod-next-count">5</span>
+                        <span class="vod-next-seconds">segundos</span>
+                    </div>
+                    <div class="vod-next-track"><div id="vod-next-track-fill" class="vod-next-track-fill"></div></div>
+                    <div class="vod-next-actions">
+                        <button type="button" class="vod-next-btn vod-next-btn-primary" id="btn-vod-next-play">Assistir agora</button>
+                        <button type="button" class="vod-next-btn" id="btn-vod-next-cancel">Sair</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -886,6 +907,7 @@
     <script src="app/player-screen.js"></script>
     <script src="app/vod-player.js"></script>
     <script src="app/vod-progress.js"></script>
+    <script src="app/vod-watch.js"></script>
     <script src="app/vod-player-autohide.js"></script>
     <script src="app/banner.js"></script>
     <script src="app/guide-core.js"></script>
@@ -913,6 +935,8 @@
     <script src="app/vod-cards.js"></script>
     <script src="app/vod-search-results.js"></script>
     <script src="app/vod-episodes.js"></script>
+    <script src="app/vod-continue.js"></script>
+    <script src="app/vod-autonext.js"></script>
     <script src="app/vod-episodes-parse.js"></script>
     <script src="app/vod-focus.js"></script>
     <script src="app/vod-actions.js"></script>

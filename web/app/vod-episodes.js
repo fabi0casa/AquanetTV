@@ -45,10 +45,12 @@
                     <div class="vod-season-list">
                         ${season.items.map(({ ep, idx }) => {
                             const focused = this.vodFocusArea === 'grid' && idx === this.vodFocusIndex ? ' focused' : '';
+                            const watched = this.isVodWatched(`episode:${ep.id}`);
                             return `
-                                <button type="button" class="vod-episode-btn${focused}" data-vod-episode="${idx}">
+                                <button type="button" class="vod-episode-btn${focused}${watched ? ' vod-episode-watched' : ''}" data-vod-episode="${idx}">
                                     <span class="vod-episode-num">T${ep.season}E${ep.number}</span>
                                     <span class="vod-episode-name">${escapeHtml(window.stripEmoji(ep.title || 'Episódio'))}</span>
+                                    ${watched ? '<span class="vod-watch-tag">Assistido</span>' : ''}
                                 </button>
                             `;
                         }).join('')}

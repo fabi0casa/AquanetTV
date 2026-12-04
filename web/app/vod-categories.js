@@ -11,7 +11,7 @@
     
                 const tab = this.vodTab;
                 const catId = String(this.vodCategoryId || '');
-                if (!catId) return;
+                if (!catId || catId === 'continue') return;
     
                 const map = this.getVodCategoryMap();
                 if (map[catId]) return;

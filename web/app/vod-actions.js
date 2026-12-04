@@ -7,6 +7,7 @@
     Object.assign(window.RetroTVController.prototype, {
             handleVodAction(action) {
                 if (this.vodPlayerActive) {
+                    if (this.handleVodNextAction(action)) return;
                     this.showVodPlayerControls();
                     if (action === 'back' || action === 'blue') {
                         this.closeVodPlayer();
@@ -69,7 +70,7 @@
                     return;
                 }
     
-                const items = this.getVodItems();
+                const items = this.isVodContinueCategory() ? this.getVodContinueEntries() : this.getVodItems();
                 const cols = this.getVodGridColumns();
     
                 if (action === 'up') {
@@ -83,7 +84,7 @@
                 }
                 if (action === 'down') {
                     if (this.vodFocusArea === 'categories') {
-                        this.vodFocusIndex = Math.min(this.getVodCategories().length - 1, this.vodFocusIndex + 1);
+                        this.vodFocusIndex = Math.min(this.getVodCategoryList().length - 1, this.vodFocusIndex + 1);
                     } else if (this.vodFocusIndex + cols < items.length) {
                         this.vodFocusIndex += cols;
                     }
@@ -96,7 +97,7 @@
                             this.vodFocusIndex -= 1;
                         } else {
                             this.vodFocusArea = 'categories';
-                            const cats = this.getVodCategories();
+                            const cats = this.getVodCategoryList();
                             const idx = cats.findIndex(c => String(c.category_id) === String(this.vodCategoryId));
                             this.vodFocusIndex = idx >= 0 ? idx : 0;
                         }
@@ -116,7 +117,7 @@
                 }
                 if (action === 'ok' || action === 'play_pause') {
                     if (this.vodFocusArea === 'categories') {
-                        const cats = this.getVodCategories();
+                        const cats = this.getVodCategoryList();
                         const cat = cats[this.vodFocusIndex];
                         if (cat) this.selectVodCategory(cat.category_id);
                     } else {
