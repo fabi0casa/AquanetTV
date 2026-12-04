@@ -140,15 +140,18 @@ npm start
 Para gerar o APK:
 
 ```bash
-npm run prebuild
+node scripts/preparar-android.js   # gera ./android via prebuild
 npm run android
 ```
 
 Também há atalhos de build em `scripts/`:
 
-- `scripts/compilarAPK.bat`: APK de release em `dist/apk/AquanetTV.apk`.
+- `scripts/compilarAPK.bat`: APK de release em `dist/apk/AquanetTV.apk`. Se o Android SDK não estiver instalado, o mesmo `.bat` envia o build para o EAS (`compilarAPK.bat eas` força essa opção).
+- `scripts/compilarLinux.bat`: app Electron para Linux em `dist/AquanetTV-linux-x64` e `dist/AquanetTV-linux-x64.tar.gz`.
 - `scripts/compilarLG.bat`: pacote `.ipk` para LG webOS em `dist/LG`.
 - `scripts/compilarWindows.bat`: executável Electron em `dist/AquanetTV-win32-x64`.
+
+O `scripts/preparar-android.js` extrai a pasta `android` do template do Expo sem usar `fs.cpSync` (que falha em caminhos com acento no Windows) e roda o `expo prebuild`. O plugin `scripts/expo-plugin-pacote-android.js`, registrado em `app.json`, ajusta o pacote das classes Kotlin/Java ao `android.package` — o prebuild original derivava o pacote do nome do app (`com.aquanettv`), o que quebrava o build.
 
 O `bundle:web` embute HTML, CSS, JavaScript, ícones e hls.js em `bundledHtml.js`, que é carregado pela WebView sem depender de arquivos externos.
 
@@ -168,6 +171,8 @@ O `bundle:web` embute HTML, CSS, JavaScript, ícones e hls.js em `bundledHtml.js
   - `web/icons/` e `web/controles/`: imagens embutidas no bundle.
 - `scripts/`: automação de build e testes.
   - `scripts/bundle-web.js`: geração de `bundledHtml.js`.
+  - `scripts/preparar-android.js` e `scripts/extrair-tgz.js`: preparação da pasta `android` sem `fs.cpSync`.
+  - `scripts/expo-plugin-pacote-android.js`: config plugin que alinha o pacote Kotlin/Java ao `android.package`.
   - `scripts/export-html.js`: exporta o HTML único para LG/Windows.
   - `scripts/pack-ipk.js` e `scripts/lg-icons.ps1`: empacotamento webOS.
   - `scripts/xtream-mock.js`: servidor Xtream de teste.

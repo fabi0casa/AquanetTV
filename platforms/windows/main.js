@@ -109,7 +109,8 @@ function registrarProtocolo() {
 }
 
 function criarJanela() {
-    const iconPath = path.join(appDir, 'icon.ico');
+    // Windows usa .ico; Linux usa .png (copiado pelo script de build).
+    const iconPath = path.join(appDir, process.platform === 'linux' ? 'icon.png' : 'icon.ico');
     const janela = new BrowserWindow({
         width: 1280,
         height: 720,
@@ -145,6 +146,12 @@ function criarJanela() {
 }
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
+
+// No Linux o sandbox do Chromium exige o chrome-sandbox com setuid root (ou
+// user namespaces liberados no sistema). Como o app Linux é distribuído como
+// pasta portátil, sem instalação, desligamos o sandbox só nessa plataforma
+// para o executável abrir direto.
+if (process.platform === 'linux') app.commandLine.appendSwitch('no-sandbox');
 
 app.whenReady().then(() => {
     aceitarCertificadoDoProvedor();

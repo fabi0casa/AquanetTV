@@ -36,6 +36,7 @@
     },
     "plugins": [
       "expo-asset",
+      "./scripts/expo-plugin-pacote-android.js",
       [
         "expo-build-properties",
         {

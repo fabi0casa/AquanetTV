@@ -12,3 +12,6 @@ ios/
 
 # Build do app Windows (index.html gerado)
 platforms/windows/app/
+
+# Android SDK baixado dentro do projeto para compilar o APK aqui
+.android-sdk/

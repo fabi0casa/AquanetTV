@@ -27,20 +27,21 @@ echo [2/4] Gerando bundle web (bundledHtml.js)...
 call npm run bundle:web
 if errorlevel 1 goto :erro
 
-if not exist "android\gradlew.bat" (
-    echo [3/4] Gerando o projeto Android com expo prebuild...
-    call npx expo prebuild --platform android --no-install
-    if errorlevel 1 goto :erro
-) else (
-    echo [3/4] Projeto Android ja existe.
-)
-
 set "SDK=%ANDROID_HOME%"
 if "%SDK%"=="" set "SDK=%ANDROID_SDK_ROOT%"
 if "%SDK%"=="" if exist "%LOCALAPPDATA%\Android\Sdk" set "SDK=%LOCALAPPDATA%\Android\Sdk"
-if "%SDK%"=="" (
-    echo [AVISO] Android SDK nao localizado em ANDROID_HOME nem em %LOCALAPPDATA%\Android\Sdk.
-    echo         O Gradle pode falhar. Instale o Android Studio ou configure android\local.properties.
+if "%SDK%"=="" if exist ".android-sdk\platforms" set "SDK=%CD%\.android-sdk"
+
+if /i "%~1"=="eas" goto :eas
+if "%SDK%"=="" goto :eas
+
+echo [3/4] Preparando o projeto Android (prebuild + pacote do app)...
+node scripts\preparar-android.js
+if errorlevel 1 goto :erro
+
+if not exist "android\local.properties" (
+    set "SDK_ESC=!SDK:\=\\!"
+    > "android\local.properties" echo sdk.dir=!SDK_ESC!
 )
 
 echo [4/4] Compilando o APK ^(assembleRelease^)...
@@ -50,6 +51,8 @@ set "GRADLE_EXIT=!errorlevel!"
 popd
 if not "!GRADLE_EXIT!"=="0" (
     echo [ERRO] A compilacao Gradle falhou com codigo !GRADLE_EXIT!.
+    echo         Se o problema for do Android SDK/Gradle, rode de novo com:
+    echo             compilarAPK.bat eas
     goto :erro
 )
 
@@ -72,6 +75,43 @@ echo.
 echo ============================================
 echo   PRONTO: dist\apk\AquanetTV.apk
 echo ============================================
+goto :fim
+
+:eas
+echo [3/4] Android SDK nao encontrado neste PC.
+echo        Compilando na nuvem com o EAS ^(nao precisa instalar o SDK^).
+echo        Na primeira vez o CLI do EAS e baixado; pode demorar um pouco.
+echo.
+
+call npx --yes eas-cli@latest whoami >nul 2>nul
+if errorlevel 1 (
+    echo        Faca login na sua conta Expo ^(gratuita, so na primeira vez^):
+    call npx --yes eas-cli@latest login
+    if errorlevel 1 goto :erro
+)
+
+findstr /c:"projectId" app.json >nul 2>nul
+if errorlevel 1 (
+    echo        Vinculando o projeto a sua conta Expo...
+    call npx --yes eas-cli@latest init
+    if errorlevel 1 goto :erro
+)
+
+echo [4/4] Enviando o build para o EAS...
+call npx --yes eas-cli@latest build --platform android --profile preview
+if errorlevel 1 (
+    echo [ERRO] O EAS nao conseguiu enviar o build.
+    echo        Confira se o login foi concluido e se a internet esta funcionando.
+    goto :erro
+)
+
+echo.
+echo ============================================
+echo   BUILD ENVIADO PARA O EAS
+echo ============================================
+echo.
+echo Abra o link mostrado acima ^(expo.dev^). Quando o build terminar, baixe
+echo o APK ^(botao Install^) e instale no TV Box.
 goto :fim
 
 :erro
