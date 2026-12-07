@@ -47,10 +47,10 @@
     }
 
     .mini-guide-overlay {
-        width: calc(100vw - 20px);
+        width: calc(var(--ui-w) - 20px);
         left: 10px;
         bottom: 15px;
-        max-height: 50vh;
+        max-height: calc(var(--ui-h) * 0.5);
     }
 
     .mini-guide-ch-left {

@@ -75,6 +75,16 @@
         return String(num).padStart(3, '0');
     }
 
+    // Dígito a partir do keyCode, para quando a tecla chega sem nome (controles
+    // de TV). Os códigos 7..16 são do Android TV, mas no navegador colidem com
+    // Backspace/Tab/Enter (13 = Enter); por isso só valem 48..57 e 96..105.
+    function digitKeyFromCode(code) {
+        const c = Number(code) || 0;
+        if (c >= 48 && c <= 57) return String(c - 48);
+        if (c >= 96 && c <= 105) return String(c - 96);
+        return null;
+    }
+
     function escapeHtml(value) {
         return String(value === undefined || value === null ? '' : value)
             .replace(/&/g, '&amp;')
@@ -110,6 +120,7 @@
         CHANNEL_LOGO_FALLBACK,
         CHANNEL_LOGO_ATTR,
         padChannel,
+        digitKeyFromCode,
         escapeHtml,
         formatUnixDate,
         formatDateFull

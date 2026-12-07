@@ -5,6 +5,7 @@
 (function () {
     'use strict';
 
+    const { digitKeyFromCode } = window.AquanetAppContext;
     const KEY_SELECTOR = '[data-system-key]';
     const ROW_STEP = 10;
     // Controles remotos costumam mandar só o keyCode, sem e.key.
@@ -100,8 +101,8 @@
             else if (key === ' ') this.pressSystemKeyboardKey('space');
             else if (key.length === 1 && !event.ctrlKey && !event.altKey && !event.metaKey) {
                 this.pressSystemKeyboardKey(key);
-            } else if (!key && code >= 7 && code <= 16) {
-                this.pressSystemKeyboardKey(String(code - 7));
+            } else if (!key && digitKeyFromCode(code) !== null) {
+                this.pressSystemKeyboardKey(digitKeyFromCode(code));
             } else {
                 handled = false;
             }

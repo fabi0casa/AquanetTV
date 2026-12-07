@@ -1,0 +1,21 @@
+/*
+ * Escala proporcional ao tamanho da tela.
+ * O palco da interface mede 1280x720 unidades: em telas pequenas (celular)
+ * tudo encolhe junto, em telas grandes (TV) tudo cresce junto. O fator vem de
+ * web/app/ui-scale.js, que grava --ui-scale no <html>.
+ */
+:root {
+    --ui-scale: 1;
+    /* Tamanho útil do palco, em unidades de layout (equivale a 100vw/100vh). */
+    --ui-w: calc(100vw / var(--ui-scale));
+    --ui-h: calc(100vh / var(--ui-scale));
+}
+
+/* O body vira o palco: já transformado, ele também passa a ser a referência
+   dos elementos position: fixed (modais, teclado, avisos). */
+body {
+    width: var(--ui-w);
+    height: var(--ui-h);
+    transform: scale(var(--ui-scale));
+    transform-origin: 0 0;
+}

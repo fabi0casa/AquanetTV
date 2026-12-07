@@ -69,7 +69,7 @@ html.theme-dorfic .floating-remote-launcher:hover {
 
     html.theme-dorfic .modal-settings {
         height: auto;
-        max-height: 92vh;
+        max-height: calc(var(--ui-h) * 0.92);
         border-radius: 22px 8px 22px 8px;
     }
 

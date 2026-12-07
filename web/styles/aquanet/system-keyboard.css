@@ -14,7 +14,7 @@
 }
 
 .system-keyboard-panel {
-    width: min(1080px, 96vw);
+    width: min(1080px, calc(var(--ui-w) * 0.96));
     display: flex;
     flex-direction: column;
     gap: 10px;

@@ -55,8 +55,8 @@
 .floating-remote-logo {
     object-fit: contain;
     opacity: 0.5;
-    height: 5vh;
-    width: 5vh;
+    height: calc(var(--ui-h) * 0.05);
+    width: calc(var(--ui-h) * 0.05);
     transition: opacity 0.2s ease, transform 0.2s ease;
 }
 

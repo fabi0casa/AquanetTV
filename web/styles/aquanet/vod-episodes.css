@@ -15,7 +15,7 @@
     transform: translate(-50%, -50%);
     width: 94%;
     max-width: 760px;
-    max-height: 92vh;
+    max-height: calc(var(--ui-h) * 0.92);
     display: none;
     flex-direction: column;
     background: linear-gradient(180deg, #184282 0%, #113468 45%, #0a234a 52%, #0e2d5c 100%);

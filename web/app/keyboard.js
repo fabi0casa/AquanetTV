@@ -4,6 +4,8 @@
 (function () {
     'use strict';
 
+    const { digitKeyFromCode } = window.AquanetAppContext;
+
     Object.assign(window.RetroTVController.prototype, {
             handleOkPress() {
                 if (!this.isPowerOn) return;
@@ -49,9 +51,10 @@
                         this.dialDigit(key);
                         return;
                     }
-                    if (code >= 7 && code <= 16) {
+                    const digitCode = digitKeyFromCode(code);
+                    if (digitCode !== null) {
                         e.preventDefault();
-                        this.dialDigit(String(code - 7));
+                        this.dialDigit(digitCode);
                         return;
                     }
     

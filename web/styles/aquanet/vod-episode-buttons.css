@@ -52,7 +52,7 @@
 }
 
 @media (max-height: 620px) {
-    .playlist-options-list { max-height: 52vh; padding: 6px 4px 12px; }
+    .playlist-options-list { max-height: calc(var(--ui-h) * 0.52); padding: 6px 4px 12px; }
     .playlist-card { padding: 10px 14px; gap: 12px; }
     .playlist-flag-bubble { width: 42px; height: 42px; }
     .modal-settings { padding: 14px 18px; gap: 10px; }

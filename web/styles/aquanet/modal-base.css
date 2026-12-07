@@ -49,7 +49,7 @@
     display: none;
     flex-direction: column;
     gap: 15px;
-    max-height: 92vh;
+    max-height: calc(var(--ui-h) * 0.92);
     overflow: visible;
 }
 

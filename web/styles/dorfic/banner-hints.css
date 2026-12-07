@@ -56,7 +56,7 @@ html.theme-dorfic .mini-guide-overlay {
     right: 24px;
     bottom: 24px;
     width: 452px;
-    max-height: 58vh;
+    max-height: calc(var(--ui-h) * 0.58);
     border-radius: 10px 30px 10px 30px;
     border: 1px solid rgba(255, 255, 255, 0.48);
     background-color: #f05100;

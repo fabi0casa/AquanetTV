@@ -25,7 +25,7 @@
 
 /* Ajustes para muitas playlists no modal */
 .playlist-options-list {
-    max-height: min(64vh, calc(92vh - 210px));
+    max-height: min(calc(var(--ui-h) * 0.64), calc(var(--ui-h) * 0.92 - 210px));
     overflow-y: auto;
     overflow-x: hidden;
     padding: 8px 6px 14px;
