@@ -45,6 +45,12 @@
           }
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "648d37b7-a30c-4cb8-b045-499c66edacbf"
+      }
+    },
+    "owner": "alfandegarios-team"
   }
 }
