@@ -7,12 +7,16 @@
 
     const { digitKeyFromCode } = window.AquanetAppContext;
     const KEY_SELECTOR = '[data-system-key]';
-    const ROW_STEP = 10;
     // Controles remotos costumam mandar só o keyCode, sem e.key.
     const REMOTE_KEYS = {
         4: 'Escape', 13: 'Enter', 23: 'Enter', 66: 'Enter',
         19: 'ArrowUp', 20: 'ArrowDown', 21: 'ArrowLeft', 22: 'ArrowRight',
+        37: 'ArrowLeft', 38: 'ArrowUp', 39: 'ArrowRight', 40: 'ArrowDown',
         67: 'Backspace'
+    };
+    // Algumas TVs mandam as setas sem o prefixo "Arrow".
+    const KEY_ALIASES = {
+        Up: 'ArrowUp', Down: 'ArrowDown', Left: 'ArrowLeft', Right: 'ArrowRight'
     };
 
     Object.assign(window.RetroTVController.prototype, {
@@ -97,16 +101,17 @@
 
             const rawKey = event.key || '';
             const code = event.keyCode || event.which || 0;
-            const key = rawKey && rawKey !== 'Unidentified' ? rawKey : (REMOTE_KEYS[code] || '');
+            const named = rawKey && rawKey !== 'Unidentified' ? rawKey : (REMOTE_KEYS[code] || '');
+            const key = KEY_ALIASES[named] || named;
             let handled = true;
 
             if (key === 'Escape') this.closeSystemKeyboard();
             else if (key === 'Enter') this.activateSystemKeyboardKey();
             else if (key === 'Backspace') this.pressSystemKeyboardKey('backspace');
-            else if (key === 'ArrowLeft') this.moveSystemKeyboardFocus(-1);
-            else if (key === 'ArrowRight') this.moveSystemKeyboardFocus(1);
-            else if (key === 'ArrowUp') this.moveSystemKeyboardFocus(-ROW_STEP);
-            else if (key === 'ArrowDown') this.moveSystemKeyboardFocus(ROW_STEP);
+            else if (key === 'ArrowLeft') this.moveSystemKeyboardFocusDirection('left');
+            else if (key === 'ArrowRight') this.moveSystemKeyboardFocusDirection('right');
+            else if (key === 'ArrowUp') this.moveSystemKeyboardFocusDirection('up');
+            else if (key === 'ArrowDown') this.moveSystemKeyboardFocusDirection('down');
             else if (key === ' ') this.pressSystemKeyboardKey('space');
             else if (key.length === 1 && !event.ctrlKey && !event.altKey && !event.metaKey) {
                 this.pressSystemKeyboardKey(key);
