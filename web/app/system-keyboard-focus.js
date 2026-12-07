@@ -10,8 +10,12 @@
             if (!keys.length) return;
 
             const next = Math.min(keys.length - 1, Math.max(0, index));
-            keys.forEach((key, i) => key.classList.toggle('focused', i === next));
+            // Limpa também as teclas que saíram da lista (ex.: sugestão que sumiu).
+            this.systemKeyboard.querySelectorAll('.focused')
+                .forEach(el => el.classList.remove('focused'));
+            keys[next].classList.add('focused');
             this.systemKeyboardKeyIndex = next;
+            this.systemKeyboardFocusId = keys[next].getAttribute('data-system-key');
             keys[next].scrollIntoView({ block: 'nearest', inline: 'nearest' });
         },
 
@@ -21,6 +25,11 @@
 
             const current = this.systemKeyboardKeyIndex;
             this.focusSystemKeyboardKey(current < 0 ? 0 : current + delta);
+        },
+
+        restoreSystemKeyboardFocus() {
+            if (!this.systemKeyboardFocusId) return;
+            this.focusSystemKeyboardKeyById(this.systemKeyboardFocusId);
         },
 
         activateSystemKeyboardKey() {

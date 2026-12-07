@@ -66,11 +66,14 @@
         openSystemKeyboard(input) {
             if (!this.systemKeyboard || !this.isSystemKeyboardInput(input)) return;
 
+            // Um focusin no mesmo campo já aberto não pode zerar a seleção.
+            const fresh = this.systemKeyboardInput !== input || !this.systemKeyboardOpen;
+
             this.attachSystemKeyboardInput(input);
             this.systemKeyboardInput = input;
             this.systemKeyboardValue = input.value || '';
             // Campo novo (ou reaberto) sempre começa nas minúsculas.
-            this.systemKeyboardLayer = 'lower';
+            if (fresh) this.systemKeyboardLayer = 'lower';
             this.systemKeyboardOpen = true;
             this.systemKeyboard.classList.remove('hidden');
 
@@ -79,9 +82,15 @@
             }
             this.buildSystemKeyboardKeys();
             this.updateSystemKeyboardPreview();
-            // Sem tecla destacada: o OK do controle só age depois que as setas andam.
-            this.systemKeyboardKeyIndex = -1;
-            this.getSystemKeyboardKeys().forEach(key => key.classList.remove('focused'));
+            if (fresh) {
+                // Sem tecla destacada: o OK do controle só age depois que as setas andam.
+                this.systemKeyboardKeyIndex = -1;
+                this.systemKeyboardFocusId = null;
+                this.getSystemKeyboardKeys().forEach(key => key.classList.remove('focused'));
+            } else {
+                // As teclas são recriadas: devolve o destaque para onde estava.
+                this.restoreSystemKeyboardFocus();
+            }
         },
 
         closeSystemKeyboard() {
@@ -91,6 +100,8 @@
             this.systemKeyboardOpen = false;
             this.systemKeyboard.classList.add('hidden');
             this.systemKeyboardInput = null;
+            this.systemKeyboardKeyIndex = -1;
+            this.systemKeyboardFocusId = null;
             if (input) input.blur();
         },
 

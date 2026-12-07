@@ -33,10 +33,18 @@
 
             const input = this.systemKeyboardInput;
             const show = this.isSystemKeyboardUrlInput(input) && !input.value;
+            const wasVisible = !box.classList.contains('hidden');
             box.classList.toggle('hidden', !show);
 
-            // Ao completar a URL a sugestão some; o foco volta para uma ação visível.
-            if (!show && box.querySelector('.focused')) this.focusSystemKeyboardKeyById('space');
+            // Sugestão usada some do teclado: repõe o destaque na mesma posição
+            // (primeiras teclas de caractere), sem pular para a linha de ações.
+            const focusedId = this.systemKeyboardFocusId || '';
+            if (wasVisible && !show) {
+                box.querySelectorAll('.focused').forEach(el => el.classList.remove('focused'));
+                if (focusedId.indexOf('suggest:') === 0) {
+                    this.focusSystemKeyboardKey(this.systemKeyboardKeyIndex);
+                }
+            }
         }
     });
 })();

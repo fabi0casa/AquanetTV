@@ -37,7 +37,7 @@
             layout.actions.forEach(action => {
                 let label = action.label;
                 if (action.id === 'symbols' && layer === 'symbols') label = 'abc';
-                if (action.id === 'shift' && layer === 'upper') label = '⇪';
+                if (action.id === 'shift' && layer === 'upper') label = 'aA';
 
                 const btn = this.createSystemKeyboardKey(action.id, label, 'action');
                 if (action.hint) btn.title = action.hint;
@@ -68,19 +68,28 @@
         getSystemKeyboardKeys() {
             if (!this.systemKeyboard) return [];
             // Sugestões escondidas ficam fora da navegação pelas setas.
-            return Array.from(this.systemKeyboard.querySelectorAll(KEY_SELECTOR))
+            const keys = Array.from(this.systemKeyboard.querySelectorAll(KEY_SELECTOR))
                 .filter(key => !key.closest('.hidden'));
+            // "Concluir" fica no fim da navegação, depois da última linha de teclas.
+            const isDone = key => key.getAttribute('data-system-key') === 'done';
+            return keys.filter(key => !isDone(key)).concat(keys.filter(isDone));
         },
 
         pressSystemKeyboardKey(key) {
             if (key === 'shift' || key === 'symbols') return this.toggleSystemKeyboardLayer(key);
-            if (key.indexOf('suggest:') === 0) return this.writeSystemKeyboardValue(key.slice(8));
+            if (key === 'done') return this.closeSystemKeyboard();
 
+            // Guardado antes de digitar: esconder as sugestões mexe na seleção.
+            const keepId = this.systemKeyboardFocusId || '';
             const value = this.systemKeyboardValue || '';
-            if (key === 'space') return this.writeSystemKeyboardValue(value + ' ');
-            if (key === 'backspace') return this.writeSystemKeyboardValue(value.slice(0, -1));
-            if (key === 'clear') return this.writeSystemKeyboardValue('');
-            return this.writeSystemKeyboardValue(value + key);
+            if (key.indexOf('suggest:') === 0) this.writeSystemKeyboardValue(key.slice(8));
+            else if (key === 'space') this.writeSystemKeyboardValue(value + ' ');
+            else if (key === 'backspace') this.writeSystemKeyboardValue(value.slice(0, -1));
+            else if (key === 'clear') this.writeSystemKeyboardValue('');
+            else this.writeSystemKeyboardValue(value + key);
+
+            // A seleção continua na tecla que o usuário acabou de apertar.
+            if (keepId && keepId.indexOf('suggest:') !== 0) this.focusSystemKeyboardKeyById(keepId);
         },
 
         handleSystemKeyboardKeydown(event) {

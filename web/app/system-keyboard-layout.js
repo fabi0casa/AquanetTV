@@ -35,12 +35,14 @@
             symbols: SYMBOL_ROWS
         },
         rows: LOWER_ROWS,
+        // Rótulos só com caracteres que existem em qualquer fonte de TV:
+        // glifos como ⌫ e ⇧ viram quadradinho vazio em algumas TVs.
         actions: [
-            { id: 'shift', label: '⇧', hint: 'Maiúsculas' },
+            { id: 'shift', label: 'Aa', hint: 'Maiúsculas' },
             { id: 'symbols', label: '?123', hint: 'Símbolos' },
             { id: 'space', label: 'espaço' },
-            { id: 'backspace', label: '⌫', hint: 'Apaga 1 caractere' },
-            { id: 'clear', label: 'AC', hint: 'Limpa tudo' }
+            { id: 'backspace', label: 'Apagar', hint: 'Apaga 1 caractere' },
+            { id: 'clear', label: 'Limpar', hint: 'Limpa tudo' }
         ]
     };
 })();
