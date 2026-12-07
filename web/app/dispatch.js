@@ -9,6 +9,14 @@
         dispatchRemoteAction(action) {
             if (!action) return;
 
+            if (this.isRemoteLearnOpen) {
+                if (action === 'up' || action === 'left') this.moveRemoteLearn(-1);
+                else if (action === 'down' || action === 'right') this.moveRemoteLearn(1);
+                else if (action === 'ok' || action === 'play_pause') this.applyRemoteLearn(false);
+                else if (action === 'back') this.applyRemoteLearn(true);
+                return;
+            }
+
             if (this.isQuickActionsOpen) {
                 if (action === 'back' || action === 'settings') {
                     this.toggleQuickActions(false);
@@ -53,7 +61,7 @@
             if (this.isPlaylistModalOpen) {
                 if (action === 'up') this.movePlaylistModalSelection(-1);
                 else if (action === 'down') this.movePlaylistModalSelection(1);
-                else if (action === 'ok' || action === 'play_pause') this.confirmPlaylistSelection();
+                else if (action === 'ok' || action === 'play_pause') this.activatePlaylistModalSelection();
                 else if (action === 'back' || action === 'yellow') this.closePlaylistModal();
                 return;
             }

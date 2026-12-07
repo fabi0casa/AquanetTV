@@ -32,9 +32,10 @@
                     `;
                 }).join('');
     
-                list.querySelectorAll('[data-playlist-card]').forEach(card => {
+                list.querySelectorAll('[data-playlist-card]').forEach((card, idx) => {
                     card.addEventListener('click', () => {
                         this.modalSelectedPlaylist = card.getAttribute('data-playlist-card');
+                        this.playlistModalCursor = idx;
                         this.updatePlaylistModalUI();
                     });
                     card.addEventListener('dblclick', () => {
@@ -47,10 +48,18 @@
             },
     
             updatePlaylistModalUI() {
-                document.querySelectorAll('[data-playlist-card]').forEach(card => {
+                const cards = Array.from(document.querySelectorAll('[data-playlist-card]'));
+                const cursor = typeof this.playlistModalCursor === 'number' ? this.playlistModalCursor : -1;
+                cards.forEach((card, idx) => {
                     const id = card.getAttribute('data-playlist-card');
-                    card.classList.toggle('focused', id === this.modalSelectedPlaylist);
+                    const focused = cursor >= 0 ? idx === cursor : id === this.modalSelectedPlaylist;
+                    card.classList.toggle('focused', focused);
                 });
+
+                const confirm = document.getElementById('btn-confirm-playlist');
+                const cancel = document.getElementById('btn-cancel-playlist');
+                if (confirm) confirm.classList.toggle('remote-focused', cursor === cards.length);
+                if (cancel) cancel.classList.toggle('remote-focused', cursor === cards.length + 1);
     
                 const btn = document.getElementById('btn-confirm-playlist');
                 if (btn) {
@@ -66,11 +75,28 @@
     
             movePlaylistModalSelection(delta) {
                 const ids = this.playlists.map(p => p.id);
-                let idx = ids.indexOf(this.modalSelectedPlaylist);
-                if (idx === -1) idx = 0;
-                idx = (idx + delta + ids.length) % ids.length;
-                this.modalSelectedPlaylist = ids[idx];
+                if (!ids.length) return;
+                const total = ids.length + 2; // cards + Aplicar + Cancelar
+                let cursor = typeof this.playlistModalCursor === 'number' ? this.playlistModalCursor : -1;
+                if (cursor < 0) cursor = Math.max(0, ids.indexOf(this.modalSelectedPlaylist));
+                cursor = (cursor + delta + total) % total;
+                this.playlistModalCursor = cursor;
+                if (cursor < ids.length) this.modalSelectedPlaylist = ids[cursor];
                 this.updatePlaylistModalUI();
+            },
+
+            activatePlaylistModalSelection() {
+                const ids = this.playlists.map(p => p.id);
+                const cursor = typeof this.playlistModalCursor === 'number' ? this.playlistModalCursor : -1;
+                if (cursor === ids.length + 1) {
+                    this.closePlaylistModal();
+                    return;
+                }
+                if (cursor === ids.length) {
+                    this.confirmPlaylistSelection();
+                    return;
+                }
+                this.confirmPlaylistSelection();
             },
     
             confirmPlaylistSelection() {

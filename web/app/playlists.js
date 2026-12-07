@@ -45,6 +45,7 @@
                 this.closeSettings();
                 this.isPlaylistModalOpen = true;
                 this.modalSelectedPlaylist = this.playlistId;
+                this.playlistModalCursor = Math.max(0, this.playlists.findIndex(p => p.id === this.playlistId));
                 this.renderPlaylistOptions();
                 this.modalPlaylist.classList.add('active');
                 this.setActiveScreen('playlist');

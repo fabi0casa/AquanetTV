@@ -21,12 +21,14 @@
             const saved = read(KEYS.remoteProfile, null);
             const source = saved && typeof saved === 'object' ? saved : {};
             const overrides = source.overrides && typeof source.overrides === 'object' ? source.overrides : {};
+            const learned = source.learned && typeof source.learned === 'object' ? source.learned : {};
             const state = {
                 activeId: typeof source.activeId === 'string' && source.activeId ? source.activeId : 'padrao',
                 detectedId: typeof source.detectedId === 'string' ? source.detectedId : null,
                 detectedAt: Number(source.detectedAt) || null,
                 confidence: Number(source.confidence) || 0,
-                overrides: overrides
+                overrides: overrides,
+                learned: learned
             };
 
             // Primeira execução com a versão nova: o mapa antigo vira override do perfil padrão.
@@ -48,7 +50,8 @@
                 detectedId: typeof source.detectedId === 'string' ? source.detectedId : null,
                 detectedAt: Number(source.detectedAt) || null,
                 confidence: Number(source.confidence) || 0,
-                overrides: source.overrides && typeof source.overrides === 'object' ? source.overrides : {}
+                overrides: source.overrides && typeof source.overrides === 'object' ? source.overrides : {},
+                learned: source.learned && typeof source.learned === 'object' ? source.learned : {}
             };
             write(KEYS.remoteProfile, next);
             return next;

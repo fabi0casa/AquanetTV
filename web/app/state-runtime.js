@@ -72,6 +72,8 @@
             this.vodEpisodesLoading = false;
             this.vodFocusArea = 'categories';
             this.vodFocusIndex = 0;
+            this.vodHeaderFocus = 0;
+            this.vodPageFocus = 0;
             this.vodPage = 0;
             this.vodPageSize = 48;
             this.vodSearch = '';
@@ -96,6 +98,11 @@
             this.quickActionsIndex = 0;
             this.detectState = null;
             this.detectAwaitKey = null;
+            this.isRemoteLearnOpen = false;
+            this.remoteLearnKey = '';
+            this.remoteLearnCode = 0;
+            this.remoteLearnIndex = 0;
+            this.remoteLearnId = '';
 
             // Lembretes
             this.isReminderOpen = false;
@@ -106,6 +113,7 @@
             // Playlist modal
             this.isPlaylistModalOpen = false;
             this.modalSelectedPlaylist = 'all';
+            this.playlistModalCursor = 0;
 
             // Login
             this.activeLoginTab = 'xtream';

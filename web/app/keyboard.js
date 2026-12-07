@@ -62,8 +62,16 @@
                         e.preventDefault();
                     }
     
-                    const action = this.resolveRemoteAction(key, code);
-                    if (!action) return;
+                    // Tecla fora do mapa: pede uma vez o que ela faz; em navegador
+                    // (sem controle) responde como OK, para não ficar muda.
+                    let action = this.resolveRemoteAction(key, code);
+                    if (!action) {
+                        if (this.captureUnknownKey(key, code)) {
+                            e.preventDefault();
+                            return;
+                        }
+                        action = this.fallbackActionFor();
+                    }
     
                     if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'Spacebar'].includes(key)) {
                         // Teclas normais não precisam de preventDefault geral
@@ -102,7 +110,11 @@
                     }
                 }
     
-                const action = this.resolveRemoteAction(key, keyCode);
+                let action = this.resolveRemoteAction(key, keyCode);
+                if (!action) {
+                    if (this.captureUnknownKey(key, keyCode)) return;
+                    action = this.fallbackActionFor();
+                }
                 this.dispatchRemoteAction(action);
             },
     

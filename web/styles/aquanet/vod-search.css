@@ -87,6 +87,22 @@
     color: #2b1100;
 }
 
+/* Foco pelo controle remoto no cabeçalho do catálogo */
+.vod-tab-btn.focused,
+#btn-close-vod.focused,
+.vod-page-btn.focused {
+    outline: 3px solid #00d2ff;
+    outline-offset: 2px;
+    box-shadow: 0 0 14px rgba(0, 210, 255, 0.5);
+}
+
+.vod-search.focused {
+    outline: 3px solid #00d2ff;
+    outline-offset: 2px;
+    border-color: #00d2ff;
+    box-shadow: 0 0 14px rgba(0, 210, 255, 0.45);
+}
+
 .btn-close-modal {
     width: 38px;
     height: 38px;

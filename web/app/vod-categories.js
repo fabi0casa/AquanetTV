@@ -58,13 +58,19 @@
                 this.ensureVodCategoryLoaded();
             },
     
-            changeVodPage(delta) {
+            changeVodPage(delta, options) {
                 const count = this.getVodPageCount();
                 if (count <= 1) return;
                 this.vodPage = Math.min(count - 1, Math.max(0, this.vodPage + delta));
-                this.vodFocusArea = 'grid';
-                this.vodFocusIndex = 0;
+                if (options && options.keepFocus) {
+                    this.vodFocusArea = 'pager';
+                    this.vodPageFocus = delta > 0 ? 0 : 1;
+                } else {
+                    this.vodFocusArea = 'grid';
+                    this.vodFocusIndex = 0;
+                }
                 this.renderVod();
+                if (this.vodFocusArea === 'pager') this.focusVodPager(this.vodPageFocus);
             }
     });
 })();

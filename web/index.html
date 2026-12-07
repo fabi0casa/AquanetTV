@@ -54,6 +54,7 @@
     <link rel="stylesheet" href="styles/aquanet/remote-profiles.css">
     <link rel="stylesheet" href="styles/aquanet/remote-detect.css">
     <link rel="stylesheet" href="styles/aquanet/quick-actions.css">
+    <link rel="stylesheet" href="styles/aquanet/remote-learn.css">
     <link rel="stylesheet" href="styles/aquanet/system-keyboard.css">
     <link rel="stylesheet" href="styles/aquanet/theme-cards.css">
     <link rel="stylesheet" href="styles/aquanet/scrollbars.css">
@@ -817,6 +818,17 @@
         </div>
     </div>
 
+    <!-- Tecla desconhecida do controle: mapeamento assistido -->
+    <div id="remote-learn" class="remote-learn hidden" role="dialog" aria-modal="true" aria-labelledby="remote-learn-title">
+        <div class="remote-learn-card">
+            <span class="modal-header-badge">NOVO BOTÃO DETECTADO</span>
+            <h3 id="remote-learn-title" class="remote-learn-title">O que este botão faz?</h3>
+            <p class="remote-learn-key" id="remote-learn-key">Tecla</p>
+            <div class="remote-learn-list" id="remote-learn-list"></div>
+            <p class="remote-learn-help">Setas para escolher, OK para guardar, Voltar para ignorar este botão.</p>
+        </div>
+    </div>
+
     <!-- Popup de lembrete de programa -->
     <div id="reminder-popup" class="reminder-popup hidden" role="dialog" aria-modal="true" aria-labelledby="reminder-title">
         <div class="reminder-card">
@@ -890,6 +902,7 @@
     <script src="iptv/feed-pip.js"></script>
     <script src="iptv/feed-static.js"></script>
     <script src="iptv/exports.js"></script>
+    <script src="app/remote-platform.js"></script>
     <script src="app/context.js"></script>
     <script src="app/ui-scale.js"></script>
     <script src="app/controller.js"></script>
@@ -942,6 +955,7 @@
     <script src="app/vod-autonext.js"></script>
     <script src="app/vod-episodes-parse.js"></script>
     <script src="app/vod-focus.js"></script>
+    <script src="app/vod-header-nav.js"></script>
     <script src="app/vod-actions.js"></script>
     <script src="app/vod-play.js"></script>
     <script src="app/settings-bind.js"></script>
@@ -955,6 +969,7 @@
     <script src="app/quick-actions.js"></script>
     <script src="app/remote-bindings.js"></script>
     <script src="app/remote-capture.js"></script>
+    <script src="app/remote-learn.js"></script>
     <script src="app/login.js"></script>
     <script src="app/accounts.js"></script>
     <script src="app/accounts-cards.js"></script>
@@ -968,6 +983,7 @@
     <script src="app/dispatch-mini-guide.js"></script>
     <script src="app/dispatch-live.js"></script>
     <script src="app/keyboard.js"></script>
+    <script src="app/secret-settings.js"></script>
     <script src="app/system-keyboard-layout.js"></script>
     <script src="app/system-keyboard-keys.js"></script>
     <script src="app/system-keyboard-focus.js"></script>

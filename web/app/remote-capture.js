@@ -20,16 +20,10 @@
                         return true;
                     }
     
-                    if (probeAction && detected !== probeAction) {
-                        const status = document.getElementById('remote-detect-status');
-                        if (status) {
-                            status.classList.add('active');
-                            status.innerText = `Tecla "${key || code}" não é a esperada (${this.getActionLabel(probeAction)}). Tente outra tecla ou use os botões abaixo.`;
-                        }
-                        return true;
-                    }
-    
-                    this.answerDetect('yes', key, code);
+                    // Qualquer tecla avança: quem não tem o botão pedido não trava.
+                    // Só conta como "sim" quando é a ação do passo; senão é neutra.
+                    const matched = probeAction && detected === probeAction;
+                    this.answerDetect(matched ? 'yes' : 'unknown', key, code);
                     return true;
                 }
     

@@ -16,6 +16,7 @@
     
                 this.bindSystemKeyboard();
                 this.bindKeyboard();
+                this.bindSettingsShortcut();
                 this.bindOSDInteractions();
                 this.bindPlaylistModal();
                 this.bindVodModal();
