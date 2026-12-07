@@ -7,10 +7,10 @@
     Object.assign(window.RetroTVController.prototype, {
             async loadIPTVConfig(config, options) {
                 const opts = options && typeof options === 'object' ? options : {};
-                this.showLoginStatus('Sintonizando satélite e baixando canais...', 'connecting');
+                this.showLoginStatus(window.AquanetI18n.t('login.tuning'), 'connecting');
                 const data = await window.GenericIPTVManager.loadProvider(config);
                 if (!data || !data.channels || !data.channels.length) {
-                    throw new Error('Nenhum canal ativo retornado pelo provedor.');
+                    throw new Error(window.AquanetI18n.t('login.errors.noChannels'));
                 }
     
                 // Guarda a conta (com a senha) e a deixa ativa: os favoritos passam a ser os dela.

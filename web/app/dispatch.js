@@ -9,6 +9,13 @@
         dispatchRemoteAction(action) {
             if (!action) return;
 
+            if (this.isLanguageGateOpen) {
+                if (action === 'up' || action === 'left') this.moveLanguageGate(-1);
+                else if (action === 'down' || action === 'right') this.moveLanguageGate(1);
+                else if (action === 'ok' || action === 'play_pause') this.activateLanguageGate();
+                return;
+            }
+
             if (this.isRemoteLearnOpen) {
                 if (action === 'up' || action === 'left') this.moveRemoteLearn(-1);
                 else if (action === 'down' || action === 'right') this.moveRemoteLearn(1);

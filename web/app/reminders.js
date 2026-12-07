@@ -5,6 +5,7 @@
     'use strict';
 
     const { formatDateFull } = window.AquanetAppContext;
+    const { t } = window.AquanetI18n;
 
     Object.assign(window.RetroTVController.prototype, {
             startReminderLoop() {
@@ -69,7 +70,7 @@
                 const channel = document.getElementById('reminder-channel');
                 const time = document.getElementById('reminder-time');
     
-                if (title) title.innerText = reminder.title || 'Programa';
+                if (title) title.innerText = reminder.title || t('reminders.program');
                 if (channel) channel.innerText = `${reminder.channelNumber || ''} ${reminder.channelName || ''}`.trim();
                 if (time) time.innerText = formatDateFull(reminder.start);
     

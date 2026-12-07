@@ -4,6 +4,8 @@
 function parseXMLTV(xmlString) {
     const channelMap = new Map();
     if (!xmlString) return channelMap;
+    const i18n = window.AquanetI18n;
+    const tr = (key, vars) => (i18n ? i18n.t(key, vars) : key);
 
     const channelRegex = /<channel\s+id="([^"]+)">([\s\S]*?)<\/channel>/gi;
     let chMatch;
@@ -38,7 +40,7 @@ function parseXMLTV(xmlString) {
             channelMap.get(channelId).push({
                 start: start.toISOString(),
                 stop: stop.toISOString(),
-                title: titleMatch ? decodeHtmlEntities(titleMatch[1].trim()) : 'Programa ao Vivo',
+                title: titleMatch ? decodeHtmlEntities(titleMatch[1].trim()) : tr('common.liveProgram'),
                 description: descMatch ? decodeHtmlEntities(descMatch[1].trim()) : ''
             });
         }

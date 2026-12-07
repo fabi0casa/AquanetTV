@@ -5,6 +5,7 @@
     'use strict';
 
     const { escapeHtml } = window.AquanetAppContext;
+    const { t } = window.AquanetI18n;
     const CONTINUE_ID = 'continue';
 
     Object.assign(window.RetroTVController.prototype, {
@@ -20,7 +21,7 @@
             const list = this.getVodCategories().slice();
             list.unshift({
                 category_id: CONTINUE_ID,
-                category_name: 'Continuar assistindo',
+                category_name: t('vod.continue.title'),
                 continueCount: this.getVodContinueEntries().length
             });
             return list;
@@ -40,7 +41,7 @@
                 ? window.XtreamCodesClient.buildSeriesUrl(cfg.server, cfg.username, cfg.password, entry.streamId, container)
                 : window.XtreamCodesClient.buildVodUrl(cfg.server, cfg.username, cfg.password, entry.streamId, container);
 
-            this.openVodPlayer(url, entry.title || 'Reproduzindo', {
+            this.openVodPlayer(url, entry.title || t('vod.player.playing'), {
                 key: entry.key,
                 kind: entry.kind,
                 title: entry.title,
@@ -61,17 +62,17 @@
         vodWatchRemaining(entry) {
             const left = Math.max(0, (entry.dur || 0) - (entry.pos || 0));
             const minutes = Math.max(1, Math.round(left / 60));
-            return `${minutes} min restantes`;
+            return t('vod.continue.remaining', { minutes: minutes });
         },
 
         buildVodContinueCardHtml(entry, idx) {
             const focused = this.vodFocusArea === 'grid' && idx === this.vodFocusIndex ? ' focused' : '';
             const poster = entry.poster
                 ? `<img src="${escapeHtml(entry.poster)}" alt="" class="vod-poster" loading="lazy" decoding="async">`
-                : '<div class="vod-poster-fallback">SEM POSTER</div>';
+                : `<div class="vod-poster-fallback">${escapeHtml(t('vod.card.noPoster'))}</div>`;
             const title = entry.kind === 'episode' && entry.seriesName
                 ? `${entry.seriesName} · T${entry.season}E${entry.episode}`
-                : (entry.title || 'Sem título');
+                : (entry.title || t('vod.card.noTitle'));
             const percent = this.vodWatchPercent(entry);
 
             return `
@@ -91,14 +92,14 @@
             const entries = this.getVodContinueEntries();
             if (!entries.length) {
                 grid.innerHTML = '';
-                status.innerText = 'Nada em andamento. Comece a assistir um filme ou episódio para continuar de onde parou.';
+                status.innerText = t('vod.continue.empty');
                 return;
             }
 
             if (this.vodFocusArea === 'grid' && this.vodFocusIndex >= entries.length) {
                 this.vodFocusIndex = Math.max(0, entries.length - 1);
             }
-            status.innerText = `${entries.length} em andamento • selecione para continuar de onde parou`;
+            status.innerText = t('vod.continue.activeCount', { count: entries.length });
             grid.innerHTML = entries.map((entry, idx) => this.buildVodContinueCardHtml(entry, idx)).join('');
             this.updateVodFocus();
         }

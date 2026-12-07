@@ -4,6 +4,9 @@
 (function () {
     'use strict';
 
+    const { escapeHtml } = window.AquanetAppContext;
+    const { t } = window.AquanetI18n;
+
     Object.assign(window.RetroTVController.prototype, {
         renderVodGrid(status, grid, navEl, categories) {
             const isMovie = this.vodTab === 'movie';
@@ -24,21 +27,21 @@
             if (loadingCurrent) {
                 grid.innerHTML = '';
                 if (navEl) navEl.innerHTML = '';
-                status.innerText = 'Carregando itens desta categoria...';
+                status.innerText = t('vod.status.loadingItems');
                 return;
             }
 
             if (this.vodItemsError) {
                 grid.innerHTML = '';
                 if (navEl) navEl.innerHTML = '';
-                status.innerText = `Erro ao carregar categoria: ${this.vodItemsError}`;
+                status.innerText = t('vod.status.itemsError', { error: this.vodItemsError });
                 return;
             }
 
             if (!all.length) {
                 grid.innerHTML = '';
                 if (navEl) navEl.innerHTML = '';
-                status.innerText = isMovie ? 'Nenhum filme nesta categoria.' : 'Nenhuma série nesta categoria.';
+                status.innerText = isMovie ? t('vod.status.noMovies') : t('vod.status.noSeries');
                 return;
             }
 
@@ -53,17 +56,20 @@
             if (this.vodFocusArea === 'categories' && this.vodFocusIndex >= categories.length) {
                 this.vodFocusIndex = Math.max(0, categories.length - 1);
             }
-            status.innerText = `${all.length} ${isMovie ? 'filmes' : 'séries'} • Página ${this.vodPage + 1} de ${pageCount}` +
-                (pageCount > 1 ? ' • use CH+ / CH- para trocar de página' : '');
+            status.innerText = t(isMovie
+                ? (all.length === 1 ? 'vod.status.moviePage' : 'vod.status.moviesPage')
+                : (all.length === 1 ? 'vod.status.seriesOnePage' : 'vod.status.seriesPage'),
+                { count: all.length, page: this.vodPage + 1, pages: pageCount }) +
+                (pageCount > 1 ? t('vod.status.pageHint') : '');
 
             grid.innerHTML = items.map((item, idx) => this.buildVodCardHtml(item, idx, isMovie)).join('');
 
             if (navEl) {
                 if (pageCount > 1) {
                     navEl.innerHTML = `
-                        <button type="button" class="vod-page-btn" data-vod-page="prev" ${this.vodPage === 0 ? 'disabled' : ''}>◀ Anterior</button>
-                        <span class="vod-page-label">Página ${this.vodPage + 1} / ${pageCount}</span>
-                        <button type="button" class="vod-page-btn" data-vod-page="next" ${this.vodPage === pageCount - 1 ? 'disabled' : ''}>Próxima ▶</button>
+                        <button type="button" class="vod-page-btn" data-vod-page="prev" ${this.vodPage === 0 ? 'disabled' : ''}>${escapeHtml(t('vod.page.prev'))}</button>
+                        <span class="vod-page-label">${escapeHtml(t('vod.page.label', { page: this.vodPage + 1, pages: pageCount }))}</span>
+                        <button type="button" class="vod-page-btn" data-vod-page="next" ${this.vodPage === pageCount - 1 ? 'disabled' : ''}>${escapeHtml(t('vod.page.next'))}</button>
                     `;
                 } else {
                     navEl.innerHTML = '';

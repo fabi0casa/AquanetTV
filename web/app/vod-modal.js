@@ -67,7 +67,7 @@
                         if (img && img.tagName === 'IMG' && img.classList.contains('vod-poster')) {
                             const fallback = document.createElement('div');
                             fallback.className = 'vod-poster-fallback';
-                            fallback.innerText = 'SEM POSTER';
+                            fallback.innerText = window.AquanetI18n.t('vod.card.noPoster');
                             if (img.parentNode) img.parentNode.replaceChild(fallback, img);
                         }
                     }, true);

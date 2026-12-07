@@ -7,9 +7,11 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "bundle:web": "node scripts/bundle-web.js",
+    "bundle:web": "node scripts/build-locales.js && node scripts/bundle-web.js",
+    "build:locales": "node scripts/build-locales.js",
     "mock": "node scripts/xtream-mock.js",
     "test:xtream": "node scripts/xtream-smoke.js",
+    "test:i18n": "node scripts/i18n-check.js",
     "prebuild": "expo prebuild"
   },
   "dependencies": {

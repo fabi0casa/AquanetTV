@@ -27,19 +27,21 @@ class XtreamCodesClient {
     }
 
     static async authenticate(server, username, password) {
+        const i18n = window.AquanetI18n;
+        const tr = (key, vars) => (i18n ? i18n.t(key, vars) : key);
         const authUrl = this.apiUrl(server, username, password);
         let data;
         try {
             data = await AquanetHttp.json(authUrl);
         } catch (err) {
-            throw new Error(`Falha de conexão com o servidor Xtream: ${err.message}`);
+            throw new Error(tr('login.errors.xtreamConnection', { error: err.message }));
         }
 
         if (!data || !data.user_info) {
-            throw new Error('O servidor não retornou dados de usuário. Verifique a URL.');
+            throw new Error(tr('login.errors.invalidUserData'));
         }
         if (Number(data.user_info.auth) === 0 || data.user_info.status === 'Disabled' || data.user_info.status === 'Expired') {
-            throw new Error(data.user_info.message || 'Credenciais inválidas, conta desativada ou expirada.');
+            throw new Error(data.user_info.message || tr('login.errors.invalidCredentials'));
         }
 
         return {

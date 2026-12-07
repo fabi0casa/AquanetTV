@@ -6,6 +6,7 @@
 (function () {
     'use strict';
 
+    const { t } = window.AquanetI18n;
     const REPEATS = 5;
     const WINDOW_MS = 1600;
 
@@ -39,7 +40,7 @@
                 const status = document.getElementById('remote-test-status');
                 if (status) {
                     status.classList.add('active');
-                    status.innerText = 'Atalho 5x OK: escolha um perfil ou use "Testar Botões" para mapear as teclas do seu controle.';
+                    status.innerText = t('remote.test.shortcut');
                 }
             }, true);
         }

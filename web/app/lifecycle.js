@@ -38,7 +38,18 @@
                 this.showBanner(6000);
     
                 this.notifyNativeReady();
-    
+
+                if (window.AquanetI18n && typeof window.AquanetI18n.onChange === 'function') {
+                    window.AquanetI18n.onChange(() => this.handleLanguageChanged());
+                }
+                this.renderLanguagePanel();
+
+                // Primeiro acesso: a escolha do idioma vem antes do login do provedor.
+                if (window.AquanetI18n && !window.AquanetI18n.hasChosenLanguage()) {
+                    this.openLanguageGate();
+                    return;
+                }
+
                 await this.initGenericIPTV();
             },
     

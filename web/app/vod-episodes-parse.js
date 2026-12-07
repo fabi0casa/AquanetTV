@@ -4,6 +4,8 @@
 (function () {
     'use strict';
 
+    const { t } = window.AquanetI18n;
+
     Object.assign(window.RetroTVController.prototype, {
         toVodEpisodeList(value) {
             if (Array.isArray(value)) return value;
@@ -19,7 +21,7 @@
                 if (!ep || ep.id === undefined || ep.id === null) return;
                 episodes.push({
                     id: ep.id,
-                    title: ep.title || `Episódio ${ep.episode_num || ''}`,
+                    title: ep.title || t('vod.episode') + ' ' + (ep.episode_num || ''),
                     number: Number(ep.episode_num) || episodes.length + 1,
                     season: Number(ep.season) || Number(seasonKey) || 1,
                     container: ep.container_extension || 'mp4'

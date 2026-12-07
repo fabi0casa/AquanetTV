@@ -4,6 +4,8 @@
 (function () {
     'use strict';
 
+    const { t } = window.AquanetI18n;
+
     Object.assign(window.RetroTVController.prototype, {
         accountTypeLabel(type) {
             const names = { xtream: 'XTREAM', ezhome: 'EZHOME', fasto: 'FASTO', m3u: 'M3U' };
@@ -45,14 +47,14 @@
                 target.textContent = this.accountPasswordMask();
                 target.classList.remove('revealed');
                 btn.setAttribute('data-revealed', '0');
-                btn.setAttribute('aria-label', 'Mostrar senha');
-                btn.setAttribute('title', 'Mostrar senha');
+                btn.setAttribute('aria-label', t('accounts.showPassword'));
+                btn.setAttribute('title', t('accounts.showPassword'));
             } else {
                 target.textContent = account.password || '';
                 target.classList.add('revealed');
                 btn.setAttribute('data-revealed', '1');
-                btn.setAttribute('aria-label', 'Ocultar senha');
-                btn.setAttribute('title', 'Ocultar senha');
+                btn.setAttribute('aria-label', t('accounts.hidePassword'));
+                btn.setAttribute('title', t('accounts.hidePassword'));
             }
             btn.classList.toggle('revealed', !shown);
         }

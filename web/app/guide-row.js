@@ -5,6 +5,7 @@
     'use strict';
 
     const { CHANNEL_LOGO_ATTR, escapeHtml } = window.AquanetAppContext;
+    const { t } = window.AquanetI18n;
 
     Object.assign(window.RetroTVController.prototype, {
             createEPGRow(ch, chIdx) {
@@ -44,7 +45,7 @@
                     const noInfoBlock = document.createElement('div');
                     noInfoBlock.className = 'epg-program-block epg-no-info';
                     noInfoBlock.id = `epg-block-${chIdx}-0`;
-                    noInfoBlock.innerHTML = '<span class="epg-no-info-text">sem informações de programação...</span>';
+                    noInfoBlock.innerHTML = '<span class="epg-no-info-text">' + escapeHtml(t('guide.noInfo')) + '</span>';
                     noInfoBlock.addEventListener('click', () => {
                         this.guideSelectedIndex = chIdx;
                         this.guideSelectedSlotIndex = 0;

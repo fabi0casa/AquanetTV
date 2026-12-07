@@ -26,7 +26,9 @@ class GenericIPTVManager {
     }
 
     static async loadProvider(config) {
-        if (!config) throw new Error('Configuração de provedor ausente.');
+        const i18n = window.AquanetI18n;
+        const tr = (key, vars) => (i18n ? i18n.t(key, vars) : key);
+        if (!config) throw new Error(tr('login.errors.providerMissing'));
 
         const type = config.type;
         const loaded = await loadProviderByType(config);
@@ -35,7 +37,7 @@ class GenericIPTVManager {
         const meta = loaded.meta;
 
         if (!Array.isArray(rawChannels) || rawChannels.length === 0) {
-            throw new Error('Nenhum canal ativo encontrado no provedor selecionado.');
+            throw new Error(tr('login.errors.providerNoChannels'));
         }
 
         // Converte para objetos de canais do player

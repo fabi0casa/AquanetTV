@@ -4,6 +4,8 @@
 (function () {
     'use strict';
 
+    const { t } = window.AquanetI18n;
+
     Object.assign(window.RetroTVController.prototype, {
             handleRemoteCapture(key, code) {
                 const k = String(key || '').toLowerCase();
@@ -33,7 +35,7 @@
                         const status = document.getElementById('remote-test-status');
                         if (status) {
                             status.classList.remove('active');
-                            status.innerText = 'Remapeamento cancelado.';
+                            status.innerText = t('remote.test.remapCancelled');
                         }
                         return true;
                     }
@@ -66,9 +68,11 @@
                     const status = document.getElementById('remote-test-status');
                     if (status) {
                         status.classList.add('active');
-                        let message = `Ação "${this.getActionLabel(action)}" mapeada para ${key || 'código ' + code}.`;
-                        if (customConflict) message += ` A tecla foi removida de "${this.getActionLabel(customConflict)}".`;
-                        if (shadowedDefault) message += ` Atenção: esta tecla também é o padrão de "${this.getActionLabel(shadowedDefault)}".`;
+                        let message = key
+                            ? t('remote.test.mappedTo', { label: this.getActionLabel(action), key: key })
+                            : t('remote.test.mappedCode', { label: this.getActionLabel(action), code: code });
+                        if (customConflict) message += t('remote.test.conflict', { label: this.getActionLabel(customConflict) });
+                        if (shadowedDefault) message += t('remote.test.shadowed', { label: this.getActionLabel(shadowedDefault) });
                         status.innerText = message;
                     }
                     return true;
@@ -80,7 +84,7 @@
                         const status = document.getElementById('remote-test-status');
                         if (status) {
                             status.classList.remove('active');
-                            status.innerText = 'Modo de teste encerrado.';
+                            status.innerText = t('remote.test.ended');
                         }
                         return true;
                     }
@@ -88,7 +92,11 @@
                     const status = document.getElementById('remote-test-status');
                     if (status) {
                         status.classList.add('active');
-                        status.innerText = `Tecla detectada: ${key || '(sem nome)'} | código ${Number(code) || 0} → ação: ${action ? this.getActionLabel(action) : 'não mapeada'}`;
+                        status.innerText = t('remote.test.detected', {
+                            key: key || t('remote.test.noName'),
+                            code: Number(code) || 0,
+                            action: action ? this.getActionLabel(action) : t('remote.test.unmapped')
+                        });
                     }
                     return true;
                 }

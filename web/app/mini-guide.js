@@ -5,6 +5,7 @@
     'use strict';
 
     const { MINI_WINDOW_SIZE, CHANNEL_LOGO_ATTR, escapeHtml } = window.AquanetAppContext;
+    const { t } = window.AquanetI18n;
 
     Object.assign(window.RetroTVController.prototype, {
             buildMiniGuide() {
@@ -15,7 +16,7 @@
                 list.innerHTML = '';
     
                 if (!visible.length) {
-                    list.innerHTML = '<div class="mini-guide-empty">Nenhum canal nesta playlist.</div>';
+                    list.innerHTML = '<div class="mini-guide-empty">' + escapeHtml(t('miniGuide.empty')) + '</div>';
                     return;
                 }
     
@@ -45,7 +46,7 @@
                         </div>
                         <div class="mini-guide-prog" title="${escapeHtml(ch.title || '')}">
                             <span class="mini-guide-prog-text">${escapeHtml(ch.title || '')}</span>
-                            <span class="mini-guide-status-badge">NO AR</span>
+                            <span class="mini-guide-status-badge">${escapeHtml(t('miniGuide.onAir'))}</span>
                         </div>
                     `;
     

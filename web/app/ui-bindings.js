@@ -5,6 +5,7 @@
     'use strict';
 
     const { escapeHtml, formatDateFull } = window.AquanetAppContext;
+    const { t } = window.AquanetI18n;
 
     Object.assign(window.RetroTVController.prototype, {
             togglePower() {
@@ -37,28 +38,27 @@
     
             updateClock() {
                 const now = new Date();
-                const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-                const dayStr = days[now.getDay()];
+                const i18n = window.AquanetI18n;
+                const rawDay = i18n ? i18n.formatDayShort(now) : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][now.getDay()];
+                const dayStr = rawDay ? rawDay.charAt(0).toUpperCase() + rawDay.slice(1) : '';
                 const month = now.getMonth() + 1;
                 const date = now.getDate();
-    
+                const dateLabel = i18n ? i18n.formatDayMonth(now) : `${dayStr} ${String(date).padStart(2, '0')}/${String(month).padStart(2, '0')}`;
+
                 let hours = now.getHours();
                 const ampm = hours >= 12 ? 'p' : 'a';
                 hours = hours % 12;
                 hours = hours || 12;
                 const minutes = String(now.getMinutes()).padStart(2, '0');
-    
+
                 const bannerTimeEl = document.getElementById('banner-current-time');
-                if (bannerTimeEl) bannerTimeEl.innerText = `${dayStr} ${month}/${date} ${hours}:${minutes}${ampm}`;
-    
+                if (bannerTimeEl) bannerTimeEl.innerText = `${dayStr} ${String(date).padStart(2, '0')}/${String(month).padStart(2, '0')} ${hours}:${minutes}${ampm}`;
+
                 const epgTimeEl = document.getElementById('epg-current-time');
                 if (epgTimeEl) epgTimeEl.innerText = `${dayStr} ${hours}:${minutes}${ampm}`;
-    
+
                 const epgDateEl = document.getElementById('epg-date-label');
-                if (epgDateEl) {
-                    const ptDays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-                    epgDateEl.innerText = `${ptDays[now.getDay()]} ${String(date).padStart(2, '0')}/${String(month).padStart(2, '0')}`;
-                }
+                if (epgDateEl) epgDateEl.innerText = dateLabel;
     
                 const loginClockEl = document.getElementById('modal-login-clock');
                 if (loginClockEl) loginClockEl.innerText = `${hours}:${minutes} ${ampm.toUpperCase()}`;
@@ -86,14 +86,14 @@
                     .sort((a, b) => new Date(a.start) - new Date(b.start));
     
                 if (!reminders.length) {
-                    container.innerHTML = '<div class="settings-help">Nenhum programa agendado.</div>';
+                    container.innerHTML = `<div class="settings-help">${escapeHtml(t('common.noScheduledPrograms'))}</div>`;
                     return;
                 }
     
                 container.innerHTML = reminders.map(reminder => `
                     <div class="reminder-row">
                         <span>${escapeHtml(reminder.title)}<br><small>${escapeHtml(reminder.channelNumber || '')} ${escapeHtml(reminder.channelName || '')} - ${escapeHtml(formatDateFull(reminder.start))}</small></span>
-                        <button type="button" data-remove-reminder="${escapeHtml(reminder.id)}">Cancelar</button>
+                        <button type="button" data-remove-reminder="${escapeHtml(reminder.id)}">${escapeHtml(t('common.cancel'))}</button>
                     </div>
                 `).join('');
     

@@ -14,21 +14,20 @@
     const isAndroidTV = hasNativeBridge || (!isWebOS && /android/i.test(ua));
 
     let id = 'browser';
-    let label = 'Navegador';
     if (isWebOS) {
         id = 'webos';
-        label = 'LG webOS';
     } else if (isTizen) {
         id = 'tizen';
-        label = 'Samsung Tizen';
     } else if (isAndroidTV) {
         id = 'android';
-        label = 'Android TV / TV Box';
     }
 
     const platform = {
         id: id,
-        label: label,
+        get label() {
+            const i18n = window.AquanetI18n;
+            return i18n ? i18n.t('remote.platform.' + id) : id;
+        },
         model: '',
         version: '',
         // Navegador de desktop não tem controle: teclas desconhecidas não

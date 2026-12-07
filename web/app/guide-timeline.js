@@ -14,8 +14,9 @@
     
                 const dateHeader = document.getElementById('epg-date-label');
                 if (dateHeader) {
-                    const days = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-                    dateHeader.innerText = `${days[now.getDay()]} ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}`;
+                    dateHeader.innerText = window.AquanetI18n
+                        ? window.AquanetI18n.formatDayMonth(now)
+                        : '';
                 }
     
                 const headerContainer = document.getElementById('epg-timeline-header-track');

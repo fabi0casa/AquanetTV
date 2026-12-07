@@ -75,7 +75,7 @@
                     config.username = config.username.trim();
                     config.password = config.password.trim();
                     if (!config.server || !config.username || !config.password) {
-                        this.showLoginStatus('Preencha servidor, usuário e senha do Xtream Codes.', 'error');
+                        this.showLoginStatus(window.AquanetI18n.t('login.errors.xtreamRequired'), 'error');
                         return null;
                     }
                 } else if (tab === 'ezhome') {
@@ -83,7 +83,7 @@
                     config.username = ((document.getElementById('ezhome-user') || {}).value || '').trim();
                     config.password = ((document.getElementById('ezhome-pass') || {}).value || '').trim();
                     if (!config.server || !config.username) {
-                        this.showLoginStatus('Preencha o servidor e o usuário EzhomeTech.', 'error');
+                        this.showLoginStatus(window.AquanetI18n.t('login.errors.ezhomeRequired'), 'error');
                         return null;
                     }
                 } else if (tab === 'fasto') {
@@ -91,14 +91,14 @@
                     config.username = ((document.getElementById('fasto-user') || {}).value || '').trim();
                     config.password = ((document.getElementById('fasto-pass') || {}).value || '').trim();
                     if (!config.server) {
-                        this.showLoginStatus('Preencha o host do servidor FastoCloud.', 'error');
+                        this.showLoginStatus(window.AquanetI18n.t('login.errors.fastoRequired'), 'error');
                         return null;
                     }
                 } else if (tab === 'm3u') {
                     config.m3uUrl = ((document.getElementById('m3u-url') || {}).value || '').trim();
                     config.epgUrl = ((document.getElementById('m3u-epg-url') || {}).value || '').trim();
                     if (!config.m3uUrl) {
-                        this.showLoginStatus('Informe a URL da lista M3U.', 'error');
+                        this.showLoginStatus(window.AquanetI18n.t('login.errors.m3uRequired'), 'error');
                         return null;
                     }
                 }
@@ -114,7 +114,7 @@
                     await this.loadIPTVConfig(config);
                 } catch (err) {
                     console.error('[IPTV] Erro ao conectar:', err);
-                    this.showLoginStatus(err.message || 'Erro ao sintonizar canais.', 'error');
+                    this.showLoginStatus(err.message || window.AquanetI18n.t('login.errors.tuneFailed'), 'error');
                 }
             }
     });

@@ -4,6 +4,8 @@
 (function () {
     'use strict';
 
+    const { t } = window.AquanetI18n;
+
     Object.assign(window.RetroTVController.prototype, {
             async ensureVodCategoryLoaded() {
                 const providerType = this.providerData ? this.providerData.providerType : null;
@@ -40,7 +42,7 @@
                     map[catId] = Array.isArray(items) ? items : [];
                 } catch (e) {
                     if (token !== this.vodLoadToken) return;
-                    this.vodItemsError = e.message || 'Falha ao carregar os itens desta categoria.';
+                    this.vodItemsError = e.message || t('common.error');
                 }
     
                 this.vodLoadingCat = null;

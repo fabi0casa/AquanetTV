@@ -12,6 +12,8 @@
   - `web/iptv/`: clientes IPTV, parsers e renderização do canvas.
   - `web/store/`: persistência local (`window.AquanetStore`).
   - `web/remote/`: catálogo de perfis e detecção de controle remoto.
+  - `web/i18n/`: runtime de idiomas (`window.AquanetI18n`).
+  - `web/locales/`: textos por idioma. `*.json` são a fonte; `locales.js` é gerado.
   - `web/icons/` e `web/controles/`: imagens embutidas no bundle. **Não editar.**
 - `scripts/`: build, bundle, mock e testes (`bundle-web.js`, `export-html.js`, `xtream-mock.js`, `xtream-smoke.js`, `preparar-android.js`, `extrair-tgz.js`, `expo-plugin-pacote-android.js`).
 - `platforms/`: arquivos específicos de Windows (Electron) e LG webOS.
@@ -29,6 +31,7 @@
   - `window.CHANNELS_DATA`, `window.CHANNEL_000_STATIC`, `window.TVFeedGenerator`
   - `window.XtreamCodesClient`, `window.EzhomeTechClient`, `window.FastoCloudClient`
   - `window.GenericIPTVManager`, `window.AquanetHttp`
+  - `window.AquanetI18n` (`web/i18n/`)
   - `window.RetroTVController` e `window.tvApp`
 - O `web/index.html` é o único lugar que monta a lista de `<link>` e `<script>`. Ao criar um módulo, adicione-o nessa lista na posição correta.
 
@@ -86,7 +89,21 @@
   - `node --check` em todo arquivo JS novo antes de fechar a tarefa.
 - Não compile APK, IPK ou Windows sem o usuário pedir.
 
-### 7. Demais instruções
+### 7. Idiomas (i18n)
+
+- Todo texto visível ao usuário fica em `web/locales/*.json` e é lido com
+  `window.AquanetI18n.t('chave')` no JS ou `data-i18n="chave"` no HTML.
+- **Regra permanente:** ao criar ou alterar um texto, adicione a mesma chave em
+  **todos** os cinco idiomas (`pt-br.json`, `en.json`, `es.json`, `fr.json`,
+  `de.json`). Nunca deixe um idioma sem a chave nem com placeholder diferente.
+- `pt-br.json` é a base: toda chave usada no código (`t('...')` ou
+  `data-i18n*`) precisa existir nele. Chaves plurais usam `.one`/`.other`.
+- Não traduza conteúdo do provedor (nomes de canais, EPG, títulos de VOD).
+  Traduza apenas a interface e os textos de fallback do app.
+- Depois de mexer nos textos, rode `npm run test:i18n` e `npm run bundle:web`.
+  `web/locales/locales.js` é gerado por `scripts/build-locales.js`; não edite à mão.
+
+### 8. Demais instruções
 
 - Caso o agente gere um código, e posteriormente o usuário altere esse código e o usuário NÃO PEDIR para voltar ao que era antes, NÃO mexa.
 

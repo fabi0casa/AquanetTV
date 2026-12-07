@@ -3,6 +3,8 @@
  * Devolve os canais brutos, as categorias oficiais e metadados.
  */
 async function loadProviderByType(config) {
+    const i18n = window.AquanetI18n;
+    const tr = (key, vars) => (i18n ? i18n.t(key, vars) : key);
     const type = config.type; // 'xtream' | 'ezhome' | 'fasto' | 'm3u'
     let rawChannels = [];
     let providerCategories = [];
@@ -21,7 +23,7 @@ async function loadProviderByType(config) {
 
             rawChannels = streams.map(s => {
                 const catId = String(s.category_id || 'general');
-                const catName = catMap.get(catId) || 'Geral';
+                const catName = catMap.get(catId) || tr('common.general');
                 // HLS (.m3u8) é o formato que o player web consegue tocar.
                 // .ts (MPEG-TS cru) é mantido apenas como fallback de diagnóstico.
                 const streamUrl = XtreamCodesClient.buildStreamUrl(config.server, config.username, config.password, s.stream_id, 'm3u8');
@@ -77,7 +79,7 @@ async function loadProviderByType(config) {
             break;
         }
         case 'm3u': {
-            if (!config.m3uUrl) throw new Error('A URL da lista M3U é obrigatória.');
+            if (!config.m3uUrl) throw new Error(tr('login.errors.m3uUrlRequired'));
             const text = await AquanetHttp.text(config.m3uUrl);
             rawChannels = parseM3U(text);
 
@@ -98,8 +100,8 @@ async function loadProviderByType(config) {
             rawChannels = rawChannels.map((ch, idx) => ({
                 key: ch.tvgId ? `m:${ch.tvgId}:${idx}` : `m:${ch.streamUrl}`,
                 name: ch.name,
-                categoryId: `group:${cleanChannelName(ch.category || 'Geral')}`,
-                category: cleanChannelName(ch.category || 'Geral'),
+                categoryId: `group:${cleanChannelName(ch.category || tr('common.general'))}`,
+                category: cleanChannelName(ch.category || tr('common.general')),
                 logo: ch.tvgLogo,
                 streamUrl: ch.streamUrl,
                 tvgId: ch.tvgId,
@@ -110,7 +112,7 @@ async function loadProviderByType(config) {
             break;
         }
         default: {
-            throw new Error('Tipo de provedor não suportado: ' + type);
+            throw new Error(tr('login.errors.unsupportedProvider', { type: type }));
         }
     }
 

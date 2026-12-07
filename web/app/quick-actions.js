@@ -4,6 +4,8 @@
 (function () {
     'use strict';
 
+    const { t } = window.AquanetI18n;
+
     Object.assign(window.RetroTVController.prototype, {
             toggleQuickActions(force) {
                 const el = document.getElementById('quick-actions');
@@ -27,7 +29,7 @@
                 if (!btn) return;
                 const inGuide = Boolean(this.isGuideOpen);
                 btn.setAttribute('data-quick-action', inGuide ? 'schedule' : 'favorite');
-                btn.innerText = inGuide ? 'Agendar' : 'Favoritar';
+                btn.innerText = inGuide ? t('banner.hints.schedule') : t('quickActions.favorite');
             },
     
             getQuickActionButtons() {

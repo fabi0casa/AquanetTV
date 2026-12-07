@@ -17,6 +17,7 @@ Este projeto não possui mais áudio de interface, emojis, player de vídeos ext
 - Filtro CRT desligado no primeiro uso, com estado salvo e reaplicado ao abrir o app.
 - Configuração de controle remoto com teste de teclas, remapeamento por ação, restauração individual e detecção de conflitos.
 - Navegação completa por controle remoto em login, guia, playlists, VOD, configurações e popup de lembrete.
+- Interface em cinco idiomas (português do Brasil, inglês, espanhol, francês e alemão), com escolha no primeiro acesso e troca em Configurações > Idioma.
 - Placeholder `icons/tv.png` para canais sem logo ou com logo quebrado.
 - Otimizações para TV Box/Smart TV: canvas limitado a 10–24 FPS, ruído pré-gerado, guia com janela de 16 canais, EPG carregada em lote e sem animações/desfoques pesados.
 - Persistência de conta, playlist ativa, último canal, volume, mudo, CRT, favoritos, lembretes e mapa do controle.
@@ -119,6 +120,21 @@ O mapa é salvo localmente e aplicado imediatamente. Escape/Voltar cancela o tes
 
 Observação: teclas que o Android TV/WebView não entrega ao aplicativo (por exemplo, teclas exclusivas de fabricante) não podem ser capturadas sem uma ponte nativa específica. D-pad, OK, voltar e as teclas que chegam ao WebView funcionam normalmente.
 
+## Idiomas
+
+O aplicativo abre com a tela de escolha de idioma no primeiro acesso. Depois, o idioma pode ser trocado em Configurações > Idioma.
+
+- Idiomas disponíveis: Português (Brasil), English, Español, Français e Deutsch.
+- Os textos ficam em `web/locales/*.json` e são acessados por `window.AquanetI18n`.
+- Conteúdo do provedor (nomes de canais, EPG e títulos de VOD) não é traduzido.
+- O teclado virtual mostra acentos e letras extras conforme o idioma.
+
+Para adicionar um idioma:
+
+1. Crie `web/locales/<codigo>.json` com todas as chaves de `pt-br.json` (mesmos placeholders).
+2. Registre o código em `scripts/build-locales.js` e em `LANGUAGES` de `web/i18n/index.js`.
+3. Rode `npm run test:i18n` e `npm run bundle:web`.
+
 ## Persistência
 
 As preferências ficam no `localStorage` da WebView, em chaves versionadas:
@@ -168,9 +184,12 @@ O `bundle:web` embute HTML, CSS, JavaScript, ícones e hls.js em `bundledHtml.js
   - `web/iptv/`: clientes IPTV, parser M3U/XMLTV, transformação de canais e feeds do canvas.
   - `web/store/`: persistência local (configurações, favoritos, contas, lembretes e VOD).
   - `web/remote/`: catálogo, pontuação e API dos perfis de controle remoto.
+  - `web/i18n/`: runtime de idiomas (`window.AquanetI18n`).
+  - `web/locales/`: textos por idioma (`*.json` são a fonte; `locales.js` é gerado).
   - `web/icons/` e `web/controles/`: imagens embutidas no bundle.
 - `scripts/`: automação de build e testes.
   - `scripts/bundle-web.js`: geração de `bundledHtml.js`.
+  - `scripts/build-locales.js` e `scripts/i18n-check.js`: geração e validação dos idiomas.
   - `scripts/preparar-android.js` e `scripts/extrair-tgz.js`: preparação da pasta `android` sem `fs.cpSync`.
   - `scripts/expo-plugin-pacote-android.js`: config plugin que alinha o pacote Kotlin/Java ao `android.package`.
   - `scripts/export-html.js`: exporta o HTML único para LG/Windows.

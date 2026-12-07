@@ -30,6 +30,7 @@
         lastGuideTab: 'all',
         notificationsEnabled: true,
         firstRunDone: false,
+        language: null,
         theme: 'aquanet'
     };
 

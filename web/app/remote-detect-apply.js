@@ -19,7 +19,7 @@
                 const status = document.getElementById('remote-test-status');
                 if (status && profile) {
                     status.classList.add('active');
-                    status.innerText = `Perfil "${profile.name}" aplicado. As teclas padrão agora seguem este controle.`;
+                    status.innerText = window.AquanetI18n.t('remote.test.profileApplied', { name: profile.name });
                 }
             },
     
@@ -36,7 +36,7 @@
                     const status = document.getElementById('remote-test-status');
                     if (status) {
                         status.classList.remove('active');
-                        status.innerText = 'Detecção cancelada.';
+                        status.innerText = window.AquanetI18n.t('remote.test.detectCancelled');
                     }
                 }
             }

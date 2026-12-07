@@ -6,23 +6,29 @@
 (function () {
     'use strict';
 
+    const { t } = window.AquanetI18n;
+
     const ACTIONS = [
-        { id: 'back', label: 'Voltar / Sair' },
-        { id: 'settings', label: 'Menu / Configurações' },
-        { id: 'ch_up', label: 'Canal +' },
-        { id: 'ch_down', label: 'Canal -' },
-        { id: 'info', label: 'INFO' },
-        { id: 'guide', label: 'Guia de programação' },
-        { id: 'play_pause', label: 'Play / Pause' },
-        { id: 'vol_up', label: 'Volume +' },
-        { id: 'vol_down', label: 'Volume -' },
-        { id: 'mute', label: 'Mudo' },
-        { id: 'red', label: 'Botão vermelho' },
-        { id: 'green', label: 'Botão verde' },
-        { id: 'yellow', label: 'Botão amarelo' },
-        { id: 'blue', label: 'Botão azul' },
-        { id: 'ok', label: 'Usar como OK' }
+        { id: 'back' },
+        { id: 'settings' },
+        { id: 'ch_up' },
+        { id: 'ch_down' },
+        { id: 'info' },
+        { id: 'guide' },
+        { id: 'play_pause' },
+        { id: 'vol_up' },
+        { id: 'vol_down' },
+        { id: 'mute' },
+        { id: 'red' },
+        { id: 'green' },
+        { id: 'yellow' },
+        { id: 'blue' },
+        { id: 'ok' }
     ];
+
+    function actionLabel(action) {
+        return t('remote.learn.actions.' + action.id);
+    }
 
     function platformId() {
         return (window.AquanetRemotePlatform && window.AquanetRemotePlatform.id) || 'browser';
@@ -86,12 +92,16 @@
                 const platform = window.AquanetRemotePlatform || {};
                 const keyLabel = this.remoteLearnKey && this.remoteLearnKey !== 'Unidentified'
                     ? this.remoteLearnKey
-                    : 'tecla física';
-                info.innerText = `${platform.label || 'Controle'} • ${keyLabel} • código ${this.remoteLearnCode || 'sem número'}`;
+                    : t('remote.learn.physicalKey');
+                info.innerText = t('remote.learn.keyInfo', {
+                    platform: platform.label || t('common.controller'),
+                    key: keyLabel,
+                    code: this.remoteLearnCode || t('remote.learn.noNumber')
+                });
             }
 
             list.innerHTML = ACTIONS.map((action, idx) => `
-                <button type="button" data-learn-action="${action.id}" class="${idx === this.remoteLearnIndex ? 'focused' : ''}">${action.label}</button>
+                <button type="button" data-learn-action="${action.id}" class="${idx === this.remoteLearnIndex ? 'focused' : ''}">${actionLabel(action)}</button>
             `).join('');
 
             list.querySelectorAll('[data-learn-action]').forEach(btn => {

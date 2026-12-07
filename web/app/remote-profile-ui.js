@@ -5,6 +5,7 @@
     'use strict';
 
     const { profileImage, escapeHtml } = window.AquanetAppContext;
+    const { t } = window.AquanetI18n;
 
     Object.assign(window.RetroTVController.prototype, {
             renderRemoteProfiles() {
@@ -20,8 +21,8 @@
                         .map(tag => `<span class="remote-profile-tag${tag.on ? '' : ' off'}">${escapeHtml(tag.label)}</span>`)
                         .join('');
                     const badges = [];
-                    if (profile.id === activeId) badges.push('<span class="remote-profile-badge is-active">ATIVO</span>');
-                    if (profile.id === detectedId) badges.push('<span class="remote-profile-badge is-detected">DETECTADO</span>');
+                    if (profile.id === activeId) badges.push(`<span class="remote-profile-badge is-active">${escapeHtml(t('common.active'))}</span>`);
+                    if (profile.id === detectedId) badges.push(`<span class="remote-profile-badge is-detected">${escapeHtml(t('common.detected'))}</span>`);
                     return `
                     <button type="button" class="remote-profile-card${profile.id === activeId ? ' active' : ''}" data-remote-profile="${profile.id}" title="${escapeHtml(profile.description)}">
                         <span class="remote-profile-figure">
@@ -50,16 +51,18 @@
                 const profile = this.remoteProfile || api.resolveProfile(this.remoteProfileState.activeId);
                 if (!profile) return;
     
-                const parts = [`Perfil ativo: ${profile.name}`];
-                if (profile.fallback) parts.push('fallback do app');
-    
+                const parts = [t('remote.profile.active', { name: profile.name })];
+                if (profile.fallback) parts.push(t('remote.profile.fallback'));
+
                 if (this.remoteProfileState.detectedId) {
                     const detected = api.getProfile(this.remoteProfileState.detectedId);
                     if (detected) {
                         const when = this.remoteProfileState.detectedAt
-                            ? new Date(this.remoteProfileState.detectedAt).toLocaleDateString('pt-BR')
+                            ? window.AquanetI18n.formatDate(new Date(this.remoteProfileState.detectedAt), { year: 'numeric', month: '2-digit', day: '2-digit' })
                             : '';
-                        parts.push(`último detectado: ${detected.name}${when ? ' em ' + when : ''}`);
+                        parts.push(when
+                            ? t('remote.profile.detectedAt', { name: detected.name, date: when })
+                            : t('remote.profile.detected', { name: detected.name }));
                     }
                 }
     

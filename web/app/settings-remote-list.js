@@ -4,18 +4,19 @@
 (function () {
     'use strict';
 
-    const { REMOTE_ACTIONS, escapeHtml } = window.AquanetAppContext;
+    const { escapeHtml } = window.AquanetAppContext;
+    const { t } = window.AquanetI18n;
 
     Object.assign(window.RetroTVController.prototype, {
             renderRemoteList() {
                 const container = document.getElementById('settings-remote-list');
                 if (!container) return;
     
-                container.innerHTML = REMOTE_ACTIONS.map(action => {
+                container.innerHTML = window.AquanetAppContext.REMOTE_ACTIONS.map(action => {
                     const available = this.isActionAvailable(action.id);
                     const hint = available
                         ? (action.hint || '')
-                        : `${action.hint || ''} • seu controle não tem esta tecla`;
+                        : `${action.hint || ''} • ${t('remote.test.unavailableKey')}`;
                     return `
                     <div class="remote-map-row${available ? '' : ' unavailable'}">
                         <div class="remote-map-label">
@@ -24,8 +25,8 @@
                         </div>
                         <span class="remote-map-key">${escapeHtml(this.getBindingLabel(action.id))}</span>
                         <div class="remote-map-buttons">
-                            <button type="button" data-remap="${action.id}">Remapear</button>
-                            <button type="button" data-remap-reset="${action.id}">Padrão</button>
+                            <button type="button" data-remap="${action.id}">${escapeHtml(t('remote.test.remapBtn'))}</button>
+                            <button type="button" data-remap-reset="${action.id}">${escapeHtml(t('remote.test.resetBtn'))}</button>
                         </div>
                     </div>
                 `;
@@ -39,7 +40,7 @@
                         const label = this.getActionLabel(this.remapAction);
                         if (status) {
                             status.classList.add('active');
-                            status.innerText = `Pressione a nova tecla do controle para a ação "${label}". Voltar cancela.`;
+                            status.innerText = t('remote.test.pressNewKey', { label: label });
                         }
                     });
                 });
@@ -54,7 +55,7 @@
                         const status = document.getElementById('remote-test-status');
                         if (status) {
                             status.classList.add('active');
-                            status.innerText = `Ação "${this.getActionLabel(id)}" restaurada para o padrão.`;
+                            status.innerText = t('remote.test.actionRestored', { label: this.getActionLabel(id) });
                         }
                     });
                 });

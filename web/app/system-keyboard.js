@@ -8,9 +8,15 @@
 (function () {
     'use strict';
 
-    const PLACEHOLDER = 'Digite para pesquisar';
-    const URL_PLACEHOLDER = 'Digite a URL do provedor';
-    const LOGIN_PLACEHOLDER = 'Digite aqui';
+    const { t } = window.AquanetI18n;
+
+    function placeholderFor(input) {
+        const isUrl = Boolean(input && input.dataset && input.dataset.systemKeyboardType === 'url');
+        const isSearch = Boolean(input && input.type === 'search');
+        if (isUrl) return t('keyboard.typeUrl');
+        if (isSearch) return t('keyboard.typeToSearch');
+        return t('keyboard.typeHere');
+    }
 
     Object.assign(window.RetroTVController.prototype, {
         bindSystemKeyboard() {
@@ -78,7 +84,7 @@
             this.systemKeyboard.classList.remove('hidden');
 
             if (this.systemKeyboardLabel) {
-                this.systemKeyboardLabel.innerText = input.getAttribute('placeholder') || 'Pesquisar';
+                this.systemKeyboardLabel.innerText = input.getAttribute('placeholder') || t('keyboard.search');
             }
             this.buildSystemKeyboardKeys();
             this.updateSystemKeyboardPreview();
@@ -122,9 +128,7 @@
 
             const text = this.systemKeyboardValue || '';
             const input = this.systemKeyboardInput;
-            const isUrl = this.isSystemKeyboardUrlInput(input);
-            const isSearch = input && input.type === 'search';
-            el.textContent = text || (isUrl ? URL_PLACEHOLDER : (isSearch ? PLACEHOLDER : LOGIN_PLACEHOLDER));
+            el.textContent = text || placeholderFor(input);
             el.classList.toggle('system-keyboard-placeholder', !text);
         }
     });

@@ -5,6 +5,7 @@
     'use strict';
 
     const { escapeHtml } = window.AquanetAppContext;
+    const { t } = window.AquanetI18n;
 
     Object.assign(window.RetroTVController.prototype, {
         accountCardMarkup(account, activeId) {
@@ -16,7 +17,7 @@
             if (account.username) {
                 rows.push(`
                 <div class="account-card-line">
-                    <span class="account-card-label">Usuário</span>
+                    <span class="account-card-label">${escapeHtml(t('accounts.user'))}</span>
                     <span class="account-card-value">${escapeHtml(account.username)}</span>
                 </div>`);
             }
@@ -24,9 +25,9 @@
             if (account.password) {
                 rows.push(`
                 <div class="account-card-line">
-                    <span class="account-card-label">Senha</span>
+                    <span class="account-card-label">${escapeHtml(t('accounts.password'))}</span>
                     <span class="account-card-value account-card-password">${escapeHtml(this.accountPasswordMask())}</span>
-                    <button type="button" class="account-card-eye" data-account-reveal="${id}" data-revealed="0" aria-label="Mostrar senha" title="Mostrar senha">
+                    <button type="button" class="account-card-eye" data-account-reveal="${id}" data-revealed="0" aria-label="${escapeHtml(t('accounts.showPassword'))}" title="${escapeHtml(t('accounts.showPassword'))}">
                         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M1.8 12S5.6 5.8 12 5.8 22.2 12 22.2 12 18.4 18.2 12 18.2 1.8 12 1.8 12Z"/>
                             <circle cx="12" cy="12" r="3"/>
@@ -35,17 +36,17 @@
                 </div>`);
             }
 
-            const hint = isActive ? 'Conta ativa' : 'Clique para sintonizar esta conta';
+            const hint = isActive ? t('accounts.active') : t('accounts.connectHint');
             return `
             <div class="account-card${isActive ? ' active' : ''}" data-account-connect="${id}" role="button" tabindex="0" aria-label="${escapeHtml(hint)}">
                 <div class="account-card-head">
                     <span class="account-card-type">${escapeHtml(this.accountTypeLabel(account.type))}</span>
-                    ${isActive ? '<span class="account-card-badge">ATIVA</span>' : ''}
+                    ${isActive ? `<span class="account-card-badge">${escapeHtml(t('accounts.activeBadge'))}</span>` : ''}
                 </div>
-                <div class="account-card-url" title="${escapeHtml(url)}">${escapeHtml(url || 'Endereço não informado')}</div>
+                <div class="account-card-url" title="${escapeHtml(url)}">${escapeHtml(url || t('accounts.addressUnknown'))}</div>
                 ${rows.join('')}
                 <div class="account-card-actions">
-                    <button type="button" class="account-card-btn remove" data-account-remove="${id}">Remover Conta</button>
+                    <button type="button" class="account-card-btn remove" data-account-remove="${id}">${escapeHtml(t('accounts.remove'))}</button>
                 </div>
             </div>`;
         },
@@ -57,7 +58,7 @@
             const activeId = this.store.getActiveAccountId();
 
             if (!accounts.length) {
-                container.innerHTML = `<p class="account-empty">${escapeHtml(emptyText || 'Nenhuma conta salva ainda.')}</p>`;
+                container.innerHTML = `<p class="account-empty">${escapeHtml(emptyText || t('accounts.none'))}</p>`;
                 return;
             }
 

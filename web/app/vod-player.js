@@ -4,6 +4,8 @@
 (function () {
     'use strict';
 
+    const { t } = window.AquanetI18n;
+
     Object.assign(window.RetroTVController.prototype, {
             openVodPlayer(url, title, meta) {
                 if (!this.vodVideo || !url) return;
@@ -15,7 +17,7 @@
                 this.vodPlayerActive = true;
                 this.setActiveScreen('vod');
                 if (this.vodPlayerScreen) this.vodPlayerScreen.classList.add('active');
-                if (this.vodPlayerTitle) this.vodPlayerTitle.innerText = title || 'Reproduzindo';
+                if (this.vodPlayerTitle) this.vodPlayerTitle.innerText = title || t('vod.player.playing');
                 this.vodVideo.volume = this.volume;
                 this.vodVideo.muted = this.isMuted;
                 this.vodVideo.style.display = 'block';
@@ -27,7 +29,7 @@
                 };
                 this.vodVideo.onerror = () => {
                     const status = document.getElementById('vod-status');
-                    if (status) status.innerText = 'Não foi possível reproduzir este título.';
+                    if (status) status.innerText = t('common.videoError');
                     this.closeVodPlayer();
                 };
                 this.vodVideo.onended = () => {
@@ -47,7 +49,7 @@
                     this.vodHls.on(window.Hls.Events.ERROR, (event, data) => {
                         if (data && data.fatal) {
                             const status = document.getElementById('vod-status');
-                            if (status) status.innerText = 'Não foi possível reproduzir este título.';
+                            if (status) status.innerText = t('common.videoError');
                             this.closeVodPlayer();
                         }
                     });
@@ -105,7 +107,7 @@
                     const use = icon.querySelector('use');
                     if (use) use.setAttribute('href', paused ? '#icon-play' : '#icon-pause');
                 }
-                if (label) label.innerText = paused ? 'Reproduzir' : 'Pausar';
+                if (label) label.innerText = paused ? t('vod.player.play') : t('vod.player.pause');
             },
     
             togglePlayback() {

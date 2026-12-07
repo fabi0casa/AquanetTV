@@ -4,6 +4,8 @@
 (function () {
     'use strict';
 
+    const { t } = window.AquanetI18n;
+
     Object.assign(window.RetroTVController.prototype, {
             openVodItem(type, index) {
                 if (type === 'movie') {
@@ -15,7 +17,7 @@
                         cfg.server, cfg.username, cfg.password,
                         movie.stream_id, movie.container_extension || 'mp4'
                     );
-                    const title = window.stripEmoji(movie.name || 'Filme');
+                    const title = window.stripEmoji(movie.name || t('common.movie'));
                     this.openVodPlayer(url, title, {
                         key: `movie:${movie.stream_id}`,
                         kind: 'movie',
@@ -44,7 +46,7 @@
                         ep.id, ep.container || 'mp4'
                     );
                     const series = this.vodSeries;
-                    const seriesName = series ? window.stripEmoji(series.name || 'Série') : 'Série';
+                    const seriesName = series ? window.stripEmoji(series.name || t('vod.series')) : t('vod.series');
                     const title = `${seriesName} - T${ep.season}E${ep.number}`;
                     this.openVodPlayer(url, title, {
                         key: `episode:${ep.id}`,

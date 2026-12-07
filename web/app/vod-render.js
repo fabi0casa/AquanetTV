@@ -4,6 +4,8 @@
 (function () {
     'use strict';
 
+    const { t } = window.AquanetI18n;
+
     Object.assign(window.RetroTVController.prototype, {
         renderVod() {
             const status = document.getElementById('vod-status');
@@ -30,7 +32,7 @@
                 catsEl.innerHTML = '';
                 grid.innerHTML = '';
                 if (navEl) navEl.innerHTML = '';
-                status.innerText = 'O provedor atual não informa catálogo de filmes e séries. Use uma conta Xtream Codes para ver o catálogo VOD.';
+                status.innerText = t('vod.status.providerNoVod');
                 return;
             }
 
@@ -38,7 +40,7 @@
                 catsEl.innerHTML = '';
                 grid.innerHTML = '';
                 if (navEl) navEl.innerHTML = '';
-                status.innerText = 'Carregando categorias do provedor...';
+                status.innerText = t('vod.status.loadingCategories');
                 return;
             }
 
@@ -46,7 +48,7 @@
                 catsEl.innerHTML = '';
                 grid.innerHTML = '';
                 if (navEl) navEl.innerHTML = '';
-                status.innerText = `Erro ao carregar categorias: ${this.vodCatsError}`;
+                status.innerText = t('vod.status.categoriesError', { error: this.vodCatsError });
                 return;
             }
 
@@ -54,7 +56,7 @@
                 catsEl.innerHTML = '';
                 grid.innerHTML = '';
                 if (navEl) navEl.innerHTML = '';
-                status.innerText = 'Abra o catálogo novamente para carregar as categorias.';
+                status.innerText = t('vod.status.reopen');
                 return;
             }
 
@@ -63,7 +65,7 @@
                 catsEl.innerHTML = '';
                 grid.innerHTML = '';
                 if (navEl) navEl.innerHTML = '';
-                status.innerText = 'O provedor não retornou categorias de filmes/séries.';
+                status.innerText = t('vod.status.noCategories');
                 return;
             }
 

@@ -28,10 +28,12 @@ function stripEmoji(value) {
 }
 
 function cleanChannelName(rawName) {
-    if (!rawName) return 'CANAL';
+    const i18n = window.AquanetI18n;
+    const fallback = i18n ? i18n.t('channel.upper') : 'CANAL';
+    if (!rawName) return fallback;
     return stripEmoji(decodeHtmlEntities(rawName))
         .replace(/CANAIS:\s*/gi, '')
-        .trim() || 'CANAL';
+        .trim() || fallback;
 }
 
 /**

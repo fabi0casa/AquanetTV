@@ -5,6 +5,7 @@
     'use strict';
 
     const { GUIDE_WINDOW_SIZE } = window.AquanetAppContext;
+    const { t } = window.AquanetI18n;
 
     Object.assign(window.RetroTVController.prototype, {
             openGuide() {
@@ -63,7 +64,7 @@
                 rowsContainer.innerHTML = '';
     
                 if (!this.guideList.length) {
-                    rowsContainer.innerHTML = '<div class="epg-empty-state">Nenhum canal nesta playlist.</div>';
+                    rowsContainer.innerHTML = '<div class="epg-empty-state">' + t('guide.empty') + '</div>';
                     return;
                 }
     

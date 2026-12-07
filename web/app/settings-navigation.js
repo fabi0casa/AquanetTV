@@ -15,6 +15,7 @@
                 this.setActiveScreen('settings');
                 this.modalSettings.classList.add('active');
                 this.renderSettingsAccount();
+                this.renderLanguagePanel();
                 this.renderRemoteProfiles();
                 this.renderRemoteList();
                 this.renderRemindersList();
@@ -81,7 +82,7 @@
             },
     
             moveSettingsTab(delta) {
-                const order = ['account', 'playback', 'themes', 'remote', 'reminders'];
+                const order = ['account', 'playback', 'themes', 'language', 'remote', 'reminders'];
                 let idx = order.indexOf(this.settingsTab);
                 if (idx === -1) idx = 0;
                 idx = (idx + delta + order.length) % order.length;

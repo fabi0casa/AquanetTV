@@ -5,6 +5,7 @@
     'use strict';
 
     const { GUIDE_WINDOW_SIZE } = window.AquanetAppContext;
+    const { t } = window.AquanetI18n;
 
     Object.assign(window.RetroTVController.prototype, {
             async maybeFetchEpg(ch, silent) {
@@ -23,9 +24,9 @@
                         time: window.formatTime12(p.start),
                         timeBadge: window.formatTimeBadge(p.start),
                         timeSlot: window.formatTimeSlot(p.start, p.stop),
-                        title: window.stripEmoji(p.title || 'Programa ao Vivo'),
+                        title: window.stripEmoji(p.title || t('common.liveProgram')),
                         description: window.stripEmoji(p.description || ''),
-                        rating: 'LIVRE',
+                        rating: t('common.free'),
                         current: Date.now() >= new Date(p.start).getTime() && Date.now() < new Date(p.stop).getTime(),
                         start: p.start,
                         stop: p.stop

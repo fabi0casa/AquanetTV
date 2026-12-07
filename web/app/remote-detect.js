@@ -4,6 +4,8 @@
 (function () {
     'use strict';
 
+    const { t } = window.AquanetI18n;
+
     Object.assign(window.RetroTVController.prototype, {
             startRemoteDetection() {
                 const api = window.AquanetRemoteProfiles;
@@ -43,13 +45,13 @@
                 const status = document.getElementById('remote-detect-status');
                 const result = document.getElementById('remote-detect-result');
     
-                if (step) step.innerText = `PASSO ${state.index + 1} DE ${probes.length}`;
+                if (step) step.innerText = t('remote.detect.step', { current: state.index + 1, total: probes.length });
                 if (question) question.innerText = probe.question;
                 if (help) help.innerText = probe.help || '';
                 if (result) result.classList.add('hidden');
                 if (status) {
                     status.classList.add('active');
-                    status.innerText = 'Aguardando a tecla... (ou use os botões abaixo)';
+                    status.innerText = t('remote.test.waitingKey');
                 }
     
                 this.detectAwaitKey = probe.id;
@@ -97,15 +99,15 @@
                 const text = document.getElementById('remote-detect-result-text');
                 const apply = document.getElementById('btn-remote-detect-apply');
     
-                if (step) step.innerText = 'RESULTADO';
+                if (step) step.innerText = t('remote.detect.result');
                 if (status) {
                     status.classList.add('active');
-                    status.innerText = 'Detecção concluída.';
+                    status.innerText = t('remote.test.detectDone');
                 }
                 if (text) {
                     text.innerText = best
-                        ? `Seu controle parece ser "${best.name}" (${outcome.confidence}% de certeza). O perfil "${current.name}" continua ativo até você confirmar.`
-                        : `Não deu para identificar com segurança. Vamos manter o perfil "${current.name}", que é o comportamento padrão do app.`;
+                        ? t('remote.test.detectFound', { name: best.name, confidence: outcome.confidence, current: current.name })
+                        : t('remote.test.detectUnknown', { current: current.name });
                 }
                 if (apply) apply.classList.toggle('hidden', !best);
                 if (result) result.classList.remove('hidden');

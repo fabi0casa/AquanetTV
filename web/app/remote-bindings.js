@@ -4,28 +4,27 @@
 (function () {
     'use strict';
 
-    const { REMOTE_ACTIONS } = window.AquanetAppContext;
-
     Object.assign(window.RetroTVController.prototype, {
             getActionLabel(id) {
-                const action = REMOTE_ACTIONS.find(item => item.id === id);
+                const action = window.AquanetAppContext.REMOTE_ACTIONS.find(item => item.id === id);
                 return action ? action.label : id;
             },
     
             getBindingLabel(actionId) {
-                if (!this.isActionAvailable(actionId)) return 'Sem tecla';
+                const { t } = window.AquanetI18n;
+                if (!this.isActionAvailable(actionId)) return t('remote.test.noKey');
     
                 const binding = this.remoteMap[actionId];
                 if (binding) {
                     if (binding.key) return binding.key;
-                    if (binding.code) return `Código ${binding.code}`;
+                    if (binding.code) return t('remote.test.code', { code: binding.code });
                 }
     
                 const profileLabels = (this.remoteProfile && this.remoteProfile.keyLabels) || {};
                 if (profileLabels[actionId]) return profileLabels[actionId];
     
                 const def = this.defaultBindingFor(actionId);
-                return def || 'Padrão';
+                return def || t('remote.test.default');
             },
     
             defaultBindingFor(actionId) {
@@ -46,7 +45,7 @@
                 const status = document.getElementById('remote-test-status');
                 if (status) {
                     status.classList.add('active');
-                    status.innerText = 'Modo de teste ativo. Pressione qualquer tecla do controle remoto para ver o evento detectado.';
+                    status.innerText = window.AquanetI18n.t('remote.test.active');
                 }
             },
     
@@ -59,7 +58,7 @@
                 const status = document.getElementById('remote-test-status');
                 if (status) {
                     status.classList.remove('active');
-                    status.innerText = 'Mapeamento restaurado para o padrão.';
+                    status.innerText = window.AquanetI18n.t('remote.test.reset');
                 }
             }
     });

@@ -5,6 +5,7 @@
     'use strict';
 
     const { escapeHtml } = window.AquanetAppContext;
+    const { t } = window.AquanetI18n;
 
     Object.assign(window.RetroTVController.prototype, {
             renderPlaylistOptions() {
@@ -22,11 +23,11 @@
                                 <div class="playlist-card-title-row">
                                     <span class="playlist-title">${escapeHtml(p.name)}</span>
                                     <div class="playlist-card-badges">
-                                        ${isCurrent ? '<span class="playlist-current-tag">NO AR</span>' : ''}
-                                        <span class="playlist-action-badge">${p.count} CANAIS</span>
+                                        ${isCurrent ? `<span class="playlist-current-tag">${escapeHtml(t('miniGuide.onAir'))}</span>` : ''}
+                                        <span class="playlist-action-badge">${escapeHtml(t('playlist.countChannels', { count: p.count }))}</span>
                                     </div>
                                 </div>
-                                <span class="playlist-desc">${p.id === 'all' ? 'Todos os canais do provedor' : (p.id === 'favorites' ? 'Canais marcados com o botão Amarelo' : 'Categoria fornecida pelo provedor')}</span>
+                                <span class="playlist-desc">${escapeHtml(p.id === 'all' ? t('playlist.allDescription') : (p.id === 'favorites' ? t('playlist.favoritesDescription') : t('playlist.categoryDescription')))}</span>
                             </div>
                         </div>
                     `;
@@ -65,8 +66,8 @@
                 if (btn) {
                     const name = this.getPlaylistName(this.modalSelectedPlaylist);
                     btn.innerText = this.modalSelectedPlaylist === this.playlistId
-                        ? `Permanecer em ${name}`
-                        : `Aplicar ${name}`;
+                        ? t('playlist.stayOn', { name: name })
+                        : t('playlist.applyName', { name: name });
                 }
     
                 const focused = document.querySelector('[data-playlist-card].focused');

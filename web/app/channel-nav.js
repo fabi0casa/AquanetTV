@@ -5,6 +5,7 @@
     'use strict';
 
     const { padChannel } = window.AquanetAppContext;
+    const { t } = window.AquanetI18n;
 
     Object.assign(window.RetroTVController.prototype, {
             tuneByNumber(num) {
@@ -29,15 +30,15 @@
                     id: padChannel(parsed),
                     number: parsed,
                     key: `temp:${parsed}`,
-                    code: 'SEM SINAL',
-                    name: `CANAL ${padChannel(parsed)}`,
-                    title: 'Sinal do Satélite Interrompido',
+                    code: t('common.noSignal'),
+                    name: t('channel.numbered', { number: padChannel(parsed) }),
+                    title: t('static.title'),
                     timeSlot: window.formatTimeSlot ? window.formatTimeSlot(null, null) : '--:--',
-                    language: 'Português',
-                    rating: 'LIVRE',
-                    category: 'Sem Sinal',
+                    language: t('static.language'),
+                    rating: t('common.free'),
+                    category: t('static.category'),
                     categoryId: 'static',
-                    description: 'Canal sem sinal de transmissão ou fora da área de cobertura.',
+                    description: t('static.outOfCoverage'),
                     schedule: [],
                     epg: { hasEpg: false },
                     type: 'static'

@@ -5,6 +5,7 @@
     'use strict';
 
     const { padChannel, escapeHtml } = window.AquanetAppContext;
+    const { t } = window.AquanetI18n;
 
     Object.assign(window.RetroTVController.prototype, {
             showBanner(duration) {
@@ -59,9 +60,9 @@
                 if (elNum) elNum.innerText = channel.id || padChannel(channel.number || 0);
                 if (elCode) elCode.innerText = channel.name || channel.code || '';
                 if (elTitle) elTitle.innerText = channel.title || '';
-                if (elLang) elLang.innerText = channel.language || 'Português';
+                if (elLang) elLang.innerText = channel.language || t('banner.audioLanguage');
                 if (elTimeslot) elTimeslot.innerText = channel.timeSlot || '';
-                if (elRating) elRating.innerText = channel.rating || 'LIVRE';
+                if (elRating) elRating.innerText = channel.rating || t('common.free');
     
                 const logoOrb = document.querySelector('.banner-channel-badge .logo-orb');
                 if (logoOrb) {
@@ -81,8 +82,8 @@
                     const playlistName = this.getPlaylistName();
                     const favorite = channel.number !== 0 && this.store.isFavorite(channel.key);
                     const viewingOther = channel !== this.channels[this.currentChannelIndex];
-                    let text = `Playlist: ${playlistName}${favorite ? ' • Favorito' : ''}`;
-                    if (viewingOther) text += ' • Pressione OK para assistir';
+                    let text = t('banner.playlist', { name: playlistName }) + (favorite ? t('banner.favoriteSuffix') : '');
+                    if (viewingOther) text += t('banner.pressOkToWatch');
                     elFavTag.innerHTML = `<span>${escapeHtml(text)}</span>`;
                 }
             },

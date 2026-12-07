@@ -66,7 +66,7 @@
                 const status = document.getElementById('remote-test-status');
                 if (status && options && options.source === 'detect') {
                     status.classList.add('active');
-                    status.innerText = `Perfil "${profile.name}" aplicado. As teclas padrão agora seguem este controle.`;
+                    status.innerText = window.AquanetI18n.t('remote.test.profileApplied', { name: profile.name });
                 }
             },
     

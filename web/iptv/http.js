@@ -47,7 +47,9 @@ const AquanetHttp = {
             const id = this._nextId++;
             const timer = setTimeout(() => {
                 this._pending.delete(id);
-                reject(new Error(`Tempo esgotado ao conectar em ${url}`));
+                const i18n = window.AquanetI18n;
+                const message = i18n ? i18n.t('login.errors.timeout', { url: url }) : `Timeout: ${url}`;
+                reject(new Error(message));
             }, timeoutMs);
 
             this._pending.set(id, { resolve, reject, timer });
@@ -90,20 +92,24 @@ const AquanetHttp = {
 
     async json(url, options = {}) {
         const res = await this.request(url, options);
+        const i18n = window.AquanetI18n;
+        const tr = (key, vars) => (i18n ? i18n.t(key, vars) : key);
         if (!res.ok) {
-            throw new Error(`HTTP ${res.status} em ${url}`);
+            throw new Error(tr('login.errors.http', { status: res.status, url: url }));
         }
         try {
             return JSON.parse(res.text);
         } catch (e) {
-            throw new Error('Resposta inválida do servidor (não é JSON).');
+            throw new Error(tr('login.errors.invalidJson'));
         }
     },
 
     async text(url, options = {}) {
         const res = await this.request(url, options);
         if (!res.ok) {
-            throw new Error(`HTTP ${res.status} em ${url}`);
+            const i18n = window.AquanetI18n;
+            const message = i18n ? i18n.t('login.errors.http', { status: res.status, url: url }) : `HTTP ${res.status} ${url}`;
+            throw new Error(message);
         }
         return res.text;
     }

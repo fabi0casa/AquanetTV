@@ -84,7 +84,7 @@
 
             this.vodProgressTrack.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
             this.vodProgressTrack.setAttribute('aria-valuetext',
-                `${this.formatVodTime(current)} de ${this.formatVodTime(duration)}`);
+                `${this.formatVodTime(current)} ${window.AquanetI18n.t('common.of')} ${this.formatVodTime(duration)}`);
 
             this.trackVodWatchProgress();
         },
@@ -97,7 +97,7 @@
             if (this.vodProgressTotal) this.vodProgressTotal.textContent = '00:00';
             if (this.vodProgressTrack) {
                 this.vodProgressTrack.setAttribute('aria-valuenow', '0');
-                this.vodProgressTrack.setAttribute('aria-valuetext', '00:00 de 00:00');
+                this.vodProgressTrack.setAttribute('aria-valuetext', '00:00 ' + window.AquanetI18n.t('common.of') + ' 00:00');
             }
         }
     });

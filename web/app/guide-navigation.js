@@ -4,6 +4,8 @@
 (function () {
     'use strict';
 
+    const { t } = window.AquanetI18n;
+
     Object.assign(window.RetroTVController.prototype, {
             updateEPGSelection() {
                 document.querySelectorAll('.epg-row.selected').forEach(el => el.classList.remove('selected'));
@@ -57,13 +59,13 @@
     
                 if (headlineEl) headlineEl.innerText = `${ch.id} - ${(ch.name || '').toUpperCase()}`;
                 if (currentSlot) {
-                    if (synopsisEl) synopsisEl.innerText = currentSlot.description || `Transmissão ao vivo do canal ${ch.name}.`;
+                    if (synopsisEl) synopsisEl.innerText = currentSlot.description || t('channel.liveChannelDesc', { name: ch.name });
                     if (timeslotEl) timeslotEl.innerText = currentSlot.timeSlot || '--:-- - --:--';
-                    if (ratingEl) ratingEl.innerText = currentSlot.rating || 'LIVRE';
+                    if (ratingEl) ratingEl.innerText = currentSlot.rating || t('common.free');
                 } else {
-                    if (synopsisEl) synopsisEl.innerText = 'Sem informações de programação disponíveis para este canal no momento.';
+                    if (synopsisEl) synopsisEl.innerText = t('common.noProgramInfo');
                     if (timeslotEl) timeslotEl.innerText = ch.timeSlot || '--:-- - --:--';
-                    if (ratingEl) ratingEl.innerText = 'LIVRE';
+                    if (ratingEl) ratingEl.innerText = t('common.free');
                 }
     
                 const playingCh = this.channels[this.currentChannelIndex] || ch;

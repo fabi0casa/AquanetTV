@@ -5,31 +5,32 @@
     'use strict';
 
     const { escapeHtml } = window.AquanetAppContext;
+    const { t } = window.AquanetI18n;
 
     Object.assign(window.RetroTVController.prototype, {
         buildVodSeriesBannerHtml() {
             const series = this.vodSeries;
             if (!series) return '';
 
-            const title = escapeHtml(window.stripEmoji(series.name || 'Série'));
+            const title = escapeHtml(window.stripEmoji(series.name || t('vod.series')));
             const poster = series.cover ? escapeHtml(series.cover) : '';
             const seasons = new Set(this.vodEpisodes.map(ep => ep.season)).size;
             const total = this.vodEpisodes.length;
             const meta = [];
-            if (seasons) meta.push(`${seasons} temporada${seasons > 1 ? 's' : ''}`);
-            if (total) meta.push(`${total} episódio${total > 1 ? 's' : ''}`);
+            if (seasons) meta.push(t('vod.series.seasons', { count: seasons }));
+            if (total) meta.push(t('vod.series.episodes', { count: total }));
             if (series.releaseDate) meta.push(String(series.releaseDate).slice(0, 4));
             const plot = series.plot ? escapeHtml(window.stripEmoji(series.plot)) : '';
             const art = poster
                 ? `<img class="vod-series-banner-bg" src="${poster}" alt="" aria-hidden="true" loading="lazy" decoding="async">
                    <img class="vod-series-banner-poster" src="${poster}" alt="" loading="lazy" decoding="async">`
-                : '<div class="vod-series-banner-poster vod-series-banner-noart">SEM POSTER</div>';
+                : `<div class="vod-series-banner-poster vod-series-banner-noart">${escapeHtml(t('vod.card.noPoster'))}</div>`;
 
             return `
                 <div class="vod-series-banner">
                     ${art}
                     <div class="vod-series-banner-info">
-                        <span class="vod-series-banner-badge">SÉRIE</span>
+                        <span class="vod-series-banner-badge">${escapeHtml(t('vod.series').toUpperCase())}</span>
                         <div class="vod-series-banner-title">${title}</div>
                         ${meta.length ? `<div class="vod-series-banner-meta">${escapeHtml(meta.join(' · '))}</div>` : ''}
                         ${plot ? `<p class="vod-series-banner-plot">${plot}</p>` : ''}
@@ -41,7 +42,7 @@
         buildVodSeasonHtml(seasons) {
             return seasons.map(season => `
                 <section class="vod-season">
-                    <h4 class="vod-season-title">Temporada ${escapeHtml(season.number)}</h4>
+                    <h4 class="vod-season-title">${escapeHtml(t('vod.season', { number: season.number }))}</h4>
                     <div class="vod-season-list">
                         ${season.items.map(({ ep, idx }) => {
                             const focused = this.vodFocusArea === 'grid' && idx === this.vodFocusIndex ? ' focused' : '';
@@ -49,8 +50,8 @@
                             return `
                                 <button type="button" class="vod-episode-btn${focused}${watched ? ' vod-episode-watched' : ''}" data-vod-episode="${idx}">
                                     <span class="vod-episode-num">T${ep.season}E${ep.number}</span>
-                                    <span class="vod-episode-name">${escapeHtml(window.stripEmoji(ep.title || 'Episódio'))}</span>
-                                    ${watched ? '<span class="vod-watch-tag">Assistido</span>' : ''}
+                                    <span class="vod-episode-name">${escapeHtml(window.stripEmoji(ep.title || t('vod.episode')))}</span>
+                                    ${watched ? `<span class="vod-watch-tag">${escapeHtml(t('vod.card.watched'))}</span>` : ''}
                                 </button>
                             `;
                         }).join('')}
@@ -64,7 +65,7 @@
 
             const catsEl = document.getElementById('vod-categories');
             if (catsEl) {
-                catsEl.innerHTML = '<button type="button" class="vod-category-btn active" data-vod-series-back="1">Voltar às séries</button>';
+                catsEl.innerHTML = `<button type="button" class="vod-category-btn active" data-vod-series-back="1">${escapeHtml(t('vod.seriesBack'))}</button>`;
                 const back = catsEl.querySelector('[data-vod-series-back]');
                 if (back) {
                     back.addEventListener('click', () => {
@@ -76,17 +77,19 @@
 
             const series = this.vodSeries;
             const banner = this.buildVodSeriesBannerHtml();
-            status.innerText = series ? `${window.stripEmoji(series.name || 'Série')} - selecione um episódio` : 'Série';
+            status.innerText = series
+                ? `${window.stripEmoji(series.name || t('vod.series'))} - ${t('vod.episodesSelect')}`
+                : t('vod.series');
 
             if (this.vodEpisodesLoading) {
                 grid.innerHTML = banner;
-                status.innerText = 'Carregando episódios...';
+                status.innerText = t('vod.loadingEpisodes');
                 return;
             }
 
             if (!this.vodEpisodes.length) {
                 grid.innerHTML = banner;
-                status.innerText = 'Nenhum episódio disponível para esta série.';
+                status.innerText = t('vod.noEpisodes');
                 return;
             }
 

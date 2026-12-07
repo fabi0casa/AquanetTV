@@ -4,6 +4,8 @@
 (function () {
     'use strict';
 
+    const { t } = window.AquanetI18n;
+
     Object.assign(window.RetroTVController.prototype, {
             async ensureVodSearchIndex() {
                 const providerType = this.providerData ? this.providerData.providerType : null;
@@ -33,7 +35,7 @@
                         : await window.XtreamCodesClient.getSeries(cfg.server, cfg.username, cfg.password);
                     this.vod.searchIndex[tab] = Array.isArray(items) ? items : [];
                 } catch (e) {
-                    this.vodSearchError = e.message || 'Falha ao carregar o catálogo para a pesquisa.';
+                    this.vodSearchError = e.message || t('common.error');
                 }
     
                 if (this.vodSearchLoading === tab) this.vodSearchLoading = null;
@@ -66,7 +68,7 @@
                     this.vodFocusIndex = 0;
                 } catch (e) {
                     if (token !== this.vodLoadToken) return;
-                    this.vodCatsError = e.message || 'Falha ao carregar as categorias do provedor.';
+                    this.vodCatsError = e.message || t('common.error');
                 }
     
                 this.vodCatsLoading = false;

@@ -7,27 +7,40 @@
     const GUIDE_WINDOW_SIZE = 16;
     const MINI_WINDOW_SIZE = 60;
 
-    const REMOTE_ACTIONS = [
-        { id: 'up', label: 'D-Pad Cima', hint: 'Navegar para cima / volume +' },
-        { id: 'down', label: 'D-Pad Baixo', hint: 'Navegar para baixo / volume -' },
-        { id: 'left', label: 'D-Pad Esquerda', hint: 'Navegar para a esquerda' },
-        { id: 'right', label: 'D-Pad Direita', hint: 'Navegar para a direita' },
-        { id: 'ok', label: 'OK / Enter', hint: 'Confirmar e abrir' },
-        { id: 'back', label: 'Voltar / Exit', hint: 'Voltar uma tela' },
-        { id: 'ch_up', label: 'Canal +', hint: 'Próximo canal' },
-        { id: 'ch_down', label: 'Canal -', hint: 'Canal anterior' },
-        { id: 'vol_up', label: 'Volume +', hint: 'Aumentar volume' },
-        { id: 'vol_down', label: 'Volume -', hint: 'Diminuir volume' },
-        { id: 'mute', label: 'Mudo', hint: 'Silenciar / restaurar áudio' },
-        { id: 'info', label: 'INFO', hint: 'Mostrar faixa do canal' },
-        { id: 'guide', label: 'GUIDE / EPG', hint: 'Abrir guia de programação' },
-        { id: 'play_pause', label: 'Play / Pause', hint: 'Pausar ou retomar' },
-        { id: 'red', label: 'Botão Vermelho', hint: 'TV: Filmes e Séries' },
-        { id: 'green', label: 'Botão Verde', hint: 'Alternar playlist (TV e Guia)' },
-        { id: 'yellow', label: 'Botão Amarelo', hint: 'TV: favoritar • Guia: agendar' },
-        { id: 'blue', label: 'Botão Azul', hint: 'TV: mini guia • Guia: configurações' },
-        { id: 'settings', label: 'Configurações', hint: 'Abrir central de ajustes' }
+    const REMOTE_ACTION_DEFS = [
+        { id: 'up' },
+        { id: 'down' },
+        { id: 'left' },
+        { id: 'right' },
+        { id: 'ok' },
+        { id: 'back' },
+        { id: 'ch_up' },
+        { id: 'ch_down' },
+        { id: 'vol_up' },
+        { id: 'vol_down' },
+        { id: 'mute' },
+        { id: 'info' },
+        { id: 'guide' },
+        { id: 'play_pause' },
+        { id: 'red' },
+        { id: 'green' },
+        { id: 'yellow' },
+        { id: 'blue' },
+        { id: 'settings' }
     ];
+
+    function t(key, vars) {
+        const i18n = window.AquanetI18n;
+        return i18n ? i18n.t(key, vars) : key;
+    }
+
+    function remoteActions() {
+        return REMOTE_ACTION_DEFS.map(def => ({
+            id: def.id,
+            label: t('remote.actions.' + def.id + '.label'),
+            hint: t('remote.actions.' + def.id + '.hint')
+        }));
+    }
 
     // Ícones alternativos do DORFic (web/icons/dorfic). Só entram em cena
     // quando a classe theme-dorfic está no <html>; o resto continua em icons/.
@@ -95,23 +108,17 @@
     }
 
     function formatUnixDate(value) {
-        const n = Number(value);
-        if (!Number.isFinite(n) || n <= 0) return 'Ilimitado';
-        const d = new Date(n * 1000);
-        return d.toLocaleDateString('pt-BR');
+        return window.AquanetI18n ? window.AquanetI18n.formatUnixDate(value) : '';
     }
 
     function formatDateFull(value) {
-        const d = new Date(value);
-        if (isNaN(d.getTime())) return '--/--';
-        const days = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-        return `${days[d.getDay()]} ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        return window.AquanetI18n ? window.AquanetI18n.formatDateTime(value) : '';
     }
 
     window.AquanetAppContext = {
         GUIDE_WINDOW_SIZE,
         MINI_WINDOW_SIZE,
-        REMOTE_ACTIONS,
+        get REMOTE_ACTIONS() { return remoteActions(); },
         DORFIC_ICONS,
         isDorficTheme,
         themeIcon,

@@ -38,6 +38,8 @@
                     card.addEventListener('click', () => this.setTheme(card.getAttribute('data-theme-choice')));
                 });
     
+                this.renderLanguagePanel();
+                
                 const test = document.getElementById('btn-remote-test');
                 if (test) test.addEventListener('click', () => this.startRemoteTest());
     

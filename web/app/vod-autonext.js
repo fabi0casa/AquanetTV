@@ -5,6 +5,7 @@
     'use strict';
 
     const COUNTDOWN_SECONDS = 5;
+    const { t } = window.AquanetI18n;
 
     Object.assign(window.RetroTVController.prototype, {
         bindVodNextOverlay() {
@@ -48,9 +49,11 @@
             }
 
             const seriesName = this.vodSeries ? window.stripEmoji(this.vodSeries.name || '') : '';
-            const episodeLabel = `T${next.season}E${next.number} · ${window.stripEmoji(next.title || 'Episódio')}`;
+            const episodeLabel = `T${next.season}E${next.number} · ${window.stripEmoji(next.title || t('vod.episode'))}`;
             const titleEl = document.getElementById('vod-next-title');
-            if (titleEl) titleEl.innerText = seriesName ? `${seriesName} — ${episodeLabel}` : episodeLabel;
+            if (titleEl) titleEl.innerText = seriesName
+                ? t('vod.player.nextTitle', { series: seriesName, episode: episodeLabel })
+                : episodeLabel;
 
             this.vodNextActive = true;
             this.vodNextIndex = nextIndex;

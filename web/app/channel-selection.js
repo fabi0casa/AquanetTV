@@ -5,6 +5,7 @@
     'use strict';
 
     const { escapeHtml } = window.AquanetAppContext;
+    const { t } = window.AquanetI18n;
 
     Object.assign(window.RetroTVController.prototype, {
             getChannelIndex(channel) {
@@ -41,12 +42,12 @@
     
             getPlaylistName(id) {
                 const playlist = this.playlists.find(p => p.id === (id === undefined ? this.playlistId : id));
-                return playlist ? playlist.name : 'Todos os Canais';
+                return playlist ? playlist.name : t('common.allChannels');
             },
     
             updatePlaylistFilterLabel() {
                 const el = document.getElementById('epg-channels-filter');
-                if (el) el.innerText = `Playlist: ${this.getPlaylistName()}`;
+                if (el) el.innerText = t('guide.playlist', { name: this.getPlaylistName() });
             },
     
             renderPlaylistChips() {

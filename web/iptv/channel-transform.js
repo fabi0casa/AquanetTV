@@ -2,11 +2,13 @@
  * Transforma item bruto de qualquer provedor em objeto padrão do canal
  */
 function transformGenericChannel(rawCh, index, providerType = 'iptv') {
+    const i18n = window.AquanetI18n;
+    const tr = (key, vars) => (i18n ? i18n.t(key, vars) : key);
     const channelNum = index;
     const channelIdStr = String(channelNum).padStart(3, '0');
-    const cleanName = cleanChannelName(rawCh.name || rawCh.title || `CANAL ${channelNum}`);
+    const cleanName = cleanChannelName(rawCh.name || rawCh.title || tr('channel.numbered', { number: channelNum }));
     const shortCode = cleanName.toUpperCase().slice(0, 14);
-    const categoryName = cleanChannelName(rawCh.category || rawCh.category_name || 'Geral');
+    const categoryName = cleanChannelName(rawCh.category || rawCh.category_name || tr('common.general'));
     const categoryId = rawCh.categoryId || rawCh.category_id || `group:${categoryName}`;
     const channelKey = buildChannelKey(rawCh, index);
 
@@ -25,10 +27,10 @@ function transformGenericChannel(rawCh, index, providerType = 'iptv') {
                     time: formatTime12(p.start),
                     timeBadge: formatTimeBadge(p.start),
                     timeSlot: formatTimeSlot(p.start, p.stop),
-                    title: cleanChannelName(p.title || 'Programa ao Vivo'),
+                    title: cleanChannelName(p.title || tr('common.liveProgram')),
                     description: stripEmoji(p.description || ''),
                     category: p.category || categoryName,
-                    rating: p.rating || 'LIVRE',
+                    rating: p.rating || tr('common.free'),
                     current: nowMs >= startMs && nowMs < stopMs,
                     start: new Date(p.start).toISOString(),
                     stop: new Date(p.stop).toISOString()
@@ -55,9 +57,9 @@ function transformGenericChannel(rawCh, index, providerType = 'iptv') {
                 time: formatTime12(start1),
                 timeBadge: formatTimeBadge(start1),
                 timeSlot: formatTimeSlot(start1, stop1),
-                title: `${cleanName} - Transmissão ao Vivo`,
-                description: `Transmissão contínua de ${cleanName}. Categoria: ${categoryName}.`,
-                rating: "LIVRE",
+                title: tr('channel.liveBroadcast', { name: cleanName }),
+                description: tr('channel.liveDesc', { name: cleanName, category: categoryName }),
+                rating: tr('common.free'),
                 current: true,
                 start: start1.toISOString(),
                 stop: stop1.toISOString()
@@ -66,9 +68,9 @@ function transformGenericChannel(rawCh, index, providerType = 'iptv') {
                 time: formatTime12(start2),
                 timeBadge: formatTimeBadge(start2),
                 timeSlot: formatTimeSlot(start2, stop2),
-                title: `${cleanName} - Próxima Atração`,
-                description: `Programação seguinte na grade da emissora ${cleanName}.`,
-                rating: "LIVRE",
+                title: tr('channel.nextAttraction', { name: cleanName }),
+                description: tr('channel.nextDesc', { name: cleanName }),
+                rating: tr('common.free'),
                 current: false,
                 start: start2.toISOString(),
                 stop: stop2.toISOString()
@@ -77,8 +79,8 @@ function transformGenericChannel(rawCh, index, providerType = 'iptv') {
     }
 
     const currentLiveProg = schedule.find(p => p.current) || schedule[0];
-    const progTitle = currentLiveProg ? currentLiveProg.title : `${cleanName} - Ao Vivo`;
-    const progDesc = currentLiveProg ? currentLiveProg.description : `Transmissão via satélite do canal ${cleanName}.`;
+    const progTitle = currentLiveProg ? currentLiveProg.title : tr('channel.liveNow', { name: cleanName });
+    const progDesc = currentLiveProg ? currentLiveProg.description : tr('channel.satelliteDesc', { name: cleanName });
     const timeSlotStr = currentLiveProg ? currentLiveProg.timeSlot : formatTimeSlot(null, null);
 
     return {
@@ -93,8 +95,8 @@ function transformGenericChannel(rawCh, index, providerType = 'iptv') {
         name: cleanName,
         title: progTitle,
         timeSlot: timeSlotStr,
-        language: "Português",
-        rating: "LIVRE",
+        language: tr('common.portuguese'),
+        rating: tr('common.free'),
         description: progDesc,
         logo: rawCh.logo || rawCh.stream_icon || rawCh.tvgLogo || "",
         streamUrl: rawCh.streamUrl || rawCh.url || "",
