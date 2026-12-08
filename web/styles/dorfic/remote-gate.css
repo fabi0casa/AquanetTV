@@ -1,0 +1,111 @@
+/* DORFic: configuração do controle com o vidro quente do tema. */
+html.theme-dorfic .remote-gate {
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255, 140, 30, 0.4) 0%, rgba(30, 10, 2, 0.94) 60%),
+        rgba(12, 5, 2, 0.97);
+}
+
+html.theme-dorfic .remote-gate-card {
+    border-color: rgba(255, 190, 120, 0.55);
+    background: linear-gradient(180deg, rgba(96, 40, 8, 0.97) 0%, rgba(38, 14, 3, 0.99) 100%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 230, 190, 0.35);
+    border-radius: 4px 22px 4px 22px;
+}
+
+html.theme-dorfic .remote-gate-badge,
+html.theme-dorfic .remote-gate-catalog-title,
+html.theme-dorfic .remote-gate-manual-title,
+html.theme-dorfic .remote-gate-mode-title {
+    color: #ffd27a;
+    font-family: var(--d-num);
+}
+
+html.theme-dorfic .remote-gate-title,
+html.theme-dorfic .remote-gate-detect-title,
+html.theme-dorfic .remote-gate-model-name,
+html.theme-dorfic .remote-gate-probe-question {
+    color: #fff4e4;
+}
+
+html.theme-dorfic .remote-gate-subtitle,
+html.theme-dorfic .remote-gate-detect-status,
+html.theme-dorfic .remote-gate-probe-help,
+html.theme-dorfic .remote-gate-manual-subtitle,
+html.theme-dorfic .remote-gate-hint {
+    color: #f2c9a0;
+}
+
+html.theme-dorfic .remote-gate-detect {
+    border-color: rgba(255, 190, 120, 0.4);
+    background: rgba(120, 48, 10, 0.6);
+    border-radius: 12px 3px 12px 3px;
+}
+
+html.theme-dorfic .remote-gate-btn {
+    border-color: rgba(255, 210, 150, 0.45);
+    background: linear-gradient(180deg, rgba(200, 90, 20, 0.9) 0%, rgba(90, 32, 6, 0.96) 100%);
+    color: #fff0d8;
+    border-radius: 3px 10px 3px 10px;
+}
+
+html.theme-dorfic .remote-gate-btn.primary {
+    background: linear-gradient(180deg, #ffd168 0%, #ed6f14 100%);
+    color: #32170a;
+}
+
+html.theme-dorfic .remote-gate-filter,
+html.theme-dorfic .remote-gate-model {
+    border-color: rgba(255, 190, 120, 0.28);
+    background: rgba(80, 30, 6, 0.62);
+    color: #ffe4c4;
+    border-radius: 14px 3px 14px 3px;
+}
+
+html.theme-dorfic .remote-gate-filter.active,
+html.theme-dorfic .remote-gate-model.selected {
+    border-color: rgba(255, 220, 150, 0.9);
+    background: rgba(160, 64, 12, 0.78);
+    box-shadow: 0 0 20px rgba(255, 170, 60, 0.3);
+}
+
+html.theme-dorfic .remote-gate-model-figure {
+    border-radius: 10px 3px 10px 3px;
+    background: radial-gradient(circle at 50% 30%, rgba(255, 232, 170, 0.3) 0%, rgba(255, 255, 255, 0.02) 74%);
+}
+
+html.theme-dorfic .remote-gate-mode {
+    border-color: rgba(255, 190, 120, 0.4);
+    background: linear-gradient(180deg, rgba(140, 62, 14, 0.85) 0%, rgba(58, 22, 5, 0.95) 100%);
+    border-radius: 16px 4px 16px 4px;
+}
+
+html.theme-dorfic .remote-gate-probe {
+    border-color: rgba(150, 230, 160, 0.45);
+    background: rgba(30, 70, 34, 0.5);
+}
+
+html.theme-dorfic .remote-gate-badge.is-active {
+    background: #ffd27a;
+    color: #32170a;
+}
+
+html.theme-dorfic .remote-gate-badge.is-detected {
+    border-color: #9df7c0;
+    color: #bfffd5;
+}
+
+html.theme-dorfic .remote-gate-badge.is-compatible {
+    border-color: rgba(255, 190, 120, 0.6);
+    color: #ffe4c4;
+}
+
+html.theme-dorfic .remote-gate [data-gate-focus].remote-focused {
+    outline-color: #ffd27a;
+    box-shadow: 0 0 20px rgba(255, 170, 60, 0.5);
+}
+
+html.theme-dorfic .remote-hotspot.active,
+html.theme-dorfic .remote-gate-chip.active {
+    border-color: #ffd27a;
+    box-shadow: 0 0 0 2px rgba(255, 220, 150, 0.5), 0 0 22px rgba(255, 170, 60, 0.85);
+}

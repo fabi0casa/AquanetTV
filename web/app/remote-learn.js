@@ -57,6 +57,7 @@
         canLearnRemoteKey() {
             const platform = window.AquanetRemotePlatform;
             if (!platform || !platform.learnsKeys) return false;
+            if (this.isLanguageGateOpen || this.isRemoteGateOpen) return false;
             if (this.systemKeyboardOpen || this.remapAction || this.remoteTestMode) return false;
             if (this.detectAwaitKey || this.isRemoteLearnOpen) return false;
             const active = document.activeElement;

@@ -46,20 +46,17 @@
                 const reset = document.getElementById('btn-remote-reset');
                 if (reset) reset.addEventListener('click', () => this.resetRemoteMap());
     
+                const setup = document.getElementById('btn-remote-setup');
+                if (setup) setup.addEventListener('click', () => this.openRemoteGate({ from: 'settings' }));
+
                 const detect = document.getElementById('btn-remote-detect');
                 if (detect) detect.addEventListener('click', () => this.startRemoteDetection());
     
                 const detectCancel = document.getElementById('btn-remote-detect-cancel');
                 if (detectCancel) detectCancel.addEventListener('click', () => this.cancelRemoteDetection());
     
-                const detectYes = document.getElementById('btn-remote-detect-yes');
-                if (detectYes) detectYes.addEventListener('click', () => this.answerDetect('yes'));
-    
-                const detectNo = document.getElementById('btn-remote-detect-no');
-                if (detectNo) detectNo.addEventListener('click', () => this.answerDetect('no'));
-    
                 const detectSkip = document.getElementById('btn-remote-detect-skip');
-                if (detectSkip) detectSkip.addEventListener('click', () => this.answerDetect('unknown'));
+                if (detectSkip) detectSkip.addEventListener('click', () => this.skipDetectProbe());
     
                 const detectApply = document.getElementById('btn-remote-detect-apply');
                 if (detectApply) detectApply.addEventListener('click', () => this.applyDetectedProfile());

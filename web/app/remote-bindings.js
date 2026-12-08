@@ -28,6 +28,21 @@
             },
     
             defaultBindingFor(actionId) {
+                const api = window.AquanetRemoteProfiles;
+                const binding = api && typeof api.bindingFor === 'function'
+                    ? api.bindingFor(this.remoteProfile, actionId)
+                    : null;
+                if (binding) {
+                    const keys = binding.keys && binding.keys.length
+                        ? binding.keys : (binding.key ? [binding.key] : []);
+                    const codes = binding.codes && binding.codes.length
+                        ? binding.codes : (binding.code ? [binding.code] : []);
+                    const parts = [];
+                    if (keys.length) parts.push(keys[0]);
+                    if (codes.length) parts.push(String(codes[0]));
+                    if (parts.length) return parts.join(' / ');
+                }
+
                 const table = {
                     up: 'ArrowUp / 19', down: 'ArrowDown / 20', left: 'ArrowLeft / 21', right: 'ArrowRight / 22',
                     ok: 'Enter / 23', back: 'Escape / 4', ch_up: 'ChannelUp / 166', ch_down: 'ChannelDown / 167',

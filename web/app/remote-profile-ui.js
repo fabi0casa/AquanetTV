@@ -15,8 +15,18 @@
     
                 const activeId = this.remoteProfileState.activeId;
                 const detectedId = this.remoteProfileState.detectedId;
-    
-                grid.innerHTML = api.list().map(profile => {
+                const all = api.list();
+                const active = all.find(profile => profile.id === activeId) || api.resolveProfile(activeId);
+                const keymapId = active && active.keymapId;
+
+                // Configurações mostra a família em uso; o catálogo completo fica
+                // na tela "Configurar controle".
+                const list = all.filter(profile => profile.id === activeId ||
+                    profile.id === 'padrao' ||
+                    profile.id === detectedId ||
+                    (keymapId && profile.keymapId === keymapId));
+
+                grid.innerHTML = list.map(profile => {
                     const tags = api.capabilityTags(profile)
                         .map(tag => `<span class="remote-profile-tag${tag.on ? '' : ' off'}">${escapeHtml(tag.label)}</span>`)
                         .join('');

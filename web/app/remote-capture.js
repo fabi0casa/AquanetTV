@@ -8,24 +8,26 @@
 
     Object.assign(window.RetroTVController.prototype, {
             handleRemoteCapture(key, code) {
-                const k = String(key || '').toLowerCase();
-                const cancelCapture = k === 'escape' || k === 'back' || Number(code) === 4 || Number(code) === 27;
+                const cancelCapture = window.AquanetRemoteKeys.isBackKey(key, code);
+
+                // Tela de configuração do controle: captura tudo e navega por ela.
+                if (this.isRemoteGateOpen) {
+                    if (this.remoteGateCapturing) {
+                        this.handleRemoteGateKey(key, code);
+                        return true;
+                    }
+                    const gateAction = this.resolveRemoteAction(key, code);
+                    if (gateAction) this.dispatchRemoteAction(gateAction);
+                    return true;
+                }
     
                 if (this.detectAwaitKey) {
-                    const api = window.AquanetRemoteProfiles;
-                    const probeAction = api ? api.actionIdForProbe(this.detectAwaitKey) : null;
-                    const detected = probeAction ? this.resolveRemoteAction(key, code) : null;
-    
-                    // Voltar/Esc cancela a deteccao, exceto no passo que pede justamente a tecla Voltar.
-                    if (cancelCapture && probeAction !== 'back') {
+                    // Voltar/Esc cancela a deteccao, exceto no passo que pede a tecla Voltar.
+                    if (cancelCapture && this.detectAwaitKey !== 'back') {
                         this.cancelRemoteDetection();
                         return true;
                     }
-    
-                    // Qualquer tecla avança: quem não tem o botão pedido não trava.
-                    // Só conta como "sim" quando é a ação do passo; senão é neutra.
-                    const matched = probeAction && detected === probeAction;
-                    this.answerDetect(matched ? 'yes' : 'unknown', key, code);
+                    this.recordDetectSample(key, code);
                     return true;
                 }
     
@@ -60,7 +62,10 @@
                     const defaultConflict = this.defaultActionFor(key, code);
                     const shadowedDefault = defaultConflict && defaultConflict !== action ? defaultConflict : null;
     
-                    this.remoteMap[action] = { key: key || '', code: numericCode };
+                    this.remoteMap[action] = {
+                        key: normalizedKey === 'unidentified' ? '' : (key || ''),
+                        code: numericCode
+                    };
                     this.persistRemoteOverrides();
                     this.remapAction = null;
                     this.renderRemoteList();

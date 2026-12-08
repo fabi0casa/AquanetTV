@@ -58,6 +58,14 @@
     <link rel="stylesheet" href="styles/aquanet/system-keyboard.css">
     <link rel="stylesheet" href="styles/aquanet/theme-cards.css">
     <link rel="stylesheet" href="styles/aquanet/language.css">
+    <link rel="stylesheet" href="styles/aquanet/remote-gate.css">
+    <link rel="stylesheet" href="styles/aquanet/remote-gate-actions.css">
+    <link rel="stylesheet" href="styles/aquanet/remote-gate-detect.css">
+    <link rel="stylesheet" href="styles/aquanet/remote-gate-catalog.css">
+    <link rel="stylesheet" href="styles/aquanet/remote-gate-badges.css">
+    <link rel="stylesheet" href="styles/aquanet/remote-gate-manual.css">
+    <link rel="stylesheet" href="styles/aquanet/remote-gate-remote.css">
+    <link rel="stylesheet" href="styles/aquanet/remote-gate-capture.css">
     <link rel="stylesheet" href="styles/aquanet/scrollbars.css">
     <link rel="stylesheet" href="styles/dorfic/tokens.css">
     <link rel="stylesheet" href="styles/dorfic/scrollbars.css">
@@ -94,6 +102,7 @@
     <link rel="stylesheet" href="styles/dorfic/system-keyboard.css">
     <link rel="stylesheet" href="styles/dorfic/reduced-motion.css">
     <link rel="stylesheet" href="styles/dorfic/language.css">
+    <link rel="stylesheet" href="styles/dorfic/remote-gate.css">
     <link rel="stylesheet" href="styles/dorfic/overrides.css">
 </head>
 <body>
@@ -767,6 +776,7 @@
                 <div class="remote-profile-status" id="remote-profile-status" data-i18n="settings.remote.status">Perfil ativo: Padrão Aquanet.</div>
 
                 <div class="settings-actions">
+                    <button type="button" class="btn-modal btn-modal-load" id="btn-remote-setup" data-i18n="settings.remote.setup">Configurar controle</button>
                     <button type="button" class="btn-modal btn-modal-load" id="btn-remote-detect" data-i18n="settings.remote.detect">Detectar Meu Controle</button>
                     <button type="button" class="btn-modal btn-modal-load" id="btn-remote-test" data-i18n="settings.remote.test">Testar Botões</button>
                     <button type="button" class="btn-modal btn-modal-cancel" id="btn-remote-reset" data-i18n="settings.remote.reset">Restaurar Padrão</button>
@@ -781,8 +791,6 @@
                     <p class="remote-detect-help" id="remote-detect-help"></p>
                     <div class="remote-detect-status" id="remote-detect-status" data-i18n="remote.detect.waiting">Aguardando a tecla...</div>
                     <div class="remote-detect-actions">
-                        <button type="button" class="btn-modal btn-modal-load" id="btn-remote-detect-yes" data-i18n="remote.detect.yes">Pressionei essa tecla</button>
-                        <button type="button" class="btn-modal btn-modal-cancel" id="btn-remote-detect-no" data-i18n="remote.detect.no">Não tenho esse botão</button>
                         <button type="button" class="remote-detect-skip" id="btn-remote-detect-skip" data-i18n="remote.detect.skip">Pular</button>
                     </div>
                     <div class="remote-detect-result hidden" id="remote-detect-result">
@@ -889,6 +897,94 @@
         </div>
     </div>
 
+    <!-- Primeiro acesso: configuração do controle (depois do idioma) -->
+    <div id="remote-gate" class="remote-gate hidden" role="dialog" aria-modal="true" aria-labelledby="remote-gate-title">
+        <div class="remote-gate-card">
+            <header class="remote-gate-head">
+                <span class="remote-gate-badge" data-i18n="remote.gate.badge">PRIMEIRO ACESSO</span>
+                <h3 id="remote-gate-title" class="remote-gate-title" data-i18n="remote.gate.title">Configure seu controle</h3>
+                <p class="remote-gate-subtitle" data-i18n="remote.gate.subtitle">Vamos identificar seu controle para que as teclas certas funcionem em todas as telas.</p>
+            </header>
+
+            <div class="remote-gate-body">
+                <section class="remote-gate-view" id="remote-gate-catalog-view">
+                    <div class="remote-gate-detect" id="remote-gate-detect-box">
+                        <div class="remote-gate-detect-info">
+                            <span class="remote-gate-detect-title" data-i18n="remote.gate.detect.title">Detecção automática</span>
+                            <span class="remote-gate-detect-status" id="remote-gate-detect-status" data-i18n="remote.gate.detect.idle">Ainda não detectamos. Use a detecção ou escolha na lista.</span>
+                        </div>
+                        <div class="remote-gate-detect-actions">
+                            <button type="button" class="remote-gate-btn primary" id="btn-remote-gate-detect" data-gate-focus data-i18n="remote.gate.detect.start">Detectar meu controle</button>
+                            <button type="button" class="remote-gate-btn" id="btn-remote-gate-manual" data-gate-focus data-i18n="remote.gate.manual.start">Configurar manualmente</button>
+                        </div>
+                    </div>
+
+                    <div class="remote-gate-probe hidden" id="remote-gate-probe">
+                        <div class="remote-gate-probe-head">
+                            <span class="remote-gate-probe-step" id="remote-gate-probe-step"></span>
+                            <span class="remote-gate-probe-wait" id="remote-gate-probe-wait" data-i18n="remote.gate.detect.waiting">Aguardando a tecla...</span>
+                        </div>
+                        <p class="remote-gate-probe-question" id="remote-gate-probe-question"></p>
+                        <p class="remote-gate-probe-help" id="remote-gate-probe-help"></p>
+                        <div class="remote-gate-probe-actions">
+                            <button type="button" class="remote-gate-btn small" id="btn-remote-gate-probe-skip" data-gate-focus data-i18n="remote.gate.detect.skip">Pular teste</button>
+                            <button type="button" class="remote-gate-link" id="btn-remote-gate-probe-cancel" data-gate-focus data-i18n="remote.gate.detect.cancel">Cancelar</button>
+                        </div>
+                    </div>
+
+                    <div class="remote-gate-catalog-head" id="remote-gate-catalog-head">
+                        <span class="remote-gate-catalog-title" data-i18n="remote.gate.catalog.title">Escolha seu modelo</span>
+                    </div>
+                    <div class="remote-gate-filters" id="remote-gate-filters"></div>
+                    <div class="remote-gate-grid" id="remote-gate-grid" data-gate-cols="4"></div>
+                </section>
+
+                <section class="remote-gate-view hidden" id="remote-gate-manual-view">
+                    <h4 class="remote-gate-manual-title" id="remote-gate-manual-title" data-i18n="remote.gate.manual.title">Como você quer configurar?</h4>
+                    <p class="remote-gate-manual-subtitle" id="remote-gate-manual-subtitle" data-i18n="remote.gate.manual.subtitle">O modo padrão pergunta todas as teclas. O simplificado mapeia só o essencial e usa atalhos.</p>
+                    <div class="remote-gate-modes" id="remote-gate-modes">
+                        <button type="button" class="remote-gate-mode" data-remote-setup-mode="full" data-gate-focus>
+                            <span class="remote-gate-mode-title" data-i18n="remote.gate.mode.full.title">Padrão</span>
+                            <span class="remote-gate-mode-desc" data-i18n="remote.gate.mode.full.desc">Pergunta todas as teclas: D-pad, OK, volume, canais, cores, mídia e ajustes.</span>
+                        </button>
+                        <button type="button" class="remote-gate-mode" data-remote-setup-mode="simple" data-gate-focus>
+                            <span class="remote-gate-mode-title" data-i18n="remote.gate.mode.simple.title">Simplificado</span>
+                            <span class="remote-gate-mode-desc" data-i18n="remote.gate.mode.simple.desc">Só o essencial: D-pad, OK, voltar, volume e mudo. As setas laterais trocam de canal.</span>
+                        </button>
+                    </div>
+                    <button type="button" class="remote-gate-link" id="btn-remote-gate-manual-cancel" data-gate-focus data-i18n="remote.gate.capture.cancel">Cancelar configuração</button>
+
+                    <div class="remote-gate-capture hidden" id="remote-gate-capture">
+                        <div class="remote-gate-remote-wrap">
+                            <div class="remote-gate-remote" id="remote-gate-remote">
+                                <img class="remote-gate-remote-img" id="remote-gate-remote-img" alt="" data-i18n-alt="remote.gate.manual.imageAlt">
+                            </div>
+                            <div class="remote-gate-chips" id="remote-gate-chips"></div>
+                        </div>
+                        <div class="remote-gate-capture-side">
+                            <span class="remote-gate-probe-step" id="remote-gate-capture-step"></span>
+                            <p class="remote-gate-probe-question" id="remote-gate-capture-question"></p>
+                            <p class="remote-gate-probe-help" id="remote-gate-capture-help"></p>
+                            <span class="remote-gate-probe-wait" id="remote-gate-capture-status" data-i18n="remote.gate.detect.waiting">Aguardando a tecla...</span>
+                            <div class="remote-gate-probe-actions">
+                                <button type="button" class="remote-gate-btn small" id="btn-remote-gate-capture-skip" data-gate-focus data-i18n="remote.gate.capture.skip">Pular tecla</button>
+                                <button type="button" class="remote-gate-link" id="btn-remote-gate-capture-back" data-gate-focus data-i18n="remote.gate.capture.back">Tecla anterior</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="remote-gate-foot">
+                <span class="remote-gate-hint" data-i18n="remote.gate.hint">Setas para navegar, OK para escolher.</span>
+                <div class="remote-gate-foot-actions">
+                    <button type="button" class="remote-gate-btn" id="btn-remote-gate-default" data-gate-focus data-i18n="remote.gate.useDefault">Usar padrão Aquanet</button>
+                    <button type="button" class="remote-gate-btn primary" id="btn-remote-gate-done" data-gate-focus data-i18n="remote.gate.done">Concluir</button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
     <script src="store/core.js"></script>
@@ -901,8 +997,13 @@
     <script src="store/vod.js"></script>
     <script src="locales/locales.js"></script>
     <script src="i18n/index.js"></script>
-    <script src="remote/profiles-data.js"></script>
-    <script src="remote/scoring.js"></script>
+    <script src="remote/keymaps-defs.js"></script>
+    <script src="remote/keymaps.js"></script>
+    <script src="remote/models.js"></script>
+    <script src="remote/catalog.js"></script>
+    <script src="remote/detect.js"></script>
+    <script src="remote/localize.js"></script>
+    <script src="remote/probes.js"></script>
     <script src="remote/index.js"></script>
     <script src="iptv/channel-static.js"></script>
     <script src="iptv/time-format.js"></script>
@@ -925,6 +1026,7 @@
     <script src="iptv/feed-static.js"></script>
     <script src="iptv/exports.js"></script>
     <script src="app/remote-platform.js"></script>
+    <script src="app/remote-keys.js"></script>
     <script src="app/context.js"></script>
     <script src="app/ui-scale.js"></script>
     <script src="app/controller.js"></script>
@@ -985,6 +1087,15 @@
     <script src="app/settings-account.js"></script>
     <script src="app/language.js"></script>
     <script src="app/language-gate.js"></script>
+    <script src="app/remote-setup-visual.js"></script>
+    <script src="app/remote-setup-catalog.js"></script>
+    <script src="app/remote-setup-detect.js"></script>
+    <script src="app/remote-setup-detect-steps.js"></script>
+    <script src="app/remote-setup-manual.js"></script>
+    <script src="app/remote-setup-manual-steps.js"></script>
+    <script src="app/remote-setup-view.js"></script>
+    <script src="app/remote-setup-nav.js"></script>
+    <script src="app/remote-setup-gate.js"></script>
     <script src="app/settings-remote-list.js"></script>
     <script src="app/remote-profile-state.js"></script>
     <script src="app/remote-profile-ui.js"></script>

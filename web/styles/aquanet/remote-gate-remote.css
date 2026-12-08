@@ -1,0 +1,58 @@
+/* ===================================================================
+   Configuração do controle: brilho das teclas no controle da tela
+   =================================================================== */
+
+.remote-hotspot {
+    position: absolute;
+    width: 14%;
+    height: 7%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid transparent;
+    pointer-events: none;
+}
+
+.remote-hotspot.active {
+    border-color: #ffbe38;
+    background: radial-gradient(circle, rgba(255, 220, 120, 0.55) 0%, rgba(255, 190, 56, 0.12) 70%);
+    box-shadow: 0 0 0 2px rgba(255, 220, 120, 0.5), 0 0 20px rgba(255, 190, 56, 0.8);
+    animation: remoteGatePulse 1s ease-in-out infinite alternate;
+}
+
+.remote-gate-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.remote-gate-chip {
+    border: 1px solid rgba(120, 190, 255, 0.35);
+    border-radius: 99px;
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #9dc6ea;
+}
+
+.remote-gate-chip.active {
+    border-color: #ffbe38;
+    color: #ffe4a8;
+    box-shadow: 0 0 12px rgba(255, 190, 56, 0.55);
+    animation: remoteGateGlow 1s ease-in-out infinite alternate;
+}
+
+@keyframes remoteGatePulse {
+    from { opacity: 0.75; transform: translate(-50%, -50%) scale(0.96); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+}
+
+@keyframes remoteGateGlow {
+    from { opacity: 0.78; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 900px) {
+    .remote-gate-capture { grid-template-columns: 200px minmax(0, 1fr); }
+    .remote-gate-remote { width: 190px; height: 285px; }
+}

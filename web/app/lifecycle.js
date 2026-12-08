@@ -24,6 +24,7 @@
                 this.bindVodPlayerAutohide();
                 this.bindChannelLogoFallback();
                 this.bindSettingsModal();
+                this.bindRemoteGate();
                 this.bindReminderPopup();
                 this.bindLoginModal();
                 this.bindTouchControls();
@@ -44,9 +45,15 @@
                 }
                 this.renderLanguagePanel();
 
-                // Primeiro acesso: a escolha do idioma vem antes do login do provedor.
+                // Primeiro acesso: idioma e depois configuração do controle,
+                // antes do login do provedor.
                 if (window.AquanetI18n && !window.AquanetI18n.hasChosenLanguage()) {
                     this.openLanguageGate();
+                    return;
+                }
+
+                if (this.remoteProfileState && !this.remoteProfileState.setupDone) {
+                    this.openRemoteGate();
                     return;
                 }
 

@@ -29,6 +29,10 @@
         confirmLanguageGate(code) {
             if (i18n()) i18n().setLanguage(code);
             this.closeLanguageGate();
+            if (this.remoteProfileState && !this.remoteProfileState.setupDone) {
+                this.openRemoteGate();
+                return;
+            }
             this.initGenericIPTV();
         },
 

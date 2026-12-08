@@ -1,0 +1,80 @@
+/* ===================================================================
+   Configuração do controle: estrutura da tela e botões
+   =================================================================== */
+
+.remote-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(40, 110, 200, 0.45) 0%, rgba(4, 12, 28, 0.94) 60%),
+        rgba(2, 6, 14, 0.96);
+}
+
+.remote-gate-card {
+    width: min(1160px, 96vw);
+    max-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    border: 1px solid rgba(130, 200, 255, 0.5);
+    background: linear-gradient(180deg, rgba(20, 46, 88, 0.98) 0%, rgba(7, 20, 42, 0.99) 100%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+}
+
+.remote-gate-head {
+    padding: 16px 26px 10px;
+    text-align: center;
+    border-bottom: 1px solid rgba(120, 190, 255, 0.16);
+}
+
+.remote-gate-badge {
+    display: inline-block;
+    font-family: var(--osd-num-font);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: #ffbe38;
+}
+
+.remote-gate-title {
+    margin: 4px 0 3px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #eaf6ff;
+}
+
+.remote-gate-subtitle {
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #9dc6ea;
+}
+
+.remote-gate-body {
+    padding: 12px 22px 10px;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.remote-gate-catalog-title,
+.remote-gate-manual-title {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #ffbe38;
+    text-transform: uppercase;
+}
+
+.remote-gate-manual-title {
+    margin-top: 2px;
+}
+
+@media (max-height: 620px) {
+    .remote-gate-head { padding-top: 10px; }
+    .remote-gate-title { font-size: 20px; }
+}

@@ -1,0 +1,62 @@
+/* ===================================================================
+   Configuração do controle: botões, rodapé e foco
+   =================================================================== */
+
+.remote-gate-btn {
+    border: 1px solid rgba(120, 190, 255, 0.45);
+    border-radius: 8px;
+    padding: 8px 14px;
+    background: linear-gradient(180deg, rgba(30, 76, 140, 0.85) 0%, rgba(10, 32, 66, 0.95) 100%);
+    color: #dceeff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.remote-gate-btn.primary {
+    border-color: rgba(255, 200, 90, 0.7);
+    background: linear-gradient(180deg, #ffca4e 0%, #e79b16 100%);
+    color: #231502;
+}
+
+.remote-gate-btn.small {
+    padding: 6px 10px;
+    font-size: 11px;
+}
+
+.remote-gate-link {
+    border: 0;
+    background: transparent;
+    color: #9dc6ea;
+    font-family: inherit;
+    font-size: 11.5px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.remote-gate-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 22px 14px;
+    border-top: 1px solid rgba(120, 190, 255, 0.16);
+}
+
+.remote-gate-hint {
+    font-size: 11px;
+    color: #8fb6dc;
+}
+
+.remote-gate-foot-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.remote-gate [data-gate-focus].remote-focused {
+    outline: 2px solid #ffbe38;
+    outline-offset: 2px;
+    box-shadow: 0 0 18px rgba(255, 190, 56, 0.45);
+}

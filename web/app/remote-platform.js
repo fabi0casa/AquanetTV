@@ -11,6 +11,7 @@
 
     const isWebOS = /webos|web0s|lg browser|netcast/i.test(ua) || typeof window.webOS !== 'undefined';
     const isTizen = /tizen|smart-tv|smarttv|samsung/i.test(ua);
+    const isFireTV = /aft|fire\s*tv|firetv|fire-tv/i.test(ua);
     const isAndroidTV = hasNativeBridge || (!isWebOS && /android/i.test(ua));
 
     let id = 'browser';
@@ -18,6 +19,8 @@
         id = 'webos';
     } else if (isTizen) {
         id = 'tizen';
+    } else if (isFireTV) {
+        id = 'firetv';
     } else if (isAndroidTV) {
         id = 'android';
     }

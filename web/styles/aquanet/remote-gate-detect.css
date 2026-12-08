@@ -1,0 +1,90 @@
+/* ===================================================================
+   Configuração do controle: detecção automática
+   =================================================================== */
+
+.remote-gate-detect {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(120, 190, 255, 0.3);
+    background: rgba(6, 26, 54, 0.7);
+}
+
+.remote-gate-detect-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.remote-gate-detect-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: #eaf6ff;
+}
+
+.remote-gate-detect-status {
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: #9dc6ea;
+}
+
+.remote-gate-detect-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.remote-gate-probe {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(56, 239, 125, 0.45);
+    background: rgba(8, 40, 28, 0.55);
+}
+
+.remote-gate-probe-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.remote-gate-probe-step {
+    font-family: var(--osd-num-font);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #38ef7d;
+}
+
+.remote-gate-probe-wait {
+    font-size: 11px;
+    color: #9df7c0;
+}
+
+.remote-gate-probe-question {
+    margin-top: 4px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #eaf6ff;
+    line-height: 1.3;
+}
+
+.remote-gate-probe-help {
+    margin-top: 2px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: #9dc6ea;
+}
+
+.remote-gate-probe-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}

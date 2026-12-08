@@ -33,8 +33,7 @@
              * sem navegar na prévia do banner nem esperar OK.
              */
             profileZapsWithArrows() {
-                const id = (this.remoteProfileState && this.remoteProfileState.activeId) || '';
-                return id === 'firetv' || id === 'simples';
+                return Boolean(this.remoteProfile && this.remoteProfile.zapsWithArrows);
             },
     
             isActionAvailable(actionId) {

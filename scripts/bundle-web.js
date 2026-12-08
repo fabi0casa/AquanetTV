@@ -20,8 +20,19 @@ const usedIconNames = [
     'tv.png'
 ];
 
-// Miniaturas dos controles exibidas na aba CONTROLE REMOTO.
-const usedControllerImages = ['aquanet.png', 'firetv.png', 'generico.png', 'simples.png'];
+// Miniaturas dos controles: qualquer imagem em web/controles entra no bundle.
+const controllersDir = path.join(webDir, 'controles');
+const controllerMimes = {
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.webp': 'image/webp',
+    '.gif': 'image/gif',
+    '.svg': 'image/svg+xml'
+};
+const usedControllerImages = fs.existsSync(controllersDir)
+    ? fs.readdirSync(controllersDir).filter(file => controllerMimes[path.extname(file).toLowerCase()])
+    : [];
 
 // Ícones alternativos do DORFic, embutidos com o prefixo "dorfic/" para que
 // window.__AQUANET_ICONS["dorfic/<arquivo>"] exista também nas versões compiladas.
@@ -47,12 +58,11 @@ for (const file of dorficIconNames) {
 }
 
 for (const file of usedControllerImages) {
-    const filePath = path.join(webDir, 'controles', file);
-    if (fs.existsSync(filePath)) {
+    const filePath = path.join(controllersDir, file);
+    const mime = controllerMimes[path.extname(file).toLowerCase()];
+    if (fs.existsSync(filePath) && mime) {
         const buf = fs.readFileSync(filePath);
-        icons[`controles/${file}`] = `data:image/png;base64,${buf.toString('base64')}`;
-    } else {
-        console.warn('[bundle-web] Imagem de controle não encontrada:', file);
+        icons[`controles/${file}`] = `data:${mime};base64,${buf.toString('base64')}`;
     }
 }
 

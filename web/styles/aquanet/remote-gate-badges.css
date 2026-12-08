@@ -1,0 +1,55 @@
+/* ===================================================================
+   Configuração do controle: selos de compatibilidade e vazio
+   =================================================================== */
+
+.remote-gate-model-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+    min-height: 14px;
+}
+
+.remote-gate-badge {
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    padding: 1px 5px;
+    border-radius: 99px;
+}
+
+.remote-gate-badge.is-active {
+    background: #ffbe38;
+    color: #201302;
+}
+
+.remote-gate-badge.is-detected {
+    border: 1px solid #38ef7d;
+    color: #9df7c0;
+}
+
+.remote-gate-badge.is-compatible {
+    border: 1px solid rgba(90, 180, 255, 0.6);
+    color: #9fd0ff;
+}
+
+.remote-gate-badge.is-suggested {
+    border: 1px solid rgba(255, 190, 56, 0.5);
+    color: #ffe4a8;
+}
+
+.remote-gate-empty {
+    grid-column: 1 / -1;
+    padding: 16px;
+    text-align: center;
+    font-size: 12px;
+    color: #9dc6ea;
+}
+
+@media (max-width: 900px) {
+    .remote-gate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-height: 620px) {
+    .remote-gate-model-figure { height: 68px; }
+}

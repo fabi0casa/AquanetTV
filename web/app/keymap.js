@@ -52,16 +52,23 @@
         resolveRemoteAction(key, code) {
             const k = key || '';
             const c = Number(code) || 0;
+            const named = k !== '' && String(k).toLowerCase() !== 'unidentified';
 
             for (const action of Object.keys(this.remoteMap)) {
                 const binding = this.remoteMap[action];
                 if (!binding) continue;
-                if (binding.key && binding.key.toLowerCase() === String(k).toLowerCase()) return action;
+                if (named && binding.key && binding.key.toLowerCase() === String(k).toLowerCase()) return action;
                 if (binding.code && Number(binding.code) === c) return action;
             }
 
             const learned = typeof this.learnedActionFor === 'function' ? this.learnedActionFor(k, c) : null;
             if (learned) return learned;
+
+            const api = window.AquanetRemoteProfiles;
+            const profileAction = api && typeof api.actionFor === 'function'
+                ? api.actionFor(this.remoteProfile, k, c)
+                : null;
+            if (profileAction) return profileAction;
 
             return this.defaultActionFor(k, c);
         },
