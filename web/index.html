@@ -103,6 +103,7 @@
     <link rel="stylesheet" href="styles/dorfic/reduced-motion.css">
     <link rel="stylesheet" href="styles/dorfic/language.css">
     <link rel="stylesheet" href="styles/dorfic/remote-gate.css">
+    <link rel="stylesheet" href="styles/dorfic/remote-gate-controls.css">
     <link rel="stylesheet" href="styles/dorfic/overrides.css">
 </head>
 <body>
@@ -941,23 +942,77 @@
 
                 <section class="remote-gate-view hidden" id="remote-gate-manual-view">
                     <h4 class="remote-gate-manual-title" id="remote-gate-manual-title" data-i18n="remote.gate.manual.title">Como você quer configurar?</h4>
-                    <p class="remote-gate-manual-subtitle" id="remote-gate-manual-subtitle" data-i18n="remote.gate.manual.subtitle">O modo padrão pergunta todas as teclas. O simplificado mapeia só o essencial e usa atalhos.</p>
+                    <p class="remote-gate-manual-subtitle" id="remote-gate-manual-subtitle" data-i18n="remote.gate.manual.subtitle">Escolha o modo padrão para mapear todas as teclas. Se o seu controle tem poucos botões, escolha o simplificado: ele mapeia só o essencial e usa atalhos.</p>
                     <div class="remote-gate-modes" id="remote-gate-modes">
                         <button type="button" class="remote-gate-mode" data-remote-setup-mode="full" data-gate-focus>
                             <span class="remote-gate-mode-title" data-i18n="remote.gate.mode.full.title">Padrão</span>
-                            <span class="remote-gate-mode-desc" data-i18n="remote.gate.mode.full.desc">Pergunta todas as teclas: D-pad, OK, volume, canais, cores, mídia e ajustes.</span>
+                            <span class="remote-gate-mode-desc" data-i18n="remote.gate.mode.full.desc">Pergunta todas as teclas: D-pad, OK, volume, canais, cores, mídia e ajustes. Melhor compatibilidade.</span>
                         </button>
                         <button type="button" class="remote-gate-mode" data-remote-setup-mode="simple" data-gate-focus>
                             <span class="remote-gate-mode-title" data-i18n="remote.gate.mode.simple.title">Simplificado</span>
-                            <span class="remote-gate-mode-desc" data-i18n="remote.gate.mode.simple.desc">Só o essencial: D-pad, OK, voltar, volume e mudo. As setas laterais trocam de canal.</span>
+                            <span class="remote-gate-mode-desc" data-i18n="remote.gate.mode.simple.desc">Poucos botões? Mapeia só D-pad, OK, voltar, volume, mudo e MENU. As setas laterais trocam de canal.</span>
                         </button>
                     </div>
                     <button type="button" class="remote-gate-link" id="btn-remote-gate-manual-cancel" data-gate-focus data-i18n="remote.gate.capture.cancel">Cancelar configuração</button>
 
                     <div class="remote-gate-capture hidden" id="remote-gate-capture">
                         <div class="remote-gate-remote-wrap">
-                            <div class="remote-gate-remote" id="remote-gate-remote">
-                                <img class="remote-gate-remote-img" id="remote-gate-remote-img" alt="" data-i18n-alt="remote.gate.manual.imageAlt">
+                            <div class="remote-gate-remote" id="remote-gate-remote" role="img" aria-label="Controle padrão Aquanet" data-i18n-aria-label="remote.gate.manual.imageAlt">
+                                <div class="remote-control-panel remote-gate-panel">
+                                    <div class="remote-drag-bar">
+                                        <span class="remote-brand-text">AQUANET • SAT 2009</span>
+                                    </div>
+                                    <div class="remote-power-row">
+                                        <span class="remote-gate-power" aria-hidden="true"></span>
+                                        <span class="remote-led" aria-hidden="true"></span>
+                                        <span class="btn-remote-pill remote-gate-mute" data-hotspot="mute">MUTE</span>
+                                    </div>
+                                    <div class="remote-fn-row">
+                                        <span class="btn-remote-pill" data-hotspot="guide">GUIDE</span>
+                                        <span class="btn-remote-pill" data-hotspot="info">INFO</span>
+                                        <span class="btn-remote-pill" data-hotspot="settings">MINI</span>
+                                        <span class="btn-remote-pill" data-hotspot="back">EXIT</span>
+                                    </div>
+                                    <div class="remote-dpad-container">
+                                        <span class="dpad-btn dpad-up" data-hotspot="up">▲</span>
+                                        <span class="dpad-btn dpad-left" data-hotspot="left">◀</span>
+                                        <span class="dpad-center-ok" data-hotspot="ok">OK</span>
+                                        <span class="dpad-btn dpad-right" data-hotspot="right">▶</span>
+                                        <span class="dpad-btn dpad-down" data-hotspot="down">▼</span>
+                                    </div>
+                                    <div class="remote-rockers-row">
+                                        <div class="rocker-box">
+                                            <span class="btn-rocker" data-hotspot="vol_up">+</span>
+                                            <span class="rocker-label">VOL</span>
+                                            <span class="btn-rocker" data-hotspot="vol_down">-</span>
+                                        </div>
+                                        <div class="rocker-box">
+                                            <span class="btn-rocker" data-hotspot="ch_up">+</span>
+                                            <span class="rocker-label">CHAN</span>
+                                            <span class="btn-rocker" data-hotspot="ch_down">-</span>
+                                        </div>
+                                    </div>
+                                    <div class="remote-color-row">
+                                        <span class="btn-remote-color btn-color-red" data-hotspot="red"></span>
+                                        <span class="btn-remote-color btn-color-green" data-hotspot="green"></span>
+                                        <span class="btn-remote-color btn-color-yellow" data-hotspot="yellow"></span>
+                                        <span class="btn-remote-color btn-color-blue" data-hotspot="blue"></span>
+                                    </div>
+                                    <div class="remote-numpad-grid">
+                                        <span class="btn-num">1</span>
+                                        <span class="btn-num">2</span>
+                                        <span class="btn-num">3</span>
+                                        <span class="btn-num">4</span>
+                                        <span class="btn-num">5</span>
+                                        <span class="btn-num">6</span>
+                                        <span class="btn-num">7</span>
+                                        <span class="btn-num">8</span>
+                                        <span class="btn-num">9</span>
+                                        <span class="btn-num remote-gate-flash">FLASH</span>
+                                        <span class="btn-num">0</span>
+                                        <span class="btn-num remote-gate-flash">ENTER</span>
+                                    </div>
+                                </div>
                             </div>
                             <div class="remote-gate-chips" id="remote-gate-chips"></div>
                         </div>

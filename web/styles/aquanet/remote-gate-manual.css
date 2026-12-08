@@ -63,15 +63,8 @@
 
 .remote-gate-remote {
     position: relative;
-    width: 230px;
-    height: 345px;
-}
-
-.remote-gate-remote-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
+    width: 250px;
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
 }
 
 .remote-gate-capture-side {
