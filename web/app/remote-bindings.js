@@ -53,17 +53,6 @@
                 return table[actionId] || '';
             },
     
-            startRemoteTest() {
-                this.cancelRemoteDetection({ silent: true });
-                this.remoteTestMode = true;
-                this.remapAction = null;
-                const status = document.getElementById('remote-test-status');
-                if (status) {
-                    status.classList.add('active');
-                    status.innerText = window.AquanetI18n.t('remote.test.active');
-                }
-            },
-    
             resetRemoteMap() {
                 this.remoteMap = {};
                 this.persistRemoteOverrides();

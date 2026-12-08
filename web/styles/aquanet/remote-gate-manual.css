@@ -72,3 +72,13 @@
     gap: 6px;
 }
 
+.remote-gate-capture-target {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #ffbe38;
+    word-break: break-word;
+}
+

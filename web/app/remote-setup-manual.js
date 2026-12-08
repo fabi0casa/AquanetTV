@@ -10,13 +10,18 @@
 
     Object.assign(window.RetroTVController.prototype, {
         openRemoteGateManual() {
+            // A pergunta Padrão/Simplificado aparece sempre. O tipo do modelo
+            // só decide qual dos dois botões já vem focado.
             this.remoteGateMode = 'manual';
             this.remoteGateCapturing = false;
             this.renderRemoteGate();
-            const first = document.querySelector('#remote-gate-modes [data-remote-setup-mode]');
-            if (first) {
+            const recommended = this.remoteGateRecommendedMode();
+            const target = document.querySelector(
+                '#remote-gate-modes [data-remote-setup-mode="' + recommended + '"]'
+            );
+            if (target) {
                 const list = this.getRemoteGateFocusables();
-                this.focusRemoteGate(list.indexOf(first));
+                this.focusRemoteGate(list.indexOf(target));
             }
         },
 

@@ -782,7 +782,6 @@
                 <div class="settings-actions">
                     <button type="button" class="btn-modal btn-modal-load" id="btn-remote-setup" data-i18n="settings.remote.setup">Configurar controle</button>
                     <button type="button" class="btn-modal btn-modal-load" id="btn-remote-detect" data-i18n="settings.remote.detect">Detectar Meu Controle</button>
-                    <button type="button" class="btn-modal btn-modal-load" id="btn-remote-test" data-i18n="settings.remote.test">Testar Botões</button>
                     <button type="button" class="btn-modal btn-modal-cancel" id="btn-remote-reset" data-i18n="settings.remote.reset">Restaurar Padrão</button>
                 </div>
 
@@ -806,7 +805,7 @@
                     </div>
                 </div>
 
-                <div class="remote-test-status" id="remote-test-status" data-i18n="settings.remote.testStatus">Pressione "Testar Botões" e depois use o controle remoto.</div>
+                <div class="remote-test-status" id="remote-test-status" data-i18n="settings.remote.testStatus">Use Remapear em uma tecla para mapear o botão do seu controle.</div>
                 <div class="settings-field-label" data-i18n="settings.remote.keys">Teclas do perfil</div>
                 <div class="settings-remote-list" id="settings-remote-list"></div>
             </section>
@@ -1021,6 +1020,7 @@
                         </div>
                         <div class="remote-gate-capture-side">
                             <span class="remote-gate-probe-step" id="remote-gate-capture-step"></span>
+                            <div class="remote-gate-capture-target" id="remote-gate-capture-target"></div>
                             <p class="remote-gate-probe-question" id="remote-gate-capture-question"></p>
                             <p class="remote-gate-probe-help" id="remote-gate-capture-help"></p>
                             <span class="remote-gate-probe-wait" id="remote-gate-capture-status" data-i18n="remote.gate.detect.waiting">Aguardando a tecla...</span>
@@ -1146,6 +1146,7 @@
     <script src="app/language.js"></script>
     <script src="app/language-gate.js"></script>
     <script src="app/remote-setup-visual.js"></script>
+    <script src="app/remote-setup-catalog-selection.js"></script>
     <script src="app/remote-setup-catalog.js"></script>
     <script src="app/remote-setup-detect.js"></script>
     <script src="app/remote-setup-detect-steps.js"></script>

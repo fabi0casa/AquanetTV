@@ -111,12 +111,11 @@ XTREAM_URL=http://host:8080 XTREAM_USER=usuario XTREAM_PASS=senha npm run test:x
 
 Abra Configurações > Controle Remoto.
 
-- "Testar Botões": mostra o nome e o código da tecla detectada e a ação atribuída.
 - "Remapear": escolha uma ação e pressione a tecla desejada. Se a tecla já estiver em outra ação, o conflito é removido automaticamente.
 - "Padrão" (em cada linha): restaura somente aquela ação.
 - "Restaurar Padrão": limpa todo o mapa personalizado.
 
-O mapa é salvo localmente e aplicado imediatamente. Escape/Voltar cancela o teste ou o remapeamento.
+O mapa é salvo localmente e aplicado imediatamente. Escape/Voltar cancela o remapeamento.
 
 Observação: teclas que o Android TV/WebView não entrega ao aplicativo (por exemplo, teclas exclusivas de fabricante) não podem ser capturadas sem uma ponte nativa específica. D-pad, OK, voltar e as teclas que chegam ao WebView funcionam normalmente.
 

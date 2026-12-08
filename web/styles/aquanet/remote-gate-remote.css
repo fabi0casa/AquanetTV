@@ -27,6 +27,19 @@
     font-size: 13px;
 }
 
+/* Modo simplificado: o desenho mostra só as teclas que serão configuradas. */
+.remote-gate-remote.is-simple .remote-fn-row [data-hotspot="guide"],
+.remote-gate-remote.is-simple .remote-fn-row [data-hotspot="info"],
+.remote-gate-remote.is-simple .remote-rockers-row .rocker-box:nth-child(2),
+.remote-gate-remote.is-simple .remote-color-row,
+.remote-gate-remote.is-simple .remote-numpad-grid {
+    display: none;
+}
+
+.remote-gate-remote.is-simple .remote-fn-row {
+    grid-template-columns: repeat(2, 1fr);
+}
+
 /* Botão de energia: a pérola branca do controle antigo. */
 .remote-gate-power {
     position: relative;

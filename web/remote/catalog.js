@@ -42,6 +42,18 @@
     function capabilitiesFor(model) {
         const keymap = keymapFor(model);
         const caps = (keymap && keymap.capabilities) || {};
+        // Controle de poucos botões não tem cores, números nem canal, mesmo
+        // quando o keymap da família (Samsung, Android TV, LG) tem.
+        if (model && model.simple === true) {
+            return {
+                colors: false,
+                numbers: false,
+                channel: false,
+                volume: caps.volume !== false,
+                media: Boolean(caps.media),
+                zapsWithArrows: Boolean(keymap && keymap.zapsWithArrows)
+            };
+        }
         return {
             colors: caps.colors !== false,
             numbers: caps.numbers !== false,

@@ -41,7 +41,8 @@ html.theme-dorfic .remote-gate-mode-title {
     font-family: var(--d-num);
 }
 
-html.theme-dorfic .remote-gate-title {
+html.theme-dorfic .remote-gate-title,
+html.theme-dorfic .remote-gate-capture-target {
     color: #fffaf0;
     text-shadow: 0 2px 6px rgba(80, 18, 0, 0.5);
 }

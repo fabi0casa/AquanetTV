@@ -29,6 +29,12 @@
             const api = window.AquanetRemoteProfiles;
             if (!grid || !api) return;
 
+            // A lista tem dezenas de cartões com foto: só reconstrói a grade
+            // quando o conteúdo realmente muda (filtro, seleção, idioma).
+            const signature = this.remoteGateCatalogKey();
+            if (grid.childElementCount && signature === this.remoteGateCatalogSignature) return;
+            this.remoteGateCatalogSignature = signature;
+
             const filter = this.remoteGateFilter || 'all';
             const models = api.list().filter(function (model) {
                 return filter === 'all' || model.family === filter;
@@ -61,7 +67,7 @@
                 const name = model.model || model.name;
                 return `
                 <button type="button" class="remote-gate-model${model.id === selectedId ? ' selected' : ''}" data-gate-model="${model.id}" data-gate-focus title="${escapeHtml(model.description)}">
-                    <span class="remote-gate-model-figure"><img src="${escapeHtml(profileImage(model.image))}" alt=""></span>
+                    <span class="remote-gate-model-figure"><img src="${escapeHtml(profileImage(model.image))}" alt="" loading="lazy" decoding="async" draggable="false"></span>
                     <span class="remote-gate-model-brand">${escapeHtml(brand)}</span>
                     <span class="remote-gate-model-name">${escapeHtml(name)}</span>
                     <span class="remote-gate-model-badges">${badges.join('')}</span>
@@ -84,7 +90,7 @@
             const api = window.AquanetRemoteProfiles;
             const model = api && api.getProfile(id);
             this.remoteGateSelectedId = id;
-            this.renderRemoteGateCatalog();
+            this.setRemoteGateSelection(id);
             this.setRemoteGateStatus(t('remote.gate.modelSelected', { name: model ? model.name : id }));
             const list = this.getRemoteGateFocusables();
             const index = list.findIndex(function (el) {

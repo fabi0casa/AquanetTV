@@ -40,9 +40,6 @@
     
                 this.renderLanguagePanel();
                 
-                const test = document.getElementById('btn-remote-test');
-                if (test) test.addEventListener('click', () => this.startRemoteTest());
-    
                 const reset = document.getElementById('btn-remote-reset');
                 if (reset) reset.addEventListener('click', () => this.resetRemoteMap());
     

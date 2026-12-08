@@ -75,6 +75,21 @@
             this.focusRemoteGate(0);
         },
 
+        remoteGateManualProfile() {
+            const api = window.AquanetRemoteProfiles;
+            const state = this.remoteProfileState || {};
+            const id = this.remoteGateSelectedId || state.detectedId || state.activeId;
+            return api && id ? api.resolveProfile(id) : null;
+        },
+
+        // Modelo com poucos botões: sugere o modo simplificado, mas nunca
+        // pula a pergunta Padrão/Simplificado.
+        remoteGateRecommendedMode() {
+            const visual = window.AquanetRemoteSetupVisual;
+            const simple = visual && visual.isSimpleProfile(this.remoteGateManualProfile());
+            return simple ? 'simple' : 'full';
+        },
+
         closeRemoteGate() {
             const gate = document.getElementById('remote-gate');
             if (gate) gate.classList.add('hidden');

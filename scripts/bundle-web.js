@@ -30,9 +30,15 @@ const controllerMimes = {
     '.gif': 'image/gif',
     '.svg': 'image/svg+xml'
 };
-const usedControllerImages = fs.existsSync(controllersDir)
-    ? fs.readdirSync(controllersDir).filter(file => controllerMimes[path.extname(file).toLowerCase()])
-    : [];
+// As fotos ficam em subpastas por família (firetv/, google/, lg/, samsung/).
+function listControllerImages(dir, prefix) {
+    return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+        const relative = prefix ? prefix + '/' + entry.name : entry.name;
+        if (entry.isDirectory()) return listControllerImages(path.join(dir, entry.name), relative);
+        return controllerMimes[path.extname(entry.name).toLowerCase()] ? [relative] : [];
+    });
+}
+const usedControllerImages = fs.existsSync(controllersDir) ? listControllerImages(controllersDir, '') : [];
 
 // Ícones alternativos do DORFic, embutidos com o prefixo "dorfic/" para que
 // window.__AQUANET_ICONS["dorfic/<arquivo>"] exista também nas versões compiladas.

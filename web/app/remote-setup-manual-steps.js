@@ -19,7 +19,16 @@
 
         cancelRemoteGateManual() {
             this.remoteGateCapturing = false;
-            this.openRemoteGateManual();
+            // Durante a captura, cancelar volta ao Padrão/Simplificado.
+            if (this.remoteGateMode === 'manual-capture') {
+                this.openRemoteGateManual();
+                return;
+            }
+            // Já na pergunta de modo, cancelar fecha a configuração e volta
+            // para a lista de modelos.
+            this.remoteGateMode = 'catalog';
+            this.renderRemoteGate();
+            this.focusRemoteGate(0);
         }
     });
 })();

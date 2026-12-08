@@ -20,6 +20,15 @@
     // Teclas que o controle não tem: aparecem como chips logo abaixo dele.
     const CHIPS = ['play_pause'];
 
+    // Cada modelo diz se é simples (poucos botões) ou completo em models.js;
+    // o keymap é compartilhado por modelos bem diferentes.
+    function isSimpleProfile(profile) {
+        if (!profile) return false;
+        if (typeof profile.simple === 'boolean') return profile.simple;
+        const caps = profile.capabilities || {};
+        return caps.colors === false && caps.numbers === false;
+    }
+
     function t(key, vars) {
         return window.AquanetI18n.t(key, vars);
     }
@@ -30,6 +39,13 @@
 
     Object.assign(window.RetroTVController.prototype, {
         renderRemoteGateVisual(action) {
+            const simple = this.remoteGateManualMode === 'simple';
+            const remote = document.getElementById('remote-gate-remote');
+            if (remote) remote.classList.toggle('is-simple', simple);
+            // No modo simplificado a tecla de ajustes é o MENU do controle.
+            const menu = document.querySelector('#remote-gate-remote [data-hotspot="settings"]');
+            if (menu) menu.innerText = simple ? t('remote.gate.manual.menu') : 'MINI';
+
             const chips = document.getElementById('remote-gate-chips');
             const available = this.remoteGateManualActions || [];
             if (chips) {
@@ -75,6 +91,8 @@
                     total: actions.length
                 });
             }
+            const target = document.getElementById('remote-gate-capture-target');
+            if (target) target.innerText = this.getActionLabel(action);
             if (question) question.innerText = t('remote.gate.capture.question', { label: this.getActionLabel(action) });
             if (help) help.innerText = t('remote.gate.capture.help');
 
@@ -84,6 +102,7 @@
 
     window.AquanetRemoteSetupVisual = {
         actionList: actionList,
+        isSimpleProfile: isSimpleProfile,
         CHIPS: CHIPS
     };
 })();
