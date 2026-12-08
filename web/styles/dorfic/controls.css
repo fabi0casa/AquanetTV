@@ -50,6 +50,7 @@ html.theme-dorfic .btn-switch-provider {
 
 /* Foco: aro branco + halo de sol. Acontece em todo lugar do tema. */
 html.theme-dorfic .btn-modal.remote-focused,
+html.theme-dorfic .btn-close-modal.remote-focused,
 html.theme-dorfic .login-actions .btn-modal.remote-focused,
 html.theme-dorfic .account-card.remote-focused,
 html.theme-dorfic .theme-card.remote-focused,

@@ -35,7 +35,9 @@
             getQuickActionButtons() {
                 const list = document.getElementById('quick-actions-list');
                 if (!list) return [];
-                return Array.from(list.querySelectorAll('[data-quick-action]'));
+                const buttons = Array.from(list.querySelectorAll('[data-quick-action]'));
+                const close = document.getElementById('btn-quick-actions-close');
+                return close ? buttons.concat([close]) : buttons;
             },
     
             focusQuickAction(index) {
@@ -54,7 +56,10 @@
             activateQuickAction() {
                 const buttons = this.getQuickActionButtons();
                 const btn = buttons[this.quickActionsIndex || 0];
-                if (btn) this.runQuickAction(btn.getAttribute('data-quick-action'));
+                if (!btn) return;
+                const action = btn.getAttribute('data-quick-action');
+                if (action) this.runQuickAction(action);
+                else this.toggleQuickActions(false);
             },
     
             runQuickAction(id) {

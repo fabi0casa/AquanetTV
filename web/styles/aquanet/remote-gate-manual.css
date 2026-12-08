@@ -64,7 +64,6 @@
 .remote-gate-remote {
     position: relative;
     width: 250px;
-    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
 }
 
 .remote-gate-capture-side {

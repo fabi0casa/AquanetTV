@@ -52,8 +52,10 @@
             getSettingsFocusables() {
                 const panel = document.getElementById(`settings-panel-${this.settingsTab}`);
                 if (!panel) return [];
-                return Array.from(panel.querySelectorAll('button, input, [tabindex="0"]'))
-                    .filter(el => !el.disabled && el.offsetParent !== null);
+                const list = Array.from(panel.querySelectorAll('button, input, [tabindex="0"]'));
+                const close = document.getElementById('btn-close-settings');
+                if (close) list.push(close);
+                return list.filter(el => !el.disabled && el.offsetParent !== null);
             },
     
             focusSettingsIndex() {

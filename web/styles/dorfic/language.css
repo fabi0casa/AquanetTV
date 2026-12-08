@@ -1,43 +1,65 @@
-/* DORFic: escolha de idioma com o vidro quente do tema. */
+/* DORFic: escolha de idioma no laranja sólido dos outros modais do tema. */
 html.theme-dorfic .language-gate {
     background:
-        radial-gradient(circle at 50% 0%, rgba(255, 140, 30, 0.4) 0%, rgba(30, 10, 2, 0.94) 60%),
-        rgba(12, 5, 2, 0.97);
+        radial-gradient(circle at 50% 0%, rgba(255, 196, 0, 0.35) 0%, rgba(255, 106, 0, 0.18) 42%, rgba(150, 40, 0, 0.9) 100%),
+        #b43000;
 }
 
 html.theme-dorfic .language-gate-card {
-    border-color: rgba(255, 190, 120, 0.55);
-    background: linear-gradient(180deg, rgba(96, 40, 8, 0.97) 0%, rgba(38, 14, 3, 0.99) 100%);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 230, 190, 0.35);
+    background-color: #ef4f00;
+    background-image: var(--d-sheen);
+    border: 1px solid rgba(255, 255, 255, 0.52);
+    border-radius: 30px 10px 30px 10px;
+    box-shadow:
+        0 34px 90px rgba(84, 18, 0, 0.62),
+        inset 0 1px 1px rgba(255, 255, 255, 0.6),
+        0 0 0 1px rgba(255, 190, 80, 0.35),
+        0 0 60px rgba(255, 150, 20, 0.25);
 }
 
-html.theme-dorfic .language-gate-title,
-html.theme-dorfic .language-card,
-html.theme-dorfic .language-gate-subtitle {
-    color: #fff2e0;
+html.theme-dorfic .language-gate-title {
+    color: #fffaf0;
+    font-family: var(--d-num);
+    letter-spacing: 1.4px;
+    text-shadow: 0 2px 6px rgba(80, 18, 0, 0.5);
 }
 
 html.theme-dorfic .language-gate-subtitle,
 html.theme-dorfic .language-gate-hint {
-    color: #f2c9a0;
+    color: #ffe2be;
 }
 
 html.theme-dorfic .language-card {
-    border-color: rgba(255, 190, 120, 0.4);
-    background: linear-gradient(180deg, rgba(140, 62, 14, 0.85) 0%, rgba(58, 22, 5, 0.95) 100%);
+    background: #ee6014;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 14px 4px 14px 4px;
+    color: #fff6e6;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.24);
 }
 
 html.theme-dorfic .language-card:hover {
-    border-color: rgba(255, 210, 150, 0.7);
-    background: linear-gradient(180deg, rgba(165, 76, 20, 0.95) 0%, rgba(74, 28, 6, 0.98) 100%);
+    background: #ef6e29;
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #ffffff;
 }
 
 html.theme-dorfic .language-card.active {
-    border-color: #ffc46b;
-    box-shadow: inset 0 1px 1px rgba(255, 230, 190, 0.35), 0 0 12px rgba(255, 170, 70, 0.45);
+    background: linear-gradient(180deg, #fffbe0 0%, #ffd23c 44%, #ff9f00 84%, #ff6a00 100%);
+    border-color: rgba(255, 255, 255, 0.85);
+    color: #4a1200;
+    box-shadow: 0 0 18px rgba(255, 176, 30, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+html.theme-dorfic .language-card.remote-focused,
+html.theme-dorfic .language-card:focus {
+    outline: 2px solid #fffdf2;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px rgba(255, 122, 0, 0.45), 0 0 26px rgba(255, 190, 60, 0.6);
 }
 
 html.theme-dorfic .language-card-code {
-    color: #4a1c04;
+    color: #4a1200;
     background: linear-gradient(180deg, #fff3df 0%, #ffc98d 100%);
+    border-radius: 3px 9px 3px 9px;
+    font-family: var(--d-num);
 }

@@ -17,7 +17,7 @@
 
 .remote-gate-card {
     width: min(1160px, 96vw);
-    max-height: 94vh;
+    max-height: calc(100vh - 36px);
     display: flex;
     flex-direction: column;
     border-radius: 18px;
@@ -31,6 +31,7 @@
     padding: 16px 26px 10px;
     text-align: center;
     border-bottom: 1px solid rgba(120, 190, 255, 0.16);
+    flex: 0 0 auto;
 }
 
 .remote-gate-badge {
@@ -56,6 +57,7 @@
 }
 
 .remote-gate-body {
+    flex: 1 1 auto;
     padding: 12px 22px 10px;
     overflow-y: auto;
     min-height: 0;

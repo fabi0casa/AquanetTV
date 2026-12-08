@@ -1,3 +1,12 @@
+.modal-header .btn-close-modal {
+    margin-left: auto;
+}
+
+.btn-close-modal.remote-focused {
+    outline: 2px solid #8ec5fc;
+    outline-offset: 2px;
+}
+
 .btn-modal-cancel {
     background: linear-gradient(180deg, #3b5577 0%, #253952 48%, #1a2839 52%, #233750 100%);
     border: 1.5px solid rgba(255, 255, 255, 0.3);

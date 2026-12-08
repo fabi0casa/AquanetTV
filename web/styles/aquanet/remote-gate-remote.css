@@ -6,11 +6,10 @@
     display: flex !important;
 }
 
+/* Mesmas medidas do controle remoto antigo: só o clique é desligado. */
 .remote-gate-panel {
     position: static;
     width: 100%;
-    padding: 10px;
-    gap: 6px;
     cursor: default;
     pointer-events: none;
     user-select: none;
@@ -20,56 +19,43 @@
     cursor: default;
 }
 
-.remote-gate-panel .remote-brand-text { font-size: 12px; }
-.remote-gate-panel .btn-remote-pill { height: 27px; font-size: 10px; }
-.remote-gate-panel .remote-dpad-container { width: 120px; height: 120px; margin: 0 auto; }
-.remote-gate-panel .dpad-center-ok { width: 44px; height: 44px; font-size: 12px; }
-.remote-gate-panel .dpad-btn { width: 32px; height: 32px; font-size: 13px; }
-.remote-gate-panel .rocker-box { padding: 3px; }
-.remote-gate-panel .btn-rocker { width: 38px; height: 28px; font-size: 13px; }
-.remote-gate-panel .rocker-label { font-size: 9px; margin: 1px 0; }
-.remote-gate-panel .remote-color-row { gap: 6px; }
-.remote-gate-panel .btn-remote-color { width: 22px; height: 22px; }
-.remote-gate-panel .remote-numpad-grid { gap: 4px; }
-.remote-gate-panel .btn-num { height: 24px; font-size: 13px; }
-
-.remote-gate-power {
-    position: relative;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 110, 110, 0.6);
-    background: radial-gradient(circle at 35% 30%, #43201f 0%, #1a0a0a 72%);
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55), 0 0 10px rgba(255, 70, 70, 0.22);
-}
-
-.remote-gate-power::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: 21%;
-    width: 2px;
-    height: 30%;
-    transform: translateX(-50%);
-    border-radius: 2px;
-    background: #ff7474;
-}
-
-.remote-gate-power::after {
-    content: '';
-    position: absolute;
-    inset: 28% 27% 25%;
-    border: 2px solid #ff7474;
-    border-top-color: transparent;
-    border-radius: 50%;
-}
-
 .remote-gate-mute {
     width: 58px;
 }
 
 .remote-gate-flash {
     font-size: 13px;
+}
+
+/* Botão de energia: a pérola branca do controle antigo. */
+.remote-gate-power {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 26%, #ffffff 0%, #f4f7fa 44%, #ccd6df 78%, #8a97a3 100%);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+.remote-gate-power::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 19%;
+    width: 3px;
+    height: 30%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+    background: #1b1b1b;
+}
+
+.remote-gate-power::after {
+    content: '';
+    position: absolute;
+    inset: 27% 25% 23%;
+    border: 3px solid #1b1b1b;
+    border-top-color: transparent;
+    border-radius: 50%;
 }
 
 .remote-gate-panel [data-hotspot].active {

@@ -43,6 +43,7 @@
     gap: 14px;
     padding: 10px 22px 14px;
     border-top: 1px solid rgba(120, 190, 255, 0.16);
+    flex: 0 0 auto;
 }
 
 .remote-gate-hint {

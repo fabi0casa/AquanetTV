@@ -23,6 +23,9 @@
     
                 const cancel = document.getElementById('btn-cancel-playlist');
                 if (cancel) cancel.addEventListener('click', () => this.closePlaylistModal());
+
+                const close = document.getElementById('btn-close-playlist');
+                if (close) close.addEventListener('click', () => this.closePlaylistModal());
     
                 const confirm = document.getElementById('btn-confirm-playlist');
                 if (confirm) confirm.addEventListener('click', () => this.confirmPlaylistSelection());

@@ -59,8 +59,10 @@
 
                 const confirm = document.getElementById('btn-confirm-playlist');
                 const cancel = document.getElementById('btn-cancel-playlist');
+                const close = document.getElementById('btn-close-playlist');
                 if (confirm) confirm.classList.toggle('remote-focused', cursor === cards.length);
                 if (cancel) cancel.classList.toggle('remote-focused', cursor === cards.length + 1);
+                if (close) close.classList.toggle('remote-focused', cursor === cards.length + 2);
     
                 const btn = document.getElementById('btn-confirm-playlist');
                 if (btn) {
@@ -77,7 +79,7 @@
             movePlaylistModalSelection(delta) {
                 const ids = this.playlists.map(p => p.id);
                 if (!ids.length) return;
-                const total = ids.length + 2; // cards + Aplicar + Cancelar
+                const total = ids.length + 3; // cards + Aplicar + Cancelar + Fechar
                 let cursor = typeof this.playlistModalCursor === 'number' ? this.playlistModalCursor : -1;
                 if (cursor < 0) cursor = Math.max(0, ids.indexOf(this.modalSelectedPlaylist));
                 cursor = (cursor + delta + total) % total;
@@ -89,7 +91,7 @@
             activatePlaylistModalSelection() {
                 const ids = this.playlists.map(p => p.id);
                 const cursor = typeof this.playlistModalCursor === 'number' ? this.playlistModalCursor : -1;
-                if (cursor === ids.length + 1) {
+                if (cursor === ids.length + 1 || cursor === ids.length + 2) {
                     this.closePlaylistModal();
                     return;
                 }
