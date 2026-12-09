@@ -70,7 +70,7 @@
 
     // Fire TV: nenhum modelo tem números, teclas coloridas ou canal.
     add('firetv-alexa-1', 'firetv', 'fire-tv', 'Amazon', 'Fire TV Voice Remote', [], { image: 'firetv/firetv voice-remote.png', simple: true });
-    add('firetv-alexa-2', 'firetv', 'fire-tv', 'Amazon', 'Fire TV Stick Remote', [], { image: 'firetv/firetv stick-4k.png', simple: true });
+    add('firetv-alexa-2', 'firetv', 'fire-tv', 'Amazon', 'Fire TV Stick Remote', [], { image: 'firetv/firetv stick-remote.png', simple: true });
     add('firetv-alexa-3', 'firetv', 'fire-tv', 'Amazon', 'Fire TV Stick 4K', [], { image: 'firetv/firetv stick-4k.png', likely: true, simple: true });
     add('firetv-cube', 'firetv', 'fire-tv', 'Amazon', 'Fire TV Cube', [], { image: 'firetv/firetv cube.png', simple: true });
     add('firetv-toshiba', 'firetv', 'fire-tv', 'Toshiba', 'Fire TV Edition', [], { image: 'firetv/firetv toshiba.png', simple: true });

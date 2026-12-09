@@ -1,16 +1,21 @@
 /**
  * Aquanet TV - Escala proporcional da interface.
  * A interface é desenhada num palco de 1280x720 (styles/aquanet/ui-scale.css) e
- * este módulo calcula o fator que preenche a tela atual: no celular tudo fica
- * mais denso, na TV tudo fica maior, sem uma versão específica para cada um.
+ * este módulo calcula o tamanho dos componentes a partir da tela:
+ *   - 1280x720 (TV pequena) fica no tamanho base (1);
+ *   - telas menores (celular) encolhem junto, com piso de legibilidade;
+ *   - telas maiores (1080p, 4K) crescem de forma suave, sem exagero no guia.
  */
 (function () {
     'use strict';
 
     const BASE_WIDTH = 1280;
     const BASE_HEIGHT = 720;
-    const MIN_SCALE = 0.7;
-    const MAX_SCALE = 2;
+    // Abaixo de 1 o componente acompanha a tela; acima, cresce só 40% do
+    // excedente (1080p fica ~1,2x em vez de 1,5x).
+    const GROWTH = 0.4;
+    const MIN_SCALE = 0.55;
+    const MAX_SCALE = 2.2;
 
     function currentScale() {
         const width = document.documentElement.clientWidth || window.innerWidth || 0;
@@ -18,7 +23,8 @@
         if (!width || !height) return 1;
 
         const fit = Math.min(width / BASE_WIDTH, height / BASE_HEIGHT);
-        return Math.min(MAX_SCALE, Math.max(MIN_SCALE, fit));
+        const scale = fit > 1 ? 1 + (fit - 1) * GROWTH : fit;
+        return Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
     }
 
     function applyUiScale() {
