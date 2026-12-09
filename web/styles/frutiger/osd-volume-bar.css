@@ -33,7 +33,7 @@ html.theme-frutiger .osd-vol-badge {
     flex-shrink: 0;
     box-sizing: border-box;
     padding: 3px 4px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #d9f1ff 48%, #b7e2f7 52%, #e6f8ff 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, #d9f1ff 48%, #b7e2f7 52%, #e6f8ff 100%);
     border: 1px solid rgba(255, 255, 255, 0.82);
     border-radius: 10px;
     box-shadow:

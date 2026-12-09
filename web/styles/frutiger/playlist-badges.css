@@ -15,7 +15,7 @@ html.theme-frutiger .badge-select-active {
 
 html.theme-frutiger .badge-select-idle,
 html.theme-frutiger .badge-current {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #d9f1ff 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, #d9f1ff 100%);
     color: #0a4a75;
     border: 1px solid rgba(120, 200, 240, 0.9);
     text-shadow: none;

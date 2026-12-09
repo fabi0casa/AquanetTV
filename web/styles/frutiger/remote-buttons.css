@@ -1,6 +1,6 @@
 /* Teclas do controle, atalho flutuante e telas estreitas. */
 html.theme-frutiger .btn-rocker:active {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #d3f3ff 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, #d3f3ff 100%);
 }
 
 html.theme-frutiger .btn-remote-color {
@@ -16,7 +16,7 @@ html.theme-frutiger .remote-numpad-grid {
 
 html.theme-frutiger .btn-num {
     border-radius: 9px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #e0f3fd 52%, #c0e2f4 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, #e0f3fd 52%, #c0e2f4 100%);
     border: 1px solid rgba(255, 255, 255, 0.9);
     color: #0a4a75;
     font-family: var(--fa-num);
@@ -25,7 +25,7 @@ html.theme-frutiger .btn-num {
 }
 
 html.theme-frutiger .btn-num:active {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #d3f3ff 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, #d3f3ff 100%);
     transform: scale(0.95);
 }
 

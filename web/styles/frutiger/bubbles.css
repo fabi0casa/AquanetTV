@@ -1,0 +1,82 @@
+/*
+ * BOLHAS — as janelas do tema deixam de ser chapas brancas e viram
+ * bolhas de vidro: fundo azul bem leve, brilho redondo no canto alto,
+ * sombra azul por dentro e a imagem de fundo passando por trás.
+ */
+html.theme-frutiger .channel-info-banner,
+html.theme-frutiger .mini-guide-overlay,
+html.theme-frutiger .osd-volume-popup,
+html.theme-frutiger .osd-channel-entry,
+html.theme-frutiger .modal-satellite-login,
+html.theme-frutiger .remote-control-panel,
+html.theme-frutiger .settings-info,
+html.theme-frutiger .epg-notice-box {
+    background-color: rgba(196, 232, 251, 0.24);
+    background-image:
+        radial-gradient(circle at 24% 6%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 36%),
+        radial-gradient(circle at 86% 98%, rgba(56, 148, 198, 0.32) 0%, rgba(56, 148, 198, 0) 54%),
+        linear-gradient(180deg,
+            rgba(206, 236, 252, 0.55) 0%,
+            rgba(168, 218, 245, 0.48) 52%,
+            rgba(120, 190, 228, 0.44) 100%);
+    border-color: rgba(255, 255, 255, 0.72);
+    box-shadow:
+        0 14px 34px rgba(3, 34, 62, 0.34),
+        0 0 0 1px rgba(38, 132, 190, 0.36),
+        inset 0 1px 2px rgba(255, 255, 255, 0.92),
+        inset 0 -12px 24px rgba(46, 128, 178, 0.22);
+    backdrop-filter: blur(12px) saturate(1.2);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+}
+
+/* Cartões do VOD: bolhas menores, quase sem branco */
+html.theme-frutiger .vod-card,
+html.theme-frutiger .account-card,
+html.theme-frutiger .theme-card {
+    background-color: rgba(188, 228, 250, 0.22);
+    background-image:
+        radial-gradient(circle at 20% 4%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0) 44%),
+        linear-gradient(180deg,
+            rgba(198, 232, 251, 0.44) 0%,
+            rgba(150, 208, 240, 0.4) 100%);
+    border-color: rgba(255, 255, 255, 0.62);
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.85),
+        0 6px 16px rgba(4, 44, 74, 0.24);
+    backdrop-filter: blur(10px) saturate(1.15);
+    -webkit-backdrop-filter: blur(10px) saturate(1.15);
+}
+
+html.theme-frutiger .vod-card:hover,
+html.theme-frutiger .vod-card.focused,
+html.theme-frutiger .theme-card:hover {
+    background-color: rgba(210, 240, 253, 0.3);
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.95),
+        0 0 24px rgba(140, 224, 255, 0.6);
+}
+
+/* Chips e pastilhas de cromo: azul claro em vez de branco */
+html.theme-frutiger .vod-tab-btn,
+html.theme-frutiger .vod-category-btn,
+html.theme-frutiger .filter-chip,
+html.theme-frutiger .epg-playlist-chip,
+html.theme-frutiger .btn-remote-pill,
+html.theme-frutiger .btn-rocker,
+html.theme-frutiger .btn-inline-icon {
+    background: linear-gradient(180deg,
+        rgba(222, 243, 254, 0.7) 0%,
+        rgba(176, 222, 246, 0.62) 52%,
+        rgba(142, 202, 234, 0.6) 100%);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+html.theme-frutiger .vod-tab-btn:hover,
+html.theme-frutiger .vod-category-btn:hover,
+html.theme-frutiger .filter-chip:hover {
+    background: linear-gradient(180deg,
+        rgba(232, 248, 255, 0.78) 0%,
+        rgba(186, 230, 250, 0.7) 52%,
+        rgba(152, 210, 238, 0.66) 100%);
+}

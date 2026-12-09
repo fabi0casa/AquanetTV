@@ -1,7 +1,7 @@
 /* Cartões, páginas e episódios do VOD. */
 html.theme-frutiger .vod-card {
     background-color: var(--fa-tint);
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(214, 240, 252, 0.68) 100%);
+    background-image: linear-gradient(180deg, rgba(206, 234, 251, 0.59) 0%, rgba(214, 240, 252, 0.68) 100%);
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 12px;
     color: #07334f;
@@ -16,11 +16,11 @@ html.theme-frutiger .vod-card.focused {
 }
 
 html.theme-frutiger .vod-poster {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(148, 204, 232, 0.75) 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.70) 0%, rgba(148, 204, 232, 0.75) 100%);
 }
 
 html.theme-frutiger .vod-poster-fallback {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(160, 212, 238, 0.85) 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, rgba(160, 212, 238, 0.85) 100%);
     color: #0a4a75;
 }
 
@@ -69,13 +69,13 @@ html.theme-frutiger .vod-episodes {
 
 html.theme-frutiger .vod-episode-btn {
     border-radius: 10px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(205, 236, 250, 0.62) 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.55) 0%, rgba(205, 236, 250, 0.62) 100%);
     border: 1px solid rgba(255, 255, 255, 0.9);
     color: #07334f;
 }
 
 html.theme-frutiger .vod-episode-btn:hover {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #dcf4ff 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, #dcf4ff 100%);
     border-color: #ffffff;
     color: #063a5e;
 }

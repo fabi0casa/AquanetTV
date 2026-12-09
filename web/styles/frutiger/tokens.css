@@ -35,22 +35,25 @@ html.theme-frutiger {
     --fa-rim-soft: rgba(255, 255, 255, 0.4);
 
     /* Tinta do vidro: o fundo de todo painel, já translúcido */
-    --fa-tint: rgba(226, 244, 253, 0.3);
+    --fa-tint: rgba(190, 228, 250, 0.26);
+
+    /* Papel de parede do Frutiger Aero (só esta tema usa) */
+    --fa-wallpaper: url("../../media/aero-wallpaper.png");
 
     /* Vidro molhado: brilho duro na metade de cima */
     --fa-sheen:
         linear-gradient(180deg,
-            rgba(255, 255, 255, 0.9) 0%,
-            rgba(255, 255, 255, 0.5) 47%,
-            rgba(146, 212, 246, 0.42) 48%,
-            rgba(206, 240, 255, 0.32) 74%,
-            rgba(255, 255, 255, 0.58) 100%);
+            rgba(255, 255, 255, 0.62) 0%,
+            rgba(255, 255, 255, 0.34) 47%,
+            rgba(126, 200, 240, 0.42) 48%,
+            rgba(160, 218, 246, 0.34) 74%,
+            rgba(255, 255, 255, 0.4) 100%);
     --fa-panel:
-        radial-gradient(112% 66% at 50% -12%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 64%),
+        radial-gradient(112% 66% at 50% -12%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 64%),
         linear-gradient(180deg,
-            rgba(242, 251, 255, 0.84) 0%,
-            rgba(211, 236, 250, 0.8) 54%,
-            rgba(174, 221, 246, 0.76) 100%);
+            rgba(208, 238, 252, 0.6) 0%,
+            rgba(168, 218, 245, 0.54) 54%,
+            rgba(126, 194, 230, 0.5) 100%);
 
     --fa-font: 'Segoe UI', 'Titillium Web', Tahoma, sans-serif;
     --fa-num: 'Rajdhani', 'Bahnschrift', 'Segoe UI', sans-serif;

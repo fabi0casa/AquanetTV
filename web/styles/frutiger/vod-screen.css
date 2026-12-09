@@ -1,0 +1,52 @@
+/*
+ * FILMES & SÉRIES — o papel de parede do Frutiger Aero é o fundo da tela;
+ * o cabeçalho é vidro azul com o título em relevo.
+ */
+html.theme-frutiger .modal-vod-screen {
+    background-color: #0b62b8;
+    background-image:
+        linear-gradient(180deg,
+            rgba(6, 40, 82, 0.18) 0%,
+            rgba(6, 40, 82, 0.06) 42%,
+            rgba(6, 40, 82, 0.3) 100%),
+        var(--fa-wallpaper);
+    background-size: cover, cover;
+    background-position: center center, center center;
+    background-repeat: no-repeat, no-repeat;
+}
+
+html.theme-frutiger .vod-header {
+    position: relative;
+    z-index: 1;
+    background-color: rgba(174, 220, 246, 0.42);
+    background-image:
+        linear-gradient(180deg,
+            rgba(214, 240, 253, 0.62) 0%,
+            rgba(255, 255, 255, 0.28) 47%,
+            rgba(122, 196, 236, 0.42) 48%,
+            rgba(150, 212, 244, 0.55) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.62);
+    box-shadow: 0 6px 22px rgba(4, 44, 78, 0.26);
+}
+
+html.theme-frutiger .vod-header-brand {
+    gap: 12px;
+}
+
+html.theme-frutiger .vod-header-icon {
+    border-radius: 12px;
+    background:
+        radial-gradient(circle at 32% 24%, #ffffff 0 24%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(circle at 50% 50%, #d9f1ff 0%, #8ecbeb 58%, #3f8fbe 100%);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    box-shadow: 0 0 20px rgba(140, 224, 255, 0.6), inset 0 1px 2px #ffffff;
+    color: #0a4a75;
+}
+
+html.theme-frutiger .vod-title {
+    color: #063a5e;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}

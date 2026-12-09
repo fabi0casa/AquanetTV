@@ -34,7 +34,7 @@ html.theme-frutiger .channel-info-banner::after {
     left: 0;
     right: 0;
     height: 46%;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.2) 70%, rgba(255, 255, 255, 0) 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, rgba(255, 255, 255, 0.2) 70%, rgba(255, 255, 255, 0) 100%);
     pointer-events: none;
     animation: none;
 }
@@ -108,7 +108,7 @@ html.theme-frutiger .banner-audio-lang {
     padding: 2px 9px;
     border-radius: 8px;
     border: 1px solid rgba(120, 200, 240, 0.8);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(227, 245, 255, 0.62) 50%, rgba(200, 233, 251, 0.66) 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, rgba(227, 245, 255, 0.62) 50%, rgba(200, 233, 251, 0.66) 100%);
     font-family: var(--fa-num);
     font-size: 9px;
     font-weight: 700;

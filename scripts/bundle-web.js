@@ -91,10 +91,27 @@ if (controllerBytesBefore) {
     );
 }
 
+// Papeis de parede e imagens grandes do tema ficam em web/media e entram no
+// bundle como data URI, para o APK nao depender de nenhum arquivo externo.
+const mediaDir = path.join(webDir, 'media');
+const media = {};
+if (fs.existsSync(mediaDir)) {
+    for (const file of fs.readdirSync(mediaDir, { withFileTypes: true })) {
+        const mime = controllerMimes[path.extname(file.name).toLowerCase()];
+        if (!file.isFile() || !mime) continue;
+        media[file.name] = `data:${mime};base64,${fs.readFileSync(path.join(mediaDir, file.name)).toString('base64')}`;
+    }
+}
+
 function inlineIcons(text) {
     let out = text;
     for (const [name, dataUri] of Object.entries(icons)) {
         out = out.split(`icons/${name}`).join(dataUri);
+    }
+    for (const [name, dataUri] of Object.entries(media)) {
+        out = out.split(`../../media/${name}`).join(dataUri);
+        out = out.split(`../media/${name}`).join(dataUri);
+        out = out.split(`media/${name}`).join(dataUri);
     }
     return out;
 }

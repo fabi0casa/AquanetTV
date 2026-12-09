@@ -19,7 +19,7 @@ html.theme-frutiger .login-field-group label {
 
 html.theme-frutiger .login-field-group input,
 html.theme-frutiger .login-field-group select {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #f2fbff 46%, #e2f4fd 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, #f2fbff 46%, #e2f4fd 100%);
     border: 1px solid rgba(120, 200, 240, 0.9);
     border-radius: 9px;
     color: #07334f;
@@ -43,7 +43,7 @@ html.theme-frutiger .login-row-2col {
 }
 
 html.theme-frutiger .login-status-box {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(210, 238, 251, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, rgba(210, 238, 251, 0.9) 100%);
     border: 1px solid rgba(120, 200, 240, 0.7);
     border-radius: 9px;
     color: #0a4a75;

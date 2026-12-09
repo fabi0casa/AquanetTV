@@ -21,7 +21,7 @@ html.theme-frutiger .epg-grid-container {
 
 html.theme-frutiger .epg-grid-time-row,
 html.theme-frutiger .epg-timeline-header-track {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #d8eefb 48%, #b3def4 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, #d8eefb 48%, #b3def4 100%);
     border-bottom: 1px solid rgba(84, 168, 214, 0.6);
     color: #07334f;
     font-family: var(--fa-num);
@@ -54,7 +54,7 @@ html.theme-frutiger .epg-row:nth-child(even) {
 
 html.theme-frutiger .epg-channel-cell {
     border-right: 1px solid rgba(84, 168, 214, 0.5);
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.82) 0%, rgba(222, 242, 252, 0.9) 100%);
+    background: linear-gradient(90deg, rgba(206, 234, 251, 0.64) 0%, rgba(222, 242, 252, 0.9) 100%);
 }
 
 html.theme-frutiger .epg-channel-cell .cell-ch-num {

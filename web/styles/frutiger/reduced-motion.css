@@ -11,7 +11,7 @@ html.theme-frutiger .modal-actions {
 }
 
 html.theme-frutiger .modal-provider-switch-box {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(208, 238, 251, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, rgba(208, 238, 251, 0.9) 100%);
     border: 1px solid rgba(120, 200, 240, 0.7);
     border-radius: 12px;
     color: #07334f;
@@ -76,7 +76,7 @@ html.theme-frutiger .ui-icon {
 }
 
 html.theme-frutiger .profile-hint-menu {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #d9f1ff 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, #d9f1ff 100%);
     border: 1px solid rgba(120, 200, 240, 0.9);
     border-radius: 10px;
     color: #0a4a75;

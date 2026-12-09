@@ -16,7 +16,7 @@ html.theme-frutiger .system-keyboard-label {
 }
 
 html.theme-frutiger .system-keyboard-preview {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #f2fbff 46%, #e2f4fd 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, #f2fbff 46%, #e2f4fd 100%);
     border: 1px solid rgba(120, 200, 240, 0.9);
     border-radius: 9px;
     color: #07334f;
@@ -45,7 +45,7 @@ html.theme-frutiger .system-keyboard-done:active {
 }
 
 html.theme-frutiger .system-keyboard-key {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #e0f3fd 52%, #c0e2f4 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, #e0f3fd 52%, #c0e2f4 100%);
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 9px;
     color: #0a4a75;
@@ -54,7 +54,7 @@ html.theme-frutiger .system-keyboard-key {
 
 html.theme-frutiger .system-keyboard-key:active,
 html.theme-frutiger .system-keyboard-key.focused {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #d3f3ff 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, #d3f3ff 100%);
     border-color: #ffffff;
     color: #063a5e;
     outline: 2px solid #00c409;
@@ -66,7 +66,7 @@ html.theme-frutiger .system-keyboard-suggestions {
 }
 
 html.theme-frutiger .system-keyboard-suggestion {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #d9f1ff 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, #d9f1ff 100%);
     border: 1px solid rgba(120, 200, 240, 0.9);
     border-radius: 9px;
     color: #0a4a75;
@@ -90,13 +90,13 @@ html.theme-frutiger .system-keyboard-key-symbols.active {
 }
 
 html.theme-frutiger .system-keyboard-key-backspace {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #dff2fb 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, #dff2fb 100%);
     border-color: rgba(255, 255, 255, 0.9);
     color: #0a4a75;
 }
 
 html.theme-frutiger .system-keyboard-key-clear {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #ffdcd6 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, #ffdcd6 100%);
     border-color: rgba(224, 120, 100, 0.85);
     color: #7a2418;
 }

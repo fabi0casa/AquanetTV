@@ -1,7 +1,7 @@
 /* Catálogo, selos e controle desenhado da configuração. */
 html.theme-frutiger .remote-gate-filter,
 html.theme-frutiger .remote-gate-model {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(205, 236, 250, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.64) 0%, rgba(205, 236, 250, 0.9) 100%);
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 12px;
     color: #0a4a75;
@@ -10,7 +10,7 @@ html.theme-frutiger .remote-gate-model {
 
 html.theme-frutiger .remote-gate-filter:hover,
 html.theme-frutiger .remote-gate-model:hover {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #dcf4ff 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, #dcf4ff 100%);
     border-color: #ffffff;
 }
 

@@ -123,7 +123,7 @@ html.theme-frutiger .epg-playlist-bar {
 html.theme-frutiger .epg-playlist-chip {
     border-radius: 11px;
     border: 1px solid rgba(255, 255, 255, 0.75);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(198, 232, 249, 0.64) 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.55) 0%, rgba(198, 232, 249, 0.64) 100%);
     color: #0a4a75;
     font-family: var(--fa-num);
     font-size: 10.5px;

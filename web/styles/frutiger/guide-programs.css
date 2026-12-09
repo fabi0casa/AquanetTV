@@ -60,7 +60,7 @@ html.theme-frutiger .epg-empty-state {
 
 html.theme-frutiger .epg-bottom-bar {
     height: 44px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(180, 222, 243, 0.95) 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, rgba(180, 222, 243, 0.95) 100%);
     border-top: 1px solid rgba(255, 255, 255, 0.9);
     font-size: 11px;
     color: #07334f;

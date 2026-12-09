@@ -30,7 +30,7 @@ html.theme-frutiger .vod-next-track-fill {
 }
 
 html.theme-frutiger .vod-next-btn {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #e2f4fd 52%, #c3e4f5 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.62) 0%, #e2f4fd 52%, #c3e4f5 100%);
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 10px;
     color: #0a4a75;

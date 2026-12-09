@@ -23,7 +23,7 @@ html.theme-frutiger .mini-guide-overlay.hidden {
 html.theme-frutiger .mini-guide-header {
     background-color: rgba(191, 230, 250, 0.62);
     background-image:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.35) 48%, rgba(146, 212, 246, 0.45) 49%, rgba(196, 234, 250, 0.9) 100%);
+        linear-gradient(180deg, rgba(206, 234, 251, 0.64) 0%, rgba(255, 255, 255, 0.35) 48%, rgba(146, 212, 246, 0.45) 49%, rgba(196, 234, 250, 0.9) 100%);
     border-bottom: 1px solid rgba(84, 168, 214, 0.45);
     font-family: var(--fa-num);
     font-size: 11px;
@@ -93,7 +93,7 @@ html.theme-frutiger .mini-guide-item.selected .mini-guide-prog-text {
 }
 
 html.theme-frutiger .mini-guide-status-badge {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(217, 242, 255, 0.58) 100%);
+    background: linear-gradient(180deg, rgba(206, 234, 251, 0.51) 0%, rgba(217, 242, 255, 0.58) 100%);
     color: #0a4a75;
     text-shadow: none;
     box-shadow: 0 1px 2px rgba(6, 52, 90, 0.18);
