@@ -113,13 +113,23 @@
         },
 
         getVodGridColumns() {
+            // Chamado a cada seta no catálogo. getComputedStyle força recálculo
+            // de layout; o número de colunas só muda com o tamanho da tela.
+            const signature = `${window.innerWidth}x${window.innerHeight}:${this.vodView}`;
+            if (this._vodGridCols && this._vodGridColsSignature === signature) {
+                return this._vodGridCols;
+            }
+
+            let cols = 0;
             const grid = document.getElementById('vod-grid');
             if (grid) {
                 const template = getComputedStyle(grid).gridTemplateColumns;
-                const cols = template && template !== 'none' ? template.split(' ').filter(Boolean).length : 0;
-                if (cols > 0) return cols;
+                cols = template && template !== 'none' ? template.split(' ').filter(Boolean).length : 0;
             }
-            return 6;
+
+            this._vodGridCols = cols > 0 ? cols : 6;
+            this._vodGridColsSignature = signature;
+            return this._vodGridCols;
         }
     });
 })();

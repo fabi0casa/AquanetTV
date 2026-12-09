@@ -5,38 +5,46 @@
     'use strict';
 
     Object.assign(window.RetroTVController.prototype, {
+        setVodFocusedElement(el) {
+            const prev = this._vodFocusedEl;
+            if (prev === el) return;
+            if (prev && prev.classList) prev.classList.remove('focused');
+            this._vodFocusedEl = el || null;
+            if (el && el.classList) el.classList.add('focused');
+        },
+
         updateVodFocus() {
             if (!this.isVodOpen) return;
             const area = this.vodFocusArea;
+            let target = null;
 
-            this.getVodHeaderItems().forEach((el, idx) => {
-                el.classList.toggle('focused', area === 'header' && idx === (this.vodHeaderFocus || 0));
-            });
+            if (area === 'header') {
+                target = this.getVodHeaderItems()[this.vodHeaderFocus || 0] || null;
+            }
 
             if (this.vodView === 'episodes') {
-                const buttons = Array.from(document.querySelectorAll('[data-vod-episode]'));
-                buttons.forEach((btn, idx) => btn.classList.toggle('focused', area === 'grid' && idx === this.vodFocusIndex));
-                const target = buttons[this.vodFocusIndex];
-                if (target && area === 'grid') target.scrollIntoView({ block: 'nearest' });
+                if (area === 'grid') {
+                    target = document.querySelectorAll('[data-vod-episode]')[this.vodFocusIndex] || null;
+                }
+                this.setVodFocusedElement(target);
+                if (target) target.scrollIntoView({ block: 'nearest' });
                 return;
             }
 
-            const cats = Array.from(document.querySelectorAll('[data-vod-category]'));
-            cats.forEach((btn, idx) => btn.classList.toggle('focused', area === 'categories' && idx === this.vodFocusIndex));
-            if (area === 'categories' && cats[this.vodFocusIndex]) {
-                cats[this.vodFocusIndex].scrollIntoView({ block: 'nearest' });
+            if (area === 'categories') {
+                target = document.querySelectorAll('[data-vod-category]')[this.vodFocusIndex] || null;
+            } else if (area === 'grid') {
+                target = document.querySelectorAll('.vod-card')[this.vodFocusIndex] || null;
+            } else if (area === 'pager') {
+                const page = this.getVodPageButtons ? this.getVodPageButtons() : {};
+                const pageIndex = typeof this.vodPageFocus === 'number' ? this.vodPageFocus : 0;
+                target = pageIndex === 1 ? (page.next || null) : (page.prev || null);
             }
 
-            const cards = Array.from(document.querySelectorAll('.vod-card'));
-            cards.forEach((btn, idx) => btn.classList.toggle('focused', area === 'grid' && idx === this.vodFocusIndex));
-            if (area === 'grid' && cards[this.vodFocusIndex]) {
-                cards[this.vodFocusIndex].scrollIntoView({ block: 'nearest' });
-            }
-
-            const page = this.getVodPageButtons ? this.getVodPageButtons() : {};
-            const pageIndex = typeof this.vodPageFocus === 'number' ? this.vodPageFocus : 0;
-            if (page.prev) page.prev.classList.toggle('focused', area === 'pager' && pageIndex === 0);
-            if (page.next) page.next.classList.toggle('focused', area === 'pager' && pageIndex === 1);
+            // Só um item fica destacado por vez: trocar a classe do anterior é
+            // bem mais barato que percorrer as 48 posições da grade.
+            this.setVodFocusedElement(target);
+            if (target) target.scrollIntoView({ block: 'nearest' });
         }
     });
 })();

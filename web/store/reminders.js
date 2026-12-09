@@ -6,15 +6,21 @@
 
     const { KEYS, read, write } = window.AquanetStoreIO;
 
+    // isReminderSet() roda por bloco de programação ao montar o guia.
+    let cache = null;
+
     Object.assign(window.AquanetStore, {
         getReminders() {
+            if (cache) return cache;
             const list = read(KEYS.reminders, []);
-            return Array.isArray(list) ? list : [];
+            cache = Array.isArray(list) ? list : [];
+            return cache;
         },
 
         saveReminders(list) {
-            write(KEYS.reminders, Array.isArray(list) ? list : []);
-            return this.getReminders();
+            cache = Array.isArray(list) ? list : [];
+            write(KEYS.reminders, cache);
+            return cache;
         },
 
         getReminderKey(reminder) {

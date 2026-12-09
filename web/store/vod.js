@@ -8,6 +8,10 @@
     const { KEYS, read, write } = window.AquanetStoreIO;
     const MAX_ENTRIES = 300;
 
+    // O card do VOD consulta o progresso uma vez por item da grade. Normalizar
+    // o histórico fica em cache até a próxima gravação.
+    let cache = null;
+
     function normalize(key, value) {
         // Dados antigos guardavam apenas os segundos assistidos.
         if (typeof value === 'number') {
@@ -38,27 +42,37 @@
         keys.slice(0, keys.length - MAX_ENTRIES).forEach(key => { delete all[key]; });
     }
 
+    function load() {
+        if (cache) return cache;
+        const raw = read(KEYS.vodResume, {});
+        const out = {};
+        Object.keys(raw || {}).forEach(key => {
+            const entry = normalize(key, raw[key]);
+            if (entry) out[key] = entry;
+        });
+        cache = out;
+        return cache;
+    }
+
     Object.assign(window.AquanetStore, {
         getVodWatch() {
-            const raw = read(KEYS.vodResume, {});
-            const out = {};
-            Object.keys(raw || {}).forEach(key => {
-                const entry = normalize(key, raw[key]);
-                if (entry) out[key] = entry;
-            });
-            return out;
+            return Object.assign({}, load());
+        },
+
+        getVodWatchEntry(key) {
+            return key ? (load()[key] || null) : null;
         },
 
         saveVodWatch(key, data) {
             if (!key || !data) return;
-            const all = this.getVodWatch();
+            const all = load();
             all[key] = normalize(key, Object.assign({}, all[key] || {}, data, { at: Date.now() }));
             prune(all);
             write(KEYS.vodResume, all);
         },
 
         removeVodWatch(key) {
-            const all = this.getVodWatch();
+            const all = load();
             if (!key || !all[key]) return;
             delete all[key];
             write(KEYS.vodResume, all);

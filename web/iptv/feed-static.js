@@ -8,12 +8,14 @@ Object.assign(TVFeedGenerator.prototype, {
             ctx.drawImage(noise, 0, 0, w, h);
         }
 
+        const now = Date.now();
+
         if (Math.random() > 0.85) {
             ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
             ctx.fillRect(0, Math.random() * h, w, Math.random() * 20 + 5);
         }
 
-        const isFrame1 = (Math.floor(Date.now() / 1000) % 2 === 0);
+        const isFrame1 = (Math.floor(now / 1000) % 2 === 0);
         let currentImg = isFrame1 ? this.noSignalImg1 : this.noSignalImg2;
         if (!currentImg || !currentImg.complete || currentImg.naturalWidth === 0) {
             currentImg = (currentImg === this.noSignalImg1) ? this.noSignalImg2 : this.noSignalImg1;

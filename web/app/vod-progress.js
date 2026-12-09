@@ -69,8 +69,12 @@
             const ratio = duration ? Math.min(1, current / duration) : 0;
             const percent = (ratio * 100).toFixed(2) + '%';
 
-            if (this.vodProgressFill) this.vodProgressFill.style.width = percent;
-            if (this.vodProgressThumb) this.vodProgressThumb.style.left = percent;
+            if (this.vodProgressFill && this.vodProgressFill.style.width !== percent) {
+                this.vodProgressFill.style.width = percent;
+            }
+            if (this.vodProgressThumb && this.vodProgressThumb.style.left !== percent) {
+                this.vodProgressThumb.style.left = percent;
+            }
             if (this.vodProgressCurrent) this.vodProgressCurrent.textContent = this.formatVodTime(current);
             if (this.vodProgressTotal) this.vodProgressTotal.textContent = this.formatVodTime(duration);
 
@@ -79,7 +83,10 @@
                 if (video && video.buffered && video.buffered.length && duration) {
                     buffered = video.buffered.end(video.buffered.length - 1) / duration;
                 }
-                this.vodProgressBuffer.style.width = (Math.min(1, buffered) * 100).toFixed(2) + '%';
+                const bufferedPercent = (Math.min(1, buffered) * 100).toFixed(2) + '%';
+                if (this.vodProgressBuffer.style.width !== bufferedPercent) {
+                    this.vodProgressBuffer.style.width = bufferedPercent;
+                }
             }
 
             this.vodProgressTrack.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));

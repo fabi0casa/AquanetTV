@@ -51,17 +51,26 @@
                 hours = hours || 12;
                 const minutes = String(now.getMinutes()).padStart(2, '0');
 
+                // Tudo aqui muda no máximo a cada minuto. O intervalo é de 1s,
+                // então sem esta checagem a interface era reescrita 60x mais.
+                const bannerText = `${dayStr} ${String(date).padStart(2, '0')}/${String(month).padStart(2, '0')} ${hours}:${minutes}${ampm}`;
+                const epgText = `${dayStr} ${hours}:${minutes}${ampm}`;
+                const loginText = `${hours}:${minutes} ${ampm.toUpperCase()}`;
+                const signature = `${bannerText}|${epgText}|${dateLabel}|${loginText}`;
+                if (this._clockSignature === signature) return;
+                this._clockSignature = signature;
+
                 const bannerTimeEl = document.getElementById('banner-current-time');
-                if (bannerTimeEl) bannerTimeEl.innerText = `${dayStr} ${String(date).padStart(2, '0')}/${String(month).padStart(2, '0')} ${hours}:${minutes}${ampm}`;
+                if (bannerTimeEl) bannerTimeEl.innerText = bannerText;
 
                 const epgTimeEl = document.getElementById('epg-current-time');
-                if (epgTimeEl) epgTimeEl.innerText = `${dayStr} ${hours}:${minutes}${ampm}`;
+                if (epgTimeEl) epgTimeEl.innerText = epgText;
 
                 const epgDateEl = document.getElementById('epg-date-label');
                 if (epgDateEl) epgDateEl.innerText = dateLabel;
     
                 const loginClockEl = document.getElementById('modal-login-clock');
-                if (loginClockEl) loginClockEl.innerText = `${hours}:${minutes} ${ampm.toUpperCase()}`;
+                if (loginClockEl) loginClockEl.innerText = loginText;
     
                 const hourHand = document.getElementById('clock-hour-hand');
                 const minHand = document.getElementById('clock-minute-hand');

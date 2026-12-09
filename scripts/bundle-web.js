@@ -4,6 +4,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { resizePng } = require('./png-resize');
 
 const rootDir = path.join(__dirname, '..');
 const webDir = path.join(rootDir, 'web');
@@ -21,6 +22,10 @@ const usedIconNames = [
 ];
 
 // Miniaturas dos controles: qualquer imagem em web/controles entra no bundle.
+// O bundle embute uma versão reduzida (as fotos chegam a 2500 px de altura e
+// aparecem em ~110 px); os arquivos originais não são alterados.
+const CONTROLLER_MAX_SIDE = 480;
+
 const controllersDir = path.join(webDir, 'controles');
 const controllerMimes = {
     '.png': 'image/png',
@@ -63,13 +68,27 @@ for (const file of dorficIconNames) {
     icons[`dorfic/${file}`] = `data:image/png;base64,${fs.readFileSync(filePath).toString('base64')}`;
 }
 
+let controllerBytesBefore = 0;
+let controllerBytesAfter = 0;
+
 for (const file of usedControllerImages) {
     const filePath = path.join(controllersDir, file);
     const mime = controllerMimes[path.extname(file).toLowerCase()];
     if (fs.existsSync(filePath) && mime) {
-        const buf = fs.readFileSync(filePath);
+        const original = fs.readFileSync(filePath);
+        const buf = mime === 'image/png' ? resizePng(original, CONTROLLER_MAX_SIDE) : original;
+        controllerBytesBefore += original.length;
+        controllerBytesAfter += buf.length;
         icons[`controles/${file}`] = `data:${mime};base64,${buf.toString('base64')}`;
     }
+}
+
+if (controllerBytesBefore) {
+    console.log(
+        '[bundle-web] Controles:', usedControllerImages.length, 'imagens,',
+        Math.round(controllerBytesBefore / 1024), 'KB ->',
+        Math.round(controllerBytesAfter / 1024), 'KB'
+    );
 }
 
 function inlineIcons(text) {

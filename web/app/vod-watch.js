@@ -19,7 +19,7 @@
     Object.assign(window.RetroTVController.prototype, {
         getVodWatchEntry(key) {
             if (!key) return null;
-            return this.store.getVodWatch()[key] || null;
+            return this.store.getVodWatchEntry(key);
         },
 
         isVodWatched(key) {

@@ -6,6 +6,11 @@
 
     const { KEYS, read, write, remove } = window.AquanetStoreIO;
 
+    // A conta ativa é consultada em todo favorito/grade de EPG. Guardar o id
+    // evita um JSON.parse de localStorage por chamada.
+    let activeId = null;
+    let activeIdLoaded = false;
+
     Object.assign(window.AquanetStore, {
         accountSignature(config) {
             if (!config) return '';
@@ -28,12 +33,18 @@
         },
 
         getActiveAccountId() {
-            const id = read(KEYS.activeAccount, null);
-            return typeof id === 'string' && id ? id : null;
+            if (!activeIdLoaded) {
+                const id = read(KEYS.activeAccount, null);
+                activeId = typeof id === 'string' && id ? id : null;
+                activeIdLoaded = true;
+            }
+            return activeId;
         },
 
         setActiveAccountId(id) {
-            if (id) write(KEYS.activeAccount, String(id));
+            activeId = id ? String(id) : null;
+            activeIdLoaded = true;
+            if (id) write(KEYS.activeAccount, activeId);
             else remove(KEYS.activeAccount);
         },
 

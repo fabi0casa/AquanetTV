@@ -15,7 +15,7 @@
   - `web/i18n/`: runtime de idiomas (`window.AquanetI18n`).
   - `web/locales/`: textos por idioma. `*.json` são a fonte; `locales.js` é gerado.
   - `web/icons/` e `web/controles/`: imagens embutidas no bundle. **Não editar.**
-- `scripts/`: build, bundle, mock e testes (`bundle-web.js`, `export-html.js`, `xtream-mock.js`, `xtream-smoke.js`, `preparar-android.js`, `extrair-tgz.js`, `expo-plugin-pacote-android.js`).
+- `scripts/`: build, bundle, mock e testes (`bundle-web.js`, `png-codec.js`, `png-resize.js`, `export-html.js`, `xtream-mock.js`, `xtream-smoke.js`, `preparar-android.js`, `extrair-tgz.js`, `expo-plugin-pacote-android.js`).
 - `platforms/`: arquivos específicos de Windows (Electron) e LG webOS.
 - `bundledHtml.js`: gerado por `npm run bundle:web`. **Nunca editar à mão.**
 

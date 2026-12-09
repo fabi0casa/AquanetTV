@@ -49,42 +49,54 @@
                     channel = fallback;
                 }
     
-                const elNum = document.getElementById('banner-ch-num');
-                const elCode = document.getElementById('banner-ch-code');
-                const elTitle = document.getElementById('banner-prog-title');
-                const elLang = document.getElementById('banner-lang');
-                const elTimeslot = document.getElementById('banner-timeslot');
-                const elRating = document.getElementById('banner-rating');
-                const elFavTag = document.getElementById('banner-favorites-tag');
-    
-                if (elNum) elNum.innerText = channel.id || padChannel(channel.number || 0);
-                if (elCode) elCode.innerText = channel.name || channel.code || '';
-                if (elTitle) elTitle.innerText = channel.title || '';
-                if (elLang) elLang.innerText = channel.language || t('banner.audioLanguage');
-                if (elTimeslot) elTimeslot.innerText = channel.timeSlot || '';
-                if (elRating) elRating.innerText = channel.rating || t('common.free');
-    
-                const logoOrb = document.querySelector('.banner-channel-badge .logo-orb');
-                if (logoOrb) {
+                // O banner muda a cada zap: manter as referências evita sete
+                // getElementById + um querySelector por troca de canal.
+                if (!this._bannerEls) {
+                    this._bannerEls = {
+                        num: document.getElementById('banner-ch-num'),
+                        code: document.getElementById('banner-ch-code'),
+                        title: document.getElementById('banner-prog-title'),
+                        lang: document.getElementById('banner-lang'),
+                        timeslot: document.getElementById('banner-timeslot'),
+                        rating: document.getElementById('banner-rating'),
+                        favTag: document.getElementById('banner-favorites-tag'),
+                        logoOrb: document.querySelector('.banner-channel-badge .logo-orb')
+                    };
+                }
+                const els = this._bannerEls;
+
+                if (els.num) els.num.innerText = channel.id || padChannel(channel.number || 0);
+                if (els.code) els.code.innerText = channel.name || channel.code || '';
+                if (els.title) els.title.innerText = channel.title || '';
+                if (els.lang) els.lang.innerText = channel.language || t('banner.audioLanguage');
+                if (els.timeslot) els.timeslot.innerText = channel.timeSlot || '';
+                if (els.rating) els.rating.innerText = channel.rating || t('common.free');
+
+                const logoKey = channel.logo || '';
+                if (els.logoOrb && this._bannerLogoKey !== logoKey) {
+                    this._bannerLogoKey = logoKey;
                     const fallbackLogo = '<img src="icons/tv.png" alt="">';
                     if (channel.logo) {
-                        logoOrb.innerHTML = `<img src="${escapeHtml(channel.logo)}" alt="" data-logo-fallback="1">`;
-                        const logoImg = logoOrb.querySelector('img');
+                        els.logoOrb.innerHTML = `<img src="${escapeHtml(channel.logo)}" alt="" data-logo-fallback="1">`;
+                        const logoImg = els.logoOrb.querySelector('img');
                         if (logoImg) {
-                            logoImg.onerror = () => { logoOrb.innerHTML = fallbackLogo; };
+                            logoImg.onerror = () => { els.logoOrb.innerHTML = fallbackLogo; };
                         }
                     } else {
-                        logoOrb.innerHTML = fallbackLogo;
+                        els.logoOrb.innerHTML = fallbackLogo;
                     }
                 }
-    
-                if (elFavTag) {
+
+                if (els.favTag) {
                     const playlistName = this.getPlaylistName();
                     const favorite = channel.number !== 0 && this.store.isFavorite(channel.key);
                     const viewingOther = channel !== this.channels[this.currentChannelIndex];
                     let text = t('banner.playlist', { name: playlistName }) + (favorite ? t('banner.favoriteSuffix') : '');
                     if (viewingOther) text += t('banner.pressOkToWatch');
-                    elFavTag.innerHTML = `<span>${escapeHtml(text)}</span>`;
+                    if (this._bannerFavText !== text) {
+                        this._bannerFavText = text;
+                        els.favTag.innerHTML = `<span>${escapeHtml(text)}</span>`;
+                    }
                 }
             },
     
