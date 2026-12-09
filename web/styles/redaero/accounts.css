@@ -1,0 +1,100 @@
+/* Cartões de conta: vidro claro, selo verde, botões de cromo. */
+html.theme-redaero .account-list,
+html.theme-redaero .login-accounts-list {
+    gap: 8px;
+}
+
+html.theme-redaero .account-card {
+    background-color: var(--ra-tint);
+    background-image: linear-gradient(180deg, rgba(255, 174, 171, 0.66) 0%, rgba(226, 26, 8, 0.74) 100%);
+    border: 1px solid rgba(247, 228, 227, 1);
+    border-radius: 13px;
+    box-shadow: inset 0 1px 1px #f7e4e3, 0 2px 6px rgba(66, 13, 11, 0.16);
+    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+html.theme-redaero .account-card:hover {
+    background-color: rgba(226, 26, 8, 0.56);
+    border-color: #f7e4e3;
+}
+
+html.theme-redaero .account-card.active {
+    border-color: rgba(196, 7, 0, 0.9);
+    background-color: rgba(226, 26, 8, 0.62);
+    box-shadow:
+        0 0 20px rgba(196, 7, 0, 0.5),
+        inset 0 1px 1px #f7e4e3;
+}
+
+html.theme-redaero .account-card-head {
+    gap: 8px;
+}
+
+html.theme-redaero .account-card-type {
+    color: #420d0b;
+    border-color: rgba(255, 80, 74, 0.9);
+    background: rgba(226, 26, 8, 1);
+    font-family: var(--ra-num);
+    letter-spacing: 1.2px;
+}
+
+html.theme-redaero .account-card-badge {
+    background: linear-gradient(180deg, #f7e4e3, #ff2921 52%, #c40700);
+    color: #420d0b;
+    font-family: var(--ra-num);
+    letter-spacing: 1px;
+    box-shadow: inset 0 1px 1px #f7e4e3;
+}
+
+html.theme-redaero .account-card-url {
+    color: #420d0b;
+    text-shadow: none;
+    letter-spacing: 0.2px;
+}
+
+html.theme-redaero .account-card-line {
+    gap: 8px;
+}
+
+html.theme-redaero .account-card-label {
+    color: rgba(66, 13, 11, 0.67);
+    font-family: var(--ra-num);
+    letter-spacing: 1.4px;
+}
+
+html.theme-redaero .account-card-value {
+    color: #420d0b;
+}
+
+html.theme-redaero .account-card-eye {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 52%, #ff9e9a 100%);
+    border-color: rgba(247, 228, 227, 1);
+    color: #420d0b;
+    border-radius: 7px;
+}
+
+html.theme-redaero .account-card-eye.revealed {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 52%, #ff847f 100%);
+    color: #420d0b;
+}
+
+html.theme-redaero .account-card-password {
+    color: #420d0b;
+    letter-spacing: 2px;
+}
+
+html.theme-redaero .account-card-btn {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 9px;
+    cursor: pointer;
+    color: #420d0b;
+    background: linear-gradient(180deg, #ff2a1b 0%, #ff2921 48%, #c40700 100%);
+    border: 1px solid rgba(247, 228, 227, 0.92);
+    box-shadow:
+        inset 0 1px 2px #f7e4e3,
+        inset 0 -1px 2px rgba(66, 13, 11, 0.22),
+        0 2px 5px rgba(66, 13, 11, 0.25);
+    text-shadow: 0 1px 1px rgba(247, 228, 227, 0.67);
+}

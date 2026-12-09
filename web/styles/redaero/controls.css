@@ -1,0 +1,125 @@
+/*
+ * BOTÕES E JANELAS — o botão principal é a pastilha verde polida
+ * dos anos 2000; o secundário é cromo claro.
+ */
+html.theme-redaero .btn-modal {
+    padding: 9px 18px;
+    border-radius: 12px;
+    font-family: var(--ra-num);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+html.theme-redaero .btn-modal-cancel {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 48%, #ff9490 52%, #ff2a1b 100%);
+    border: 1px solid rgba(247, 228, 227, 0.92);
+    color: #420d0b;
+    text-shadow: none;
+    box-shadow: inset 0 1px 1px #f7e4e3, 0 2px 6px rgba(66, 13, 11, 0.22);
+}
+
+html.theme-redaero .btn-modal-cancel:hover {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 48%, #ffaaa7 52%, #ff2a1b 100%);
+    border-color: #f7e4e3;
+    color: #420d0b;
+}
+
+html.theme-redaero .btn-modal-load,
+html.theme-redaero .btn-modal-connect {
+    background: linear-gradient(180deg, #ff2a1b 0%, #ff2921 42%, #c40700 78%, #c40700 100%);
+    border: 1px solid rgba(247, 228, 227, 0.92);
+    color: #420d0b;
+    text-shadow: 0 1px 0 rgba(247, 228, 227, 0.67);
+    box-shadow:
+        0 8px 20px rgba(66, 13, 11, 0.36),
+        inset 0 1px 1px #f7e4e3,
+        inset 0 -8px 14px rgba(66, 13, 11, 0.28);
+}
+
+html.theme-redaero .btn-modal-load:hover,
+html.theme-redaero .btn-modal-connect:hover {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff8985 42%, #ff3932 78%, #420d0b 100%);
+    transform: translateY(-1px);
+}
+
+html.theme-redaero .btn-close-modal {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 50%, #ff8f8b 100%);
+    border: 1px solid rgba(247, 228, 227, 1);
+    color: #420d0b;
+    box-shadow: inset 0 1px 1px #f7e4e3;
+}
+
+html.theme-redaero .btn-close-modal:hover {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 50%, #ffa6a3 100%);
+    color: #420d0b;
+}
+
+html.theme-redaero .btn-inline-icon {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 52%, #ff9e9a 100%);
+    border: 1px solid rgba(247, 228, 227, 1);
+    color: #420d0b;
+    border-radius: 9px;
+}
+
+html.theme-redaero .btn-switch-provider {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 52%, #ff9e9a 100%);
+    border: 1px solid rgba(247, 228, 227, 1);
+    color: #420d0b;
+    border-radius: 10px;
+}
+
+/* Foco: aro branco e halo ciano, em todo lugar do tema */
+html.theme-redaero .btn-modal.remote-focused,
+html.theme-redaero .btn-close-modal.remote-focused,
+html.theme-redaero .login-actions .btn-modal.remote-focused,
+html.theme-redaero .account-card.remote-focused,
+html.theme-redaero .theme-card.remote-focused,
+html.theme-redaero .vod-player-btn.remote-focused,
+html.theme-redaero .quick-actions-list button.remote-focused,
+html.theme-redaero .settings-panel .remote-focused,
+html.theme-redaero .filter-chip.remote-focused,
+html.theme-redaero .vod-tab-btn.remote-focused,
+html.theme-redaero .vod-category-btn.focused,
+html.theme-redaero .vod-card.focused,
+html.theme-redaero .vod-page-btn.focused,
+html.theme-redaero .playlist-card.focused,
+html.theme-redaero .remote-profile-card.remote-focused,
+html.theme-redaero .remote-map-row button.remote-focused {
+    outline: 2px solid #f7e4e3 !important;
+    outline-offset: 2px;
+    box-shadow:
+        0 0 0 5px rgba(255, 51, 44, 0.56),
+        0 0 26px rgba(255, 114, 109, 0.84) !important;
+}
+
+html.theme-redaero .settings-panel button:focus,
+html.theme-redaero .settings-panel input:focus,
+html.theme-redaero .settings-tab-btn:focus,
+html.theme-redaero .login-tab-btn.remote-focused,
+html.theme-redaero .login-tab-panel input.remote-focused {
+    outline: 2px solid #f7e4e3;
+    outline-offset: 2px;
+}
+
+/* Janela de login: vidro claro com bolhas no canto superior */
+html.theme-redaero .modal-satellite-login {
+    background-color: #d81a06;
+    background-image:
+        radial-gradient(circle at 94% 8%, rgba(247, 228, 227, 0.92) 0 6px, rgba(247, 228, 227, 0.34) 7px, rgba(247, 228, 227, 0) 14px),
+        var(--ra-panel);
+    border: 2px solid rgba(247, 228, 227, 0.9);
+    border-radius: 20px;
+    box-shadow:
+        0 30px 80px rgba(66, 13, 11, 0.62),
+        0 0 0 1px rgba(228, 8, 0, 0.56),
+        0 0 60px rgba(255, 114, 109, 0.34),
+        inset 0 1px 1px #f7e4e3;
+}
+
+html.theme-redaero .modal-satellite-login::before {
+    height: 22%;
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.78) 0%, rgba(226, 26, 8, 0) 100%);
+    border-radius: 20px 20px 0 0;
+}

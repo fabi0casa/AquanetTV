@@ -1,0 +1,34 @@
+/* Selos de playlist dentro das listas. */
+html.theme-yellowaero .playlist-action-badge {
+    font-family: var(--ya-num);
+    letter-spacing: 1.2px;
+    border-radius: 9px;
+}
+
+html.theme-yellowaero .badge-select-active {
+    background: linear-gradient(180deg, #ffe53d 0%, #ffe121 48%, #c4aa00 100%);
+    color: #423a0b !important;
+    border: 1px solid #f7f4e3 !important;
+    box-shadow: 0 0 14px rgba(196, 170, 0, 0.67), inset 0 1px 1px #f7f4e3;
+    text-shadow: none !important;
+}
+
+html.theme-yellowaero .badge-select-idle,
+html.theme-yellowaero .badge-current {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #ffe53d 100%);
+    color: #423a0b;
+    border: 1px solid rgba(255, 231, 74, 1);
+    text-shadow: none;
+}
+
+html.theme-yellowaero #modal-playlist-title {
+    color: #423a0b;
+    font-family: var(--ya-num);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    text-shadow:
+        0 1px 0 rgba(247, 244, 227, 1),
+        0 2px 8px rgba(66, 58, 11, 0.39);
+}

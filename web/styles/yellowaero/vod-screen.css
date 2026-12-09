@@ -1,0 +1,52 @@
+/*
+ * FILMES & SÉRIES — o papel de parede do Yellow Aero é o fundo da tela;
+ * o cabeçalho é vidro amarelo com o título em relevo.
+ */
+html.theme-yellowaero .modal-vod-screen {
+    background-color: #f0b800;
+    background-image:
+        linear-gradient(180deg,
+            rgba(88, 62, 0, 0.16) 0%,
+            rgba(88, 62, 0, 0.04) 42%,
+            rgba(88, 62, 0, 0.3) 100%),
+        var(--ya-wallpaper);
+    background-size: cover, cover;
+    background-position: center center, center center;
+    background-repeat: no-repeat, no-repeat;
+}
+
+html.theme-yellowaero .vod-header {
+    position: relative;
+    z-index: 1;
+    background-color: rgba(255, 198, 0, 0.5);
+    background-image:
+        linear-gradient(180deg,
+            rgba(255, 232, 60, 0.78) 0%,
+            rgba(255, 250, 190, 0.32) 47%,
+            rgba(255, 190, 0, 0.56) 48%,
+            rgba(255, 214, 26, 0.64) 100%);
+    border-bottom: 1px solid rgba(255, 252, 214, 0.72);
+    box-shadow: 0 6px 22px rgba(84, 56, 0, 0.3);
+}
+
+html.theme-yellowaero .vod-header-brand {
+    gap: 12px;
+}
+
+html.theme-yellowaero .vod-header-icon {
+    border-radius: 12px;
+    background:
+        radial-gradient(circle at 32% 24%, #fffdef 0 24%, rgba(255, 253, 239, 0) 62%),
+        radial-gradient(circle at 50% 50%, #fff08a 0%, #ffd400 58%, #b88400 100%);
+    border: 1px solid rgba(255, 252, 220, 0.86);
+    box-shadow: 0 0 20px rgba(255, 214, 26, 0.7), inset 0 1px 2px #fffdef;
+    color: #40320a;
+}
+
+html.theme-yellowaero .vod-title {
+    color: #40320a;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 0 rgba(255, 252, 214, 0.95);
+}

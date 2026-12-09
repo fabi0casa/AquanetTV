@@ -1,0 +1,91 @@
+/* Botão de remoção, estado vazio e a janela de configurações. */
+html.theme-redaero .account-card-btn.remove {
+    color: #420d0b;
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 48%, #ff8d89 52%, #ff2a1b 100%);
+    border-color: rgba(255, 46, 38, 0.9);
+    box-shadow:
+        inset 0 1px 2px #f7e4e3,
+        inset 0 -1px 2px rgba(180, 6, 0, 0.2),
+        0 2px 5px rgba(66, 13, 11, 0.2);
+}
+
+html.theme-redaero .account-card-actions {
+    gap: 6px;
+    padding-top: 2px;
+}
+
+html.theme-redaero .account-empty {
+    color: rgba(66, 13, 11, 0.69);
+    border: 1px dashed rgba(255, 80, 74, 1);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    font-size: 12px;
+}
+
+html.theme-redaero .modal-settings {
+    background-color: #d81a06;
+    background-image: var(--ra-panel);
+    border: 2px solid rgba(247, 228, 227, 0.9);
+    border-radius: 20px;
+    max-width: 900px;
+    height: min(calc(var(--ui-h) * 0.88), 720px);
+    padding: 22px 26px;
+    box-shadow:
+        0 30px 80px rgba(66, 13, 11, 0.62),
+        0 0 0 1px rgba(228, 8, 0, 0.56),
+        0 0 60px rgba(255, 114, 109, 0.31),
+        inset 0 1px 1px #f7e4e3;
+}
+
+html.theme-redaero .modal-settings.active {
+    display: grid;
+    grid-template-columns: 208px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+        'head head'
+        'tabs panels';
+    gap: 14px 22px;
+}
+
+html.theme-redaero .settings-header {
+    grid-area: head;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 50, 43, 0.5);
+}
+
+html.theme-redaero .settings-title {
+    color: #420d0b;
+    font-size: 20px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-shadow: 0 1px 0 rgba(247, 228, 227, 1);
+}
+
+html.theme-redaero .settings-tabs {
+    grid-area: tabs;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 5px;
+    align-content: flex-start;
+    padding-right: 14px;
+    border-right: 1px solid rgba(255, 50, 43, 0.5);
+}
+
+html.theme-redaero .settings-tab-btn {
+    width: 100%;
+    text-align: left;
+    padding: 11px 12px 11px 16px;
+    border-radius: 11px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: rgba(66, 13, 11, 0.78);
+    font-family: var(--ra-num);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    position: relative;
+}

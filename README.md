@@ -180,6 +180,9 @@ O `bundle:web` embute HTML, CSS, JavaScript, ícones e hls.js em `bundledHtml.js
   - `web/styles/aquanet/`: tema padrão (tokens, TV, banner, guia, VOD, modais e configurações).
   - `web/styles/dorfic/`: overrides do tema DORFic, sempre sob `html.theme-dorfic`.
   - `web/styles/frutiger/`: overrides do tema Frutiger Aero, sempre sob `html.theme-frutiger`.
+  - `web/styles/yellowaero/`: overrides do tema Yellow Aero (amarelo), sempre sob `html.theme-yellowaero`.
+  - `web/styles/redaero/`: overrides do tema Red Aero (vermelho), sempre sob `html.theme-redaero`.
+  - `web/media/`: papéis de parede dos temas Aero (embutidos no bundle como data URI).
   - `web/app/`: controlador principal dividido por responsabilidade (canais, player, guia, VOD, configurações, controle remoto e teclado).
   - `web/iptv/`: clientes IPTV, parser M3U/XMLTV, transformação de canais e feeds do canvas.
   - `web/store/`: persistência local (configurações, favoritos, contas, lembretes e VOD).

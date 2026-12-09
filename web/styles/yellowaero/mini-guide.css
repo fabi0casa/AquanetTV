@@ -1,0 +1,123 @@
+/*
+ * MINI GUIA — lâmina de vidro claro, cabeçalho ciano e
+ * seleção em pastilha verde polida.
+ */
+html.theme-yellowaero .mini-guide-overlay {
+    border: 2px solid rgba(247, 244, 227, 1);
+    border-radius: 18px;
+    background-color: var(--ya-tint);
+    background-image: var(--ya-panel);
+    box-shadow:
+        0 22px 54px rgba(66, 58, 11, 0.47),
+        0 0 0 1px rgba(228, 198, 0, 0.56),
+        inset 0 1px 1px #f7f4e3;
+    overflow: hidden;
+    backdrop-filter: blur(10px) saturate(1.15);
+    -webkit-backdrop-filter: blur(10px) saturate(1.15);
+}
+
+html.theme-yellowaero .mini-guide-overlay.hidden {
+    transform: translateX(24px) scale(0.97);
+}
+
+html.theme-yellowaero .mini-guide-header {
+    background-color: rgba(255, 242, 155, 0.69);
+    background-image:
+        linear-gradient(180deg, rgba(255, 244, 171, 0.72) 0%, rgba(247, 244, 227, 0.39) 48%, rgba(255, 235, 106, 0.5) 49%, rgba(255, 242, 160, 1) 100%);
+    border-bottom: 1px solid rgba(255, 227, 43, 0.5);
+    font-family: var(--ya-num);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    color: #423a0b;
+    text-shadow: none;
+}
+
+html.theme-yellowaero .mini-guide-header span[style] {
+    color: rgba(66, 58, 11, 0.74) !important;
+    letter-spacing: 1.2px;
+}
+
+html.theme-yellowaero .mini-guide-item {
+    border-bottom: 1px solid rgba(255, 227, 43, 0.25);
+    border-left: none;
+}
+
+html.theme-yellowaero .mini-guide-item.now-playing {
+    background: rgba(255, 243, 162, 0.67);
+}
+
+html.theme-yellowaero .mini-guide-item.selected,
+html.theme-yellowaero .mini-guide-item:hover {
+    background:
+        linear-gradient(180deg, #ffe53d 0%, #ffe74c 47%, #c4aa00 48%, #423a0b 100%);
+    box-shadow:
+        inset 0 1px 1px #f7f4e3,
+        inset 0 -8px 14px rgba(66, 58, 11, 0.27),
+        0 0 18px rgba(196, 170, 0, 0.62);
+}
+
+html.theme-yellowaero .mini-guide-item.now-playing.selected {
+    background: linear-gradient(180deg, #ffe53d 0%, #ffe74c 44%, #c4aa00 100%);
+    box-shadow:
+        inset 0 1px 1px #f7f4e3,
+        0 0 22px rgba(196, 170, 0, 0.67);
+}
+
+html.theme-yellowaero .mini-guide-num {
+    font-family: var(--ya-num);
+    font-size: 20px;
+    font-weight: 700;
+    font-style: italic;
+    color: #423a0b;
+}
+
+html.theme-yellowaero .mini-guide-title {
+    color: #423a0b;
+}
+
+html.theme-yellowaero .mini-guide-prog-text,
+html.theme-yellowaero .mini-guide-prog {
+    color: rgba(66, 58, 11, 0.76);
+    font-family: var(--ya-num);
+    letter-spacing: 0.4px;
+}
+
+html.theme-yellowaero .mini-guide-item.selected .mini-guide-num,
+html.theme-yellowaero .mini-guide-item.selected .mini-guide-title,
+html.theme-yellowaero .mini-guide-item.selected .mini-guide-prog,
+html.theme-yellowaero .mini-guide-item.selected .mini-guide-prog-text {
+    color: #423a0b;
+    text-shadow: 0 1px 0 rgba(247, 244, 227, 0.78);
+}
+
+html.theme-yellowaero .mini-guide-status-badge {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.57) 0%, rgba(255, 212, 0, 0.65) 100%);
+    color: #423a0b;
+    text-shadow: none;
+    box-shadow: 0 1px 2px rgba(66, 58, 11, 0.2);
+}
+
+html.theme-yellowaero .mini-guide-empty {
+    color: rgba(66, 58, 11, 0.69);
+}
+
+html.theme-yellowaero .mini-guide-logo-slot {
+    background: radial-gradient(circle at 34% 24%, #ffe53d 0%, #fff4a9 58%, #ffe958 100%);
+    border-radius: 10px;
+}
+
+html.theme-yellowaero .mini-guide-logo,
+html.theme-yellowaero .mini-guide-logo-fallback {
+    color: #423a0b;
+}
+
+html.theme-yellowaero .mini-guide-ch-left {
+    border-right: 1px solid rgba(255, 227, 43, 0.31);
+}
+
+html.theme-yellowaero .mini-guide-fav {
+    color: #423a0b;
+    filter: drop-shadow(0 0 6px rgba(196, 170, 0, 0.78));
+}

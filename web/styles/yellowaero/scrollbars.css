@@ -1,0 +1,22 @@
+/*
+ * Barras de rolagem: trilho de vidro, polegar ciano.
+ * A lista cobre os mesmos contêineres do DORFic, sem mudar medidas.
+ */
+html.theme-yellowaero .epg-grid-body,
+html.theme-yellowaero .mini-guide-list,
+html.theme-yellowaero .settings-panels,
+html.theme-yellowaero .vod-categories,
+html.theme-yellowaero .vod-grid,
+html.theme-yellowaero .account-list,
+html.theme-yellowaero .login-accounts-list,
+html.theme-yellowaero .vod-content,
+html.theme-yellowaero .settings-remote-list,
+html.theme-yellowaero .settings-reminders-list,
+html.theme-yellowaero .playlist-options-list,
+html.theme-yellowaero .login-status-box,
+html.theme-yellowaero .modal-satellite-login,
+html.theme-yellowaero .epg-playlist-bar,
+html.theme-yellowaero #tv-app {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 232, 82, 1) rgba(66, 58, 11, 0.25);
+}

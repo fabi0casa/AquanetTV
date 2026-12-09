@@ -1,0 +1,97 @@
+@media (prefers-reduced-motion: reduce) {
+    html.theme-redaero .channel-info-banner::after {
+        opacity: 0;
+    }
+}
+
+/* Retoques finais — o que ainda vestia o azul escuro original */
+html.theme-redaero .modal-actions {
+    gap: 8px;
+    padding-top: 2px;
+}
+
+html.theme-redaero .modal-provider-switch-box {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, rgba(255, 176, 173, 1) 100%);
+    border: 1px solid rgba(255, 80, 74, 0.78);
+    border-radius: 12px;
+    color: #420d0b;
+}
+
+html.theme-redaero .settings-accounts {
+    gap: 8px;
+}
+
+html.theme-redaero .reminder-set {
+    color: #420d0b;
+    font-family: var(--ra-num);
+    letter-spacing: 1px;
+}
+
+html.theme-redaero .playlist-card-badges {
+    gap: 6px;
+}
+
+html.theme-redaero .playlist-flag-img {
+    object-fit: cover;
+}
+
+html.theme-redaero .remote-power-row,
+html.theme-redaero .remote-rockers-row,
+html.theme-redaero .remote-color-row {
+    gap: 8px;
+}
+
+html.theme-redaero .remote-map-buttons,
+html.theme-redaero .remote-map-action {
+    gap: 6px;
+}
+
+html.theme-redaero .remote-detect-skip {
+    color: rgba(66, 13, 11, 0.78);
+    font-family: var(--ra-num);
+    letter-spacing: 1.2px;
+}
+
+html.theme-redaero .remote-profile-head {
+    gap: 6px;
+}
+
+html.theme-redaero .remote-profile-tags {
+    gap: 4px;
+    opacity: 0.55;
+}
+
+html.theme-redaero .epg-pip-canvas {
+    background: #420d0b;
+}
+
+html.theme-redaero .vod-player-screen {
+    background: #420d0b;
+}
+
+html.theme-redaero .osd-vol-icon-img,
+html.theme-redaero .floating-remote-logo,
+html.theme-redaero .ui-icon {
+    filter: drop-shadow(0 1px 2px rgba(66, 13, 11, 0.45));
+}
+
+html.theme-redaero .profile-hint-menu {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 100%);
+    border: 1px solid rgba(255, 80, 74, 1);
+    border-radius: 10px;
+    color: #420d0b;
+}
+
+html.theme-redaero .needs-review {
+    color: #d20700;
+}
+
+html.theme-redaero .unavailable,
+html.theme-redaero .disabled:not(.fx-layer):not(.crt-overlay) {
+    opacity: 0.42;
+}
+
+html.theme-redaero .is-detected {
+    border-color: rgba(196, 7, 0, 1) !important;
+    box-shadow: 0 0 20px rgba(196, 7, 0, 0.62) !important;
+}

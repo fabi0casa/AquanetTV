@@ -1,0 +1,74 @@
+/*
+ * Carregamento de canal: bolha de vidro girando contra o céu.
+ * O anel acende do branco ao ciano; o núcleo é verde-limão.
+ */
+html.theme-yellowaero .channel-loading-overlay {
+    background:
+        radial-gradient(ellipse at 50% 42%,
+            rgba(255, 243, 165, 0.29) 0%,
+            rgba(255, 223, 15, 0.16) 44%,
+            rgba(66, 58, 11, 1) 100%);
+}
+
+html.theme-yellowaero .aero-spinner-ambient {
+    background:
+        radial-gradient(circle,
+            rgba(255, 237, 119, 0.47) 0%,
+            rgba(255, 227, 43, 0.22) 46%,
+            transparent 72%);
+}
+
+html.theme-yellowaero .aero-spinner-container::after {
+    content: '';
+    position: absolute;
+    inset: 12%;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 32% 20%,
+            rgba(247, 244, 227, 0.96) 0%,
+            rgba(247, 244, 227, 0.22) 13%,
+            transparent 34%);
+    pointer-events: none;
+}
+
+html.theme-yellowaero .aero-spinner-track {
+    border-color: rgba(247, 244, 227, 0.47);
+    background: rgba(255, 212, 0, 0.09);
+    box-shadow:
+        inset 0 0 14px rgba(247, 244, 227, 0.22),
+        0 0 24px rgba(255, 227, 43, 0.31);
+}
+
+html.theme-yellowaero .aero-spinner-ring {
+    border-top-color: #f7f4e3;
+    border-right-color: #ffea60;
+    border-bottom-color: #ffe11d;
+    border-left-color: transparent;
+    filter:
+        drop-shadow(0 0 5px rgba(255, 233, 89, 0.95))
+        drop-shadow(0 0 12px rgba(255, 225, 29, 0.5));
+}
+
+html.theme-yellowaero .aero-spinner-ring-inner {
+    border-top-color: rgba(247, 244, 227, 0.9);
+    border-left-color: #ffe53c;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    filter: drop-shadow(0 0 5px rgba(196, 170, 0, 0.62));
+}
+
+html.theme-yellowaero .aero-spinner-orb {
+    background:
+        radial-gradient(circle at 32% 24%,
+            #ffe53d 0%,
+            #ffe53d 9%,
+            #ffe95b 26%,
+            #c4aa00 58%,
+            #423a0b 88%,
+            #423a0b 100%);
+    box-shadow:
+        0 0 18px rgba(196, 170, 0, 0.67),
+        0 0 36px rgba(255, 225, 29, 0.31),
+        inset 0 2px 4px rgba(247, 244, 227, 0.9),
+        inset 0 -3px 8px rgba(66, 58, 11, 0.39);
+}

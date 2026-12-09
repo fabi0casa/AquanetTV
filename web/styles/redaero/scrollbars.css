@@ -1,0 +1,22 @@
+/*
+ * Barras de rolagem: trilho de vidro, polegar ciano.
+ * A lista cobre os mesmos contêineres do DORFic, sem mudar medidas.
+ */
+html.theme-redaero .epg-grid-body,
+html.theme-redaero .mini-guide-list,
+html.theme-redaero .settings-panels,
+html.theme-redaero .vod-categories,
+html.theme-redaero .vod-grid,
+html.theme-redaero .account-list,
+html.theme-redaero .login-accounts-list,
+html.theme-redaero .vod-content,
+html.theme-redaero .settings-remote-list,
+html.theme-redaero .settings-reminders-list,
+html.theme-redaero .playlist-options-list,
+html.theme-redaero .login-status-box,
+html.theme-redaero .modal-satellite-login,
+html.theme-redaero .epg-playlist-bar,
+html.theme-redaero #tv-app {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 88, 82, 1) rgba(66, 13, 11, 0.25);
+}

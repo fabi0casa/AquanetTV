@@ -1,0 +1,45 @@
+/* Caixa de próximo episódio. */
+html.theme-yellowaero .vod-next-box {
+    background-color: #ffcf00;
+    background-image: var(--ya-panel);
+    border: 2px solid rgba(247, 244, 227, 0.9);
+    border-radius: 14px;
+    box-shadow: 0 18px 44px rgba(66, 58, 11, 0.5), inset 0 1px 1px #f7f4e3;
+}
+
+html.theme-yellowaero .vod-next-eyebrow,
+html.theme-yellowaero .vod-next-count {
+    color: #423a0b;
+    font-family: var(--ya-num);
+}
+
+html.theme-yellowaero .vod-next-title {
+    color: #423a0b;
+}
+
+html.theme-yellowaero .vod-next-seconds {
+    color: rgba(66, 58, 11, 0.78);
+}
+
+html.theme-yellowaero .vod-next-track {
+    background: rgba(255, 233, 88, 1);
+}
+
+html.theme-yellowaero .vod-next-track-fill {
+    background: linear-gradient(90deg, #fff197 0%, #ffe11d 100%);
+}
+
+html.theme-yellowaero .vod-next-btn {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #ffe53d 52%, #fff29a 100%);
+    border: 1px solid rgba(247, 244, 227, 1);
+    border-radius: 10px;
+    color: #423a0b;
+    font-family: var(--ya-num);
+    letter-spacing: 1.2px;
+}
+
+html.theme-yellowaero .vod-next-btn-primary {
+    background: linear-gradient(180deg, #ffe53d 0%, #ffe121 44%, #c4aa00 100%);
+    border-color: rgba(247, 244, 227, 0.92);
+    color: #423a0b;
+}

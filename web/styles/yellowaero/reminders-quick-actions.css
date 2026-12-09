@@ -1,0 +1,77 @@
+/* Atalhos rápidos e lembretes. */
+html.theme-yellowaero .quick-actions,
+html.theme-yellowaero .reminder-popup {
+    background: radial-gradient(80% 70% at 50% 40%, rgba(255, 236, 109, 0.36) 0%, rgba(66, 58, 11, 0.67) 100%);
+}
+
+html.theme-yellowaero .quick-actions-card,
+html.theme-yellowaero .reminder-card {
+    background-color: #ffcf00;
+    background-image: var(--ya-panel);
+    border: 2px solid rgba(247, 244, 227, 0.9);
+    border-radius: 18px;
+    color: #423a0b;
+    box-shadow:
+        0 26px 70px rgba(66, 58, 11, 0.56),
+        inset 0 1px 1px #f7f4e3,
+        0 0 0 1px rgba(228, 198, 0, 0.5);
+}
+
+html.theme-yellowaero .quick-actions-title {
+    color: #423a0b;
+    font-family: var(--ya-num);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+}
+
+html.theme-yellowaero .quick-actions-list button {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.72) 0%, rgba(255, 244, 169, 1) 100%);
+    border: 1px solid rgba(247, 244, 227, 1);
+    border-radius: 10px;
+    color: #423a0b;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+}
+
+html.theme-yellowaero .quick-actions-list button:hover,
+html.theme-yellowaero .quick-actions-list button.remote-focused,
+html.theme-yellowaero .quick-actions-list button:focus {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #ffe53d 100%);
+    border-color: #f7f4e3;
+    color: #423a0b;
+    outline: 2px solid #f7f4e3;
+    outline-offset: 2px;
+}
+
+html.theme-yellowaero .quick-actions-help {
+    color: rgba(66, 58, 11, 0.74);
+    font-size: 10.5px;
+}
+
+html.theme-yellowaero .reminder-icon {
+    background:
+        radial-gradient(circle at 32% 24%, #f7f4e3 0 24%, rgba(247, 244, 227, 0) 62%),
+        radial-gradient(circle at 50% 50%, #ffe53d 0%, #ffe95b 62%, #fddb00 100%);
+    border: 1px solid rgba(247, 244, 227, 0.92);
+    color: #423a0b;
+    box-shadow: 0 0 22px rgba(255, 236, 109, 0.67), inset 0 1px 2px #f7f4e3;
+}
+
+html.theme-yellowaero .reminder-title {
+    color: #423a0b;
+    font-weight: 800;
+}
+
+html.theme-yellowaero .reminder-channel,
+html.theme-yellowaero .reminder-time {
+    color: #423a0b;
+    font-family: var(--ya-num);
+    letter-spacing: 0.6px;
+}
+
+html.theme-yellowaero .reminder-content,
+html.theme-yellowaero .reminder-actions {
+    gap: 8px;
+}

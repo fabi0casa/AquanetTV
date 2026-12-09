@@ -1,0 +1,91 @@
+/*
+ * ===================================================================
+ * Red Aero — Aquanet TV (tema "Red Aero")
+ * -------------------------------------------------------------------
+ * Mesma tela de 2007 do Frutiger Aero, só que em vermelho: vermelhão
+ * clássico do Aero, com brilho coral. Nada de vinho, nada de azul.
+ * Tudo vive sob html.theme-redaero.
+ *
+ *   • céu vermelho escuro no alto, vermelhão no meio e luz coral;
+ *   • painéis de vidro vermelho forte, translúcidos, com rim rosado;
+ *   • item ativo em pastilha vermelha (#ee1b0a);
+ *   • bolhas de sabão nos cantos e brilho quente nos detalhes.
+ *
+ * O vermelho é o mesmo dos ícones e do papel de parede: matiz 2°,
+ * saturação total. Nada de vinho, nada de rosa lavado.
+ * ===================================================================
+ */
+
+html.theme-redaero {
+    /* Vermelhão, coral e brasa */
+    --ra-deep: #4a0500;
+    --ra-ocean: #d41605;
+    --ra-sky: #f01a08;
+    --ra-cyan: #ff7a5e;
+    --ra-glow: #ffded2;
+
+    /* Vidro vermelho */
+    --ra-glass: #ffd8cc;
+    --ra-lime: #ee1b0a;
+    --ra-leaf: #8f0b00;
+    --ra-sun: #ffc9b6;
+    --ra-ink: #430800;
+    --ra-ink-soft: rgba(67, 8, 0, 0.7);
+    --ra-rim: rgba(255, 244, 238, 0.9);
+    --ra-rim-soft: rgba(255, 244, 238, 0.48);
+
+    /* Tinta do vidro: vermelho saturado, já translúcido */
+    --ra-tint: rgba(255, 58, 30, 0.32);
+
+    /* Papel de parede do Red Aero (só este tema usa) */
+    --ra-wallpaper: url("../../media/red-aero-wallpaper.png");
+
+    /* Vidro molhado: brilho duro na metade de cima */
+    --ra-sheen:
+        linear-gradient(180deg,
+            rgba(255, 248, 242, 0.78) 0%,
+            rgba(255, 176, 152, 0.58) 47%,
+            rgba(255, 62, 30, 0.62) 48%,
+            rgba(255, 110, 80, 0.52) 74%,
+            rgba(255, 232, 222, 0.54) 100%);
+    --ra-panel:
+        radial-gradient(112% 66% at 50% -12%, rgba(255, 246, 240, 0.7) 0%, rgba(255, 246, 240, 0) 64%),
+        linear-gradient(180deg,
+            rgba(255, 122, 92, 0.74) 0%,
+            rgba(240, 52, 26, 0.7) 54%,
+            rgba(208, 22, 6, 0.66) 100%);
+
+    --ra-font: 'Segoe UI', 'Titillium Web', Tahoma, sans-serif;
+    --ra-num: 'Rajdhani', 'Bahnschrift', 'Segoe UI', sans-serif;
+
+    --osd-font: var(--ra-font);
+    --osd-num-font: var(--ra-num);
+}
+
+html.theme-redaero,
+html.theme-redaero body {
+    background-color: #e01a06;
+    color: var(--ra-ink);
+    font-family: var(--ra-font);
+}
+
+/* O AR: céu vermelho, nuvens de coral e a brasa no horizonte */
+html.theme-redaero #tv-app {
+    background-color: #e81e08;
+    background-image:
+        radial-gradient(30% 15% at 16% 12%, rgba(255, 248, 242, 0.92) 0%, rgba(255, 248, 242, 0) 72%),
+        radial-gradient(24% 12% at 79% 7%, rgba(255, 246, 238, 0.86) 0%, rgba(255, 246, 238, 0) 74%),
+        radial-gradient(42% 18% at 54% 24%, rgba(255, 214, 200, 0.5) 0%, rgba(255, 214, 200, 0) 78%),
+        linear-gradient(180deg,
+            #8f0b00 0%,
+            #d81a08 26%,
+            #ff2a10 52%,
+            #ffc0ae 63%,
+            #f51d06 64%,
+            #6b0500 100%);
+}
+
+html.theme-redaero .tv-screen-wrapper {
+    background-color: #330400;
+    box-shadow: none;
+}

@@ -1,0 +1,82 @@
+/*
+ * BOLHAS — as janelas do Red Aero são bolhas de vidro vermelho:
+ * fundo de vermelhão cheio, brilho redondo no canto alto, sombra quente
+ * por dentro e o papel de parede passando por trás.
+ */
+html.theme-redaero .channel-info-banner,
+html.theme-redaero .mini-guide-overlay,
+html.theme-redaero .osd-volume-popup,
+html.theme-redaero .osd-channel-entry,
+html.theme-redaero .modal-satellite-login,
+html.theme-redaero .remote-control-panel,
+html.theme-redaero .settings-info,
+html.theme-redaero .epg-notice-box {
+    background-color: rgba(255, 52, 22, 0.38);
+    background-image:
+        radial-gradient(circle at 24% 6%, rgba(255, 248, 242, 0.76) 0%, rgba(255, 248, 242, 0) 36%),
+        radial-gradient(circle at 86% 98%, rgba(160, 22, 4, 0.36) 0%, rgba(160, 22, 4, 0) 54%),
+        linear-gradient(180deg,
+            rgba(255, 124, 92, 0.72) 0%,
+            rgba(238, 44, 20, 0.68) 52%,
+            rgba(198, 18, 4, 0.64) 100%);
+    border-color: rgba(255, 244, 238, 0.82);
+    box-shadow:
+        0 14px 34px rgba(70, 6, 0, 0.4),
+        0 0 0 1px rgba(255, 70, 40, 0.48),
+        inset 0 1px 2px rgba(255, 250, 246, 0.95),
+        inset 0 -12px 24px rgba(180, 30, 8, 0.26);
+    backdrop-filter: blur(12px) saturate(1.35);
+    -webkit-backdrop-filter: blur(12px) saturate(1.35);
+}
+
+/* Cartões do VOD: bolhas menores, quase sem branco */
+html.theme-redaero .vod-card,
+html.theme-redaero .account-card,
+html.theme-redaero .theme-card {
+    background-color: rgba(255, 56, 26, 0.32);
+    background-image:
+        radial-gradient(circle at 20% 4%, rgba(255, 250, 246, 0.56) 0%, rgba(255, 250, 246, 0) 44%),
+        linear-gradient(180deg,
+            rgba(255, 96, 66, 0.6) 0%,
+            rgba(232, 32, 12, 0.54) 100%);
+    border-color: rgba(255, 244, 238, 0.68);
+    box-shadow:
+        inset 0 1px 2px rgba(255, 250, 246, 0.9),
+        0 6px 16px rgba(74, 8, 0, 0.3);
+    backdrop-filter: blur(10px) saturate(1.3);
+    -webkit-backdrop-filter: blur(10px) saturate(1.3);
+}
+
+html.theme-redaero .vod-card:hover,
+html.theme-redaero .vod-card.focused,
+html.theme-redaero .theme-card:hover {
+    background-color: rgba(255, 84, 50, 0.44);
+    border-color: rgba(255, 250, 246, 0.95);
+    box-shadow:
+        inset 0 1px 2px rgba(255, 250, 246, 0.98),
+        0 0 26px rgba(255, 76, 44, 0.78);
+}
+
+/* Chips e pastilhas de cromo: vermelho cheio em vez de branco */
+html.theme-redaero .vod-tab-btn,
+html.theme-redaero .vod-category-btn,
+html.theme-redaero .filter-chip,
+html.theme-redaero .epg-playlist-chip,
+html.theme-redaero .btn-remote-pill,
+html.theme-redaero .btn-rocker,
+html.theme-redaero .btn-inline-icon {
+    background: linear-gradient(180deg,
+        rgba(255, 152, 126, 0.86) 0%,
+        rgba(240, 44, 20, 0.8) 52%,
+        rgba(198, 16, 2, 0.78) 100%);
+    border-color: rgba(255, 244, 238, 0.7);
+}
+
+html.theme-redaero .vod-tab-btn:hover,
+html.theme-redaero .vod-category-btn:hover,
+html.theme-redaero .filter-chip:hover {
+    background: linear-gradient(180deg,
+        rgba(255, 190, 170, 0.9) 0%,
+        rgba(250, 74, 44, 0.86) 52%,
+        rgba(216, 26, 8, 0.82) 100%);
+}

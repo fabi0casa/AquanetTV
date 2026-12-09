@@ -42,24 +42,50 @@
         }));
     }
 
-    // Ícones alternativos do DORFic (web/icons/dorfic). Só entram em cena
-    // quando a classe theme-dorfic está no <html>; o resto continua em icons/.
-    const DORFIC_ICONS = {
-        'aquanet-nosignal-1.png': true,
-        'aquanet-nosignal-2.png': true,
-        'volume-max.png': true,
-        'volume-med.png': true,
-        'volume-min.png': true,
-        'volume-zero.png': true
+    // Ícones alternativos por tema (web/icons/dorfic, yellowaero, redaero).
+    // Só entram em cena quando a classe theme-<tema> está no <html>; o resto
+    // continua em icons/.
+    const THEME_ICONS = {
+        dorfic: {
+            'aquanet-nosignal-1.png': true,
+            'aquanet-nosignal-2.png': true,
+            'volume-max.png': true,
+            'volume-med.png': true,
+            'volume-min.png': true,
+            'volume-zero.png': true
+        },
+        yellowaero: {
+            'aquanet-nosignal-1.png': true,
+            'aquanet-nosignal-2.png': true,
+            'volume-max.png': true,
+            'volume-med.png': true,
+            'volume-min.png': true,
+            'volume-zero.png': true
+        },
+        redaero: {
+            'aquanet-nosignal-1.png': true,
+            'aquanet-nosignal-2.png': true,
+            'volume-max.png': true,
+            'volume-med.png': true,
+            'volume-min.png': true,
+            'volume-zero.png': true
+        }
     };
 
+    // Tema de ícones ativo, lido da classe do <html> ("dorfic", "yellowaero"...).
+    function activeIconTheme() {
+        if (typeof document === 'undefined' || !document.documentElement) return null;
+        const list = document.documentElement.classList;
+        return Object.keys(THEME_ICONS).filter(id => list.contains('theme-' + id))[0] || null;
+    }
+
     function isDorficTheme() {
-        return !!(typeof document !== 'undefined' && document.documentElement &&
-            document.documentElement.classList.contains('theme-dorfic'));
+        return activeIconTheme() === 'dorfic';
     }
 
     function themeIcon(name) {
-        return (isDorficTheme() && DORFIC_ICONS[name]) ? 'dorfic/' + name : name;
+        const theme = activeIconTheme();
+        return (theme && THEME_ICONS[theme][name]) ? theme + '/' + name : name;
     }
 
     function asset(name) {
@@ -119,7 +145,8 @@
         GUIDE_WINDOW_SIZE,
         MINI_WINDOW_SIZE,
         get REMOTE_ACTIONS() { return remoteActions(); },
-        DORFIC_ICONS,
+        THEME_ICONS,
+        activeIconTheme,
         isDorficTheme,
         themeIcon,
         asset,

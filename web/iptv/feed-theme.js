@@ -3,13 +3,13 @@
  */
 Object.assign(TVFeedGenerator.prototype, {
     /**
-     * Carrega os logos de "Sem Sinal" do tema ativo: com theme-dorfic no
-     * <html> usa web/icons/dorfic, senão o conjunto original em web/icons.
+     * Carrega os logos de "Sem Sinal" do tema ativo: com theme-dorfic,
+     * theme-yellowaero ou theme-redaero no <html> usa web/icons/<tema>,
+     * senão o conjunto original em web/icons.
      */
     applyThemeAssets() {
-        const themed = typeof document !== 'undefined' && document.documentElement &&
-            document.documentElement.classList.contains('theme-dorfic');
-        const prefix = themed ? 'dorfic/' : '';
+        const theme = window.AquanetAppContext ? window.AquanetAppContext.activeIconTheme() : null;
+        const prefix = theme ? theme + '/' : '';
         const icons = (typeof window !== 'undefined' && window.__AQUANET_ICONS) || {};
         const pick = (name) => {
             const key = prefix + name;

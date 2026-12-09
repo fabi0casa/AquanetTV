@@ -1,0 +1,97 @@
+@media (prefers-reduced-motion: reduce) {
+    html.theme-yellowaero .channel-info-banner::after {
+        opacity: 0;
+    }
+}
+
+/* Retoques finais — o que ainda vestia o azul escuro original */
+html.theme-yellowaero .modal-actions {
+    gap: 8px;
+    padding-top: 2px;
+}
+
+html.theme-yellowaero .modal-provider-switch-box {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, rgba(255, 244, 173, 1) 100%);
+    border: 1px solid rgba(255, 231, 74, 0.78);
+    border-radius: 12px;
+    color: #423a0b;
+}
+
+html.theme-yellowaero .settings-accounts {
+    gap: 8px;
+}
+
+html.theme-yellowaero .reminder-set {
+    color: #423a0b;
+    font-family: var(--ya-num);
+    letter-spacing: 1px;
+}
+
+html.theme-yellowaero .playlist-card-badges {
+    gap: 6px;
+}
+
+html.theme-yellowaero .playlist-flag-img {
+    object-fit: cover;
+}
+
+html.theme-yellowaero .remote-power-row,
+html.theme-yellowaero .remote-rockers-row,
+html.theme-yellowaero .remote-color-row {
+    gap: 8px;
+}
+
+html.theme-yellowaero .remote-map-buttons,
+html.theme-yellowaero .remote-map-action {
+    gap: 6px;
+}
+
+html.theme-yellowaero .remote-detect-skip {
+    color: rgba(66, 58, 11, 0.78);
+    font-family: var(--ya-num);
+    letter-spacing: 1.2px;
+}
+
+html.theme-yellowaero .remote-profile-head {
+    gap: 6px;
+}
+
+html.theme-yellowaero .remote-profile-tags {
+    gap: 4px;
+    opacity: 0.55;
+}
+
+html.theme-yellowaero .epg-pip-canvas {
+    background: #423a0b;
+}
+
+html.theme-yellowaero .vod-player-screen {
+    background: #423a0b;
+}
+
+html.theme-yellowaero .osd-vol-icon-img,
+html.theme-yellowaero .floating-remote-logo,
+html.theme-yellowaero .ui-icon {
+    filter: drop-shadow(0 1px 2px rgba(66, 58, 11, 0.45));
+}
+
+html.theme-yellowaero .profile-hint-menu {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #ffe53d 100%);
+    border: 1px solid rgba(255, 231, 74, 1);
+    border-radius: 10px;
+    color: #423a0b;
+}
+
+html.theme-yellowaero .needs-review {
+    color: #d2b600;
+}
+
+html.theme-yellowaero .unavailable,
+html.theme-yellowaero .disabled:not(.fx-layer):not(.crt-overlay) {
+    opacity: 0.42;
+}
+
+html.theme-yellowaero .is-detected {
+    border-color: rgba(196, 170, 0, 1) !important;
+    box-shadow: 0 0 20px rgba(196, 170, 0, 0.62) !important;
+}

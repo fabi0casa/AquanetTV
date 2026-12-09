@@ -1,0 +1,34 @@
+/* Selos de playlist dentro das listas. */
+html.theme-redaero .playlist-action-badge {
+    font-family: var(--ra-num);
+    letter-spacing: 1.2px;
+    border-radius: 9px;
+}
+
+html.theme-redaero .badge-select-active {
+    background: linear-gradient(180deg, #ff2a1b 0%, #ff2921 48%, #c40700 100%);
+    color: #420d0b !important;
+    border: 1px solid #f7e4e3 !important;
+    box-shadow: 0 0 14px rgba(196, 7, 0, 0.67), inset 0 1px 1px #f7e4e3;
+    text-shadow: none !important;
+}
+
+html.theme-redaero .badge-select-idle,
+html.theme-redaero .badge-current {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 100%);
+    color: #420d0b;
+    border: 1px solid rgba(255, 80, 74, 1);
+    text-shadow: none;
+}
+
+html.theme-redaero #modal-playlist-title {
+    color: #420d0b;
+    font-family: var(--ra-num);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    text-shadow:
+        0 1px 0 rgba(247, 228, 227, 1),
+        0 2px 8px rgba(66, 13, 11, 0.39);
+}

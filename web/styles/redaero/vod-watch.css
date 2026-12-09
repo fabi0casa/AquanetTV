@@ -1,0 +1,39 @@
+/* Assistidos, selos de novidade e a barra de continuar. */
+html.theme-redaero .vod-card-watched {
+    background-color: #ffaeab;
+    background-image: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, rgba(255, 111, 106, 0.67) 100%);
+    border-color: rgba(247, 228, 227, 0.84);
+}
+
+html.theme-redaero .vod-card-watched .vod-card-title {
+    color: rgba(66, 13, 11, 0.84);
+}
+
+html.theme-redaero .vod-watch-badge,
+html.theme-redaero .vod-watch-tag {
+    color: #420d0b;
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ffadaa 48%, #ff6b66 100%);
+    border: 1px solid rgba(247, 228, 227, 1);
+    font-family: var(--ra-num);
+}
+
+html.theme-redaero .vod-episode-watched {
+    background: rgba(255, 164, 160, 0.95);
+}
+
+html.theme-redaero .vod-episode-watched .vod-episode-name {
+    color: rgba(66, 13, 11, 0.67);
+}
+
+html.theme-redaero .vod-continue-bar {
+    background: rgba(255, 109, 104, 0.95);
+}
+
+html.theme-redaero .vod-continue-bar-fill {
+    background: linear-gradient(90deg, #ff9b97 0%, #ff251d 100%);
+}
+
+html.theme-redaero .vod-continue-card .vod-card-meta {
+    color: rgba(66, 13, 11, 0.78);
+    font-family: var(--ra-num);
+}

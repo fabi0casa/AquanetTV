@@ -45,10 +45,11 @@ function listControllerImages(dir, prefix) {
 }
 const usedControllerImages = fs.existsSync(controllersDir) ? listControllerImages(controllersDir, '') : [];
 
-// Ícones alternativos do DORFic, embutidos com o prefixo "dorfic/" para que
-// window.__AQUANET_ICONS["dorfic/<arquivo>"] exista também nas versões compiladas.
-const dorficIconNames = ['aquanet-nosignal-1.png', 'aquanet-nosignal-2.png', 'volume-max.png',
+// Ícones alternativos de cada tema, embutidos com o prefixo "<tema>/" para que
+// window.__AQUANET_ICONS["<tema>/<arquivo>"] exista também nas versões compiladas.
+const themedIconNames = ['aquanet-nosignal-1.png', 'aquanet-nosignal-2.png', 'volume-max.png',
     'volume-med.png', 'volume-min.png', 'volume-zero.png'];
+const themedIconDirs = ['dorfic', 'yellowaero', 'redaero'];
 
 const icons = {};
 for (const file of usedIconNames) {
@@ -59,13 +60,15 @@ for (const file of usedIconNames) {
     }
 }
 
-for (const file of dorficIconNames) {
-    const filePath = path.join(iconsDir, 'dorfic', file);
-    if (!fs.existsSync(filePath)) {
-        console.warn('[bundle-web] Icone DORFic nao encontrado:', file);
-        continue;
+for (const dir of themedIconDirs) {
+    for (const file of themedIconNames) {
+        const filePath = path.join(iconsDir, dir, file);
+        if (!fs.existsSync(filePath)) {
+            console.warn(`[bundle-web] Icone ${dir} nao encontrado:`, file);
+            continue;
+        }
+        icons[`${dir}/${file}`] = `data:image/png;base64,${fs.readFileSync(filePath).toString('base64')}`;
     }
-    icons[`dorfic/${file}`] = `data:image/png;base64,${fs.readFileSync(filePath).toString('base64')}`;
 }
 
 let controllerBytesBefore = 0;
@@ -93,13 +96,24 @@ if (controllerBytesBefore) {
 
 // Papeis de parede e imagens grandes do tema ficam em web/media e entram no
 // bundle como data URI, para o APK nao depender de nenhum arquivo externo.
+// O PNG entra reduzido (o papel de parede chega a 2560 px e aparece em tela
+// cheia); os arquivos originais continuam intactos em web/media.
+const MEDIA_MAX_SIDE = 1440;
 const mediaDir = path.join(webDir, 'media');
 const media = {};
 if (fs.existsSync(mediaDir)) {
     for (const file of fs.readdirSync(mediaDir, { withFileTypes: true })) {
         const mime = controllerMimes[path.extname(file.name).toLowerCase()];
         if (!file.isFile() || !mime) continue;
-        media[file.name] = `data:${mime};base64,${fs.readFileSync(path.join(mediaDir, file.name)).toString('base64')}`;
+        const original = fs.readFileSync(path.join(mediaDir, file.name));
+        const buf = mime === 'image/png' ? resizePng(original, MEDIA_MAX_SIDE) : original;
+        if (buf !== original) {
+            console.log(
+                '[bundle-web] Midia:', file.name,
+                Math.round(original.length / 1024), 'KB ->', Math.round(buf.length / 1024), 'KB'
+            );
+        }
+        media[file.name] = `data:${mime};base64,${buf.toString('base64')}`;
     }
 }
 

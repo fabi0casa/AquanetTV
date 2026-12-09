@@ -1,0 +1,82 @@
+/*
+ * BOLHAS — as janelas do Yellow Aero são bolhas de vidro amarelo:
+ * fundo amarelo cheio, brilho redondo no canto alto, sombra quente
+ * por dentro e o papel de parede passando por trás.
+ */
+html.theme-yellowaero .channel-info-banner,
+html.theme-yellowaero .mini-guide-overlay,
+html.theme-yellowaero .osd-volume-popup,
+html.theme-yellowaero .osd-channel-entry,
+html.theme-yellowaero .modal-satellite-login,
+html.theme-yellowaero .remote-control-panel,
+html.theme-yellowaero .settings-info,
+html.theme-yellowaero .epg-notice-box {
+    background-color: rgba(255, 200, 0, 0.42);
+    background-image:
+        radial-gradient(circle at 24% 6%, rgba(255, 252, 210, 0.8) 0%, rgba(255, 252, 210, 0) 36%),
+        radial-gradient(circle at 86% 98%, rgba(196, 132, 0, 0.34) 0%, rgba(196, 132, 0, 0) 54%),
+        linear-gradient(180deg,
+            rgba(255, 232, 64, 0.76) 0%,
+            rgba(255, 206, 0, 0.7) 52%,
+            rgba(246, 176, 0, 0.66) 100%);
+    border-color: rgba(255, 252, 214, 0.84);
+    box-shadow:
+        0 14px 34px rgba(80, 56, 0, 0.38),
+        0 0 0 1px rgba(255, 214, 0, 0.5),
+        inset 0 1px 2px rgba(255, 253, 224, 0.95),
+        inset 0 -12px 24px rgba(214, 148, 0, 0.24);
+    backdrop-filter: blur(12px) saturate(1.35);
+    -webkit-backdrop-filter: blur(12px) saturate(1.35);
+}
+
+/* Cartões do VOD: bolhas menores, quase sem branco */
+html.theme-yellowaero .vod-card,
+html.theme-yellowaero .account-card,
+html.theme-yellowaero .theme-card {
+    background-color: rgba(255, 202, 0, 0.34);
+    background-image:
+        radial-gradient(circle at 20% 4%, rgba(255, 253, 222, 0.6) 0%, rgba(255, 253, 222, 0) 44%),
+        linear-gradient(180deg,
+            rgba(255, 226, 40, 0.62) 0%,
+            rgba(255, 206, 0, 0.56) 100%);
+    border-color: rgba(255, 252, 214, 0.7);
+    box-shadow:
+        inset 0 1px 2px rgba(255, 253, 224, 0.9),
+        0 6px 16px rgba(88, 60, 0, 0.28);
+    backdrop-filter: blur(10px) saturate(1.3);
+    -webkit-backdrop-filter: blur(10px) saturate(1.3);
+}
+
+html.theme-yellowaero .vod-card:hover,
+html.theme-yellowaero .vod-card.focused,
+html.theme-yellowaero .theme-card:hover {
+    background-color: rgba(255, 218, 30, 0.46);
+    border-color: rgba(255, 253, 232, 0.95);
+    box-shadow:
+        inset 0 1px 2px rgba(255, 253, 232, 0.98),
+        0 0 26px rgba(255, 214, 26, 0.75);
+}
+
+/* Chips e pastilhas de cromo: amarelo cheio em vez de branco */
+html.theme-yellowaero .vod-tab-btn,
+html.theme-yellowaero .vod-category-btn,
+html.theme-yellowaero .filter-chip,
+html.theme-yellowaero .epg-playlist-chip,
+html.theme-yellowaero .btn-remote-pill,
+html.theme-yellowaero .btn-rocker,
+html.theme-yellowaero .btn-inline-icon {
+    background: linear-gradient(180deg,
+        rgba(255, 242, 120, 0.86) 0%,
+        rgba(255, 210, 0, 0.8) 52%,
+        rgba(244, 178, 0, 0.78) 100%);
+    border-color: rgba(255, 252, 214, 0.72);
+}
+
+html.theme-yellowaero .vod-tab-btn:hover,
+html.theme-yellowaero .vod-category-btn:hover,
+html.theme-yellowaero .filter-chip:hover {
+    background: linear-gradient(180deg,
+        rgba(255, 248, 160, 0.9) 0%,
+        rgba(255, 224, 32, 0.86) 52%,
+        rgba(250, 190, 0, 0.82) 100%);
+}

@@ -1,0 +1,97 @@
+/* Cabeçalho, relógio e abas de login no vidro claro. */
+html.theme-yellowaero .modal-header {
+    border-bottom: 1px solid rgba(255, 227, 43, 0.5);
+    padding-bottom: 10px;
+}
+
+html.theme-yellowaero .modal-header-brand {
+    gap: 12px;
+}
+
+html.theme-yellowaero .modal-header-badge {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #ffe53d 48%, #ffef86 52%, #ffe53d 100%);
+    color: #423a0b;
+    border: 1px solid rgba(255, 227, 42, 1);
+    border-radius: 7px;
+    font-family: var(--ya-num);
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    box-shadow:
+        inset 0 1px 2px #f7f4e3,
+        inset 0 -1px 2px rgba(214, 185, 0, 0.22),
+        0 2px 5px rgba(66, 58, 11, 0.2);
+    text-shadow: 0 1px 1px rgba(247, 244, 227, 1);
+}
+
+html.theme-yellowaero .modal-login-title {
+    color: #423a0b;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 0 rgba(247, 244, 227, 1);
+}
+
+html.theme-yellowaero .skeuo-icon-small {
+    filter: drop-shadow(0 0 12px rgba(255, 232, 84, 0.84));
+}
+
+html.theme-yellowaero .modal-login-clock {
+    background: #423a0b;
+    border: 1px solid rgba(255, 237, 119, 0.67);
+    border-radius: 8px;
+    color: #fff4aa;
+    font-family: var(--ya-num);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255, 229, 59, 0.9);
+    box-shadow: inset 0 2px 6px rgba(66, 58, 11, 0.67);
+}
+
+html.theme-yellowaero .modal-login-intro {
+    color: rgba(66, 58, 11, 0.87);
+    font-size: 12.5px;
+    line-height: 1.55;
+    letter-spacing: 0.2px;
+}
+
+html.theme-yellowaero .modal-description {
+    color: rgba(66, 58, 11, 0.84);
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+html.theme-yellowaero .login-provider-tabs {
+    gap: 8px;
+    padding-bottom: 2px;
+}
+
+html.theme-yellowaero .login-tab-btn {
+    border-radius: 11px;
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.78) 0%, rgba(255, 243, 161, 0.95) 100%);
+    border: 1px solid rgba(247, 244, 227, 1);
+    color: #423a0b;
+    font-family: var(--ya-num);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    box-shadow: inset 0 1px 1px #f7f4e3;
+}
+
+html.theme-yellowaero .login-tab-btn:hover {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #ffe53d 52%, #fff3a3 100%);
+    border-color: #f7f4e3;
+    color: #423a0b;
+}
+
+html.theme-yellowaero .login-tab-btn.active {
+    background: linear-gradient(180deg, #ffe53d 0%, #ffe121 44%, #c4aa00 100%);
+    border-color: rgba(247, 244, 227, 0.92);
+    color: #423a0b;
+    text-shadow: 0 1px 0 rgba(247, 244, 227, 0.67);
+    box-shadow:
+        0 0 18px rgba(196, 170, 0, 0.62),
+        inset 0 1px 1px #f7f4e3;
+}

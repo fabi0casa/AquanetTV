@@ -1,0 +1,90 @@
+/* Mapa de teclas, lembretes e cartões de tema. */
+html.theme-redaero .remote-map-row {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, rgba(255, 176, 173, 1) 100%);
+    border: 1px solid rgba(255, 80, 74, 0.78);
+    border-radius: 10px;
+}
+
+html.theme-redaero .remote-map-label {
+    color: #420d0b;
+}
+
+html.theme-redaero .remote-map-hint {
+    color: rgba(66, 13, 11, 0.67);
+}
+
+html.theme-redaero .remote-map-key {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 52%, #ff9a96 100%);
+    border-color: rgba(255, 80, 74, 1);
+    color: #420d0b;
+    font-family: var(--ra-num);
+    box-shadow: inset 0 1px 1px #f7e4e3;
+}
+
+html.theme-redaero .remote-map-row button {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 52%, #ff9e9a 100%);
+    border: 1px solid rgba(247, 228, 227, 1);
+    border-radius: 9px;
+    color: #420d0b;
+}
+
+html.theme-redaero .remote-map-row button:hover {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 52%, #ffaaa7 100%);
+    color: #420d0b;
+}
+
+html.theme-redaero .settings-check-row {
+    color: #420d0b;
+}
+
+html.theme-redaero .settings-reminders-list {
+    gap: 8px;
+}
+
+html.theme-redaero .reminder-row {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, rgba(255, 176, 173, 1) 100%);
+    border: 1px solid rgba(255, 80, 74, 0.78);
+    border-radius: 10px;
+    color: #420d0b;
+}
+
+html.theme-redaero .reminder-row button {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 52%, #ff9e9a 100%);
+    border: 1px solid rgba(247, 228, 227, 1);
+    border-radius: 9px;
+    color: #420d0b;
+}
+
+/* Cartões de tema */
+html.theme-redaero .theme-grid {
+    gap: 12px;
+}
+
+html.theme-redaero .theme-card {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 13px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.72) 0%, rgba(255, 165, 161, 1) 100%);
+    border: 1px solid rgba(247, 228, 227, 1);
+    box-shadow:
+        inset 0 1px 1px #f7e4e3,
+        0 2px 4px rgba(66, 13, 11, 0.2);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+html.theme-redaero .theme-card:hover {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 100%);
+    border-color: #f7e4e3;
+}
+
+html.theme-redaero .theme-card.remote-focused,
+html.theme-redaero .theme-card:focus {
+    outline: 2px solid #f7e4e3;
+    outline-offset: 2px;
+}

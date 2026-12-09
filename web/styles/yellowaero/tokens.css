@@ -1,0 +1,90 @@
+/*
+ * ===================================================================
+ * Yellow Aero — Aquanet TV (tema "Yellow Aero")
+ * -------------------------------------------------------------------
+ * Mesma tela de 2007 do Frutiger Aero, só que em amarelo: nada de azul,
+ * nada de verde e quase nada de branco. Tudo vive sob html.theme-yellowaero.
+ *
+ *   • céu de limão no alto, amarelo cheio no meio e campo de trigo;
+ *   • painéis de vidro amarelo forte, translúcidos, com rim creme;
+ *   • item ativo em pastilha amarela (#ffc400);
+ *   • bolhas de sabão nos cantos e brilho amarelo nos detalhes.
+ *
+ * O amarelo é o mesmo dos ícones e do papel de parede: matiz 52°,
+ * saturação total. Nada de dourado, nada de cor de chá.
+ * ===================================================================
+ */
+
+html.theme-yellowaero {
+    /* Limão, amarelo cheio e palha */
+    --ya-deep: #40300a;
+    --ya-ocean: #ffc400;
+    --ya-sky: #ffd900;
+    --ya-cyan: #ffee55;
+    --ya-glow: #fffbd6;
+
+    /* Vidro amarelo */
+    --ya-glass: #fff2a0;
+    --ya-lime: #ffc400;
+    --ya-leaf: #a87c00;
+    --ya-sun: #fff8c4;
+    --ya-ink: #40320a;
+    --ya-ink-soft: rgba(64, 50, 10, 0.7);
+    --ya-rim: rgba(255, 251, 214, 0.92);
+    --ya-rim-soft: rgba(255, 251, 214, 0.5);
+
+    /* Tinta do vidro: amarelo saturado, já translúcido */
+    --ya-tint: rgba(255, 206, 0, 0.36);
+
+    /* Papel de parede do Yellow Aero (só este tema usa) */
+    --ya-wallpaper: url("../../media/yellow-aero-wallpaper.png");
+
+    /* Vidro molhado: brilho duro na metade de cima */
+    --ya-sheen:
+        linear-gradient(180deg,
+            rgba(255, 251, 214, 0.8) 0%,
+            rgba(255, 240, 120, 0.6) 47%,
+            rgba(255, 196, 0, 0.62) 48%,
+            rgba(255, 214, 40, 0.52) 74%,
+            rgba(255, 248, 180, 0.56) 100%);
+    --ya-panel:
+        radial-gradient(112% 66% at 50% -12%, rgba(255, 252, 210, 0.72) 0%, rgba(255, 252, 210, 0) 64%),
+        linear-gradient(180deg,
+            rgba(255, 230, 60, 0.78) 0%,
+            rgba(255, 206, 0, 0.72) 54%,
+            rgba(248, 180, 0, 0.68) 100%);
+
+    --ya-font: 'Segoe UI', 'Titillium Web', Tahoma, sans-serif;
+    --ya-num: 'Rajdhani', 'Bahnschrift', 'Segoe UI', sans-serif;
+
+    --osd-font: var(--ya-font);
+    --osd-num-font: var(--ya-num);
+}
+
+html.theme-yellowaero,
+html.theme-yellowaero body {
+    background-color: #ffce00;
+    color: var(--ya-ink);
+    font-family: var(--ya-font);
+}
+
+/* O AR: céu de limão, nuvens de creme e o campo de trigo no horizonte */
+html.theme-yellowaero #tv-app {
+    background-color: #ffd400;
+    background-image:
+        radial-gradient(30% 15% at 16% 12%, rgba(255, 252, 214, 0.95) 0%, rgba(255, 252, 214, 0) 72%),
+        radial-gradient(24% 12% at 79% 7%, rgba(255, 251, 226, 0.9) 0%, rgba(255, 251, 226, 0) 74%),
+        radial-gradient(42% 18% at 54% 24%, rgba(255, 248, 190, 0.55) 0%, rgba(255, 248, 190, 0) 78%),
+        linear-gradient(180deg,
+            #e6a800 0%,
+            #ffcf00 26%,
+            #ffe94d 52%,
+            #fff9c2 63%,
+            #ffd400 64%,
+            #9e7200 100%);
+}
+
+html.theme-yellowaero .tv-screen-wrapper {
+    background-color: #3a2900;
+    box-shadow: none;
+}

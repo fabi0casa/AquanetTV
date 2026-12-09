@@ -1,0 +1,102 @@
+/* Detecção e cartões de perfil do controle remoto. */
+html.theme-redaero .remote-detect-step {
+    color: #420d0b;
+    font-family: var(--ra-num);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+html.theme-redaero .remote-detect-close {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 52%, #ff9e9a 100%);
+    border: 1px solid rgba(247, 228, 227, 1);
+    color: #420d0b;
+    border-radius: 10px;
+}
+
+html.theme-redaero .remote-detect-question {
+    color: #420d0b;
+}
+
+html.theme-redaero .remote-detect-help {
+    color: rgba(66, 13, 11, 0.74);
+}
+
+html.theme-redaero .remote-detect-actions {
+    gap: 8px;
+}
+
+html.theme-redaero .remote-detect-status,
+html.theme-redaero .remote-detect-result,
+html.theme-redaero .remote-detect-result-text {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, rgba(255, 176, 173, 1) 100%);
+    border: 1px solid rgba(255, 80, 74, 0.78);
+    border-radius: 10px;
+    color: #420d0b;
+}
+
+html.theme-redaero .remote-test-status,
+html.theme-redaero .remote-profile-status {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, rgba(255, 176, 173, 1) 100%);
+    border: 1px solid rgba(255, 80, 74, 0.78);
+    border-radius: 10px;
+    color: #420d0b;
+}
+
+html.theme-redaero .settings-remote-list {
+    gap: 8px;
+}
+
+html.theme-redaero .remote-profile-grid {
+    gap: 10px;
+}
+
+html.theme-redaero .remote-profile-card {
+    background-color: #d81a06;
+    background-image: linear-gradient(180deg, rgba(255, 174, 171, 0.72) 0%, rgba(226, 26, 8, 1) 100%);
+    border: 1px solid rgba(247, 228, 227, 1);
+    border-radius: 13px;
+}
+
+html.theme-redaero .remote-profile-card:hover {
+    background-color: #d81a06;
+    border-color: #f7e4e3;
+}
+
+html.theme-redaero .remote-profile-card.active {
+    border-color: rgba(196, 7, 0, 1);
+    background-color: #d81a06;
+    box-shadow: 0 0 20px rgba(196, 7, 0, 0.5);
+}
+
+html.theme-redaero .remote-profile-figure {
+    border-radius: 10px;
+    background: radial-gradient(circle at 50% 30%, rgba(226, 26, 8, 0.92) 0%, rgba(226, 26, 8, 0.02) 74%);
+}
+
+html.theme-redaero .remote-profile-img {
+    filter: drop-shadow(0 10px 16px rgba(66, 13, 11, 0.39));
+}
+
+html.theme-redaero .remote-profile-name {
+    color: #420d0b;
+}
+
+html.theme-redaero .remote-profile-card.active .remote-profile-name {
+    color: #420d0b;
+}
+
+html.theme-redaero .remote-profile-badge {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 100%);
+    color: #420d0b;
+    border-color: rgba(255, 80, 74, 0.9);
+    font-family: var(--ra-num);
+}
+
+html.theme-redaero .remote-profile-tag {
+    border-color: rgba(255, 80, 74, 0.78);
+    color: #420d0b;
+}
+
+html.theme-redaero .remote-profile-tag.off {
+    opacity: 0.4;
+}

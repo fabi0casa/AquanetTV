@@ -9,6 +9,9 @@
   - `web/styles/aquanet/`: tema padrão, um arquivo por área da interface.
   - `web/styles/dorfic/`: overrides do DORFic, sempre escopados em `html.theme-dorfic`.
   - `web/styles/frutiger/`: overrides do tema Frutiger Aero, sempre escopados em `html.theme-frutiger`.
+  - `web/styles/yellowaero/`: overrides do tema Yellow Aero (amarelo), sempre escopados em `html.theme-yellowaero`.
+  - `web/styles/redaero/`: overrides do tema Red Aero (vermelho), sempre escopados em `html.theme-redaero`.
+  - `web/media/`: papéis de parede dos temas Aero; o bundle embute cópia reduzida como data URI.
   - `web/app/`: controlador `RetroTVController` dividido por responsabilidade.
   - `web/iptv/`: clientes IPTV, parsers e renderização do canvas.
   - `web/store/`: persistência local (`window.AquanetStore`).
@@ -58,7 +61,7 @@
 ### 3. Temas e CSS
 
 - `web/styles/aquanet/` é a base estrutural. `web/styles/dorfic/` e `web/styles/frutiger/` só contêm overrides.
-- Toda regra do DORFic começa com `html.theme-dorfic` e toda regra do Frutiger Aero começa com `html.theme-frutiger`, nunca com seletor solto.
+- Toda regra do DORFic começa com `html.theme-dorfic`; as do Frutiger Aero, do Yellow Aero e do Red Aero começam com `html.theme-frutiger`, `html.theme-yellowaero` e `html.theme-redaero`, nunca com seletor solto.
 - A ordem dos `<link>` é a ordem da cascata. Regras que corrigem outras regras ficam nos arquivos finais da lista; não reordene os links por estética.
 - Para criar um tema novo: crie `web/styles/<tema>/`, adicione os links **depois** do tema padrão, registre a classe em `web/app/theme.js` e mantenha `applyTheme()`/`applyThemeIcons()` como ponto único de troca.
 - Fontes externas: o `@import` do Google Fonts fica no topo do primeiro CSS carregado (`aquanet/tokens.css`).

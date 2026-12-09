@@ -1,0 +1,39 @@
+/* Assistidos, selos de novidade e a barra de continuar. */
+html.theme-yellowaero .vod-card-watched {
+    background-color: #fff4ab;
+    background-image: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, rgba(255, 235, 106, 0.67) 100%);
+    border-color: rgba(247, 244, 227, 0.84);
+}
+
+html.theme-yellowaero .vod-card-watched .vod-card-title {
+    color: rgba(66, 58, 11, 0.84);
+}
+
+html.theme-yellowaero .vod-watch-badge,
+html.theme-yellowaero .vod-watch-tag {
+    color: #423a0b;
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #fff4aa 48%, #ffeb66 100%);
+    border: 1px solid rgba(247, 244, 227, 1);
+    font-family: var(--ya-num);
+}
+
+html.theme-yellowaero .vod-episode-watched {
+    background: rgba(255, 242, 160, 0.95);
+}
+
+html.theme-yellowaero .vod-episode-watched .vod-episode-name {
+    color: rgba(66, 58, 11, 0.67);
+}
+
+html.theme-yellowaero .vod-continue-bar {
+    background: rgba(255, 235, 104, 0.95);
+}
+
+html.theme-yellowaero .vod-continue-bar-fill {
+    background: linear-gradient(90deg, #fff197 0%, #ffe11d 100%);
+}
+
+html.theme-yellowaero .vod-continue-card .vod-card-meta {
+    color: rgba(66, 58, 11, 0.78);
+    font-family: var(--ya-num);
+}

@@ -1,0 +1,74 @@
+/*
+ * Carregamento de canal: bolha de vidro girando contra o céu.
+ * O anel acende do branco ao ciano; o núcleo é verde-limão.
+ */
+html.theme-redaero .channel-loading-overlay {
+    background:
+        radial-gradient(ellipse at 50% 42%,
+            rgba(255, 168, 165, 0.29) 0%,
+            rgba(255, 23, 15, 0.16) 44%,
+            rgba(66, 13, 11, 1) 100%);
+}
+
+html.theme-redaero .aero-spinner-ambient {
+    background:
+        radial-gradient(circle,
+            rgba(255, 124, 119, 0.47) 0%,
+            rgba(255, 50, 43, 0.22) 46%,
+            transparent 72%);
+}
+
+html.theme-redaero .aero-spinner-container::after {
+    content: '';
+    position: absolute;
+    inset: 12%;
+    border-radius: 50%;
+    background:
+        radial-gradient(ellipse at 32% 20%,
+            rgba(247, 228, 227, 0.96) 0%,
+            rgba(247, 228, 227, 0.22) 13%,
+            transparent 34%);
+    pointer-events: none;
+}
+
+html.theme-redaero .aero-spinner-track {
+    border-color: rgba(247, 228, 227, 0.47);
+    background: rgba(226, 26, 8, 0.09);
+    box-shadow:
+        inset 0 0 14px rgba(247, 228, 227, 0.22),
+        0 0 24px rgba(255, 50, 43, 0.31);
+}
+
+html.theme-redaero .aero-spinner-ring {
+    border-top-color: #f7e4e3;
+    border-right-color: #ff6660;
+    border-bottom-color: #ff251d;
+    border-left-color: transparent;
+    filter:
+        drop-shadow(0 0 5px rgba(255, 95, 89, 0.95))
+        drop-shadow(0 0 12px rgba(255, 37, 29, 0.5));
+}
+
+html.theme-redaero .aero-spinner-ring-inner {
+    border-top-color: rgba(247, 228, 227, 0.9);
+    border-left-color: #ff433c;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    filter: drop-shadow(0 0 5px rgba(196, 7, 0, 0.62));
+}
+
+html.theme-redaero .aero-spinner-orb {
+    background:
+        radial-gradient(circle at 32% 24%,
+            #ff2a1b 0%,
+            #ff2a1b 9%,
+            #ff615b 26%,
+            #c40700 58%,
+            #420d0b 88%,
+            #420d0b 100%);
+    box-shadow:
+        0 0 18px rgba(196, 7, 0, 0.67),
+        0 0 36px rgba(255, 37, 29, 0.31),
+        inset 0 2px 4px rgba(247, 228, 227, 0.9),
+        inset 0 -3px 8px rgba(66, 13, 11, 0.39);
+}

@@ -1,0 +1,63 @@
+/* Medidor de volume: preenchimento ciano e selo de cromo claro. */
+html.theme-yellowaero .osd-volume-popup .osd-vol-bar-fill,
+html.theme-yellowaero #vol-bar-fill {
+    width: 100%;
+    height: 70%;
+    background: linear-gradient(90deg, #fff197 0%, #ffe32b 46%, #eacb00 100%);
+    border-radius: 999px;
+    box-shadow:
+        inset 0 1px 2px rgba(247, 244, 227, 0.92),
+        inset 1px 0 2px rgba(247, 244, 227, 0.56),
+        0 0 12px rgba(255, 228, 49, 0.56);
+    transition: height 0.12s ease-out;
+    position: relative;
+}
+
+html.theme-yellowaero .osd-volume-popup .osd-vol-bar-fill::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(255, 212, 0, 0.97);
+    border-radius: 999px;
+    opacity: 0.9;
+}
+
+html.theme-yellowaero .osd-vol-badge {
+    position: relative;
+    min-width: 56px;
+    max-width: 60px;
+    height: 24px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    padding: 3px 4px;
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #ffe53d 48%, #fff090 52%, #ffe53d 100%);
+    border: 1px solid rgba(247, 244, 227, 0.92);
+    border-radius: 10px;
+    box-shadow:
+        inset 0 1px 2px #f7f4e3,
+        inset 0 -1px 2px rgba(214, 185, 0, 0.25),
+        0 2px 5px rgba(66, 58, 11, 0.27);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+html.theme-yellowaero .osd-vol-text {
+    font-size: 11px;
+    font-weight: 800;
+    color: #423a0b;
+    text-shadow: 0 1px 1px rgba(247, 244, 227, 1);
+    font-family: var(--ya-num);
+    letter-spacing: 1.2px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+html.theme-yellowaero .osd-vol-text.muted {
+    color: rgba(66, 58, 11, 0.67);
+    text-shadow: 0 1px 1px rgba(247, 244, 227, 0.84);
+}

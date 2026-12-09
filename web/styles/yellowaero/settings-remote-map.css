@@ -1,0 +1,90 @@
+/* Mapa de teclas, lembretes e cartões de tema. */
+html.theme-yellowaero .remote-map-row {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, rgba(255, 244, 173, 1) 100%);
+    border: 1px solid rgba(255, 231, 74, 0.78);
+    border-radius: 10px;
+}
+
+html.theme-yellowaero .remote-map-label {
+    color: #423a0b;
+}
+
+html.theme-yellowaero .remote-map-hint {
+    color: rgba(66, 58, 11, 0.67);
+}
+
+html.theme-yellowaero .remote-map-key {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #ffe53d 52%, #fff196 100%);
+    border-color: rgba(255, 231, 74, 1);
+    color: #423a0b;
+    font-family: var(--ya-num);
+    box-shadow: inset 0 1px 1px #f7f4e3;
+}
+
+html.theme-yellowaero .remote-map-row button {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #ffe53d 52%, #fff29a 100%);
+    border: 1px solid rgba(247, 244, 227, 1);
+    border-radius: 9px;
+    color: #423a0b;
+}
+
+html.theme-yellowaero .remote-map-row button:hover {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #ffe53d 52%, #fff3a7 100%);
+    color: #423a0b;
+}
+
+html.theme-yellowaero .settings-check-row {
+    color: #423a0b;
+}
+
+html.theme-yellowaero .settings-reminders-list {
+    gap: 8px;
+}
+
+html.theme-yellowaero .reminder-row {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, rgba(255, 244, 173, 1) 100%);
+    border: 1px solid rgba(255, 231, 74, 0.78);
+    border-radius: 10px;
+    color: #423a0b;
+}
+
+html.theme-yellowaero .reminder-row button {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #ffe53d 52%, #fff29a 100%);
+    border: 1px solid rgba(247, 244, 227, 1);
+    border-radius: 9px;
+    color: #423a0b;
+}
+
+/* Cartões de tema */
+html.theme-yellowaero .theme-grid {
+    gap: 12px;
+}
+
+html.theme-yellowaero .theme-card {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 13px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.72) 0%, rgba(255, 243, 161, 1) 100%);
+    border: 1px solid rgba(247, 244, 227, 1);
+    box-shadow:
+        inset 0 1px 1px #f7f4e3,
+        0 2px 4px rgba(66, 58, 11, 0.2);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+html.theme-yellowaero .theme-card:hover {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #ffe53d 100%);
+    border-color: #f7f4e3;
+}
+
+html.theme-yellowaero .theme-card.remote-focused,
+html.theme-yellowaero .theme-card:focus {
+    outline: 2px solid #f7f4e3;
+    outline-offset: 2px;
+}

@@ -1,0 +1,103 @@
+/* Aba ativa, painéis e chips das configurações. */
+html.theme-redaero .settings-tab-btn.active::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 50%;
+    width: 4px;
+    height: 18px;
+    transform: translateY(-50%);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #f7e4e3, #c40700);
+    box-shadow: 0 0 12px rgba(196, 7, 0, 1);
+}
+
+html.theme-redaero .settings-tab-btn:hover {
+    background: rgba(226, 26, 8, 0.84);
+    color: #420d0b;
+}
+
+html.theme-redaero .settings-tab-btn.active {
+    background: linear-gradient(90deg, rgba(255, 174, 171, 0.72) 0%, rgba(226, 26, 8, 0.67) 90%);
+    border-color: rgba(247, 228, 227, 1);
+    border-left: 1px solid #f7e4e3;
+    color: #420d0b;
+    box-shadow: inset 0 1px 1px #f7e4e3;
+}
+
+html.theme-redaero .settings-panels {
+    grid-area: panels;
+    padding-right: 2px;
+}
+
+html.theme-redaero .settings-panel {
+    gap: 14px;
+}
+
+html.theme-redaero .settings-info {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, rgba(226, 26, 8, 1) 100%);
+    border: 1px solid rgba(255, 80, 74, 0.78);
+    border-radius: 11px;
+    color: #420d0b;
+}
+
+html.theme-redaero .settings-field-label {
+    color: #420d0b;
+    font-family: var(--ra-num);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+}
+
+html.theme-redaero .settings-help {
+    color: rgba(66, 13, 11, 0.76);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+html.theme-redaero .settings-actions {
+    gap: 8px;
+}
+
+html.theme-redaero .settings-filter-grid {
+    gap: 8px;
+}
+
+html.theme-redaero .filter-chip {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, rgba(255, 165, 161, 1) 100%);
+    border: 1px solid rgba(247, 228, 227, 1);
+    border-radius: 10px;
+    color: #420d0b;
+    font-family: var(--ra-num);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: inset 0 1px 1px #f7e4e3;
+}
+
+html.theme-redaero .filter-chip:hover {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 52%, #ffa6a3 100%);
+    color: #420d0b;
+}
+
+html.theme-redaero .filter-chip.active {
+    background: linear-gradient(180deg, #ff2a1b 0%, #ff2921 44%, #c40700 100%);
+    border-color: rgba(247, 228, 227, 0.92);
+    color: #420d0b;
+    box-shadow:
+        0 0 16px rgba(196, 7, 0, 0.56),
+        inset 0 1px 1px #f7e4e3;
+}
+
+html.theme-redaero .remote-detect-panel {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.78) 0%, rgba(255, 173, 170, 1) 100%);
+    border: 1px solid rgba(255, 80, 74, 0.78);
+    border-radius: 13px;
+    box-shadow: inset 0 1px 1px #f7e4e3;
+}
+
+html.theme-redaero .remote-detect-head {
+    border-bottom: 1px solid rgba(255, 50, 43, 0.45);
+}

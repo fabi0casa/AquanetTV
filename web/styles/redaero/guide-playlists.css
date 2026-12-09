@@ -1,0 +1,112 @@
+/* Chips de playlist, grade do EPG e linhas de canal. */
+html.theme-redaero .epg-playlist-chip.focused {
+    border-color: #f7e4e3;
+    outline: 2px solid #f7e4e3;
+    outline-offset: 2px;
+    background: linear-gradient(180deg, #ff2a1b 0%, #ff2921 52%, #c40700 100%);
+    color: #420d0b;
+    box-shadow: inset 0 1px 1px #f7e4e3, 0 0 18px rgba(196, 7, 0, 0.78);
+}
+
+html.theme-redaero .epg-playlist-chip.active {
+    background: linear-gradient(180deg, #ff2a1b 0%, #ff524c 48%, #c40700 100%);
+    border-color: rgba(247, 228, 227, 0.92);
+    color: #420d0b;
+    box-shadow: inset 0 1px 1px #f7e4e3, 0 0 16px rgba(196, 7, 0, 0.56);
+}
+
+html.theme-redaero .epg-grid-container {
+    background: rgba(226, 26, 8, 1);
+}
+
+html.theme-redaero .epg-grid-time-row,
+html.theme-redaero .epg-timeline-header-track {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 48%, #ff8d89 100%);
+    border-bottom: 1px solid rgba(255, 50, 43, 0.67);
+    color: #420d0b;
+    font-family: var(--ra-num);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    text-shadow: none;
+}
+
+html.theme-redaero .epg-time-date-header {
+    border-right: 1px solid rgba(247, 228, 227, 0.9);
+    font-size: 11.5px;
+}
+
+html.theme-redaero .epg-time-slot-header {
+    border-right: 1px solid rgba(255, 50, 43, 0.45);
+    color: #420d0b;
+    font-size: 12px;
+    letter-spacing: 1.2px;
+}
+
+html.theme-redaero .epg-row {
+    border-bottom: 1px solid rgba(255, 50, 43, 0.36);
+}
+
+html.theme-redaero .epg-row:nth-child(even) {
+    background-color: rgba(255, 155, 151, 0.84);
+}
+
+html.theme-redaero .epg-channel-cell {
+    border-right: 1px solid rgba(255, 50, 43, 0.56);
+    background: linear-gradient(90deg, rgba(255, 174, 171, 0.72) 0%, rgba(226, 26, 8, 1) 100%);
+}
+
+html.theme-redaero .epg-channel-cell .cell-ch-num {
+    font-family: var(--ra-num);
+    font-size: 19px;
+    font-weight: 700;
+    font-style: italic;
+    color: #bd0600;
+}
+
+html.theme-redaero .epg-channel-cell .cell-ch-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #420d0b;
+    text-shadow: none;
+}
+
+html.theme-redaero .epg-cell-logo-slot {
+    background: radial-gradient(circle at 34% 24%, #ff2a1b 0%, #ff2a1b 60%, #ff7c77 100%);
+    border-radius: 9px;
+}
+
+html.theme-redaero .epg-cell-logo,
+html.theme-redaero .epg-cell-logo-fallback,
+html.theme-redaero .epg-logo-img {
+    color: #420d0b;
+}
+
+html.theme-redaero .epg-row.now-playing .epg-channel-cell {
+    background: linear-gradient(90deg, rgba(255, 71, 64, 0.9) 0%, rgba(226, 26, 8, 1) 100%);
+    border-left: 2px solid #420d0b;
+    box-shadow: inset 0 0 20px rgba(196, 7, 0, 0.5);
+}
+
+html.theme-redaero .epg-row.now-playing .cell-ch-num {
+    color: #420d0b !important;
+    text-shadow: 0 0 12px rgba(196, 7, 0, 0.9) !important;
+}
+
+html.theme-redaero .epg-row.now-playing .cell-ch-name::after {
+    color: #420d0b;
+    text-shadow: none;
+}
+
+html.theme-redaero .epg-programs-track {
+    background: transparent;
+}
+
+html.theme-redaero .epg-program-block {
+    padding: 16px 10px 4px;
+    border-right: 1px solid rgba(255, 50, 43, 0.39);
+    color: #420d0b;
+    font-size: 13.5px;
+    font-weight: 600;
+}

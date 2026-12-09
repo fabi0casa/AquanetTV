@@ -5,7 +5,7 @@
     'use strict';
 
     const { asset } = window.AquanetAppContext;
-    const THEMES = ['aquanet', 'dorfic', 'frutiger'];
+    const THEMES = ['aquanet', 'dorfic', 'frutiger', 'yellowaero', 'redaero'];
 
     function normalizeTheme(id) {
         return THEMES.indexOf(id) >= 0 ? id : 'aquanet';
@@ -17,8 +17,9 @@
                 this.themeId = theme;
                 const root = document.documentElement;
                 if (!root) return;
-                root.classList.toggle('theme-dorfic', theme === 'dorfic');
-                root.classList.toggle('theme-frutiger', theme === 'frutiger');
+                THEMES.forEach(id => {
+                    if (id !== 'aquanet') root.classList.toggle('theme-' + id, theme === id);
+                });
                 root.setAttribute('data-theme', theme);
                 this.applyThemeIcons();
                 document.querySelectorAll('#theme-grid [data-theme-choice]').forEach(card => {

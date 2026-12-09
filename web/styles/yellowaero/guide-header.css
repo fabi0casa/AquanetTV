@@ -1,0 +1,134 @@
+/*
+ * GUIA (EPG) — a tela é o céu; o cabeçalho é uma janela de vidro
+ * com barra de título glossy e texto escuro.
+ */
+html.theme-yellowaero .epg-guide-screen {
+    background-color: #ffe120;
+    background-image:
+        radial-gradient(30% 15% at 14% 10%, rgba(247, 244, 227, 1) 0%, rgba(247, 244, 227, 0) 72%),
+        radial-gradient(26% 13% at 82% 6%, rgba(247, 244, 227, 0.94) 0%, rgba(247, 244, 227, 0) 74%),
+        linear-gradient(180deg,
+            #ac9500 0%,
+            #f1d100 28%,
+            #ffe32f 56%,
+            #fff29a 68%,
+            #c4aa00 69%,
+            #423a0b 100%);
+}
+
+html.theme-yellowaero .epg-header {
+    height: 130px;
+    padding: 14px 28px 10px;
+    background-color: rgba(255, 244, 171, 0.67);
+    background-image:
+        linear-gradient(180deg,
+            rgba(247, 244, 227, 0.97) 0%,
+            rgba(247, 244, 227, 0.56) 47%,
+            rgba(255, 236, 111, 0.62) 48%,
+            rgba(255, 242, 154, 1) 100%);
+    border-bottom: 1px solid rgba(247, 244, 227, 0.92);
+    box-shadow: 0 2px 0 rgba(252, 218, 0, 0.5), 0 10px 24px rgba(66, 58, 11, 0.2);
+}
+
+html.theme-yellowaero .epg-header-left {
+    gap: 14px;
+}
+
+html.theme-yellowaero .epg-header-titles {
+    min-width: 0;
+}
+
+html.theme-yellowaero .epg-header-watermark {
+    color: rgba(66, 58, 11, 0.13);
+    letter-spacing: 2px;
+}
+
+html.theme-yellowaero .cyclone-logo {
+    background:
+        radial-gradient(circle at 30% 20%, rgba(247, 244, 227, 0.97) 0 24%, rgba(247, 244, 227, 0) 62%),
+        linear-gradient(158deg, #ffe53d 0%, #ffe53d 58%, #ffec72 100%);
+    border: 1px solid rgba(247, 244, 227, 0.97);
+    border-radius: 14px;
+    box-shadow:
+        0 8px 20px rgba(66, 58, 11, 0.25),
+        inset 0 1px 2px #f7f4e3;
+}
+
+html.theme-yellowaero .epg-network-brand {
+    color: rgba(66, 58, 11, 0.81);
+    font-family: var(--ya-num);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+html.theme-yellowaero .epg-show-headline {
+    color: #423a0b;
+    font-size: 25px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -0.2px;
+    text-transform: uppercase;
+    text-shadow: 0 1px 0 rgba(247, 244, 227, 1);
+}
+
+html.theme-yellowaero .epg-pip-box {
+    width: 196px;
+    height: 106px;
+    border-radius: 14px;
+    border: 2px solid rgba(247, 244, 227, 0.92);
+    box-shadow:
+        0 14px 30px rgba(66, 58, 11, 0.36),
+        inset 0 1px 1px #f7f4e3,
+        0 0 0 4px rgba(247, 244, 227, 0.25),
+        0 0 26px rgba(255, 236, 109, 0.5);
+    margin-top: 0;
+    overflow: hidden;
+}
+
+html.theme-yellowaero .epg-subbar {
+    height: 38px;
+    background: linear-gradient(180deg, rgba(255, 238, 128, 0.95) 0%, rgba(255, 231, 72, 0.95) 100%);
+    border-bottom: 1px solid rgba(247, 244, 227, 0.84);
+    font-family: var(--ya-num);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #423a0b;
+    text-shadow: none;
+}
+
+html.theme-yellowaero .epg-subbar-item {
+    border-right: 1px solid rgba(247, 244, 227, 0.67);
+}
+
+html.theme-yellowaero .epg-notice-box {
+    background: rgba(255, 212, 0, 0.87);
+    border-bottom: 1px solid rgba(255, 227, 43, 0.5);
+    font-size: 14px;
+    line-height: 1.55;
+    color: #423a0b;
+    text-shadow: none;
+}
+
+html.theme-yellowaero .epg-playlist-bar {
+    background: transparent;
+    border-bottom: 1px solid rgba(247, 244, 227, 0.39);
+    padding: 6px 26px;
+    gap: 8px;
+}
+
+html.theme-yellowaero .epg-playlist-chip {
+    border-radius: 11px;
+    border: 1px solid rgba(247, 244, 227, 0.84);
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.62) 0%, rgba(255, 243, 161, 0.72) 100%);
+    color: #423a0b;
+    font-family: var(--ya-num);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    padding: 6px 14px;
+    cursor: pointer;
+}

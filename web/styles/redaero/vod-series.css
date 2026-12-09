@@ -1,0 +1,31 @@
+/* Banner e temporadas da série. */
+html.theme-redaero .vod-series-banner {
+    background: rgba(226, 26, 8, 1);
+    border: 1px solid rgba(247, 228, 227, 1);
+    border-radius: 12px;
+    box-shadow: inset 0 1px 1px #f7e4e3, 0 6px 18px rgba(66, 13, 11, 0.22);
+}
+
+html.theme-redaero .vod-series-banner-poster {
+    border-radius: 9px;
+    border-color: rgba(247, 228, 227, 0.92);
+}
+
+html.theme-redaero .vod-series-banner-badge,
+html.theme-redaero .vod-season-title {
+    color: #420d0b;
+    font-family: var(--ra-num);
+}
+
+html.theme-redaero .vod-series-banner-title {
+    color: #420d0b;
+}
+
+html.theme-redaero .vod-series-banner-meta {
+    color: rgba(66, 13, 11, 0.74);
+    font-family: var(--ra-num);
+}
+
+html.theme-redaero .vod-series-banner-plot {
+    color: rgba(66, 13, 11, 0.9);
+}

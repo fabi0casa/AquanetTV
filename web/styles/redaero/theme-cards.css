@@ -1,0 +1,33 @@
+/* Cartão do tema ativo e textos dos cartões. */
+html.theme-redaero .theme-card.active {
+    border-color: rgba(238, 27, 10, 0.95);
+    background: linear-gradient(180deg, #ffb4a0 0%, #ee1b0a 100%);
+    box-shadow:
+        inset 0 1px 1px #fff4ee,
+        0 0 22px rgba(238, 27, 10, 0.62);
+}
+
+html.theme-redaero .theme-card-head {
+    gap: 8px;
+}
+
+html.theme-redaero .theme-preview {
+    border-color: rgba(255, 244, 238, 0.92);
+    border-radius: 10px;
+}
+
+html.theme-redaero .theme-card-name {
+    color: #430800;
+}
+
+html.theme-redaero .theme-card-desc {
+    color: rgba(88, 12, 2, 0.76);
+}
+
+html.theme-redaero .theme-card-badge {
+    background: linear-gradient(180deg, #ffe4da, #ff6a4a 54%, #ee1b0a);
+    color: #3d0400;
+    font-family: var(--ra-num);
+    letter-spacing: 1px;
+    box-shadow: inset 0 1px 1px #fff4ee;
+}

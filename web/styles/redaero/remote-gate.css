@@ -1,0 +1,108 @@
+/* Configuração do controle: janela de vidro sobre o céu. */
+html.theme-redaero .remote-gate {
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255, 114, 109, 0.45) 0%, rgba(220, 7, 0, 0.27) 44%, rgba(66, 13, 11, 1) 100%),
+        #420d0b;
+}
+
+html.theme-redaero .remote-gate-card {
+    background-color: #d81a06;
+    background-image: var(--ra-panel);
+    border: 2px solid rgba(247, 228, 227, 0.9);
+    border-radius: 20px;
+    box-shadow:
+        0 30px 80px rgba(66, 13, 11, 0.62),
+        0 0 0 1px rgba(228, 8, 0, 0.56),
+        0 0 60px rgba(255, 114, 109, 0.34),
+        inset 0 1px 1px #f7e4e3;
+}
+
+html.theme-redaero .remote-gate-head,
+html.theme-redaero .remote-gate-foot {
+    border-color: rgba(255, 50, 43, 0.5);
+}
+
+html.theme-redaero .remote-gate-badge {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 48%, #ff8a86 52%, #ff2a1b 100%);
+    color: #420d0b;
+    border: 1px solid rgba(255, 49, 42, 1);
+    border-radius: 7px;
+    padding: 2px 8px;
+    text-shadow: 0 1px 1px rgba(247, 228, 227, 1);
+    box-shadow: inset 0 1px 2px #f7e4e3, 0 2px 5px rgba(66, 13, 11, 0.2);
+}
+
+html.theme-redaero .remote-gate-catalog-title,
+html.theme-redaero .remote-gate-manual-title,
+html.theme-redaero .remote-gate-mode-title {
+    color: #420d0b;
+    font-family: var(--ra-num);
+}
+
+html.theme-redaero .remote-gate-title,
+html.theme-redaero .remote-gate-capture-target {
+    color: #420d0b;
+    text-shadow: 0 1px 0 rgba(247, 228, 227, 1);
+}
+
+html.theme-redaero .remote-gate-subtitle,
+html.theme-redaero .remote-gate-manual-subtitle,
+html.theme-redaero .remote-gate-detect-status,
+html.theme-redaero .remote-gate-probe-help,
+html.theme-redaero .remote-gate-hint,
+html.theme-redaero .remote-gate-mode-desc {
+    color: rgba(66, 13, 11, 0.81);
+}
+
+html.theme-redaero .remote-gate-detect-title,
+html.theme-redaero .remote-gate-model-name,
+html.theme-redaero .remote-gate-probe-question {
+    color: #420d0b;
+}
+
+html.theme-redaero .remote-gate-detect,
+html.theme-redaero .remote-gate-probe,
+html.theme-redaero .remote-gate-mode {
+    background-color: rgba(226, 26, 8, 1);
+    background-image: linear-gradient(180deg, rgba(255, 174, 171, 0.72) 0%, rgba(255, 173, 170, 1) 100%);
+    border: 1px solid rgba(255, 80, 74, 0.78);
+    border-radius: 13px;
+    box-shadow: inset 0 1px 1px #f7e4e3;
+}
+
+html.theme-redaero .remote-gate-probe {
+    border-color: rgba(196, 7, 0, 1);
+}
+
+html.theme-redaero .remote-gate-btn {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 52%, #ff9e9a 100%);
+    border: 1px solid rgba(247, 228, 227, 1);
+    border-radius: 10px;
+    color: #420d0b;
+    box-shadow: inset 0 1px 1px #f7e4e3;
+}
+
+html.theme-redaero .remote-gate-btn:hover {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 52%, #ffaaa7 100%);
+    color: #420d0b;
+}
+
+html.theme-redaero .remote-gate-btn.primary {
+    background: linear-gradient(180deg, #ff2a1b 0%, #ff2921 42%, #c40700 100%);
+    border-color: rgba(247, 228, 227, 0.92);
+    color: #420d0b;
+    text-shadow: 0 1px 0 rgba(247, 228, 227, 0.67);
+    box-shadow:
+        0 8px 20px rgba(66, 13, 11, 0.31),
+        inset 0 1px 1px #f7e4e3;
+}
+
+html.theme-redaero .remote-gate-link {
+    color: #420d0b;
+}
+
+html.theme-redaero .remote-gate [data-gate-focus].remote-focused {
+    outline: 2px solid #f7e4e3;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px rgba(255, 51, 44, 0.5), 0 0 26px rgba(255, 114, 109, 0.84);
+}

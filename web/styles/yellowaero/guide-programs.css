@@ -1,0 +1,84 @@
+/* Blocos de programa, seleção e barra de baixo do guia. */
+html.theme-yellowaero .epg-program-block.epg-no-info {
+    color: rgba(66, 58, 11, 0.62);
+    font-size: 13.5px;
+    font-style: italic;
+}
+
+html.theme-yellowaero .epg-program-block:hover {
+    background-color: rgba(255, 212, 0, 1);
+    color: #423a0b;
+}
+
+html.theme-yellowaero .epg-block-time {
+    font-family: var(--ya-num);
+    letter-spacing: 0.8px;
+    color: rgba(66, 58, 11, 0.84);
+    text-shadow: none;
+}
+
+html.theme-yellowaero .epg-program-arrow {
+    color: rgba(66, 58, 11, 0.5);
+}
+
+html.theme-yellowaero .epg-program-block.selected,
+html.theme-yellowaero .epg-row.selected .epg-program-block.active-slot {
+    background: linear-gradient(180deg, #ffe53d 0%, #ffe121 46%, #ffdd03 100%) !important;
+    color: #423a0b !important;
+    border: 1px solid #f7f4e3 !important;
+    border-radius: 11px;
+    box-shadow:
+        0 0 22px rgba(196, 170, 0, 0.78),
+        inset 0 1px 1px #f7f4e3,
+        inset 0 -10px 16px rgba(66, 58, 11, 0.27);
+}
+
+html.theme-yellowaero .epg-program-block.selected .epg-block-time {
+    color: #423a0b !important;
+    text-shadow: none !important;
+    opacity: 1;
+}
+
+html.theme-yellowaero .epg-program-block.selected .epg-block-title,
+html.theme-yellowaero .epg-program-block.selected .epg-no-info-text {
+    color: #423a0b !important;
+}
+
+html.theme-yellowaero .epg-program-block.selected .epg-program-arrow {
+    color: rgba(66, 58, 11, 0.78);
+}
+
+html.theme-yellowaero .epg-fav-star,
+html.theme-yellowaero .epg-reminder-star {
+    color: #423a0b;
+    filter: drop-shadow(0 0 6px rgba(196, 170, 0, 0.78));
+}
+
+html.theme-yellowaero .epg-empty-state {
+    color: rgba(66, 58, 11, 0.73);
+}
+
+html.theme-yellowaero .epg-bottom-bar {
+    height: 44px;
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, rgba(255, 239, 137, 1) 100%);
+    border-top: 1px solid rgba(247, 244, 227, 1);
+    font-size: 11px;
+    color: #423a0b;
+}
+
+html.theme-yellowaero .epg-channels-filter {
+    color: #423a0b;
+    font-family: var(--ya-num);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+html.theme-yellowaero .epg-bottom-hints {
+    gap: 10px;
+}
+
+html.theme-yellowaero .guide-antenna-icon {
+    filter: drop-shadow(0 0 8px rgba(255, 227, 45, 0.62));
+}

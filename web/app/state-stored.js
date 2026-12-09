@@ -16,7 +16,9 @@
                 : (settings.screenEffect && settings.screenEffect !== 'none' ? [settings.screenEffect] : (this.isCRTActive ? ['crt'] : []));
             this.screenEffect = this.screenEffects[0] || 'none';
             this.videoFilter = settings.filter || 'none';
-            this.themeId = settings.theme === 'dorfic' || settings.theme === 'frutiger' ? settings.theme : 'aquanet';
+            this.themeId = ['dorfic', 'frutiger', 'yellowaero', 'redaero'].indexOf(settings.theme) >= 0
+                ? settings.theme
+                : 'aquanet';
             this.playlistId = settings.activePlaylistId || 'all';
             this.savedChannelKey = settings.lastChannelKey || null;
             this.initialChannelKey = settings.lastChannelKey || null;

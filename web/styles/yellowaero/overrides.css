@@ -1,0 +1,43 @@
+html.theme-yellowaero .remove {
+    color: #d2b600;
+}
+
+html.theme-yellowaero .has-query .vod-search-clear {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #fff4a9 100%);
+}
+
+html.theme-yellowaero .theme-card-body {
+    gap: 5px;
+}
+
+/* Cartão do tema: vidro levemente translúcido */
+html.theme-yellowaero .theme-card {
+    background-color: var(--ya-tint);
+    background-image: linear-gradient(180deg, rgba(255, 244, 171, 0.62) 0%, rgba(255, 212, 0, 0.69) 100%);
+}
+
+html.theme-yellowaero .mini-guide-status-badge {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #ffe53d 100%);
+}
+
+/* Vidro levemente translúcido: o céu e o vídeo passam por trás e desfocam */
+html.theme-yellowaero .epg-header,
+html.theme-yellowaero .vod-header,
+html.theme-yellowaero .epg-grid-container {
+    backdrop-filter: blur(8px) saturate(1.1);
+    -webkit-backdrop-filter: blur(8px) saturate(1.1);
+}
+
+/* Sem luzinhas: nada pisca nem pulsa dentro do tema */
+html.theme-yellowaero .banner-tune-hint,
+html.theme-yellowaero .aero-loading-dot,
+html.theme-yellowaero .aero-spinner-ambient,
+html.theme-yellowaero .aero-spinner-orb,
+html.theme-yellowaero .status-orb,
+html.theme-yellowaero .status-orb.connecting,
+html.theme-yellowaero .orb-dot,
+html.theme-yellowaero .channel-info-banner::after {
+    animation: none !important;
+}
+
+/* fim do tema Yellow Aero */

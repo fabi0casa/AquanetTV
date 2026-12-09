@@ -1,0 +1,133 @@
+/* Controles do player e seletor de playlist. */
+html.theme-yellowaero .vod-player-topbar {
+    background: linear-gradient(180deg, rgba(66, 58, 11, 0.81) 0%, rgba(66, 58, 11, 0) 100%);
+}
+
+html.theme-yellowaero .vod-player-title {
+    color: #f7f4e3;
+    font-weight: 800;
+    text-shadow: 0 2px 8px rgba(66, 58, 11, 0.9);
+}
+
+html.theme-yellowaero .vod-player-controls {
+    background-color: #ffcf00;
+    background-image: var(--ya-sheen);
+    border: 2px solid rgba(247, 244, 227, 0.9);
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(66, 58, 11, 0.56), inset 0 1px 1px #f7f4e3;
+}
+
+html.theme-yellowaero .vod-player-btn {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #ffe53d 52%, #fff29a 100%);
+    border: 1px solid rgba(247, 244, 227, 1);
+    border-radius: 10px;
+    color: #423a0b;
+    font-family: var(--ya-num);
+    letter-spacing: 1.2px;
+}
+
+html.theme-yellowaero .vod-player-btn:hover {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #ffe53d 52%, #fff3a7 100%);
+    color: #423a0b;
+}
+
+html.theme-yellowaero .vod-player-play-icon {
+    color: #423a0b;
+}
+
+html.theme-yellowaero .vod-player-play-label {
+    color: #423a0b;
+}
+
+html.theme-yellowaero .modal-playlist-selector {
+    background-color: #ffcf00;
+    background-image:
+        radial-gradient(circle at 95% 92%, rgba(247, 244, 227, 1) 0 5px, rgba(247, 244, 227, 0) 6px),
+        var(--ya-panel);
+    border: 2px solid rgba(247, 244, 227, 0.9);
+    border-radius: 18px;
+    box-shadow: 0 30px 74px rgba(66, 58, 11, 0.62), inset 0 1px 1px #f7f4e3;
+}
+
+html.theme-yellowaero .modal-playlist-selector h3,
+html.theme-yellowaero .modal-playlist-selector h2,
+html.theme-yellowaero .playlist-title {
+    color: #423a0b;
+}
+
+html.theme-yellowaero .playlist-title {
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-shadow: none;
+}
+
+html.theme-yellowaero .playlist-modal-quick-hint,
+html.theme-yellowaero .playlist-desc {
+    color: rgba(66, 58, 11, 0.76);
+}
+
+html.theme-yellowaero .playlist-options-list {
+    gap: 12px;
+}
+
+html.theme-yellowaero .playlist-card {
+    background-color: #ffcf00;
+    background-image: linear-gradient(180deg, rgba(255, 244, 171, 0.72) 0%, rgba(255, 212, 0, 1) 100%);
+    border: 1px solid rgba(247, 244, 227, 1);
+    border-radius: 13px;
+    box-shadow: inset 0 1px 1px #f7f4e3;
+}
+
+html.theme-yellowaero .playlist-card::before {
+    height: 42%;
+    border-radius: 12px 12px 0 0;
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.78) 0%, rgba(255, 212, 0, 0) 100%);
+}
+
+html.theme-yellowaero .playlist-card.is-current {
+    background-color: #ffcf00;
+    border-color: rgba(196, 170, 0, 1);
+}
+
+html.theme-yellowaero .playlist-card:hover,
+html.theme-yellowaero .playlist-card.focused {
+    border-color: #f7f4e3 !important;
+    background-color: #ffcf00 !important;
+    background-image: none !important;
+    box-shadow:
+        inset 0 1px 2px rgba(247, 244, 227, 1),
+        0 0 24px rgba(196, 170, 0, 0.62),
+        0 6px 16px rgba(66, 58, 11, 0.31) !important;
+    transform: translateY(-2px);
+}
+
+html.theme-yellowaero .playlist-card-content {
+    gap: 4px;
+}
+
+html.theme-yellowaero .playlist-card-title-row {
+    gap: 8px;
+}
+
+html.theme-yellowaero .playlist-flag-bubble {
+    background:
+        radial-gradient(circle at 32% 26%, #f7f4e3 0 26%, rgba(247, 244, 227, 0) 64%),
+        radial-gradient(circle at 50% 50%, #ffe53d 0%, #ffe957 60%, #dbbe00 100%);
+    border: 1px solid rgba(247, 244, 227, 0.92);
+    box-shadow: 0 6px 12px rgba(66, 58, 11, 0.34), inset 0 2px 3px #f7f4e3;
+}
+
+html.theme-yellowaero .playlist-flag-icon {
+    color: #423a0b;
+    filter: none;
+}
+
+html.theme-yellowaero .playlist-current-tag {
+    background: linear-gradient(180deg, #f7f4e3, #ffe121 60%, #c4aa00);
+    color: #423a0b;
+    border: none;
+    font-family: var(--ya-num);
+    letter-spacing: 1.2px;
+    box-shadow: none;
+    text-shadow: none;
+}

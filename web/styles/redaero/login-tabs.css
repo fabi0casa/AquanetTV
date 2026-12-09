@@ -1,0 +1,100 @@
+/* Campos, estado da conexão e contas salvas no login. */
+html.theme-redaero .tab-indicator {
+    color: rgba(66, 13, 11, 0.45);
+}
+
+html.theme-redaero .login-tab-btn.active .tab-indicator {
+    color: #420d0b;
+    text-shadow: none;
+}
+
+html.theme-redaero .login-field-group label {
+    color: #420d0b;
+    font-family: var(--ra-num);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+html.theme-redaero .login-field-group input,
+html.theme-redaero .login-field-group select {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, #ff2a1b 46%, #ff2a1b 100%);
+    border: 1px solid rgba(255, 80, 74, 1);
+    border-radius: 9px;
+    color: #420d0b;
+    font-family: inherit;
+    padding: 9px 12px;
+    box-shadow: inset 0 2px 5px rgba(178, 6, 0, 0.25);
+}
+
+html.theme-redaero .login-field-group input::placeholder {
+    color: rgba(66, 13, 11, 0.5);
+}
+
+html.theme-redaero .login-field-group input:focus,
+html.theme-redaero .login-field-group select:focus {
+    border-color: #f7e4e3;
+    box-shadow: inset 0 2px 5px rgba(178, 6, 0, 0.2), 0 0 0 3px rgba(255, 51, 44, 0.39);
+}
+
+html.theme-redaero .login-row-2col {
+    gap: 12px;
+}
+
+html.theme-redaero .login-status-box {
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, rgba(226, 26, 8, 1) 100%);
+    border: 1px solid rgba(255, 80, 74, 0.78);
+    border-radius: 9px;
+    color: #420d0b;
+    box-shadow: inset 0 1px 1px #f7e4e3;
+}
+
+html.theme-redaero .login-status-text {
+    color: #420d0b;
+    font-size: 12px;
+}
+
+html.theme-redaero .status-orb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 28%, #ff2a1b 0%, #ff524c 50%, #420d0b 100%);
+    box-shadow: 0 0 10px rgba(196, 7, 0, 1), inset 0 1px 1px #f7e4e3;
+}
+
+html.theme-redaero .status-orb.connecting {
+    background: radial-gradient(circle at 34% 28%, #ff2a1b 0%, #ff9b97 42%, #ea0800 100%);
+    box-shadow: 0 0 12px rgba(255, 56, 49, 1);
+}
+
+html.theme-redaero .status-orb.error {
+    background: radial-gradient(circle at 34% 28%, #ff2a1b 0%, #ff4e47 55%, #d20700 100%);
+    box-shadow: 0 0 12px rgba(255, 47, 39, 1);
+}
+
+html.theme-redaero .status-orb.success {
+    background: radial-gradient(circle at 34% 28%, #ff2a1b 0%, #ff322b 50%, #420d0b 100%);
+    box-shadow: 0 0 12px rgba(196, 7, 0, 0.95);
+}
+
+html.theme-redaero .login-accounts {
+    border-top: 1px solid rgba(255, 50, 43, 0.5);
+    border-bottom: 1px solid rgba(255, 50, 43, 0.5);
+    padding: 12px 0;
+}
+
+html.theme-redaero .login-accounts-label {
+    color: #420d0b;
+    font-family: var(--ra-num);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+}
+
+html.theme-redaero .login-accounts-divider {
+    color: rgba(66, 13, 11, 0.67);
+    font-size: 10.5px;
+    letter-spacing: 1px;
+}

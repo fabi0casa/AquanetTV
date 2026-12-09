@@ -113,6 +113,70 @@
     box-shadow: 0 0 10px rgba(0, 196, 9, 0.6);
 }
 
+.theme-preview-yellowaero {
+    background:
+        radial-gradient(30% 22% at 20% 18%, rgba(255, 253, 238, 0.92) 0%, rgba(255, 253, 238, 0) 78%),
+        linear-gradient(180deg, #c78a00 0%, #f5bd09 44%, #fff4b0 62%, #ffc21a 63%, #96660a 100%);
+}
+
+.theme-preview-yellowaero::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 12px;
+    height: 30px;
+    border-radius: 9px;
+    background: linear-gradient(180deg, rgba(255, 253, 240, 0.98) 0%, rgba(255, 248, 210, 0.45) 47%, rgba(255, 208, 74, 0.55) 48%, rgba(255, 238, 168, 0.92) 100%);
+    border: 1px solid rgba(255, 253, 242, 0.95);
+    box-shadow: 0 4px 10px rgba(88, 56, 0, 0.28);
+}
+
+.theme-preview-yellowaero::after {
+    content: '';
+    position: absolute;
+    left: 18px;
+    bottom: 11px;
+    width: 44px;
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 253, 242, 0.82) 0%, #ffd24d 48%, #ffb800 100%);
+    border: 1px solid rgba(255, 253, 242, 0.9);
+    box-shadow: 0 0 10px rgba(255, 184, 0, 0.6);
+}
+
+.theme-preview-redaero {
+    background:
+        radial-gradient(30% 22% at 20% 18%, rgba(255, 248, 244, 0.9) 0%, rgba(255, 248, 244, 0) 78%),
+        linear-gradient(180deg, #8f0b00 0%, #e01f0e 44%, #ffbca8 62%, #ee2a10 63%, #6b0500 100%);
+}
+
+.theme-preview-redaero::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 12px;
+    height: 30px;
+    border-radius: 9px;
+    background: linear-gradient(180deg, rgba(255, 250, 246, 0.98) 0%, rgba(255, 234, 224, 0.45) 47%, rgba(255, 122, 94, 0.55) 48%, rgba(255, 216, 202, 0.92) 100%);
+    border: 1px solid rgba(255, 250, 247, 0.95);
+    box-shadow: 0 4px 10px rgba(72, 6, 0, 0.3);
+}
+
+.theme-preview-redaero::after {
+    content: '';
+    position: absolute;
+    left: 18px;
+    bottom: 11px;
+    width: 44px;
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 250, 247, 0.82) 0%, #ff6a4d 48%, #e8200c 100%);
+    border: 1px solid rgba(255, 250, 247, 0.9);
+    box-shadow: 0 0 10px rgba(232, 32, 12, 0.6);
+}
+
 .theme-card-body {
     display: flex;
     flex-direction: column;

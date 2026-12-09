@@ -1,0 +1,102 @@
+/* Detecção e cartões de perfil do controle remoto. */
+html.theme-yellowaero .remote-detect-step {
+    color: #423a0b;
+    font-family: var(--ya-num);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+html.theme-yellowaero .remote-detect-close {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #ffe53d 52%, #fff29a 100%);
+    border: 1px solid rgba(247, 244, 227, 1);
+    color: #423a0b;
+    border-radius: 10px;
+}
+
+html.theme-yellowaero .remote-detect-question {
+    color: #423a0b;
+}
+
+html.theme-yellowaero .remote-detect-help {
+    color: rgba(66, 58, 11, 0.74);
+}
+
+html.theme-yellowaero .remote-detect-actions {
+    gap: 8px;
+}
+
+html.theme-yellowaero .remote-detect-status,
+html.theme-yellowaero .remote-detect-result,
+html.theme-yellowaero .remote-detect-result-text {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, rgba(255, 244, 173, 1) 100%);
+    border: 1px solid rgba(255, 231, 74, 0.78);
+    border-radius: 10px;
+    color: #423a0b;
+}
+
+html.theme-yellowaero .remote-test-status,
+html.theme-yellowaero .remote-profile-status {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, rgba(255, 244, 173, 1) 100%);
+    border: 1px solid rgba(255, 231, 74, 0.78);
+    border-radius: 10px;
+    color: #423a0b;
+}
+
+html.theme-yellowaero .settings-remote-list {
+    gap: 8px;
+}
+
+html.theme-yellowaero .remote-profile-grid {
+    gap: 10px;
+}
+
+html.theme-yellowaero .remote-profile-card {
+    background-color: #ffcf00;
+    background-image: linear-gradient(180deg, rgba(255, 244, 171, 0.72) 0%, rgba(255, 212, 0, 1) 100%);
+    border: 1px solid rgba(247, 244, 227, 1);
+    border-radius: 13px;
+}
+
+html.theme-yellowaero .remote-profile-card:hover {
+    background-color: #ffcf00;
+    border-color: #f7f4e3;
+}
+
+html.theme-yellowaero .remote-profile-card.active {
+    border-color: rgba(196, 170, 0, 1);
+    background-color: #ffcf00;
+    box-shadow: 0 0 20px rgba(196, 170, 0, 0.5);
+}
+
+html.theme-yellowaero .remote-profile-figure {
+    border-radius: 10px;
+    background: radial-gradient(circle at 50% 30%, rgba(255, 212, 0, 0.92) 0%, rgba(255, 212, 0, 0.02) 74%);
+}
+
+html.theme-yellowaero .remote-profile-img {
+    filter: drop-shadow(0 10px 16px rgba(66, 58, 11, 0.39));
+}
+
+html.theme-yellowaero .remote-profile-name {
+    color: #423a0b;
+}
+
+html.theme-yellowaero .remote-profile-card.active .remote-profile-name {
+    color: #423a0b;
+}
+
+html.theme-yellowaero .remote-profile-badge {
+    background: linear-gradient(180deg, rgba(255, 244, 171, 0.69) 0%, #ffe53d 100%);
+    color: #423a0b;
+    border-color: rgba(255, 231, 74, 0.9);
+    font-family: var(--ya-num);
+}
+
+html.theme-yellowaero .remote-profile-tag {
+    border-color: rgba(255, 231, 74, 0.78);
+    color: #423a0b;
+}
+
+html.theme-yellowaero .remote-profile-tag.off {
+    opacity: 0.4;
+}

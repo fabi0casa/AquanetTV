@@ -1,0 +1,159 @@
+/*
+ * BARRA DE CANAL (aba INFO) — janela de vidro com barra de título glossy.
+ * Fica solta no topo, com uma margem fina em relação às bordas da tela.
+ * O painel é mais baixo que o do tema padrão e o vidro é levemente
+ * translúcido: o vídeo passa por trás.
+ */
+html.theme-redaero .channel-info-banner {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    border: 1.5px solid rgba(247, 228, 227, 0.92);
+    border-radius: 15px;
+    background-color: var(--ra-tint);
+    background-image:
+        radial-gradient(circle at 97% 14%, rgba(247, 228, 227, 1) 0 5px, rgba(247, 228, 227, 0.34) 6px, rgba(247, 228, 227, 0) 12px),
+        radial-gradient(circle at 92% 32%, rgba(247, 228, 227, 0.84) 0 3px, rgba(247, 228, 227, 0) 8px),
+        var(--ra-panel);
+    box-shadow:
+        0 12px 28px rgba(66, 13, 11, 0.38),
+        0 0 0 1px rgba(228, 8, 0, 0.5),
+        0 0 34px rgba(255, 114, 109, 0.29),
+        inset 0 1px 1px #f7e4e3;
+    overflow: hidden;
+    backdrop-filter: blur(10px) saturate(1.15);
+    -webkit-backdrop-filter: blur(10px) saturate(1.15);
+}
+
+/* O brilho do vidro fica parado, preso na metade de cima */
+html.theme-redaero .channel-info-banner::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 46%;
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, rgba(226, 26, 8, 0.22) 70%, rgba(226, 26, 8, 0) 100%);
+    pointer-events: none;
+    animation: none;
+}
+
+html.theme-redaero .channel-info-banner.hidden {
+    opacity: 0;
+    transform: translateY(calc(-100% - 20px));
+}
+
+html.theme-redaero .banner-top-row {
+    height: auto;
+    padding: 8px 16px 6px;
+    background: transparent;
+    border-bottom: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+}
+
+html.theme-redaero .banner-top-row::before {
+    display: none;
+}
+
+html.theme-redaero .banner-channel-badge {
+    max-width: none;
+    gap: 11px;
+}
+
+html.theme-redaero .logo-orb {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 32% 22%, rgba(247, 228, 227, 1) 0 18%, rgba(247, 228, 227, 0) 56%),
+        radial-gradient(circle at 66% 82%, rgba(232, 8, 0, 0.27) 0 26%, rgba(232, 8, 0, 0) 62%),
+        radial-gradient(circle at 50% 50%, rgba(247, 228, 227, 1) 0%, rgba(255, 160, 156, 0.96) 54%, rgba(255, 78, 72, 0.96) 100%);
+    border: 1px solid rgba(247, 228, 227, 1);
+    box-shadow:
+        0 0 16px rgba(255, 124, 119, 0.84),
+        0 4px 9px rgba(66, 13, 11, 0.22),
+        inset 0 2px 3px #f7e4e3,
+        inset 0 -6px 10px rgba(255, 23, 15, 0.29);
+}
+
+html.theme-redaero .channel-num-name .ch-num {
+    font-family: var(--ra-num);
+    font-size: 26px;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 0.95;
+    letter-spacing: -0.4px;
+    color: #420d0b;
+    text-shadow: 0 1px 0 rgba(247, 228, 227, 1);
+}
+
+html.theme-redaero .channel-num-name .ch-code {
+    font-size: 8.5px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(66, 13, 11, 0.69);
+    text-shadow: none;
+}
+
+html.theme-redaero .banner-audio-lang {
+    order: 2;
+    margin-left: auto;
+    padding: 2px 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 80, 74, 0.9);
+    background: linear-gradient(180deg, rgba(255, 174, 171, 0.69) 0%, rgba(226, 26, 8, 0.69) 50%, rgba(255, 168, 165, 0.74) 100%);
+    font-family: var(--ra-num);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #420d0b;
+    text-shadow: none;
+}
+
+html.theme-redaero .banner-program-title {
+    order: 3;
+    flex: 1 1 100%;
+    padding: 5px 0 0;
+    margin-top: 0;
+    border-top: 1px solid rgba(255, 50, 43, 0.34);
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #420d0b;
+    text-shadow: 0 1px 0 rgba(247, 228, 227, 0.95);
+}
+
+/* Em telas pequenas a margem fica ainda menor */
+@media (max-width: 900px) {
+    html.theme-redaero .channel-info-banner {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+    }
+
+    html.theme-redaero .banner-top-row {
+        padding: 6px 12px 5px;
+    }
+
+    html.theme-redaero .logo-orb {
+        width: 34px;
+        height: 34px;
+    }
+
+    html.theme-redaero .channel-num-name .ch-num {
+        font-size: 22px;
+    }
+
+    html.theme-redaero .banner-program-title {
+        font-size: 13.5px;
+    }
+}
