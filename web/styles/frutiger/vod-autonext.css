@@ -2,14 +2,14 @@
 html.theme-frutiger .vod-next-box {
     background-color: #e6f6ff;
     background-image: var(--fa-panel);
-    border: 2px solid rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(255, 255, 255, 0.8);
     border-radius: 14px;
     box-shadow: 0 18px 44px rgba(3, 32, 68, 0.45), inset 0 1px 1px #ffffff;
 }
 
 html.theme-frutiger .vod-next-eyebrow,
 html.theme-frutiger .vod-next-count {
-    color: #3f8e17;
+    color: #04880c;
     font-family: var(--fa-num);
 }
 
@@ -30,7 +30,7 @@ html.theme-frutiger .vod-next-track-fill {
 }
 
 html.theme-frutiger .vod-next-btn {
-    background: linear-gradient(180deg, #ffffff 0%, #e2f4fd 52%, #c3e4f5 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #e2f4fd 52%, #c3e4f5 100%);
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 10px;
     color: #0a4a75;
@@ -39,7 +39,7 @@ html.theme-frutiger .vod-next-btn {
 }
 
 html.theme-frutiger .vod-next-btn-primary {
-    background: linear-gradient(180deg, #f9ffe9 0%, #cbee8c 44%, #8ede3c 100%);
-    border-color: rgba(255, 255, 255, 0.95);
-    color: #17390a;
+    background: linear-gradient(180deg, #f9ffe9 0%, #58e75c 44%, #00c409 100%);
+    border-color: rgba(255, 255, 255, 0.82);
+    color: #023409;
 }

@@ -9,8 +9,10 @@
  *   • céu vertical do cobalto ao azul claro, com nuvens soltas;
  *   • linha de grama no horizonte, logo abaixo do meio;
  *   • painéis de vidro claro: rim branco, brilho duro em 48%;
- *   • item ativo em pastilha verde polida;
+ *   • item ativo em pastilha verde polida (#00c409);
  *   • bolhas de sabão presas nos cantos e ciano nos detalhes.
+ *
+ * O vidro é levemente translúcido: o céu (ou o vídeo) passa por trás.
  * ===================================================================
  */
 
@@ -24,25 +26,31 @@ html.theme-frutiger {
 
     /* Vidro claro */
     --fa-glass: #dff1fd;
-    --fa-lime: #9ee63a;
-    --fa-leaf: #4f9e1f;
+    --fa-lime: #00c409;
+    --fa-leaf: #04880c;
     --fa-sun: #ffe984;
     --fa-ink: #07334f;
     --fa-ink-soft: rgba(7, 51, 79, 0.66);
-    --fa-rim: rgba(255, 255, 255, 0.95);
-    --fa-rim-soft: rgba(255, 255, 255, 0.42);
+    --fa-rim: rgba(255, 255, 255, 0.86);
+    --fa-rim-soft: rgba(255, 255, 255, 0.4);
+
+    /* Tinta do vidro: o fundo de todo painel, já translúcido */
+    --fa-tint: rgba(226, 244, 253, 0.3);
 
     /* Vidro molhado: brilho duro na metade de cima */
     --fa-sheen:
         linear-gradient(180deg,
-            rgba(255, 255, 255, 0.95) 0%,
-            rgba(255, 255, 255, 0.55) 47%,
-            rgba(146, 212, 246, 0.45) 48%,
-            rgba(206, 240, 255, 0.34) 74%,
-            rgba(255, 255, 255, 0.62) 100%);
+            rgba(255, 255, 255, 0.9) 0%,
+            rgba(255, 255, 255, 0.5) 47%,
+            rgba(146, 212, 246, 0.42) 48%,
+            rgba(206, 240, 255, 0.32) 74%,
+            rgba(255, 255, 255, 0.58) 100%);
     --fa-panel:
-        radial-gradient(112% 66% at 50% -12%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 64%),
-        linear-gradient(180deg, #f2fbff 0%, #d3ecfa 54%, #aeddf6 100%);
+        radial-gradient(112% 66% at 50% -12%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 64%),
+        linear-gradient(180deg,
+            rgba(242, 251, 255, 0.84) 0%,
+            rgba(211, 236, 250, 0.8) 54%,
+            rgba(174, 221, 246, 0.76) 100%);
 
     --fa-font: 'Segoe UI', 'Titillium Web', Tahoma, sans-serif;
     --fa-num: 'Rajdhani', 'Bahnschrift', 'Segoe UI', sans-serif;
@@ -62,16 +70,16 @@ html.theme-frutiger body {
 html.theme-frutiger #tv-app {
     background-color: #3fa4e0;
     background-image:
-        radial-gradient(30% 15% at 16% 12%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 72%),
-        radial-gradient(24% 12% at 79% 7%, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0) 74%),
-        radial-gradient(42% 18% at 54% 24%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 78%),
+        radial-gradient(30% 15% at 16% 12%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 72%),
+        radial-gradient(24% 12% at 79% 7%, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0) 74%),
+        radial-gradient(42% 18% at 54% 24%, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0) 78%),
         linear-gradient(180deg,
             #0a4f9e 0%,
             #1f7fca 26%,
             #5eb9ea 52%,
             #b9eaff 63%,
-            #6cc02f 64%,
-            #3f8e17 100%);
+            #00c409 64%,
+            #047a0c 100%);
 }
 
 html.theme-frutiger .tv-screen-wrapper {

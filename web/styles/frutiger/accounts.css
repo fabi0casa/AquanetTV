@@ -5,8 +5,8 @@ html.theme-frutiger .login-accounts-list {
 }
 
 html.theme-frutiger .account-card {
-    background-color: #e6f6ff;
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(214, 240, 252, 0.9) 100%);
+    background-color: var(--fa-tint);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(214, 240, 252, 0.66) 100%);
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 13px;
     box-shadow: inset 0 1px 1px #ffffff, 0 2px 6px rgba(4, 48, 80, 0.14);
@@ -14,15 +14,15 @@ html.theme-frutiger .account-card {
 }
 
 html.theme-frutiger .account-card:hover {
-    background-color: #f2fcff;
+    background-color: rgba(242, 252, 255, 0.5);
     border-color: #ffffff;
 }
 
 html.theme-frutiger .account-card.active {
-    border-color: rgba(150, 226, 74, 0.95);
-    background-color: #f4ffe6;
+    border-color: rgba(0, 196, 9, 0.8);
+    background-color: rgba(240, 255, 236, 0.55);
     box-shadow:
-        0 0 20px rgba(150, 226, 74, 0.45),
+        0 0 20px rgba(0, 196, 9, 0.45),
         inset 0 1px 1px #ffffff;
 }
 
@@ -39,8 +39,8 @@ html.theme-frutiger .account-card-type {
 }
 
 html.theme-frutiger .account-card-badge {
-    background: linear-gradient(180deg, #f9ffe9, #cbee8c 52%, #8ede3c);
-    color: #17390a;
+    background: linear-gradient(180deg, #f9ffe9, #58e75c 52%, #00c409);
+    color: #023409;
     font-family: var(--fa-num);
     letter-spacing: 1px;
     box-shadow: inset 0 1px 1px #ffffff;
@@ -67,14 +67,14 @@ html.theme-frutiger .account-card-value {
 }
 
 html.theme-frutiger .account-card-eye {
-    background: linear-gradient(180deg, #ffffff 0%, #e2f4fd 52%, #c3e4f5 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #e2f4fd 52%, #c3e4f5 100%);
     border-color: rgba(255, 255, 255, 0.9);
     color: #0a4a75;
     border-radius: 7px;
 }
 
 html.theme-frutiger .account-card-eye.revealed {
-    background: linear-gradient(180deg, #ffffff 0%, #d8f3ff 52%, #a9dcf4 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #d8f3ff 52%, #a9dcf4 100%);
     color: #063a5e;
 }
 
@@ -89,12 +89,12 @@ html.theme-frutiger .account-card-btn {
     padding: 5px 11px;
     border-radius: 9px;
     cursor: pointer;
-    color: #17390a;
-    background: linear-gradient(180deg, #f9ffe9 0%, #cbee8c 48%, #8ede3c 100%);
-    border: 1px solid rgba(255, 255, 255, 0.95);
+    color: #023409;
+    background: linear-gradient(180deg, #f9ffe9 0%, #58e75c 48%, #00c409 100%);
+    border: 1px solid rgba(255, 255, 255, 0.82);
     box-shadow:
         inset 0 1px 2px #ffffff,
-        inset 0 -1px 2px rgba(46, 110, 12, 0.2),
-        0 2px 5px rgba(38, 90, 10, 0.22);
+        inset 0 -1px 2px rgba(0, 96, 6, 0.2),
+        0 2px 5px rgba(0, 96, 6, 0.22);
     text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6);
 }

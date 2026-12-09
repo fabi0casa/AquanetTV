@@ -11,7 +11,7 @@ html.theme-frutiger .modal-actions {
 }
 
 html.theme-frutiger .modal-provider-switch-box {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(208, 238, 251, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(208, 238, 251, 0.9) 100%);
     border: 1px solid rgba(120, 200, 240, 0.7);
     border-radius: 12px;
     color: #07334f;
@@ -22,7 +22,7 @@ html.theme-frutiger .settings-accounts {
 }
 
 html.theme-frutiger .reminder-set {
-    color: #3f8e17;
+    color: #04880c;
     font-family: var(--fa-num);
     letter-spacing: 1px;
 }
@@ -76,7 +76,7 @@ html.theme-frutiger .ui-icon {
 }
 
 html.theme-frutiger .profile-hint-menu {
-    background: linear-gradient(180deg, #ffffff 0%, #d9f1ff 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #d9f1ff 100%);
     border: 1px solid rgba(120, 200, 240, 0.9);
     border-radius: 10px;
     color: #0a4a75;
@@ -92,6 +92,6 @@ html.theme-frutiger .disabled:not(.fx-layer):not(.crt-overlay) {
 }
 
 html.theme-frutiger .is-detected {
-    border-color: rgba(150, 226, 74, 0.95) !important;
-    box-shadow: 0 0 20px rgba(160, 232, 90, 0.55) !important;
+    border-color: rgba(0, 196, 9, 0.95) !important;
+    box-shadow: 0 0 20px rgba(0, 196, 9, 0.55) !important;
 }

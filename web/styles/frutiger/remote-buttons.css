@@ -1,12 +1,12 @@
 /* Teclas do controle, atalho flutuante e telas estreitas. */
 html.theme-frutiger .btn-rocker:active {
-    background: linear-gradient(180deg, #ffffff 0%, #d3f3ff 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #d3f3ff 100%);
 }
 
 html.theme-frutiger .btn-remote-color {
     box-shadow:
         0 3px 6px rgba(3, 34, 62, 0.3),
-        inset 0 2px 2px rgba(255, 255, 255, 0.95),
+        inset 0 2px 2px rgba(255, 255, 255, 0.82),
         inset 0 -4px 6px rgba(3, 34, 62, 0.28);
 }
 
@@ -16,7 +16,7 @@ html.theme-frutiger .remote-numpad-grid {
 
 html.theme-frutiger .btn-num {
     border-radius: 9px;
-    background: linear-gradient(180deg, #ffffff 0%, #e0f3fd 52%, #c0e2f4 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #e0f3fd 52%, #c0e2f4 100%);
     border: 1px solid rgba(255, 255, 255, 0.9);
     color: #0a4a75;
     font-family: var(--fa-num);
@@ -25,16 +25,16 @@ html.theme-frutiger .btn-num {
 }
 
 html.theme-frutiger .btn-num:active {
-    background: linear-gradient(180deg, #ffffff 0%, #d3f3ff 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #d3f3ff 100%);
     transform: scale(0.95);
 }
 
 html.theme-frutiger .floating-remote-launcher {
-    background: linear-gradient(180deg, #f9ffe9 0%, #cbee8c 44%, #8ede3c 100%);
-    border: 1px solid rgba(255, 255, 255, 0.95);
+    background: linear-gradient(180deg, #f9ffe9 0%, #58e75c 44%, #00c409 100%);
+    border: 1px solid rgba(255, 255, 255, 0.82);
     border-radius: 12px;
     box-shadow: 0 10px 26px rgba(3, 34, 62, 0.42), inset 0 1px 1px #ffffff;
-    color: #17390a;
+    color: #023409;
 }
 
 html.theme-frutiger .floating-remote-launcher:hover {

@@ -3,16 +3,16 @@ html.theme-frutiger .epg-playlist-chip.focused {
     border-color: #ffffff;
     outline: 2px solid #ffffff;
     outline-offset: 2px;
-    background: linear-gradient(180deg, #f9ffe9 0%, #cbee8c 52%, #8ede3c 100%);
-    color: #17390a;
-    box-shadow: inset 0 1px 1px #ffffff, 0 0 18px rgba(160, 232, 90, 0.7);
+    background: linear-gradient(180deg, #f9ffe9 0%, #58e75c 52%, #00c409 100%);
+    color: #023409;
+    box-shadow: inset 0 1px 1px #ffffff, 0 0 18px rgba(0, 196, 9, 0.7);
 }
 
 html.theme-frutiger .epg-playlist-chip.active {
-    background: linear-gradient(180deg, #fbffe8 0%, #d3f39a 48%, #8ede3c 100%);
-    border-color: rgba(255, 255, 255, 0.95);
-    color: #17390a;
-    box-shadow: inset 0 1px 1px #ffffff, 0 0 16px rgba(150, 226, 74, 0.5);
+    background: linear-gradient(180deg, #fbffe8 0%, #7df07a 48%, #00c409 100%);
+    border-color: rgba(255, 255, 255, 0.82);
+    color: #023409;
+    box-shadow: inset 0 1px 1px #ffffff, 0 0 16px rgba(0, 196, 9, 0.5);
 }
 
 html.theme-frutiger .epg-grid-container {
@@ -21,7 +21,7 @@ html.theme-frutiger .epg-grid-container {
 
 html.theme-frutiger .epg-grid-time-row,
 html.theme-frutiger .epg-timeline-header-track {
-    background: linear-gradient(180deg, #ffffff 0%, #d8eefb 48%, #b3def4 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #d8eefb 48%, #b3def4 100%);
     border-bottom: 1px solid rgba(84, 168, 214, 0.6);
     color: #07334f;
     font-family: var(--fa-num);
@@ -54,7 +54,7 @@ html.theme-frutiger .epg-row:nth-child(even) {
 
 html.theme-frutiger .epg-channel-cell {
     border-right: 1px solid rgba(84, 168, 214, 0.5);
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.95) 0%, rgba(222, 242, 252, 0.9) 100%);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.82) 0%, rgba(222, 242, 252, 0.9) 100%);
 }
 
 html.theme-frutiger .epg-channel-cell .cell-ch-num {
@@ -84,18 +84,18 @@ html.theme-frutiger .epg-logo-img {
 }
 
 html.theme-frutiger .epg-row.now-playing .epg-channel-cell {
-    background: linear-gradient(90deg, rgba(205, 242, 140, 0.85) 0%, rgba(255, 255, 255, 0.9) 100%);
-    border-left: 2px solid #4f9e1f;
-    box-shadow: inset 0 0 20px rgba(150, 226, 74, 0.45);
+    background: linear-gradient(90deg, rgba(120, 240, 110, 0.8) 0%, rgba(255, 255, 255, 0.9) 100%);
+    border-left: 2px solid #02940d;
+    box-shadow: inset 0 0 20px rgba(0, 196, 9, 0.45);
 }
 
 html.theme-frutiger .epg-row.now-playing .cell-ch-num {
-    color: #17390a !important;
-    text-shadow: 0 0 12px rgba(150, 226, 74, 0.8) !important;
+    color: #023409 !important;
+    text-shadow: 0 0 12px rgba(0, 196, 9, 0.8) !important;
 }
 
 html.theme-frutiger .epg-row.now-playing .cell-ch-name::after {
-    color: #3f8e17;
+    color: #04880c;
     text-shadow: none;
 }
 

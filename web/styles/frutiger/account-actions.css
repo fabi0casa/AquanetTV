@@ -1,7 +1,7 @@
 /* Botão de remoção, estado vazio e a janela de configurações. */
 html.theme-frutiger .account-card-btn.remove {
     color: #7a2418;
-    background: linear-gradient(180deg, #ffffff 0%, #ffdcd6 48%, #ffb3a8 52%, #fff0ec 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #ffdcd6 48%, #ffb3a8 52%, #fff0ec 100%);
     border-color: rgba(224, 120, 100, 0.8);
     box-shadow:
         inset 0 1px 2px #ffffff,
@@ -26,7 +26,7 @@ html.theme-frutiger .account-empty {
 html.theme-frutiger .modal-settings {
     background-color: #e6f6ff;
     background-image: var(--fa-panel);
-    border: 2px solid rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(255, 255, 255, 0.8);
     border-radius: 20px;
     max-width: 900px;
     height: min(calc(var(--ui-h) * 0.88), 720px);

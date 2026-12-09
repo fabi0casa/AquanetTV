@@ -3,8 +3,10 @@
  * bolha de água em volta do ícone.
  */
 html.theme-frutiger .osd-volume-popup {
-    background: linear-gradient(180deg, #f4fcff 0%, #cfeaf9 46%, #a9dbf4 52%, #d7f0fb 100%);
-    border: 2px solid rgba(255, 255, 255, 0.92);
+    background: linear-gradient(180deg, rgba(244, 252, 255, 0.84) 0%, rgba(207, 234, 249, 0.74) 46%, rgba(169, 219, 244, 0.72) 52%, rgba(215, 240, 251, 0.78) 100%);
+    backdrop-filter: blur(9px) saturate(1.12);
+    -webkit-backdrop-filter: blur(9px) saturate(1.12);
+    border: 2px solid rgba(255, 255, 255, 0.8);
     border-radius: 16px;
     box-shadow:
         0 14px 34px rgba(3, 34, 62, 0.4),
@@ -22,7 +24,7 @@ html.theme-frutiger .osd-volume-popup::before {
     width: 130%;
     height: 35%;
     min-height: 40px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.06) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.06) 100%);
     border-radius: 0 0 50% 50% / 0 0 22px 22px;
     pointer-events: none;
     z-index: 1;
@@ -39,7 +41,7 @@ html.theme-frutiger .osd-vol-icon-bubble {
     background:
         radial-gradient(circle at 32% 24%, #ffffff 0 20%, rgba(255, 255, 255, 0) 58%),
         radial-gradient(circle at 52% 54%, #dff6ff 0%, #9ddcf5 58%, #4aa8d2 100%);
-    border: 1px solid rgba(255, 255, 255, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.87);
     box-shadow:
         0 4px 10px rgba(4, 48, 80, 0.3),
         inset 0 2px 3px #ffffff;
@@ -51,7 +53,7 @@ html.theme-frutiger .osd-vol-icon-img {
 
 html.theme-frutiger .osd-volume-popup .osd-vol-bar-track {
     background: #8fc3dc;
-    border: 1px solid rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.75);
     box-shadow:
         inset 0 3px 7px rgba(18, 78, 118, 0.45),
         0 1px 2px rgba(255, 255, 255, 0.7);
@@ -59,9 +61,9 @@ html.theme-frutiger .osd-volume-popup .osd-vol-bar-track {
 
 /* Canal digitado no controle */
 html.theme-frutiger .osd-channel-entry {
-    background-color: #e8f7ff;
+    background-color: var(--fa-tint);
     background-image: var(--fa-panel);
-    border: 2px solid rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(255, 255, 255, 0.8);
     border-radius: 16px;
     color: #07334f;
     font-family: var(--fa-num);
@@ -74,5 +76,5 @@ html.theme-frutiger .osd-channel-entry {
 }
 
 html.theme-frutiger .osd-cursor-blink {
-    color: #4f9e1f;
+    color: #02940d;
 }

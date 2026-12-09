@@ -6,7 +6,7 @@ html.theme-frutiger #vol-bar-fill {
     background: linear-gradient(90deg, #b6f6ff 0%, #52e2f7 46%, #12b8d8 100%);
     border-radius: 999px;
     box-shadow:
-        inset 0 1px 2px rgba(255, 255, 255, 0.95),
+        inset 0 1px 2px rgba(255, 255, 255, 0.82),
         inset 1px 0 2px rgba(255, 255, 255, 0.5),
         0 0 12px rgba(60, 216, 244, 0.5);
     transition: height 0.12s ease-out;
@@ -20,7 +20,7 @@ html.theme-frutiger .osd-volume-popup .osd-vol-bar-fill::before {
     left: 0;
     right: 0;
     height: 3px;
-    background: rgba(255, 255, 255, 0.98);
+    background: rgba(255, 255, 255, 0.87);
     border-radius: 999px;
     opacity: 0.9;
 }
@@ -33,8 +33,8 @@ html.theme-frutiger .osd-vol-badge {
     flex-shrink: 0;
     box-sizing: border-box;
     padding: 3px 4px;
-    background: linear-gradient(180deg, #ffffff 0%, #d9f1ff 48%, #b7e2f7 52%, #e6f8ff 100%);
-    border: 1px solid rgba(255, 255, 255, 0.95);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #d9f1ff 48%, #b7e2f7 52%, #e6f8ff 100%);
+    border: 1px solid rgba(255, 255, 255, 0.82);
     border-radius: 10px;
     box-shadow:
         inset 0 1px 2px #ffffff,
@@ -59,5 +59,5 @@ html.theme-frutiger .osd-vol-text {
 
 html.theme-frutiger .osd-vol-text.muted {
     color: rgba(10, 74, 117, 0.6);
-    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.85);
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);
 }

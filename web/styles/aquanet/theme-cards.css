@@ -84,7 +84,7 @@
 .theme-preview-frutiger {
     background:
         radial-gradient(30% 22% at 20% 18%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 78%),
-        linear-gradient(180deg, #0d559f 0%, #2f93d6 44%, #b9eaff 62%, #6cc02f 63%, #3f8e17 100%);
+        linear-gradient(180deg, #0d559f 0%, #2f93d6 44%, #b9eaff 62%, #00c409 63%, #047a0c 100%);
 }
 
 .theme-preview-frutiger::before {
@@ -108,9 +108,9 @@
     width: 44px;
     height: 12px;
     border-radius: 999px;
-    background: linear-gradient(180deg, #f9ffe9 0%, #cbee8c 48%, #8ede3c 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #58e75c 48%, #00c409 100%);
     border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 0 10px rgba(150, 226, 74, 0.6);
+    box-shadow: 0 0 10px rgba(0, 196, 9, 0.6);
 }
 
 .theme-card-body {

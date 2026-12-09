@@ -9,7 +9,7 @@ html.theme-frutiger .modal-header-brand {
 }
 
 html.theme-frutiger .modal-header-badge {
-    background: linear-gradient(180deg, #ffffff 0%, #d9f1ff 48%, #b0ddf4 52%, #e8f8ff 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #d9f1ff 48%, #b0ddf4 52%, #e8f8ff 100%);
     color: #0a4a75;
     border: 1px solid rgba(96, 186, 232, 0.9);
     border-radius: 7px;
@@ -81,17 +81,17 @@ html.theme-frutiger .login-tab-btn {
 }
 
 html.theme-frutiger .login-tab-btn:hover {
-    background: linear-gradient(180deg, #ffffff 0%, #eaf9ff 52%, #c9e9f8 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #eaf9ff 52%, #c9e9f8 100%);
     border-color: #ffffff;
     color: #063a5e;
 }
 
 html.theme-frutiger .login-tab-btn.active {
-    background: linear-gradient(180deg, #f9ffe9 0%, #cbee8c 44%, #8ede3c 100%);
-    border-color: rgba(255, 255, 255, 0.95);
-    color: #17390a;
+    background: linear-gradient(180deg, #f9ffe9 0%, #58e75c 44%, #00c409 100%);
+    border-color: rgba(255, 255, 255, 0.82);
+    color: #023409;
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
     box-shadow:
-        0 0 18px rgba(150, 226, 74, 0.55),
+        0 0 18px rgba(0, 196, 9, 0.55),
         inset 0 1px 1px #ffffff;
 }

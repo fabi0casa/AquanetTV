@@ -8,12 +8,12 @@ html.theme-frutiger .vod-series-banner {
 
 html.theme-frutiger .vod-series-banner-poster {
     border-radius: 9px;
-    border-color: rgba(255, 255, 255, 0.95);
+    border-color: rgba(255, 255, 255, 0.82);
 }
 
 html.theme-frutiger .vod-series-banner-badge,
 html.theme-frutiger .vod-season-title {
-    color: #3f8e17;
+    color: #04880c;
     font-family: var(--fa-num);
 }
 

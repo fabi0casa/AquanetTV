@@ -8,8 +8,8 @@ html.theme-frutiger .settings-tab-btn.active::before {
     height: 18px;
     transform: translateY(-50%);
     border-radius: 999px;
-    background: linear-gradient(180deg, #ffffff, #8ede3c);
-    box-shadow: 0 0 12px rgba(150, 226, 74, 0.95);
+    background: linear-gradient(180deg, #ffffff, #00c409);
+    box-shadow: 0 0 12px rgba(0, 196, 9, 0.95);
 }
 
 html.theme-frutiger .settings-tab-btn:hover {
@@ -18,7 +18,7 @@ html.theme-frutiger .settings-tab-btn:hover {
 }
 
 html.theme-frutiger .settings-tab-btn.active {
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.95) 0%, rgba(214, 240, 252, 0.6) 90%);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.82) 0%, rgba(214, 240, 252, 0.6) 90%);
     border-color: rgba(255, 255, 255, 0.9);
     border-left: 1px solid #ffffff;
     color: #063a5e;
@@ -35,7 +35,7 @@ html.theme-frutiger .settings-panel {
 }
 
 html.theme-frutiger .settings-info {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(210, 238, 251, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(210, 238, 251, 0.9) 100%);
     border: 1px solid rgba(120, 200, 240, 0.7);
     border-radius: 11px;
     color: #07334f;
@@ -65,7 +65,7 @@ html.theme-frutiger .settings-filter-grid {
 }
 
 html.theme-frutiger .filter-chip {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(198, 232, 249, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(198, 232, 249, 0.9) 100%);
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 10px;
     color: #0a4a75;
@@ -78,16 +78,16 @@ html.theme-frutiger .filter-chip {
 }
 
 html.theme-frutiger .filter-chip:hover {
-    background: linear-gradient(180deg, #ffffff 0%, #eaf9ff 52%, #c9e9f8 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #eaf9ff 52%, #c9e9f8 100%);
     color: #063a5e;
 }
 
 html.theme-frutiger .filter-chip.active {
-    background: linear-gradient(180deg, #f9ffe9 0%, #cbee8c 44%, #8ede3c 100%);
-    border-color: rgba(255, 255, 255, 0.95);
-    color: #17390a;
+    background: linear-gradient(180deg, #f9ffe9 0%, #58e75c 44%, #00c409 100%);
+    border-color: rgba(255, 255, 255, 0.82);
+    color: #023409;
     box-shadow:
-        0 0 16px rgba(150, 226, 74, 0.5),
+        0 0 16px rgba(0, 196, 9, 0.5),
         inset 0 1px 1px #ffffff;
 }
 

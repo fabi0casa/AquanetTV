@@ -8,7 +8,7 @@ html.theme-frutiger .quick-actions-card,
 html.theme-frutiger .reminder-card {
     background-color: #e6f6ff;
     background-image: var(--fa-panel);
-    border: 2px solid rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(255, 255, 255, 0.8);
     border-radius: 18px;
     color: #07334f;
     box-shadow:
@@ -27,7 +27,7 @@ html.theme-frutiger .quick-actions-title {
 }
 
 html.theme-frutiger .quick-actions-list button {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(205, 236, 250, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(205, 236, 250, 0.9) 100%);
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 10px;
     color: #0a4a75;
@@ -38,7 +38,7 @@ html.theme-frutiger .quick-actions-list button {
 html.theme-frutiger .quick-actions-list button:hover,
 html.theme-frutiger .quick-actions-list button.remote-focused,
 html.theme-frutiger .quick-actions-list button:focus {
-    background: linear-gradient(180deg, #ffffff 0%, #dcf4ff 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #dcf4ff 100%);
     border-color: #ffffff;
     color: #063a5e;
     outline: 2px solid #ffffff;
@@ -54,7 +54,7 @@ html.theme-frutiger .reminder-icon {
     background:
         radial-gradient(circle at 32% 24%, #ffffff 0 24%, rgba(255, 255, 255, 0) 62%),
         radial-gradient(circle at 50% 50%, #d9f1ff 0%, #8ecbeb 62%, #3f8fbe 100%);
-    border: 1px solid rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.82);
     color: #0a4a75;
     box-shadow: 0 0 22px rgba(140, 224, 255, 0.6), inset 0 1px 2px #ffffff;
 }

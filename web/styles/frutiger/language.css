@@ -8,7 +8,7 @@ html.theme-frutiger .language-gate {
 html.theme-frutiger .language-gate-card {
     background-color: #e6f6ff;
     background-image: var(--fa-panel);
-    border: 2px solid rgba(255, 255, 255, 0.92);
+    border: 2px solid rgba(255, 255, 255, 0.8);
     border-radius: 20px;
     box-shadow:
         0 30px 80px rgba(3, 32, 68, 0.55),
@@ -30,7 +30,7 @@ html.theme-frutiger .language-gate-hint {
 }
 
 html.theme-frutiger .language-card {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(205, 236, 250, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(205, 236, 250, 0.9) 100%);
     border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 12px;
     color: #0a4a75;
@@ -38,17 +38,17 @@ html.theme-frutiger .language-card {
 }
 
 html.theme-frutiger .language-card:hover {
-    background: linear-gradient(180deg, #ffffff 0%, #dcf4ff 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #dcf4ff 100%);
     border-color: #ffffff;
     color: #063a5e;
 }
 
 html.theme-frutiger .language-card.active {
-    background: linear-gradient(180deg, #f9ffe9 0%, #cbee8c 44%, #8ede3c 100%);
-    border-color: rgba(255, 255, 255, 0.95);
-    color: #17390a;
+    background: linear-gradient(180deg, #f9ffe9 0%, #58e75c 44%, #00c409 100%);
+    border-color: rgba(255, 255, 255, 0.82);
+    color: #023409;
     box-shadow:
-        0 0 18px rgba(150, 226, 74, 0.5),
+        0 0 18px rgba(0, 196, 9, 0.5),
         inset 0 1px 1px #ffffff;
 }
 
@@ -63,7 +63,7 @@ html.theme-frutiger .language-card:focus {
 
 html.theme-frutiger .language-card-code {
     color: #0a4a75;
-    background: linear-gradient(180deg, #ffffff 0%, #d9f1ff 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, #d9f1ff 100%);
     border-radius: 8px;
     font-family: var(--fa-num);
 }

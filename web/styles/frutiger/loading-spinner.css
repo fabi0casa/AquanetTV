@@ -50,11 +50,11 @@ html.theme-frutiger .aero-spinner-ring {
 }
 
 html.theme-frutiger .aero-spinner-ring-inner {
-    border-top-color: rgba(255, 255, 255, 0.92);
+    border-top-color: rgba(255, 255, 255, 0.8);
     border-left-color: #b6f06a;
     border-right-color: transparent;
     border-bottom-color: transparent;
-    filter: drop-shadow(0 0 5px rgba(160, 232, 90, 0.55));
+    filter: drop-shadow(0 0 5px rgba(0, 196, 9, 0.55));
 }
 
 html.theme-frutiger .aero-spinner-orb {
@@ -63,12 +63,12 @@ html.theme-frutiger .aero-spinner-orb {
             #ffffff 0%,
             #eefbdc 9%,
             #c6f089 26%,
-            #8ede3c 58%,
-            #4f9e1f 88%,
+            #00c409 58%,
+            #02940d 88%,
             #2f6f10 100%);
     box-shadow:
-        0 0 18px rgba(150, 226, 74, 0.6),
+        0 0 18px rgba(0, 196, 9, 0.6),
         0 0 36px rgba(42, 212, 242, 0.28),
-        inset 0 2px 4px rgba(255, 255, 255, 0.92),
+        inset 0 2px 4px rgba(255, 255, 255, 0.8),
         inset 0 -3px 8px rgba(40, 96, 12, 0.35);
 }
