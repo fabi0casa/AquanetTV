@@ -1,0 +1,22 @@
+/*
+ * Barras de rolagem: trilho de vidro, polegar ciano.
+ * A lista cobre os mesmos contêineres do DORFic, sem mudar medidas.
+ */
+html.theme-frutiger .epg-grid-body,
+html.theme-frutiger .mini-guide-list,
+html.theme-frutiger .settings-panels,
+html.theme-frutiger .vod-categories,
+html.theme-frutiger .vod-grid,
+html.theme-frutiger .account-list,
+html.theme-frutiger .login-accounts-list,
+html.theme-frutiger .vod-content,
+html.theme-frutiger .settings-remote-list,
+html.theme-frutiger .settings-reminders-list,
+html.theme-frutiger .playlist-options-list,
+html.theme-frutiger .login-status-box,
+html.theme-frutiger .modal-satellite-login,
+html.theme-frutiger .epg-playlist-bar,
+html.theme-frutiger #tv-app {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(126, 205, 242, 0.95) rgba(18, 84, 132, 0.22);
+}

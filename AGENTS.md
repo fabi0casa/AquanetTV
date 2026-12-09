@@ -8,6 +8,7 @@
   - `web/index.html`: **contrato de carregamento**. Define a ordem dos CSS e dos scripts.
   - `web/styles/aquanet/`: tema padrão, um arquivo por área da interface.
   - `web/styles/dorfic/`: overrides do DORFic, sempre escopados em `html.theme-dorfic`.
+  - `web/styles/frutiger/`: overrides do tema Frutiger Aero, sempre escopados em `html.theme-frutiger`.
   - `web/app/`: controlador `RetroTVController` dividido por responsabilidade.
   - `web/iptv/`: clientes IPTV, parsers e renderização do canvas.
   - `web/store/`: persistência local (`window.AquanetStore`).
@@ -56,8 +57,8 @@
 
 ### 3. Temas e CSS
 
-- `web/styles/aquanet/` é a base estrutural. `web/styles/dorfic/` só contém overrides.
-- Toda regra do DORFic começa com `html.theme-dorfic`, nunca com seletor solto.
+- `web/styles/aquanet/` é a base estrutural. `web/styles/dorfic/` e `web/styles/frutiger/` só contêm overrides.
+- Toda regra do DORFic começa com `html.theme-dorfic` e toda regra do Frutiger Aero começa com `html.theme-frutiger`, nunca com seletor solto.
 - A ordem dos `<link>` é a ordem da cascata. Regras que corrigem outras regras ficam nos arquivos finais da lista; não reordene os links por estética.
 - Para criar um tema novo: crie `web/styles/<tema>/`, adicione os links **depois** do tema padrão, registre a classe em `web/app/theme.js` e mantenha `applyTheme()`/`applyThemeIcons()` como ponto único de troca.
 - Fontes externas: o `@import` do Google Fonts fica no topo do primeiro CSS carregado (`aquanet/tokens.css`).
@@ -112,7 +113,7 @@
 **Pode:**
 
 - Criar e mover módulos dentro de `web/`, mantendo a ordem em `web/index.html`.
-- Adicionar arquivos CSS em `web/styles/aquanet/` ou `web/styles/dorfic/`.
+- Adicionar arquivos CSS em `web/styles/aquanet/`, `web/styles/dorfic/` ou `web/styles/frutiger/`.
 - Atualizar `README.md`, `AGENTS.md` e `scripts/` quando a estrutura mudar.
 - Corrigir um bug funcional com mudança pequena e focada.
 

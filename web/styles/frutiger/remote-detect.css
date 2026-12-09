@@ -1,0 +1,102 @@
+/* Detecção e cartões de perfil do controle remoto. */
+html.theme-frutiger .remote-detect-step {
+    color: #0a4a75;
+    font-family: var(--fa-num);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+html.theme-frutiger .remote-detect-close {
+    background: linear-gradient(180deg, #ffffff 0%, #e2f4fd 52%, #c3e4f5 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    color: #0a4a75;
+    border-radius: 10px;
+}
+
+html.theme-frutiger .remote-detect-question {
+    color: #063a5e;
+}
+
+html.theme-frutiger .remote-detect-help {
+    color: rgba(10, 74, 117, 0.66);
+}
+
+html.theme-frutiger .remote-detect-actions {
+    gap: 8px;
+}
+
+html.theme-frutiger .remote-detect-status,
+html.theme-frutiger .remote-detect-result,
+html.theme-frutiger .remote-detect-result-text {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(208, 238, 251, 0.9) 100%);
+    border: 1px solid rgba(120, 200, 240, 0.7);
+    border-radius: 10px;
+    color: #07334f;
+}
+
+html.theme-frutiger .remote-test-status,
+html.theme-frutiger .remote-profile-status {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(208, 238, 251, 0.9) 100%);
+    border: 1px solid rgba(120, 200, 240, 0.7);
+    border-radius: 10px;
+    color: #0a4a75;
+}
+
+html.theme-frutiger .settings-remote-list {
+    gap: 8px;
+}
+
+html.theme-frutiger .remote-profile-grid {
+    gap: 10px;
+}
+
+html.theme-frutiger .remote-profile-card {
+    background-color: #e6f6ff;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(214, 240, 252, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 13px;
+}
+
+html.theme-frutiger .remote-profile-card:hover {
+    background-color: #f2fcff;
+    border-color: #ffffff;
+}
+
+html.theme-frutiger .remote-profile-card.active {
+    border-color: rgba(150, 226, 74, 0.95);
+    background-color: #f4ffe6;
+    box-shadow: 0 0 20px rgba(150, 226, 74, 0.45);
+}
+
+html.theme-frutiger .remote-profile-figure {
+    border-radius: 10px;
+    background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.02) 74%);
+}
+
+html.theme-frutiger .remote-profile-img {
+    filter: drop-shadow(0 10px 16px rgba(4, 44, 74, 0.35));
+}
+
+html.theme-frutiger .remote-profile-name {
+    color: #063a5e;
+}
+
+html.theme-frutiger .remote-profile-card.active .remote-profile-name {
+    color: #2f6a10;
+}
+
+html.theme-frutiger .remote-profile-badge {
+    background: linear-gradient(180deg, #ffffff 0%, #d9f1ff 100%);
+    color: #0a4a75;
+    border-color: rgba(120, 200, 240, 0.8);
+    font-family: var(--fa-num);
+}
+
+html.theme-frutiger .remote-profile-tag {
+    border-color: rgba(120, 200, 240, 0.7);
+    color: #0a4a75;
+}
+
+html.theme-frutiger .remote-profile-tag.off {
+    opacity: 0.4;
+}

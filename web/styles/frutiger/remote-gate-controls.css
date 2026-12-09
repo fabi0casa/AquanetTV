@@ -1,0 +1,92 @@
+/* Catálogo, selos e controle desenhado da configuração. */
+html.theme-frutiger .remote-gate-filter,
+html.theme-frutiger .remote-gate-model {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(205, 236, 250, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    color: #0a4a75;
+    box-shadow: inset 0 1px 1px #ffffff;
+}
+
+html.theme-frutiger .remote-gate-filter:hover,
+html.theme-frutiger .remote-gate-model:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #dcf4ff 100%);
+    border-color: #ffffff;
+}
+
+html.theme-frutiger .remote-gate-filter.active,
+html.theme-frutiger .remote-gate-model.selected {
+    background: linear-gradient(180deg, #f9ffe9 0%, #cbee8c 44%, #8ede3c 100%);
+    border-color: rgba(255, 255, 255, 0.95);
+    color: #17390a;
+    box-shadow:
+        0 0 18px rgba(150, 226, 74, 0.5),
+        inset 0 1px 1px #ffffff;
+}
+
+html.theme-frutiger .remote-gate-model.selected .remote-gate-model-name {
+    color: #17390a;
+}
+
+html.theme-frutiger .remote-gate-model-figure {
+    background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.02) 74%);
+}
+
+html.theme-frutiger .remote-gate-model-brand {
+    color: rgba(10, 74, 117, 0.65);
+}
+
+html.theme-frutiger .remote-gate-model.selected .remote-gate-model-brand {
+    color: #2f6a10;
+}
+
+html.theme-frutiger .remote-gate-badge.is-active {
+    background: linear-gradient(180deg, #f9ffe9, #cbee8c 60%, #8ede3c);
+    color: #17390a;
+}
+
+html.theme-frutiger .remote-gate-badge.is-detected {
+    border: 1px solid rgba(150, 226, 74, 0.9);
+    color: #2f6a10;
+}
+
+html.theme-frutiger .remote-gate-badge.is-compatible,
+html.theme-frutiger .remote-gate-badge.is-suggested {
+    border: 1px solid rgba(96, 186, 232, 0.9);
+    color: #0a4a75;
+}
+
+html.theme-frutiger .remote-gate-probe-step {
+    color: #3f8e17;
+}
+
+html.theme-frutiger .remote-gate-probe-wait {
+    color: #0a4a75;
+}
+
+html.theme-frutiger .remote-gate-chip {
+    border-color: rgba(120, 200, 240, 0.9);
+    color: #0a4a75;
+}
+
+html.theme-frutiger .remote-gate-panel [data-hotspot].active,
+html.theme-frutiger .remote-gate-chip.active {
+    outline-color: #ffffff;
+    border-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(150, 226, 74, 0.55), 0 0 22px rgba(160, 232, 90, 0.95);
+}
+
+html.theme-frutiger .remote-gate-power {
+    border-color: rgba(255, 255, 255, 0.9);
+    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #c3e4f5 72%);
+    box-shadow: inset 0 2px 4px rgba(28, 108, 150, 0.35);
+}
+
+html.theme-frutiger .remote-gate-power::before {
+    background: #b8281a;
+}
+
+html.theme-frutiger .remote-gate-power::after {
+    border-color: #b8281a;
+    border-top-color: transparent;
+}

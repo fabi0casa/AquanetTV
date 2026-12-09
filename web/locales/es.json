@@ -198,6 +198,8 @@
   "settings.themes.aquanet.desc": "Aspecto Frutiger Aero azul, con la barra de información en la parte superior.",
   "settings.themes.dorfic.name": "DORFic",
   "settings.themes.dorfic.desc": "Naranja de verano: aurora, cuadrícula fina, cristal mojado y la barra de canal flotando abajo.",
+  "settings.themes.frutiger.name": "Frutiger Aero",
+  "settings.themes.frutiger.desc": "Cielo azul con nubes, hierba en el horizonte, cristal mojado y botones verdes: el Aero de 2007, con burbujas en las esquinas.",
   "settings.themes.help": "El tema solo cambia el aspecto de la aplicación. Los canales, las cuentas y los ajustes siguen igual, y el cambio es inmediato.",
   "settings.language.title": "Idioma de la aplicación",
   "settings.language.help": "El cambio es inmediato. Los canales, las cuentas y los ajustes siguen igual.",

@@ -1,0 +1,163 @@
+/*
+ * FILMES & SÉRIES — a tela é o céu, o cabeçalho é vidro claro e as
+ * abas são pastilhas de cromo com a ativa em verde polido.
+ */
+html.theme-frutiger .modal-vod-screen {
+    background-color: #3fa4e0;
+    background-image:
+        radial-gradient(30% 15% at 12% 8%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 72%),
+        radial-gradient(26% 13% at 86% 5%, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0) 74%),
+        linear-gradient(180deg,
+            #0d559f 0%,
+            #2484cd 30%,
+            #63bcea 58%,
+            #b9eaff 70%,
+            #6cc02f 71%,
+            #3f8e17 100%);
+}
+
+html.theme-frutiger .vod-header {
+    position: relative;
+    z-index: 1;
+    background-color: #cfebfa;
+    background-image:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, 0.98) 0%,
+            rgba(255, 255, 255, 0.5) 47%,
+            rgba(150, 214, 247, 0.55) 48%,
+            rgba(190, 232, 250, 0.96) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 6px 22px rgba(4, 44, 78, 0.24);
+}
+
+html.theme-frutiger .vod-header-brand {
+    gap: 12px;
+}
+
+html.theme-frutiger .vod-header-icon {
+    border-radius: 12px;
+    background:
+        radial-gradient(circle at 32% 24%, #ffffff 0 24%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(circle at 50% 50%, #d9f1ff 0%, #8ecbeb 58%, #3f8fbe 100%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 20px rgba(140, 224, 255, 0.6), inset 0 1px 2px #ffffff;
+    color: #0a4a75;
+}
+
+html.theme-frutiger .vod-title {
+    color: #063a5e;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html.theme-frutiger .vod-tabs {
+    gap: 8px;
+}
+
+html.theme-frutiger .vod-tab-btn {
+    border-radius: 11px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(198, 232, 249, 0.85) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    color: #0a4a75;
+    font-family: var(--fa-num);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+html.theme-frutiger .vod-tab-btn:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #eaf9ff 52%, #c9e9f8 100%);
+    color: #063a5e;
+}
+
+html.theme-frutiger .vod-tab-btn.active {
+    background: linear-gradient(180deg, #f9ffe9 0%, #cbee8c 44%, #8ede3c 100%);
+    border-color: rgba(255, 255, 255, 0.95);
+    color: #17390a;
+    box-shadow:
+        0 0 18px rgba(150, 226, 74, 0.5),
+        inset 0 1px 1px #ffffff;
+}
+
+html.theme-frutiger .vod-search {
+    background: linear-gradient(180deg, #ffffff 0%, #f2fbff 46%, #e2f4fd 100%);
+    border: 1px solid rgba(120, 200, 240, 0.9);
+    border-radius: 11px;
+    box-shadow: inset 0 2px 5px rgba(28, 108, 150, 0.2);
+}
+
+html.theme-frutiger .vod-search:focus-within {
+    border-color: #ffffff;
+    box-shadow: inset 0 2px 5px rgba(28, 108, 150, 0.16), 0 0 0 3px rgba(90, 200, 240, 0.35);
+}
+
+html.theme-frutiger .vod-search-icon {
+    color: rgba(10, 74, 117, 0.7);
+}
+
+html.theme-frutiger #vod-search-input {
+    color: #07334f;
+}
+
+html.theme-frutiger #vod-search-input::placeholder {
+    color: rgba(10, 74, 117, 0.45);
+}
+
+html.theme-frutiger .vod-search-clear {
+    background: linear-gradient(180deg, #ffffff 0%, #ffdcd6 100%);
+    border-color: rgba(224, 120, 100, 0.8);
+    color: #7a2418;
+}
+
+html.theme-frutiger .vod-body {
+    position: relative;
+    z-index: 1;
+}
+
+html.theme-frutiger .vod-categories {
+    background: rgba(232, 246, 254, 0.94);
+    border-right: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+html.theme-frutiger .vod-category-label {
+    color: #0a4a75;
+    font-family: var(--fa-num);
+    letter-spacing: 2px;
+}
+
+html.theme-frutiger .vod-category-btn {
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(205, 236, 250, 0.85) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    color: #0a4a75;
+}
+
+html.theme-frutiger .vod-category-btn:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #dcf4ff 100%);
+    color: #063a5e;
+    border-color: #ffffff;
+}
+
+html.theme-frutiger .vod-category-btn.active {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(205, 242, 140, 0.7) 100%);
+    border-color: rgba(150, 226, 74, 0.9);
+    color: #17390a;
+    box-shadow: inset 0 1px 1px #ffffff;
+}
+
+html.theme-frutiger .vod-category-count {
+    background: linear-gradient(180deg, #ffffff 0%, #d9f1ff 100%);
+    color: #0a4a75;
+    font-family: var(--fa-num);
+}
+
+html.theme-frutiger .vod-content {
+    background: transparent;
+}
+
+html.theme-frutiger .vod-grid {
+    gap: 14px;
+}

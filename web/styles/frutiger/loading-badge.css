@@ -1,0 +1,29 @@
+/* Selo de carregamento: pastilha de vidro suspensa no céu. */
+html.theme-frutiger .aero-loading-badge {
+    background:
+        linear-gradient(145deg,
+            rgba(255, 255, 255, 0.42),
+            rgba(122, 206, 246, 0.28));
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow:
+        0 10px 26px rgba(2, 26, 48, 0.34),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9),
+        0 0 22px rgba(120, 214, 255, 0.35);
+    backdrop-filter: blur(12px);
+}
+
+html.theme-frutiger .aero-loading-dot {
+    background: #9df0ff;
+    box-shadow:
+        0 0 6px #ffffff,
+        0 0 14px #2ad4f2;
+}
+
+html.theme-frutiger .aero-loading-text {
+    color: #f2fdff;
+    font-family: var(--fa-num);
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    text-shadow: 0 1px 4px rgba(3, 40, 70, 0.7);
+}

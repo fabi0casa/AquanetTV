@@ -1,0 +1,90 @@
+/* Mapa de teclas, lembretes e cartões de tema. */
+html.theme-frutiger .remote-map-row {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(208, 238, 251, 0.9) 100%);
+    border: 1px solid rgba(120, 200, 240, 0.7);
+    border-radius: 10px;
+}
+
+html.theme-frutiger .remote-map-label {
+    color: #07334f;
+}
+
+html.theme-frutiger .remote-map-hint {
+    color: rgba(10, 74, 117, 0.6);
+}
+
+html.theme-frutiger .remote-map-key {
+    background: linear-gradient(180deg, #ffffff 0%, #e0f3fd 52%, #c0e2f4 100%);
+    border-color: rgba(120, 200, 240, 0.9);
+    color: #0a4a75;
+    font-family: var(--fa-num);
+    box-shadow: inset 0 1px 1px #ffffff;
+}
+
+html.theme-frutiger .remote-map-row button {
+    background: linear-gradient(180deg, #ffffff 0%, #e2f4fd 52%, #c3e4f5 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 9px;
+    color: #0a4a75;
+}
+
+html.theme-frutiger .remote-map-row button:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #eaf9ff 52%, #cdeaf8 100%);
+    color: #063a5e;
+}
+
+html.theme-frutiger .settings-check-row {
+    color: #0a4a75;
+}
+
+html.theme-frutiger .settings-reminders-list {
+    gap: 8px;
+}
+
+html.theme-frutiger .reminder-row {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(208, 238, 251, 0.9) 100%);
+    border: 1px solid rgba(120, 200, 240, 0.7);
+    border-radius: 10px;
+    color: #07334f;
+}
+
+html.theme-frutiger .reminder-row button {
+    background: linear-gradient(180deg, #ffffff 0%, #e2f4fd 52%, #c3e4f5 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 9px;
+    color: #0a4a75;
+}
+
+/* Cartões de tema */
+html.theme-frutiger .theme-grid {
+    gap: 12px;
+}
+
+html.theme-frutiger .theme-card {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 13px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(198, 232, 249, 0.92) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+        inset 0 1px 1px #ffffff,
+        0 2px 4px rgba(4, 48, 80, 0.18);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+html.theme-frutiger .theme-card:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #dcf4ff 100%);
+    border-color: #ffffff;
+}
+
+html.theme-frutiger .theme-card.remote-focused,
+html.theme-frutiger .theme-card:focus {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}

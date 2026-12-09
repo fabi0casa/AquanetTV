@@ -179,6 +179,7 @@ O `bundle:web` embute HTML, CSS, JavaScript, ícones e hls.js em `bundledHtml.js
   - `web/index.html`: estrutura da interface e ordem de carregamento dos módulos.
   - `web/styles/aquanet/`: tema padrão (tokens, TV, banner, guia, VOD, modais e configurações).
   - `web/styles/dorfic/`: overrides do tema DORFic, sempre sob `html.theme-dorfic`.
+  - `web/styles/frutiger/`: overrides do tema Frutiger Aero, sempre sob `html.theme-frutiger`.
   - `web/app/`: controlador principal dividido por responsabilidade (canais, player, guia, VOD, configurações, controle remoto e teclado).
   - `web/iptv/`: clientes IPTV, parser M3U/XMLTV, transformação de canais e feeds do canvas.
   - `web/store/`: persistência local (configurações, favoritos, contas, lembretes e VOD).

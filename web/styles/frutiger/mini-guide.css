@@ -1,0 +1,121 @@
+/*
+ * MINI GUIA — lâmina de vidro claro, cabeçalho ciano e
+ * seleção em pastilha verde polida.
+ */
+html.theme-frutiger .mini-guide-overlay {
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+    background-color: #e6f6ff;
+    background-image: var(--fa-panel);
+    box-shadow:
+        0 22px 54px rgba(3, 32, 68, 0.42),
+        0 0 0 1px rgba(38, 132, 190, 0.5),
+        inset 0 1px 1px #ffffff;
+    overflow: hidden;
+}
+
+html.theme-frutiger .mini-guide-overlay.hidden {
+    transform: translateX(24px) scale(0.97);
+}
+
+html.theme-frutiger .mini-guide-header {
+    background-color: #bfe6fa;
+    background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.35) 48%, rgba(146, 212, 246, 0.45) 49%, rgba(196, 234, 250, 0.9) 100%);
+    border-bottom: 1px solid rgba(84, 168, 214, 0.45);
+    font-family: var(--fa-num);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    color: #0a4a75;
+    text-shadow: none;
+}
+
+html.theme-frutiger .mini-guide-header span[style] {
+    color: rgba(10, 74, 117, 0.66) !important;
+    letter-spacing: 1.2px;
+}
+
+html.theme-frutiger .mini-guide-item {
+    border-bottom: 1px solid rgba(84, 168, 214, 0.22);
+    border-left: none;
+}
+
+html.theme-frutiger .mini-guide-item.now-playing {
+    background: rgba(198, 232, 250, 0.6);
+}
+
+html.theme-frutiger .mini-guide-item.selected,
+html.theme-frutiger .mini-guide-item:hover {
+    background:
+        linear-gradient(180deg, #f6ffe6 0%, #c9f18c 47%, #8ede3c 48%, #63b822 100%);
+    box-shadow:
+        inset 0 1px 1px #ffffff,
+        inset 0 -8px 14px rgba(52, 110, 14, 0.22),
+        0 0 18px rgba(150, 226, 74, 0.55);
+}
+
+html.theme-frutiger .mini-guide-item.now-playing.selected {
+    background: linear-gradient(180deg, #fbffe8 0%, #d3f39a 44%, #8ede3c 100%);
+    box-shadow:
+        inset 0 1px 1px #ffffff,
+        0 0 22px rgba(160, 232, 90, 0.6);
+}
+
+html.theme-frutiger .mini-guide-num {
+    font-family: var(--fa-num);
+    font-size: 20px;
+    font-weight: 700;
+    font-style: italic;
+    color: #0a4a75;
+}
+
+html.theme-frutiger .mini-guide-title {
+    color: #07334f;
+}
+
+html.theme-frutiger .mini-guide-prog-text,
+html.theme-frutiger .mini-guide-prog {
+    color: rgba(10, 74, 117, 0.68);
+    font-family: var(--fa-num);
+    letter-spacing: 0.4px;
+}
+
+html.theme-frutiger .mini-guide-item.selected .mini-guide-num,
+html.theme-frutiger .mini-guide-item.selected .mini-guide-title,
+html.theme-frutiger .mini-guide-item.selected .mini-guide-prog,
+html.theme-frutiger .mini-guide-item.selected .mini-guide-prog-text {
+    color: #17390a;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+html.theme-frutiger .mini-guide-status-badge {
+    background: linear-gradient(180deg, #ffffff 0%, #d9f2ff 100%);
+    color: #0a4a75;
+    text-shadow: none;
+    box-shadow: 0 1px 2px rgba(6, 52, 90, 0.18);
+}
+
+html.theme-frutiger .mini-guide-empty {
+    color: rgba(10, 74, 117, 0.62);
+}
+
+html.theme-frutiger .mini-guide-logo-slot {
+    background: radial-gradient(circle at 34% 24%, #ffffff 0%, #cdeafa 58%, #8ecbe8 100%);
+    border-radius: 10px;
+}
+
+html.theme-frutiger .mini-guide-logo,
+html.theme-frutiger .mini-guide-logo-fallback {
+    color: #0a4a75;
+}
+
+html.theme-frutiger .mini-guide-ch-left {
+    border-right: 1px solid rgba(84, 168, 214, 0.28);
+}
+
+html.theme-frutiger .mini-guide-fav {
+    color: #4f9e1f;
+    filter: drop-shadow(0 0 6px rgba(150, 226, 74, 0.7));
+}

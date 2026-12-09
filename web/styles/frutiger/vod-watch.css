@@ -1,0 +1,39 @@
+/* Assistidos, selos de novidade e a barra de continuar. */
+html.theme-frutiger .vod-card-watched {
+    background-color: #cfeafa;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(158, 208, 234, 0.6) 100%);
+    border-color: rgba(255, 255, 255, 0.85);
+}
+
+html.theme-frutiger .vod-card-watched .vod-card-title {
+    color: rgba(6, 58, 94, 0.75);
+}
+
+html.theme-frutiger .vod-watch-badge,
+html.theme-frutiger .vod-watch-tag {
+    color: #063a5e;
+    background: linear-gradient(180deg, #ffffff 0%, #c9f0ff 48%, #8fdcf5 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    font-family: var(--fa-num);
+}
+
+html.theme-frutiger .vod-episode-watched {
+    background: rgba(196, 232, 250, 0.85);
+}
+
+html.theme-frutiger .vod-episode-watched .vod-episode-name {
+    color: rgba(6, 58, 94, 0.6);
+}
+
+html.theme-frutiger .vod-continue-bar {
+    background: rgba(160, 206, 230, 0.85);
+}
+
+html.theme-frutiger .vod-continue-bar-fill {
+    background: linear-gradient(90deg, #b6f6ff 0%, #2ad4f2 100%);
+}
+
+html.theme-frutiger .vod-continue-card .vod-card-meta {
+    color: rgba(10, 74, 117, 0.7);
+    font-family: var(--fa-num);
+}

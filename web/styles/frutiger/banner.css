@@ -1,0 +1,124 @@
+/*
+ * BARRA DE CANAL — janela de vidro com barra de título glossy.
+ * O painel fica onde o tema padrão deixa (topo), mas agora é uma
+ * janela clara: rim branco, brilho duro e bolhas presas no canto.
+ */
+html.theme-frutiger .channel-info-banner {
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+    background-color: #e6f6ff;
+    background-image:
+        radial-gradient(circle at 97% 14%, rgba(255, 255, 255, 0.95) 0 5px, rgba(255, 255, 255, 0.3) 6px, rgba(255, 255, 255, 0) 12px),
+        radial-gradient(circle at 92% 32%, rgba(255, 255, 255, 0.8) 0 3px, rgba(255, 255, 255, 0) 8px),
+        var(--fa-panel);
+    box-shadow:
+        0 18px 40px rgba(3, 32, 68, 0.4),
+        0 0 0 1px rgba(38, 132, 190, 0.5),
+        0 0 46px rgba(140, 224, 255, 0.32),
+        inset 0 1px 1px #ffffff;
+    overflow: hidden;
+}
+
+/* O brilho do vidro fica parado, preso na metade de cima */
+html.theme-frutiger .channel-info-banner::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 48%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.24) 70%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+    animation: none;
+}
+
+html.theme-frutiger .channel-info-banner.hidden {
+    opacity: 0;
+}
+
+html.theme-frutiger .banner-top-row {
+    height: auto;
+    padding: 15px 22px 8px;
+    background: transparent;
+    border-bottom: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+html.theme-frutiger .banner-top-row::before {
+    display: none;
+}
+
+html.theme-frutiger .banner-channel-badge {
+    max-width: none;
+    gap: 14px;
+}
+
+html.theme-frutiger .logo-orb {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 32% 22%, rgba(255, 255, 255, 0.98) 0 18%, rgba(255, 255, 255, 0) 56%),
+        radial-gradient(circle at 66% 82%, rgba(46, 132, 186, 0.24) 0 26%, rgba(46, 132, 186, 0) 62%),
+        radial-gradient(circle at 50% 50%, #f4fdff 0%, #bfe9fb 54%, #7cc8ea 100%);
+    border: 1px solid rgba(255, 255, 255, 0.98);
+    box-shadow:
+        0 0 20px rgba(150, 228, 255, 0.85),
+        0 6px 12px rgba(6, 52, 90, 0.22),
+        inset 0 2px 3px #ffffff,
+        inset 0 -7px 12px rgba(70, 160, 200, 0.28);
+}
+
+html.theme-frutiger .channel-num-name .ch-num {
+    font-family: var(--fa-num);
+    font-size: 36px;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 0.95;
+    letter-spacing: -0.4px;
+    color: #0a4a75;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+html.theme-frutiger .channel-num-name .ch-code {
+    font-size: 9.5px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 3.6px;
+    text-transform: uppercase;
+    color: rgba(10, 74, 117, 0.62);
+    text-shadow: none;
+}
+
+html.theme-frutiger .banner-audio-lang {
+    order: 2;
+    margin-left: auto;
+    padding: 4px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(120, 200, 240, 0.9);
+    background: linear-gradient(180deg, #ffffff 0%, #e3f5ff 50%, #c8e9fb 100%);
+    font-family: var(--fa-num);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #0a4a75;
+    text-shadow: none;
+}
+
+html.theme-frutiger .banner-program-title {
+    order: 3;
+    flex: 1 1 100%;
+    padding: 10px 0 0;
+    margin-top: 2px;
+    border-top: 1px solid rgba(84, 168, 214, 0.35);
+    text-align: left;
+    font-size: 19px;
+    font-weight: 600;
+    color: #07334f;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}

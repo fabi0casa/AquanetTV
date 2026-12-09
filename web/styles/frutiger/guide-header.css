@@ -1,0 +1,134 @@
+/*
+ * GUIA (EPG) — a tela é o céu; o cabeçalho é uma janela de vidro
+ * com barra de título glossy e texto escuro.
+ */
+html.theme-frutiger .epg-guide-screen {
+    background-color: #3fa4e0;
+    background-image:
+        radial-gradient(30% 15% at 14% 10%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 72%),
+        radial-gradient(26% 13% at 82% 6%, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0) 74%),
+        linear-gradient(180deg,
+            #0d559f 0%,
+            #2484cd 28%,
+            #63bcea 56%,
+            #b9eaff 68%,
+            #6cc02f 69%,
+            #3f8e17 100%);
+}
+
+html.theme-frutiger .epg-header {
+    height: 130px;
+    padding: 14px 28px 10px;
+    background-color: #cfebfa;
+    background-image:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, 0.98) 0%,
+            rgba(255, 255, 255, 0.5) 47%,
+            rgba(150, 214, 247, 0.55) 48%,
+            rgba(190, 232, 250, 0.96) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 0 rgba(56, 146, 196, 0.45), 0 10px 24px rgba(4, 44, 78, 0.18);
+}
+
+html.theme-frutiger .epg-header-left {
+    gap: 14px;
+}
+
+html.theme-frutiger .epg-header-titles {
+    min-width: 0;
+}
+
+html.theme-frutiger .epg-header-watermark {
+    color: rgba(10, 74, 117, 0.12);
+    letter-spacing: 2px;
+}
+
+html.theme-frutiger .cyclone-logo {
+    background:
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.98) 0 24%, rgba(255, 255, 255, 0) 62%),
+        linear-gradient(158deg, #ffffff 0%, #d9f2ff 58%, #9fd8f1 100%);
+    border: 1px solid rgba(255, 255, 255, 0.98);
+    border-radius: 14px;
+    box-shadow:
+        0 8px 20px rgba(4, 48, 84, 0.22),
+        inset 0 1px 2px #ffffff;
+}
+
+html.theme-frutiger .epg-network-brand {
+    color: rgba(10, 74, 117, 0.72);
+    font-family: var(--fa-num);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+html.theme-frutiger .epg-show-headline {
+    color: #063a5e;
+    font-size: 25px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -0.2px;
+    text-transform: uppercase;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html.theme-frutiger .epg-pip-box {
+    width: 196px;
+    height: 106px;
+    border-radius: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 14px 30px rgba(4, 44, 78, 0.32),
+        inset 0 1px 1px #ffffff,
+        0 0 0 4px rgba(255, 255, 255, 0.22),
+        0 0 26px rgba(140, 224, 255, 0.45);
+    margin-top: 0;
+    overflow: hidden;
+}
+
+html.theme-frutiger .epg-subbar {
+    height: 38px;
+    background: linear-gradient(180deg, #a9dcf5 0%, #7ec4e8 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+    font-family: var(--fa-num);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #07334f;
+    text-shadow: none;
+}
+
+html.theme-frutiger .epg-subbar-item {
+    border-right: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+html.theme-frutiger .epg-notice-box {
+    background: rgba(226, 245, 255, 0.94);
+    border-bottom: 1px solid rgba(84, 168, 214, 0.45);
+    font-size: 14px;
+    line-height: 1.55;
+    color: #07334f;
+    text-shadow: none;
+}
+
+html.theme-frutiger .epg-playlist-bar {
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 6px 26px;
+    gap: 8px;
+}
+
+html.theme-frutiger .epg-playlist-chip {
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(198, 232, 249, 0.9) 100%);
+    color: #0a4a75;
+    font-family: var(--fa-num);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    padding: 6px 14px;
+    cursor: pointer;
+}

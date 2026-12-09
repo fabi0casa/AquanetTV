@@ -1,0 +1,125 @@
+/*
+ * BOTÕES E JANELAS — o botão principal é a pastilha verde polida
+ * dos anos 2000; o secundário é cromo claro.
+ */
+html.theme-frutiger .btn-modal {
+    padding: 9px 18px;
+    border-radius: 12px;
+    font-family: var(--fa-num);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+html.theme-frutiger .btn-modal-cancel {
+    background: linear-gradient(180deg, #ffffff 0%, #e0f2fc 48%, #bcdff2 52%, #e9f8ff 100%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    color: #0a4a75;
+    text-shadow: none;
+    box-shadow: inset 0 1px 1px #ffffff, 0 2px 6px rgba(4, 48, 80, 0.2);
+}
+
+html.theme-frutiger .btn-modal-cancel:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #eaf9ff 48%, #cdeaf8 52%, #f4fdff 100%);
+    border-color: #ffffff;
+    color: #063a5e;
+}
+
+html.theme-frutiger .btn-modal-load,
+html.theme-frutiger .btn-modal-connect {
+    background: linear-gradient(180deg, #f9ffe9 0%, #cbee8c 42%, #8ede3c 78%, #57a91b 100%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    color: #17390a;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+    box-shadow:
+        0 8px 20px rgba(38, 90, 10, 0.32),
+        inset 0 1px 1px #ffffff,
+        inset 0 -8px 14px rgba(46, 110, 12, 0.25);
+}
+
+html.theme-frutiger .btn-modal-load:hover,
+html.theme-frutiger .btn-modal-connect:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #dcf7ac 42%, #9ce74a 78%, #63b822 100%);
+    transform: translateY(-1px);
+}
+
+html.theme-frutiger .btn-close-modal {
+    background: linear-gradient(180deg, #ffffff 0%, #dff2fc 50%, #b9ddf0 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    color: #0a4a75;
+    box-shadow: inset 0 1px 1px #ffffff;
+}
+
+html.theme-frutiger .btn-close-modal:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #ffeceb 50%, #ffc9c2 100%);
+    color: #7a2418;
+}
+
+html.theme-frutiger .btn-inline-icon {
+    background: linear-gradient(180deg, #ffffff 0%, #e2f4fd 52%, #c3e4f5 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    color: #0a4a75;
+    border-radius: 9px;
+}
+
+html.theme-frutiger .btn-switch-provider {
+    background: linear-gradient(180deg, #ffffff 0%, #e2f4fd 52%, #c3e4f5 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    color: #0a4a75;
+    border-radius: 10px;
+}
+
+/* Foco: aro branco e halo ciano, em todo lugar do tema */
+html.theme-frutiger .btn-modal.remote-focused,
+html.theme-frutiger .btn-close-modal.remote-focused,
+html.theme-frutiger .login-actions .btn-modal.remote-focused,
+html.theme-frutiger .account-card.remote-focused,
+html.theme-frutiger .theme-card.remote-focused,
+html.theme-frutiger .vod-player-btn.remote-focused,
+html.theme-frutiger .quick-actions-list button.remote-focused,
+html.theme-frutiger .settings-panel .remote-focused,
+html.theme-frutiger .filter-chip.remote-focused,
+html.theme-frutiger .vod-tab-btn.remote-focused,
+html.theme-frutiger .vod-category-btn.focused,
+html.theme-frutiger .vod-card.focused,
+html.theme-frutiger .vod-page-btn.focused,
+html.theme-frutiger .playlist-card.focused,
+html.theme-frutiger .remote-profile-card.remote-focused,
+html.theme-frutiger .remote-map-row button.remote-focused {
+    outline: 2px solid #ffffff !important;
+    outline-offset: 2px;
+    box-shadow:
+        0 0 0 5px rgba(90, 200, 240, 0.5),
+        0 0 26px rgba(140, 232, 255, 0.75) !important;
+}
+
+html.theme-frutiger .settings-panel button:focus,
+html.theme-frutiger .settings-panel input:focus,
+html.theme-frutiger .settings-tab-btn:focus,
+html.theme-frutiger .login-tab-btn.remote-focused,
+html.theme-frutiger .login-tab-panel input.remote-focused {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+/* Janela de login: vidro claro com bolhas no canto superior */
+html.theme-frutiger .modal-satellite-login {
+    background-color: #e6f6ff;
+    background-image:
+        radial-gradient(circle at 94% 8%, rgba(255, 255, 255, 0.95) 0 6px, rgba(255, 255, 255, 0.3) 7px, rgba(255, 255, 255, 0) 14px),
+        var(--fa-panel);
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    border-radius: 20px;
+    box-shadow:
+        0 30px 80px rgba(3, 32, 68, 0.55),
+        0 0 0 1px rgba(38, 132, 190, 0.5),
+        0 0 60px rgba(140, 224, 255, 0.3),
+        inset 0 1px 1px #ffffff;
+}
+
+html.theme-frutiger .modal-satellite-login::before {
+    height: 22%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 100%);
+    border-radius: 20px 20px 0 0;
+}

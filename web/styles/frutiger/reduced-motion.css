@@ -1,0 +1,97 @@
+@media (prefers-reduced-motion: reduce) {
+    html.theme-frutiger .channel-info-banner::after {
+        opacity: 0;
+    }
+}
+
+/* Retoques finais — o que ainda vestia o azul escuro original */
+html.theme-frutiger .modal-actions {
+    gap: 8px;
+    padding-top: 2px;
+}
+
+html.theme-frutiger .modal-provider-switch-box {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(208, 238, 251, 0.9) 100%);
+    border: 1px solid rgba(120, 200, 240, 0.7);
+    border-radius: 12px;
+    color: #07334f;
+}
+
+html.theme-frutiger .settings-accounts {
+    gap: 8px;
+}
+
+html.theme-frutiger .reminder-set {
+    color: #3f8e17;
+    font-family: var(--fa-num);
+    letter-spacing: 1px;
+}
+
+html.theme-frutiger .playlist-card-badges {
+    gap: 6px;
+}
+
+html.theme-frutiger .playlist-flag-img {
+    object-fit: cover;
+}
+
+html.theme-frutiger .remote-power-row,
+html.theme-frutiger .remote-rockers-row,
+html.theme-frutiger .remote-color-row {
+    gap: 8px;
+}
+
+html.theme-frutiger .remote-map-buttons,
+html.theme-frutiger .remote-map-action {
+    gap: 6px;
+}
+
+html.theme-frutiger .remote-detect-skip {
+    color: rgba(10, 74, 117, 0.7);
+    font-family: var(--fa-num);
+    letter-spacing: 1.2px;
+}
+
+html.theme-frutiger .remote-profile-head {
+    gap: 6px;
+}
+
+html.theme-frutiger .remote-profile-tags {
+    gap: 4px;
+    opacity: 0.55;
+}
+
+html.theme-frutiger .epg-pip-canvas {
+    background: #052842;
+}
+
+html.theme-frutiger .vod-player-screen {
+    background: #031f34;
+}
+
+html.theme-frutiger .osd-vol-icon-img,
+html.theme-frutiger .floating-remote-logo,
+html.theme-frutiger .ui-icon {
+    filter: drop-shadow(0 1px 2px rgba(3, 34, 62, 0.4));
+}
+
+html.theme-frutiger .profile-hint-menu {
+    background: linear-gradient(180deg, #ffffff 0%, #d9f1ff 100%);
+    border: 1px solid rgba(120, 200, 240, 0.9);
+    border-radius: 10px;
+    color: #0a4a75;
+}
+
+html.theme-frutiger .needs-review {
+    color: #b8281a;
+}
+
+html.theme-frutiger .unavailable,
+html.theme-frutiger .disabled:not(.fx-layer):not(.crt-overlay) {
+    opacity: 0.42;
+}
+
+html.theme-frutiger .is-detected {
+    border-color: rgba(150, 226, 74, 0.95) !important;
+    box-shadow: 0 0 20px rgba(160, 232, 90, 0.55) !important;
+}

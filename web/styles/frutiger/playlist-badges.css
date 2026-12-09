@@ -1,0 +1,34 @@
+/* Selos de playlist dentro das listas. */
+html.theme-frutiger .playlist-action-badge {
+    font-family: var(--fa-num);
+    letter-spacing: 1.2px;
+    border-radius: 9px;
+}
+
+html.theme-frutiger .badge-select-active {
+    background: linear-gradient(180deg, #f9ffe9 0%, #cbee8c 48%, #8ede3c 100%);
+    color: #17390a !important;
+    border: 1px solid #ffffff !important;
+    box-shadow: 0 0 14px rgba(150, 226, 74, 0.6), inset 0 1px 1px #ffffff;
+    text-shadow: none !important;
+}
+
+html.theme-frutiger .badge-select-idle,
+html.theme-frutiger .badge-current {
+    background: linear-gradient(180deg, #ffffff 0%, #d9f1ff 100%);
+    color: #0a4a75;
+    border: 1px solid rgba(120, 200, 240, 0.9);
+    text-shadow: none;
+}
+
+html.theme-frutiger #modal-playlist-title {
+    color: #063a5e;
+    font-family: var(--fa-num);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.9),
+        0 2px 8px rgba(4, 44, 78, 0.35);
+}

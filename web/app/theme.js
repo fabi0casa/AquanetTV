@@ -5,14 +5,20 @@
     'use strict';
 
     const { asset } = window.AquanetAppContext;
+    const THEMES = ['aquanet', 'dorfic', 'frutiger'];
+
+    function normalizeTheme(id) {
+        return THEMES.indexOf(id) >= 0 ? id : 'aquanet';
+    }
 
     Object.assign(window.RetroTVController.prototype, {
             applyTheme() {
-                const theme = this.themeId === 'dorfic' ? 'dorfic' : 'aquanet';
+                const theme = normalizeTheme(this.themeId);
                 this.themeId = theme;
                 const root = document.documentElement;
                 if (!root) return;
                 root.classList.toggle('theme-dorfic', theme === 'dorfic');
+                root.classList.toggle('theme-frutiger', theme === 'frutiger');
                 root.setAttribute('data-theme', theme);
                 this.applyThemeIcons();
                 document.querySelectorAll('#theme-grid [data-theme-choice]').forEach(card => {
@@ -38,7 +44,7 @@
             },
     
             setTheme(id) {
-                const next = id === 'dorfic' ? 'dorfic' : 'aquanet';
+                const next = normalizeTheme(id);
                 if (next === this.themeId) return;
                 this.themeId = next;
                 this.applyTheme();

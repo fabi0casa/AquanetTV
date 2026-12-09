@@ -1,0 +1,84 @@
+/* Blocos de programa, seleção e barra de baixo do guia. */
+html.theme-frutiger .epg-program-block.epg-no-info {
+    color: rgba(10, 74, 117, 0.55);
+    font-size: 13.5px;
+    font-style: italic;
+}
+
+html.theme-frutiger .epg-program-block:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #07334f;
+}
+
+html.theme-frutiger .epg-block-time {
+    font-family: var(--fa-num);
+    letter-spacing: 0.8px;
+    color: rgba(10, 74, 117, 0.75);
+    text-shadow: none;
+}
+
+html.theme-frutiger .epg-program-arrow {
+    color: rgba(10, 74, 117, 0.45);
+}
+
+html.theme-frutiger .epg-program-block.selected,
+html.theme-frutiger .epg-row.selected .epg-program-block.active-slot {
+    background: linear-gradient(180deg, #f9ffe9 0%, #cbee8c 46%, #7fd32f 100%) !important;
+    color: #17390a !important;
+    border: 1px solid #ffffff !important;
+    border-radius: 11px;
+    box-shadow:
+        0 0 22px rgba(150, 226, 74, 0.7),
+        inset 0 1px 1px #ffffff,
+        inset 0 -10px 16px rgba(52, 110, 14, 0.22);
+}
+
+html.theme-frutiger .epg-program-block.selected .epg-block-time {
+    color: #2f6a10 !important;
+    text-shadow: none !important;
+    opacity: 1;
+}
+
+html.theme-frutiger .epg-program-block.selected .epg-block-title,
+html.theme-frutiger .epg-program-block.selected .epg-no-info-text {
+    color: #17390a !important;
+}
+
+html.theme-frutiger .epg-program-block.selected .epg-program-arrow {
+    color: rgba(23, 57, 10, 0.7);
+}
+
+html.theme-frutiger .epg-fav-star,
+html.theme-frutiger .epg-reminder-star {
+    color: #4f9e1f;
+    filter: drop-shadow(0 0 6px rgba(150, 226, 74, 0.7));
+}
+
+html.theme-frutiger .epg-empty-state {
+    color: rgba(10, 74, 117, 0.65);
+}
+
+html.theme-frutiger .epg-bottom-bar {
+    height: 44px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(180, 222, 243, 0.95) 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.9);
+    font-size: 11px;
+    color: #07334f;
+}
+
+html.theme-frutiger .epg-channels-filter {
+    color: #0a4a75;
+    font-family: var(--fa-num);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+html.theme-frutiger .epg-bottom-hints {
+    gap: 10px;
+}
+
+html.theme-frutiger .guide-antenna-icon {
+    filter: drop-shadow(0 0 8px rgba(60, 200, 240, 0.55));
+}

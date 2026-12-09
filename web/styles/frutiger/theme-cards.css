@@ -1,0 +1,33 @@
+/* Cartão do tema ativo e textos dos cartões. */
+html.theme-frutiger .theme-card.active {
+    border-color: rgba(150, 226, 74, 0.95);
+    background: linear-gradient(180deg, #f7ffe6 0%, #dcf4ff 100%);
+    box-shadow:
+        inset 0 1px 1px #ffffff,
+        0 0 20px rgba(150, 226, 74, 0.45);
+}
+
+html.theme-frutiger .theme-card-head {
+    gap: 8px;
+}
+
+html.theme-frutiger .theme-preview {
+    border-color: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+}
+
+html.theme-frutiger .theme-card-name {
+    color: #063a5e;
+}
+
+html.theme-frutiger .theme-card-desc {
+    color: rgba(10, 74, 117, 0.66);
+}
+
+html.theme-frutiger .theme-card-badge {
+    background: linear-gradient(180deg, #f9ffe9, #cbee8c 54%, #8ede3c);
+    color: #17390a;
+    font-family: var(--fa-num);
+    letter-spacing: 1px;
+    box-shadow: inset 0 1px 1px #ffffff;
+}

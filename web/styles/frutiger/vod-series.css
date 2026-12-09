@@ -1,0 +1,31 @@
+/* Banner e temporadas da série. */
+html.theme-frutiger .vod-series-banner {
+    background: rgba(232, 246, 254, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    box-shadow: inset 0 1px 1px #ffffff, 0 6px 18px rgba(4, 44, 74, 0.2);
+}
+
+html.theme-frutiger .vod-series-banner-poster {
+    border-radius: 9px;
+    border-color: rgba(255, 255, 255, 0.95);
+}
+
+html.theme-frutiger .vod-series-banner-badge,
+html.theme-frutiger .vod-season-title {
+    color: #3f8e17;
+    font-family: var(--fa-num);
+}
+
+html.theme-frutiger .vod-series-banner-title {
+    color: #063a5e;
+}
+
+html.theme-frutiger .vod-series-banner-meta {
+    color: rgba(10, 74, 117, 0.66);
+    font-family: var(--fa-num);
+}
+
+html.theme-frutiger .vod-series-banner-plot {
+    color: rgba(10, 74, 117, 0.8);
+}

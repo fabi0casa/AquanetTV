@@ -1,0 +1,133 @@
+/* Controles do player e seletor de playlist. */
+html.theme-frutiger .vod-player-topbar {
+    background: linear-gradient(180deg, rgba(3, 34, 62, 0.72) 0%, rgba(3, 34, 62, 0) 100%);
+}
+
+html.theme-frutiger .vod-player-title {
+    color: #ffffff;
+    font-weight: 800;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+html.theme-frutiger .vod-player-controls {
+    background-color: #e6f6ff;
+    background-image: var(--fa-sheen);
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(3, 32, 68, 0.5), inset 0 1px 1px #ffffff;
+}
+
+html.theme-frutiger .vod-player-btn {
+    background: linear-gradient(180deg, #ffffff 0%, #e2f4fd 52%, #c3e4f5 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    color: #0a4a75;
+    font-family: var(--fa-num);
+    letter-spacing: 1.2px;
+}
+
+html.theme-frutiger .vod-player-btn:hover {
+    background: linear-gradient(180deg, #ffffff 0%, #eaf9ff 52%, #cdeaf8 100%);
+    color: #063a5e;
+}
+
+html.theme-frutiger .vod-player-play-icon {
+    color: #3f8e17;
+}
+
+html.theme-frutiger .vod-player-play-label {
+    color: #063a5e;
+}
+
+html.theme-frutiger .modal-playlist-selector {
+    background-color: #e6f6ff;
+    background-image:
+        radial-gradient(circle at 95% 92%, rgba(255, 255, 255, 0.9) 0 5px, rgba(255, 255, 255, 0) 6px),
+        var(--fa-panel);
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    border-radius: 18px;
+    box-shadow: 0 30px 74px rgba(3, 32, 68, 0.55), inset 0 1px 1px #ffffff;
+}
+
+html.theme-frutiger .modal-playlist-selector h3,
+html.theme-frutiger .modal-playlist-selector h2,
+html.theme-frutiger .playlist-title {
+    color: #063a5e;
+}
+
+html.theme-frutiger .playlist-title {
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-shadow: none;
+}
+
+html.theme-frutiger .playlist-modal-quick-hint,
+html.theme-frutiger .playlist-desc {
+    color: rgba(10, 74, 117, 0.68);
+}
+
+html.theme-frutiger .playlist-options-list {
+    gap: 12px;
+}
+
+html.theme-frutiger .playlist-card {
+    background-color: #e6f6ff;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(214, 240, 252, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 13px;
+    box-shadow: inset 0 1px 1px #ffffff;
+}
+
+html.theme-frutiger .playlist-card::before {
+    height: 42%;
+    border-radius: 12px 12px 0 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+html.theme-frutiger .playlist-card.is-current {
+    background-color: #f4ffe6;
+    border-color: rgba(150, 226, 74, 0.9);
+}
+
+html.theme-frutiger .playlist-card:hover,
+html.theme-frutiger .playlist-card.focused {
+    border-color: #ffffff !important;
+    background-color: #ffffff !important;
+    background-image: none !important;
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.9),
+        0 0 24px rgba(150, 226, 74, 0.55),
+        0 6px 16px rgba(3, 34, 62, 0.28) !important;
+    transform: translateY(-2px);
+}
+
+html.theme-frutiger .playlist-card-content {
+    gap: 4px;
+}
+
+html.theme-frutiger .playlist-card-title-row {
+    gap: 8px;
+}
+
+html.theme-frutiger .playlist-flag-bubble {
+    background:
+        radial-gradient(circle at 32% 26%, #ffffff 0 26%, rgba(255, 255, 255, 0) 64%),
+        radial-gradient(circle at 50% 50%, #e6feff 0%, #7fe4f6 60%, #2395b8 100%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 6px 12px rgba(3, 34, 62, 0.3), inset 0 2px 3px #ffffff;
+}
+
+html.theme-frutiger .playlist-flag-icon {
+    color: #063a5e;
+    filter: none;
+}
+
+html.theme-frutiger .playlist-current-tag {
+    background: linear-gradient(180deg, #f9ffe9, #cbee8c 60%, #8ede3c);
+    color: #17390a;
+    border: none;
+    font-family: var(--fa-num);
+    letter-spacing: 1.2px;
+    box-shadow: none;
+    text-shadow: none;
+}

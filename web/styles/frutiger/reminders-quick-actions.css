@@ -1,0 +1,77 @@
+/* Atalhos rápidos e lembretes. */
+html.theme-frutiger .quick-actions,
+html.theme-frutiger .reminder-popup {
+    background: radial-gradient(80% 70% at 50% 40%, rgba(140, 224, 255, 0.32) 0%, rgba(3, 32, 62, 0.6) 100%);
+}
+
+html.theme-frutiger .quick-actions-card,
+html.theme-frutiger .reminder-card {
+    background-color: #e6f6ff;
+    background-image: var(--fa-panel);
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    border-radius: 18px;
+    color: #07334f;
+    box-shadow:
+        0 26px 70px rgba(3, 32, 68, 0.5),
+        inset 0 1px 1px #ffffff,
+        0 0 0 1px rgba(38, 132, 190, 0.45);
+}
+
+html.theme-frutiger .quick-actions-title {
+    color: #063a5e;
+    font-family: var(--fa-num);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+}
+
+html.theme-frutiger .quick-actions-list button {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(205, 236, 250, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    color: #0a4a75;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+}
+
+html.theme-frutiger .quick-actions-list button:hover,
+html.theme-frutiger .quick-actions-list button.remote-focused,
+html.theme-frutiger .quick-actions-list button:focus {
+    background: linear-gradient(180deg, #ffffff 0%, #dcf4ff 100%);
+    border-color: #ffffff;
+    color: #063a5e;
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+html.theme-frutiger .quick-actions-help {
+    color: rgba(10, 74, 117, 0.66);
+    font-size: 10.5px;
+}
+
+html.theme-frutiger .reminder-icon {
+    background:
+        radial-gradient(circle at 32% 24%, #ffffff 0 24%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(circle at 50% 50%, #d9f1ff 0%, #8ecbeb 62%, #3f8fbe 100%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    color: #0a4a75;
+    box-shadow: 0 0 22px rgba(140, 224, 255, 0.6), inset 0 1px 2px #ffffff;
+}
+
+html.theme-frutiger .reminder-title {
+    color: #063a5e;
+    font-weight: 800;
+}
+
+html.theme-frutiger .reminder-channel,
+html.theme-frutiger .reminder-time {
+    color: #0a4a75;
+    font-family: var(--fa-num);
+    letter-spacing: 0.6px;
+}
+
+html.theme-frutiger .reminder-content,
+html.theme-frutiger .reminder-actions {
+    gap: 8px;
+}

@@ -1,0 +1,29 @@
+html.theme-frutiger .remove {
+    color: #b8281a;
+}
+
+html.theme-frutiger .has-query .vod-search-clear {
+    background: linear-gradient(180deg, #ffffff 0%, #ffd2c8 100%);
+}
+
+html.theme-frutiger .theme-card-body {
+    gap: 5px;
+}
+
+html.theme-frutiger .mini-guide-status-badge {
+    background: linear-gradient(180deg, #ffffff 0%, #d9f1ff 100%);
+}
+
+/* Sem luzinhas: nada pisca nem pulsa dentro do tema */
+html.theme-frutiger .banner-tune-hint,
+html.theme-frutiger .aero-loading-dot,
+html.theme-frutiger .aero-spinner-ambient,
+html.theme-frutiger .aero-spinner-orb,
+html.theme-frutiger .status-orb,
+html.theme-frutiger .status-orb.connecting,
+html.theme-frutiger .orb-dot,
+html.theme-frutiger .channel-info-banner::after {
+    animation: none !important;
+}
+
+/* fim do tema Frutiger Aero */

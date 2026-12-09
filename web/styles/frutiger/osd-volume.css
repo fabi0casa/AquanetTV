@@ -1,0 +1,78 @@
+/*
+ * OSD DE VOLUME — coluna de vidro vertical, medidor ciano e
+ * bolha de água em volta do ícone.
+ */
+html.theme-frutiger .osd-volume-popup {
+    background: linear-gradient(180deg, #f4fcff 0%, #cfeaf9 46%, #a9dbf4 52%, #d7f0fb 100%);
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    border-radius: 16px;
+    box-shadow:
+        0 14px 34px rgba(3, 34, 62, 0.4),
+        0 0 0 1px rgba(38, 132, 190, 0.45),
+        inset 0 2px 3px #ffffff,
+        inset 0 -2px 5px rgba(48, 128, 172, 0.22);
+    overflow: hidden;
+}
+
+html.theme-frutiger .osd-volume-popup::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -15%;
+    width: 130%;
+    height: 35%;
+    min-height: 40px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.06) 100%);
+    border-radius: 0 0 50% 50% / 0 0 22px 22px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+html.theme-frutiger .osd-volume-popup.hidden {
+    opacity: 0;
+    transform: translate(-35px, -50%) scale(0.95);
+    pointer-events: none;
+}
+
+html.theme-frutiger .osd-vol-icon-bubble {
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 32% 24%, #ffffff 0 20%, rgba(255, 255, 255, 0) 58%),
+        radial-gradient(circle at 52% 54%, #dff6ff 0%, #9ddcf5 58%, #4aa8d2 100%);
+    border: 1px solid rgba(255, 255, 255, 0.98);
+    box-shadow:
+        0 4px 10px rgba(4, 48, 80, 0.3),
+        inset 0 2px 3px #ffffff;
+}
+
+html.theme-frutiger .osd-vol-icon-img {
+    filter: drop-shadow(0 2px 3px rgba(4, 44, 74, 0.35));
+}
+
+html.theme-frutiger .osd-volume-popup .osd-vol-bar-track {
+    background: #8fc3dc;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        inset 0 3px 7px rgba(18, 78, 118, 0.45),
+        0 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+/* Canal digitado no controle */
+html.theme-frutiger .osd-channel-entry {
+    background-color: #e8f7ff;
+    background-image: var(--fa-panel);
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    border-radius: 16px;
+    color: #07334f;
+    font-family: var(--fa-num);
+    font-weight: 700;
+    letter-spacing: 3px;
+    box-shadow:
+        0 16px 40px rgba(3, 34, 62, 0.45),
+        0 0 0 1px rgba(38, 132, 190, 0.4),
+        inset 0 1px 1px #ffffff;
+}
+
+html.theme-frutiger .osd-cursor-blink {
+    color: #4f9e1f;
+}
