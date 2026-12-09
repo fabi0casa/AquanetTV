@@ -1,0 +1,29 @@
+/* Guia em tela compacta: mesmas medidas do tema padrão, só que com as cores
+   do DORFic. Sem isso o cabeçalho alto come a altura da grade do EPG. */
+@media (max-width: 900px) {
+    html.theme-dorfic .epg-header {
+        height: 95px;
+        padding: 8px 12px;
+    }
+
+    html.theme-dorfic .epg-network-brand {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    html.theme-dorfic .epg-show-headline {
+        font-size: 17px;
+    }
+
+    html.theme-dorfic .epg-subbar {
+        height: 32px;
+        padding: 0 12px;
+    }
+
+    html.theme-dorfic .epg-pip-box {
+        width: 130px;
+        height: 75px;
+        margin-top: 5px;
+        border-width: 3px;
+    }
+}

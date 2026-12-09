@@ -42,8 +42,8 @@ html.theme-dorfic .epg-show-headline {
 }
 
 html.theme-dorfic .epg-pip-box {
-    width: 212px;
-    height: 114px;
+    width: 196px;
+    height: 106px;
     border-radius: 16px 4px 16px 4px;
     border: 1px solid rgba(255, 255, 255, 0.92);
     box-shadow:
@@ -55,7 +55,7 @@ html.theme-dorfic .epg-pip-box {
 }
 
 html.theme-dorfic .epg-subbar {
-    height: 34px;
+    height: 38px;
     background: #cc4500;
     border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     font-family: var(--d-num);
@@ -83,7 +83,7 @@ html.theme-dorfic .epg-notice-box {
 html.theme-dorfic .epg-playlist-bar {
     background: transparent;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    padding: 8px 26px;
+    padding: 6px 26px;
     gap: 8px;
 }
 

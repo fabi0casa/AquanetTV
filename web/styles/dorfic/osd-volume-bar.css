@@ -89,8 +89,8 @@ html.theme-dorfic .epg-guide-screen {
 }
 
 html.theme-dorfic .epg-header {
-    height: 148px;
-    padding: 14px 26px 12px;
+    height: 130px;
+    padding: 14px 28px 10px;
     background-color: #ff8f1c;
     background-image:
         linear-gradient(180deg, #ffb03c 0%, #ff9418 46%, #f67a08 100%),
