@@ -1,0 +1,132 @@
+/*
+ * CONTROLE — tela de primeiro acesso, painel flutuante e teclas.
+ */
+
+html.theme-cyber .remote-gate-card {
+    background: var(--cy-black);
+    border: 2px solid var(--cy-green);
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.25);
+    color: var(--cy-text);
+}
+
+html.theme-cyber .remote-gate-badge {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    font-family: var(--cy-mono);
+    letter-spacing: 2px;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .remote-gate-subtitle,
+html.theme-cyber .remote-gate-hint,
+html.theme-cyber .remote-gate-foot,
+html.theme-cyber .remote-gate-empty,
+html.theme-cyber .remote-gate-detect-status,
+html.theme-cyber .remote-gate-probe-question {
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .remote-gate-detect,
+html.theme-cyber .remote-gate-probe,
+html.theme-cyber .remote-gate-model-badges,
+html.theme-cyber .remote-gate-catalog {
+    background: var(--cy-panel-2);
+    border: 1px solid var(--cy-line);
+    color: var(--cy-text);
+    box-shadow: none;
+}
+
+html.theme-cyber .remote-gate-detect-title,
+html.theme-cyber .remote-gate-probe-step,
+html.theme-cyber .remote-gate-detect-step {
+    font-family: var(--cy-mono);
+    letter-spacing: 2px;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .remote-gate-btn,
+html.theme-cyber .remote-gate-link,
+html.theme-cyber .remote-gate-card button {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+    font-family: var(--cy-mono);
+    font-size: 11.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cy-text);
+    box-shadow: none;
+}
+
+html.theme-cyber .remote-gate-btn.primary,
+html.theme-cyber .remote-gate-card button.focused,
+html.theme-cyber .remote-gate-btn:focus {
+    background: var(--cy-green);
+    border-color: var(--cy-green);
+    color: #000000;
+    outline: none;
+}
+
+html.theme-cyber .remote-gate-model-badge {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+    font-family: var(--cy-mono);
+    color: var(--cy-muted);
+}
+
+/* Painel flutuante do controle */
+html.theme-cyber .remote-control-panel {
+    background: var(--cy-panel);
+    border: 2px solid var(--cy-green);
+    box-shadow: 0 0 22px rgba(0, 255, 65, 0.24);
+}
+
+html.theme-cyber .remote-drag-bar {
+    border-bottom: 1px solid var(--cy-line);
+}
+
+html.theme-cyber .remote-brand-text {
+    font-family: var(--cy-mono);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .remote-toggle-btn {
+    color: var(--cy-green);
+}
+
+html.theme-cyber .remote-led {
+    background-color: var(--cy-green);
+    box-shadow: 0 0 8px rgba(0, 255, 65, 0.8);
+}
+
+html.theme-cyber .dpad-btn,
+html.theme-cyber .dpad-center-ok,
+html.theme-cyber .btn-remote-pill,
+html.theme-cyber .btn-remote-power {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+    color: var(--cy-text);
+    box-shadow: none;
+}
+
+html.theme-cyber .dpad-btn:hover,
+html.theme-cyber .dpad-center-ok:hover,
+html.theme-cyber .btn-remote-pill:hover,
+html.theme-cyber .btn-remote-pill.focused {
+    background: var(--cy-green);
+    border-color: var(--cy-green);
+    color: #000000;
+}
+
+html.theme-cyber .floating-remote-launcher {
+    background: #000000;
+    border: 2px solid var(--cy-green);
+    box-shadow: 0 0 16px rgba(0, 255, 65, 0.35);
+}
+
+html.theme-cyber .floating-remote-logo {
+    filter: grayscale(1) brightness(1.6);
+}

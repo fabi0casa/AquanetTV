@@ -1,0 +1,30 @@
+/*
+ * SCROLLBARS do tema Cyber: trilho preto e polegar verde quadrado.
+ */
+
+html.theme-cyber {
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+html.theme-cyber *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+html.theme-cyber *::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+    border-left: 1px solid var(--cy-line);
+}
+
+html.theme-cyber *::-webkit-scrollbar-thumb {
+    background: var(--cy-green);
+    border: none;
+}
+
+html.theme-cyber *::-webkit-scrollbar-thumb:hover {
+    background: var(--cy-green-hot);
+}
+
+html.theme-cyber *::-webkit-scrollbar-corner {
+    background: var(--scroll-track);
+}

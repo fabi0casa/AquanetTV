@@ -1,0 +1,127 @@
+/*
+ * CONTAS SALVAS — cartões de registro em preto e verde.
+ */
+
+html.theme-cyber .account-card {
+    background: var(--cy-panel);
+    border: 1px solid var(--cy-line);
+    box-shadow: none;
+}
+
+html.theme-cyber .account-card:hover {
+    background: #06170c;
+    border-color: var(--cy-green);
+}
+
+html.theme-cyber .account-card.remote-focused,
+html.theme-cyber .account-card:focus {
+    outline: 1px solid var(--cy-green);
+    outline-offset: 1px;
+}
+
+html.theme-cyber .account-card.active {
+    border-color: var(--cy-green);
+    box-shadow: inset 0 0 0 1px var(--cy-green);
+}
+
+html.theme-cyber .account-card-type {
+    border: 1px solid var(--cy-green-dim);
+    background: #000000;
+    font-family: var(--cy-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .account-card-badge {
+    background: var(--cy-green);
+    color: #000000;
+    font-family: var(--cy-mono);
+}
+
+html.theme-cyber .account-card-url {
+    font-family: var(--cy-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.5px;
+    color: var(--cy-text);
+    text-shadow: none;
+}
+
+html.theme-cyber .account-card-label {
+    font-family: var(--cy-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .account-card-value {
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .account-card-value.account-card-password {
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .account-card-eye {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .account-card-eye:hover,
+html.theme-cyber .account-card-eye.revealed {
+    border-color: var(--cy-green);
+    color: var(--cy-green);
+}
+
+html.theme-cyber .account-card-eye.remote-focused {
+    outline: 1px solid var(--cy-green);
+    outline-offset: 1px;
+}
+
+html.theme-cyber .account-card-btn {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+    font-family: var(--cy-mono);
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cy-text);
+    box-shadow: none;
+}
+
+html.theme-cyber .account-card-btn:hover,
+html.theme-cyber .account-card-btn.remote-focused {
+    border-color: var(--cy-green);
+    color: var(--cy-green);
+    outline: none;
+}
+
+html.theme-cyber .account-card-btn.remove {
+    color: var(--cy-muted);
+    border-color: var(--cy-line);
+}
+
+html.theme-cyber .account-empty {
+    font-family: var(--cy-mono);
+    font-size: 11.5px;
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .login-accounts-label {
+    font-family: var(--cy-mono);
+    letter-spacing: 2px;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .login-accounts-divider {
+    font-family: var(--cy-mono);
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .login-accounts-divider::before,
+html.theme-cyber .login-accounts-divider::after {
+    background: var(--cy-line);
+}

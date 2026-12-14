@@ -1,0 +1,132 @@
+/*
+ * FILMES E SÉRIES (parte 2) — busca, série, temporadas e marcadores.
+ */
+
+html.theme-cyber .vod-search {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-search input,
+html.theme-cyber #vod-search-input {
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--cy-green);
+    background: transparent;
+}
+
+html.theme-cyber .vod-search input::placeholder,
+html.theme-cyber #vod-search-input::placeholder {
+    color: var(--cy-green-dim);
+}
+
+html.theme-cyber .vod-search-icon {
+    color: var(--cy-green);
+}
+
+html.theme-cyber .vod-search-clear {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    color: var(--cy-green);
+}
+
+html.theme-cyber .vod-series-banner {
+    background: var(--cy-panel);
+    border: 1px solid var(--cy-line);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-series-banner-bg {
+    opacity: 0.25;
+    filter: grayscale(1);
+}
+
+html.theme-cyber .vod-series-banner-noart {
+    background: #000000;
+    color: var(--cy-green-dim);
+}
+
+html.theme-cyber .vod-series-banner-badge {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    font-family: var(--cy-mono);
+    letter-spacing: 1px;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .vod-series-banner-title {
+    font-family: var(--cy-mono);
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+html.theme-cyber .vod-series-banner-meta,
+html.theme-cyber .vod-series-banner-plot,
+html.theme-cyber .vod-season-title {
+    font-family: var(--cy-mono);
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .vod-season {
+    border-bottom: 1px solid var(--cy-line-soft);
+}
+
+html.theme-cyber .vod-episode-num,
+html.theme-cyber .vod-episode-name {
+    font-family: var(--cy-mono);
+    color: var(--cy-text);
+}
+
+html.theme-cyber .vod-watch-badge,
+html.theme-cyber .vod-watch-tag {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    font-family: var(--cy-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-card-watched .vod-poster {
+    filter: grayscale(1) brightness(0.7);
+}
+
+html.theme-cyber .vod-continue-bar {
+    background: #06170c;
+    border: 1px solid var(--cy-line);
+}
+
+html.theme-cyber .vod-continue-bar-fill {
+    background: var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-progress-track,
+html.theme-cyber .vod-next-track {
+    background: #06170c;
+    border: 1px solid var(--cy-line);
+}
+
+html.theme-cyber .vod-progress-buffer {
+    background: var(--cy-line);
+}
+
+html.theme-cyber .vod-progress-fill,
+html.theme-cyber .vod-next-track-fill {
+    background: var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-progress-thumb {
+    background: var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-progress-time,
+html.theme-cyber .vod-next-seconds {
+    font-family: var(--cy-mono);
+    color: var(--cy-green);
+}

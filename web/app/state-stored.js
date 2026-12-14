@@ -16,7 +16,7 @@
                 : (settings.screenEffect && settings.screenEffect !== 'none' ? [settings.screenEffect] : (this.isCRTActive ? ['crt'] : []));
             this.screenEffect = this.screenEffects[0] || 'none';
             this.videoFilter = settings.filter || 'none';
-            this.themeId = ['dorfic', 'frutiger', 'yellowaero', 'redaero'].indexOf(settings.theme) >= 0
+            this.themeId = ['dorfic', 'frutiger', 'yellowaero', 'redaero', 'cyber'].indexOf(settings.theme) >= 0
                 ? settings.theme
                 : 'aquanet';
             this.playlistId = settings.activePlaylistId || 'all';

@@ -1,0 +1,30 @@
+/* Miniatura do tema Cyber na grade de temas. */
+.theme-preview-cyber {
+    background:
+        repeating-linear-gradient(0deg, rgba(0, 255, 65, 0.22) 0 1px, rgba(0, 0, 0, 0) 1px 5px),
+        linear-gradient(180deg, #04120a 0%, #000000 100%);
+    border: 1px solid #00ff41;
+}
+
+.theme-preview-cyber::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 10px;
+    height: 6px;
+    background: #00ff41;
+}
+
+.theme-preview-cyber::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    right: 44px;
+    bottom: 10px;
+    height: 22px;
+    background:
+        repeating-linear-gradient(90deg, #00ff41 0 3px, rgba(0, 0, 0, 0) 3px 6px),
+        #000000;
+    border: 1px solid #00ff41;
+}

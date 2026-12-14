@@ -1,0 +1,170 @@
+/*
+ * AVISOS E LISTAS — atalhos do controle, lembretes e playlists.
+ */
+
+html.theme-cyber .quick-actions-card {
+    background: var(--cy-black);
+    border: 2px solid var(--cy-green);
+    box-shadow: 0 0 26px rgba(0, 255, 65, 0.24);
+    color: var(--cy-text);
+}
+
+html.theme-cyber .quick-actions-title {
+    font-family: var(--cy-mono);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .quick-actions-list button {
+    background: var(--cy-panel-2);
+    border: 1px solid var(--cy-line);
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cy-text);
+}
+
+html.theme-cyber .quick-actions-list button:hover,
+html.theme-cyber .quick-actions-list button.remote-focused,
+html.theme-cyber .quick-actions-list button:focus {
+    background: var(--cy-green);
+    border-color: var(--cy-green);
+    color: #000000;
+    outline: none;
+}
+
+html.theme-cyber .remote-learn-card {
+    background: var(--cy-black);
+    border: 2px solid var(--cy-green);
+    box-shadow: 0 0 26px rgba(0, 255, 65, 0.24);
+    color: var(--cy-text);
+}
+
+html.theme-cyber .remote-learn-title {
+    font-family: var(--cy-mono);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .remote-learn-key {
+    font-family: var(--cy-mono);
+    color: var(--cy-green-dim);
+}
+
+html.theme-cyber .remote-learn-list button {
+    background: var(--cy-panel-2);
+    border: 1px solid var(--cy-line);
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    color: var(--cy-text);
+}
+
+html.theme-cyber .remote-learn-list button.focused,
+html.theme-cyber .remote-learn-list button:focus,
+html.theme-cyber .remote-learn-list button:hover {
+    background: var(--cy-green);
+    border-color: var(--cy-green);
+    color: #000000;
+    outline: none;
+}
+
+html.theme-cyber .reminder-card {
+    background: var(--cy-black);
+    border: 2px solid var(--cy-green);
+    box-shadow: 0 0 26px rgba(0, 255, 65, 0.24);
+    color: var(--cy-text);
+}
+
+html.theme-cyber .reminder-title {
+    font-family: var(--cy-mono);
+    color: #ffffff;
+}
+
+html.theme-cyber .reminder-channel,
+html.theme-cyber .reminder-time {
+    font-family: var(--cy-mono);
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .reminder-icon {
+    color: var(--cy-green);
+}
+
+/* Modal de playlists */
+html.theme-cyber .modal-playlist-selector {
+    background: var(--cy-black);
+    border: 2px solid var(--cy-green);
+}
+
+html.theme-cyber .playlist-card {
+    background: var(--cy-panel);
+    border: 1px solid var(--cy-line);
+    color: var(--cy-text);
+    box-shadow: none;
+}
+
+html.theme-cyber .playlist-card:hover,
+html.theme-cyber .playlist-card.focused,
+html.theme-cyber .playlist-card.active {
+    border-color: var(--cy-green);
+    background: #06170c;
+    box-shadow: none;
+}
+
+html.theme-cyber .playlist-title,
+html.theme-cyber .playlist-desc {
+    font-family: var(--cy-mono);
+    color: var(--cy-text);
+}
+
+html.theme-cyber .playlist-current-tag,
+html.theme-cyber .playlist-action-badge {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    font-family: var(--cy-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .playlist-action-badge.badge-select-active {
+    background: var(--cy-green);
+    color: #000000;
+    border-color: var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .playlist-modal-quick-hint {
+    background: var(--cy-panel-2);
+    border: 1px solid var(--cy-line);
+    font-family: var(--cy-mono);
+    color: var(--cy-muted);
+    box-shadow: none;
+}
+
+html.theme-cyber .playlist-modal-quick-hint strong {
+    color: var(--cy-green);
+}
+
+html.theme-cyber .playlist-flag-bubble {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+    box-shadow: none;
+}
+
+html.theme-cyber .epg-empty-state,
+html.theme-cyber .mini-guide-empty {
+    font-family: var(--cy-mono);
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .epg-fav-star,
+html.theme-cyber .mini-guide-fav {
+    color: var(--cy-green);
+    filter: none;
+}

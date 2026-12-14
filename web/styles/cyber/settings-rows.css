@@ -1,0 +1,96 @@
+/*
+ * LINHAS DE AJUSTE — caixas de marcação, teste de controle e mapa de teclas.
+ */
+
+html.theme-cyber .settings-check-row,
+html.theme-cyber .remote-map-row,
+html.theme-cyber .remote-test-status,
+html.theme-cyber .remote-profile-status,
+html.theme-cyber .remote-detect-panel {
+    background: var(--cy-panel-2);
+    border: 1px solid var(--cy-line);
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    color: var(--cy-text);
+    box-shadow: none;
+}
+
+html.theme-cyber .settings-check-row {
+    color: var(--cy-text);
+}
+
+html.theme-cyber .settings-check-row input {
+    accent-color: var(--cy-green);
+}
+
+html.theme-cyber .remote-test-status.active,
+html.theme-cyber .remote-profile-status.needs-review {
+    border-color: var(--cy-green);
+    color: var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .remote-map-row {
+    border-bottom: 1px solid var(--cy-line-soft);
+}
+
+html.theme-cyber .remote-profile-name {
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--cy-text);
+}
+
+html.theme-cyber .remote-profile-tag {
+    border: 1px solid var(--cy-line);
+    font-family: var(--cy-mono);
+    font-size: 9px;
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .remote-profile-badge.is-active {
+    background: var(--cy-green);
+    color: #000000;
+    font-family: var(--cy-mono);
+}
+
+html.theme-cyber .remote-profile-badge.is-detected {
+    border: 1px solid var(--cy-green);
+    color: var(--cy-green);
+    font-family: var(--cy-mono);
+}
+
+html.theme-cyber .remote-detect-step {
+    font-family: var(--cy-mono);
+    letter-spacing: 2px;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .remote-detect-question,
+html.theme-cyber .remote-detect-help,
+html.theme-cyber .remote-detect-status,
+html.theme-cyber .remote-detect-result-text {
+    font-family: var(--cy-mono);
+    color: var(--cy-text);
+}
+
+html.theme-cyber .remote-detect-close,
+html.theme-cyber .remote-detect-skip {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+    font-family: var(--cy-mono);
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .remote-detect-result {
+    border: 1px solid var(--cy-green);
+    background: #06170c;
+    color: var(--cy-text);
+}
+
+html.theme-cyber .remote-profile-img {
+    filter: grayscale(1) brightness(1.5) contrast(1.1);
+}

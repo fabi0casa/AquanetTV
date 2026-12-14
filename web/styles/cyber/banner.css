@@ -1,0 +1,282 @@
+/*
+ * BARRA DE CANAL (aba INFO) — vira um painel vertical na LATERAL DIREITA.
+ * Preto sólido, moldura verde e tudo em coluna. Sem curvas, sem vidro.
+ */
+
+html.theme-cyber .channel-info-banner {
+    top: 0;
+    right: 0;
+    left: auto;
+    width: 400px;
+    height: 100%;
+    padding: 20px 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: var(--cy-panel);
+    border: none;
+    border-left: 2px solid var(--cy-green);
+    box-shadow: -12px 0 0 rgba(0, 0, 0, 0.9), -3px 0 26px rgba(0, 255, 65, 0.22);
+    overflow-y: auto;
+    overflow-x: hidden;
+    transform: translateX(0);
+}
+
+html.theme-cyber .channel-info-banner.hidden {
+    transform: translateX(105%);
+    opacity: 0;
+}
+
+/* O brilho do vidro sai de cena */
+html.theme-cyber .channel-info-banner::after {
+    display: none;
+    animation: none;
+}
+
+/* Cantoneira de terminal no alto do painel */
+html.theme-cyber .channel-info-banner::before {
+    content: '// CHANNEL';
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 3px 10px;
+    font-family: var(--cy-mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #000000;
+    background: var(--cy-green);
+    z-index: 3;
+}
+
+html.theme-cyber .banner-top-row,
+html.theme-cyber .banner-middle-row,
+html.theme-cyber .banner-bottom-row {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 12px;
+    overflow: visible;
+}
+
+html.theme-cyber .banner-top-row::before {
+    display: none;
+}
+
+html.theme-cyber .channel-info-banner > .banner-top-row {
+    margin-top: 14px;
+}
+
+html.theme-cyber .banner-channel-badge {
+    max-width: none;
+    gap: 12px;
+    align-items: center;
+}
+
+html.theme-cyber .logo-orb {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    background: #000000;
+    border: 2px solid var(--cy-green);
+    box-shadow: 0 0 12px rgba(0, 255, 65, 0.35) inset;
+}
+
+html.theme-cyber .logo-orb svg circle {
+    fill: #000000;
+}
+
+html.theme-cyber .logo-orb svg path {
+    fill: var(--cy-green);
+}
+
+html.theme-cyber .channel-num-name {
+    gap: 2px;
+}
+
+html.theme-cyber .channel-num-name .ch-num {
+    font-family: var(--cy-mono);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1;
+    color: var(--cy-green);
+    text-shadow: var(--cy-glow);
+}
+
+html.theme-cyber .channel-num-name .ch-code {
+    font-family: var(--cy-mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cy-muted);
+    text-shadow: none;
+}
+
+html.theme-cyber .banner-program-title {
+    order: 1;
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 0 0 0 10px;
+    margin: 0;
+    border-left: 3px solid var(--cy-green);
+    text-align: left;
+    font-family: var(--cy-font);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #ffffff;
+    text-shadow: none;
+}
+
+html.theme-cyber .banner-audio-lang {
+    order: 0;
+    position: absolute;
+    top: -6px;
+    right: 0;
+    margin: 0;
+    padding: 3px 8px;
+    border: 1px solid var(--cy-green-dim);
+    background: #000000;
+    font-family: var(--cy-mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+}
+
+/* Linha do meio: blocos empilhados como registros de terminal */
+html.theme-cyber .banner-middle-row {
+    padding-top: 12px;
+    border-top: 1px dashed var(--cy-line);
+}
+
+html.theme-cyber .banner-info-segment {
+    width: 100%;
+    min-width: 0;
+    padding: 7px 10px;
+    border: 1px solid var(--cy-line-soft);
+    background: var(--cy-panel-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+html.theme-cyber .banner-info-segment::after {
+    content: '>_';
+    flex: 0 0 auto;
+    font-family: var(--cy-mono);
+    font-size: 11px;
+    color: var(--cy-green-dim);
+}
+
+html.theme-cyber .banner-time-current,
+html.theme-cyber .banner-time-slot,
+html.theme-cyber .banner-rating {
+    min-width: 0;
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--cy-green);
+    text-shadow: none;
+}
+
+html.theme-cyber .banner-icons-group {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    width: 100%;
+}
+
+html.theme-cyber .skeuo-icon {
+    width: 30px;
+    height: 30px;
+    opacity: 0.75;
+    filter: grayscale(1) brightness(1.1);
+}
+
+/* Rodapé: atalhos empilhados */
+html.theme-cyber .banner-bottom-row {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px dashed var(--cy-line);
+}
+
+html.theme-cyber .banner-favorites-tag {
+    width: 100%;
+    padding: 6px 10px;
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    font-family: var(--cy-mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .banner-remote-hints {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+html.theme-cyber .remote-hint-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    background: var(--cy-panel-2);
+    border: 1px solid var(--cy-line-soft);
+    font-family: var(--cy-mono);
+    font-size: 11.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cy-text);
+}
+
+html.theme-cyber .remote-hint-item .orb-dot {
+    width: 10px;
+    height: 10px;
+    flex: 0 0 10px;
+    box-shadow: none;
+}
+
+html.theme-cyber .profile-key-chip {
+    font-family: var(--cy-mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 2px 6px;
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    color: var(--cy-green);
+}
+
+@media (max-width: 900px) {
+    html.theme-cyber .channel-info-banner {
+        width: 300px;
+        padding: 14px 12px 18px;
+    }
+
+    html.theme-cyber .channel-num-name .ch-num {
+        font-size: 26px;
+    }
+
+    html.theme-cyber .banner-program-title {
+        font-size: 15px;
+    }
+}

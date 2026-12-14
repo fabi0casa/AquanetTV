@@ -1,0 +1,231 @@
+/*
+ * TELAS DE ENTRADA — idioma, zoom, controle, login e avisos.
+ * Preto sólido, moldura verde e texto monoespaçado.
+ */
+
+html.theme-cyber .language-gate,
+html.theme-cyber .zoom-gate,
+html.theme-cyber .remote-gate,
+html.theme-cyber .remote-learn,
+html.theme-cyber .system-keyboard,
+html.theme-cyber .reminder-popup,
+html.theme-cyber .quick-actions {
+    background: rgba(0, 0, 0, 0.97);
+}
+
+html.theme-cyber .language-gate-card,
+html.theme-cyber .zoom-gate-card,
+html.theme-cyber .remote-gate-card,
+html.theme-cyber .remote-learn-card,
+html.theme-cyber .reminder-card,
+html.theme-cyber .quick-actions-card,
+html.theme-cyber .modal-playlist-selector,
+html.theme-cyber #modal-login.modal-satellite-login,
+html.theme-cyber .modal-satellite-login {
+    background: var(--cy-black);
+    border: 2px solid var(--cy-green);
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.25);
+    color: var(--cy-text);
+}
+
+/* Login do provedor */
+html.theme-cyber .modal-login-title {
+    font-family: var(--cy-mono);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+    text-shadow: var(--cy-glow);
+}
+
+html.theme-cyber .modal-login-clock {
+    font-family: var(--cy-mono);
+    letter-spacing: 2px;
+    color: var(--cy-green);
+    background: #000000;
+    border: 1px solid var(--cy-line);
+    box-shadow: none;
+}
+
+html.theme-cyber .modal-login-intro,
+html.theme-cyber .login-accounts-label,
+html.theme-cyber .login-accounts-divider span,
+html.theme-cyber .login-status-text {
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .login-provider-tabs {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+    gap: 0;
+}
+
+html.theme-cyber .login-tab-btn {
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--cy-line-soft);
+    font-family: var(--cy-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cy-muted);
+    box-shadow: none;
+}
+
+html.theme-cyber .login-tab-btn.active {
+    background: var(--cy-green);
+    color: #000000;
+    box-shadow: none;
+}
+
+html.theme-cyber .login-field-group label {
+    font-family: var(--cy-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .login-field-group input {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+    font-family: var(--cy-mono);
+    color: var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .login-field-group input:focus {
+    border-color: var(--cy-green);
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.3);
+}
+
+html.theme-cyber .login-field-group input::placeholder {
+    color: var(--cy-green-deep);
+}
+
+html.theme-cyber .login-accounts,
+html.theme-cyber .login-status-box {
+    background: var(--cy-panel-2);
+    border: 1px solid var(--cy-line);
+    color: var(--cy-text);
+    box-shadow: none;
+}
+
+html.theme-cyber .language-gate-title,
+html.theme-cyber .zoom-gate-title,
+html.theme-cyber .remote-gate-title,
+html.theme-cyber .remote-learn-title,
+html.theme-cyber .reminder-title {
+    font-family: var(--cy-mono);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+    text-shadow: var(--cy-glow);
+}
+
+html.theme-cyber .language-gate-subtitle,
+html.theme-cyber .zoom-gate-subtitle,
+html.theme-cyber .remote-gate-subtitle,
+html.theme-cyber .language-gate-hint,
+html.theme-cyber .zoom-gate-hint,
+html.theme-cyber .remote-learn-help,
+html.theme-cyber .quick-actions-help,
+html.theme-cyber .modal-description {
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .language-option,
+html.theme-cyber .language-card,
+html.theme-cyber .zoom-gate-btn,
+html.theme-cyber .remote-gate-btn,
+html.theme-cyber .remote-learn-option,
+html.theme-cyber .quick-actions button {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cy-text);
+    box-shadow: none;
+}
+
+html.theme-cyber .language-option.active,
+html.theme-cyber .language-card.active,
+html.theme-cyber .zoom-gate-btn.primary,
+html.theme-cyber .remote-gate-btn.primary {
+    background: var(--cy-green);
+    border-color: var(--cy-green);
+    color: #000000;
+}
+
+html.theme-cyber .zoom-gate-value {
+    font-family: var(--cy-mono);
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--cy-green);
+    text-shadow: var(--cy-glow);
+}
+
+html.theme-cyber .zoom-gate-preview {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+}
+
+html.theme-cyber .zoom-gate-preview-bar {
+    background: var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .system-keyboard-panel {
+    background: var(--cy-black);
+    border-top: 2px solid var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .system-keyboard-key,
+html.theme-cyber .system-keyboard-done {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+    font-family: var(--cy-mono);
+    color: var(--cy-text);
+    box-shadow: none;
+}
+
+html.theme-cyber .system-keyboard-key.focused,
+html.theme-cyber .system-keyboard-key:hover,
+html.theme-cyber .system-keyboard-done:hover {
+    background: var(--cy-green);
+    border-color: var(--cy-green);
+    color: #000000;
+}
+
+html.theme-cyber .system-keyboard-preview {
+    background: var(--cy-panel-2);
+    border: 1px solid var(--cy-green);
+    font-family: var(--cy-mono);
+    color: var(--cy-green);
+}
+
+/* Carga: anel vira barra de terminal */
+html.theme-cyber .loading-spinner,
+html.theme-cyber .aero-spinner-orb {
+    border-color: var(--cy-line) !important;
+    border-top-color: var(--cy-green) !important;
+    box-shadow: none;
+}
+
+html.theme-cyber .loading-badge,
+html.theme-cyber .aero-loading-badge {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    font-family: var(--cy-mono);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+    box-shadow: none;
+}

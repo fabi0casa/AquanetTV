@@ -214,6 +214,8 @@
   "settings.themes.yellowaero.desc": "Honighimmel, Weizen am Horizont, gelbes Glas und goldene Tasten: das Aero von 2007 in Gelb, mit Blasen in den Ecken.",
   "settings.themes.redaero.name": "Red Aero",
   "settings.themes.redaero.desc": "Roter Himmel, Glut am Horizont, korallfarbenes Glas und rote Tasten: das Aero von 2007 in Rot, mit Blasen in den Ecken.",
+  "settings.themes.cyber.name": "Cyber",
+  "settings.themes.cyber.desc": "Hacker-Terminal: tiefes Schwarz und kräftiges Grün, alles im rechten Winkel, Senderleiste rechts und Mini-Guide links.",
   "settings.themes.help": "Das Design ändert nur das Aussehen der App. Sender, Konten und Einstellungen bleiben gleich, und der Wechsel erfolgt sofort.",
   "settings.language.title": "Sprache der App",
   "settings.language.help": "Der Wechsel erfolgt sofort. Sender, Konten und Einstellungen bleiben gleich.",

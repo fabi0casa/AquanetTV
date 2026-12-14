@@ -1,0 +1,160 @@
+/*
+ * MINI GUIA — vira um painel vertical na LATERAL ESQUERDA.
+ * Lista de terminal: preto, linhas verdes e seleção em verde cheio.
+ */
+
+html.theme-cyber .mini-guide-overlay {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 420px;
+    max-height: none;
+    height: 100%;
+    background: var(--cy-panel);
+    border: none;
+    border-right: 2px solid var(--cy-green);
+    box-shadow: 12px 0 0 rgba(0, 0, 0, 0.9), 3px 0 26px rgba(0, 255, 65, 0.22);
+    overflow: hidden;
+    transform: translateX(0);
+}
+
+html.theme-cyber .mini-guide-overlay.hidden {
+    transform: translateX(-105%);
+    opacity: 0;
+}
+
+html.theme-cyber .mini-guide-header {
+    height: 48px;
+    padding: 0 14px;
+    background: #000000;
+    border-bottom: 2px solid var(--cy-green);
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+    text-shadow: var(--cy-glow);
+}
+
+html.theme-cyber .mini-guide-header span[style] {
+    color: var(--cy-muted) !important;
+    letter-spacing: 1px;
+    text-transform: none;
+}
+
+html.theme-cyber .guide-antenna-icon {
+    filter: grayscale(1) brightness(1.4);
+}
+
+html.theme-cyber .mini-guide-list {
+    padding: 0;
+    background: var(--cy-black);
+}
+
+html.theme-cyber .mini-guide-item {
+    height: 46px;
+    padding: 7px 12px;
+    background: var(--cy-panel-2);
+    border-bottom: 1px solid var(--cy-line-soft);
+    border-left: none;
+}
+
+html.theme-cyber .mini-guide-item.now-playing {
+    background: #06170c;
+    border-left: 3px solid var(--cy-green);
+}
+
+html.theme-cyber .mini-guide-item.selected,
+html.theme-cyber .mini-guide-item:hover {
+    background: var(--cy-green);
+    border-left: 3px solid #000000;
+    box-shadow: none;
+}
+
+html.theme-cyber .mini-guide-item.now-playing.selected {
+    background: var(--cy-green-hot);
+    border-left: 3px solid #000000;
+    box-shadow: none;
+}
+
+html.theme-cyber .mini-guide-ch-left {
+    flex: 0 0 150px;
+    max-width: 150px;
+    border-right: 1px solid var(--cy-line-soft);
+}
+
+html.theme-cyber .mini-guide-num {
+    font-family: var(--cy-mono);
+    font-size: 17px;
+    letter-spacing: 1px;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .mini-guide-title {
+    font-family: var(--cy-mono);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: var(--cy-text);
+}
+
+html.theme-cyber .mini-guide-prog,
+html.theme-cyber .mini-guide-prog-text {
+    font-family: var(--cy-mono);
+    font-size: 11px;
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .mini-guide-status-badge {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    font-family: var(--cy-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+    text-shadow: none;
+}
+
+html.theme-cyber .mini-guide-item.selected .mini-guide-num,
+html.theme-cyber .mini-guide-item.selected .mini-guide-title,
+html.theme-cyber .mini-guide-item.selected .mini-guide-prog,
+html.theme-cyber .mini-guide-item.selected .mini-guide-prog-text {
+    color: #000000;
+    text-shadow: none;
+}
+
+html.theme-cyber .mini-guide-item.selected .mini-guide-status-badge {
+    background: #000000;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .mini-guide-logo-slot {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+}
+
+html.theme-cyber .mini-guide-logo,
+html.theme-cyber .mini-guide-logo-fallback {
+    filter: grayscale(1) brightness(1.6);
+}
+
+html.theme-cyber .mini-guide-empty {
+    font-family: var(--cy-mono);
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .mini-guide-fav {
+    color: var(--cy-green);
+}
+
+@media (max-width: 900px) {
+    html.theme-cyber .mini-guide-overlay {
+        width: 300px;
+    }
+
+    html.theme-cyber .mini-guide-ch-left {
+        flex: 0 0 110px;
+        max-width: 110px;
+    }
+}

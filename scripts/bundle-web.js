@@ -49,7 +49,7 @@ const usedControllerImages = fs.existsSync(controllersDir) ? listControllerImage
 // window.__AQUANET_ICONS["<tema>/<arquivo>"] exista também nas versões compiladas.
 const themedIconNames = ['aquanet-nosignal-1.png', 'aquanet-nosignal-2.png', 'volume-max.png',
     'volume-med.png', 'volume-min.png', 'volume-zero.png'];
-const themedIconDirs = ['dorfic', 'yellowaero', 'redaero'];
+const themedIconDirs = ['dorfic', 'yellowaero', 'redaero', 'cyber'];
 
 const icons = {};
 for (const file of usedIconNames) {

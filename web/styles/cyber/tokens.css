@@ -1,0 +1,110 @@
+/*
+ * ===================================================================
+ * Cyber — Aquanet TV (tema "Cyber")
+ * -------------------------------------------------------------------
+ * Terminal de hacker: preto absoluto e VERDE forte de fósforo.
+ * Nada de curva, nada de brilho molhado, nada de transparência.
+ *
+ *   • fundo preto com grade fina de terminal;
+ *   • barra de canal virada em barra lateral DIREITA;
+ *   • mini guia virado em barra lateral ESQUERDA;
+ *   • texto monoespaçado, maiúsculas espaçadas e brilho verde.
+ *
+ * Tudo vive sob html.theme-cyber.
+ * ===================================================================
+ */
+
+html.theme-cyber {
+    /* Preto e verde */
+    --cy-black: #000000;
+    --cy-panel: #050a05;
+    --cy-panel-2: #030703;
+    --cy-line: #103d1d;
+    --cy-line-soft: #0a2612;
+    --cy-green: #00ff41;
+    --cy-green-hot: #39ff14;
+    --cy-green-dim: #0e8f2c;
+    --cy-green-deep: #062c12;
+    --cy-text: #b9ffca;
+    --cy-muted: #58c274;
+
+    /* Brilho do fóton */
+    --cy-glow: 0 0 6px rgba(0, 255, 65, 0.65);
+
+    --cy-font: 'Rajdhani', 'Bahnschrift', 'Segoe UI', sans-serif;
+    --cy-mono: 'Consolas', 'Lucida Console', 'Courier New', monospace;
+
+    --osd-font: var(--cy-mono);
+    --osd-num-font: var(--cy-mono);
+
+    /* Scrollbar do tema (preto e verde) */
+    --scroll-track: #030703;
+    --scroll-thumb: #00ff41;
+}
+
+/* NADA de cantos arredondados neste tema */
+html.theme-cyber *,
+html.theme-cyber *::before,
+html.theme-cyber *::after {
+    border-radius: 0 !important;
+}
+
+/* NADA de transparência: todos os vidros ficam opacos */
+html.theme-cyber .epg-header,
+html.theme-cyber .vod-header,
+html.theme-cyber .epg-grid-container,
+html.theme-cyber .mini-guide-overlay,
+html.theme-cyber .channel-info-banner,
+html.theme-cyber .modal-settings,
+html.theme-cyber .modal-vod-screen {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html.theme-cyber,
+html.theme-cyber body {
+    background-color: var(--cy-black);
+    color: var(--cy-text);
+    font-family: var(--cy-mono);
+}
+
+/* O AR: preto e grade de terminal */
+html.theme-cyber #tv-app {
+    background-color: var(--cy-black);
+    background-image:
+        repeating-linear-gradient(0deg, rgba(0, 255, 65, 0.055) 0 1px, rgba(0, 0, 0, 0) 1px 4px),
+        repeating-linear-gradient(90deg, rgba(0, 255, 65, 0.05) 0 1px, rgba(0, 0, 0, 0) 1px 48px),
+        radial-gradient(120% 80% at 50% -10%, rgba(0, 255, 65, 0.16) 0%, rgba(0, 0, 0, 0) 68%);
+}
+
+html.theme-cyber .tv-screen-wrapper {
+    background-color: #000000;
+    box-shadow: none;
+}
+
+/* Selos do cabeçalho: preto com moldura verde (sem vidro azul) */
+html.theme-cyber .modal-header-badge {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    font-family: var(--cy-mono);
+    font-size: 9.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+    box-shadow: none;
+}
+
+/* Títulos e marcas em verde de fósforo */
+html.theme-cyber .modal-header-badge,
+html.theme-cyber .epg-network-brand,
+html.theme-cyber .vod-title,
+html.theme-cyber .settings-title,
+html.theme-cyber .language-gate-title,
+html.theme-cyber .zoom-gate-title,
+html.theme-cyber .remote-gate-title {
+    font-family: var(--cy-mono);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+    text-shadow: var(--cy-glow);
+}

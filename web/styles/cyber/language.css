@@ -1,0 +1,60 @@
+/*
+ * IDIOMA — cartões de idioma do primeiro acesso e das configurações.
+ */
+
+html.theme-cyber .language-grid {
+    gap: 8px;
+}
+
+html.theme-cyber .language-card {
+    background: var(--cy-panel);
+    border: 1px solid var(--cy-line);
+    box-shadow: none;
+    color: var(--cy-text);
+}
+
+html.theme-cyber .language-card:hover,
+html.theme-cyber .language-card.focused,
+html.theme-cyber .language-card:focus {
+    border-color: var(--cy-green);
+    outline: none;
+    background: #06170c;
+}
+
+html.theme-cyber .language-card.active {
+    background: var(--cy-green);
+    border-color: var(--cy-green);
+    color: #000000;
+    box-shadow: none;
+}
+
+html.theme-cyber .language-card-code {
+    font-family: var(--cy-mono);
+    color: var(--cy-green);
+}
+
+html.theme-cyber .language-card-name {
+    font-family: var(--cy-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.5px;
+    color: var(--cy-text);
+}
+
+html.theme-cyber .language-card.active .language-card-code,
+html.theme-cyber .language-card.active .language-card-name {
+    color: #000000;
+}
+
+html.theme-cyber .language-card-badge {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    font-family: var(--cy-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .language-gate-card,
+html.theme-cyber .zoom-gate-card {
+    padding: 22px 24px;
+}

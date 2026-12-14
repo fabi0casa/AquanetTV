@@ -1,0 +1,61 @@
+/*
+ * CARGA — anel, orbe e selo viram barras de terminal em verde.
+ */
+
+html.theme-cyber .aero-spinner-ring,
+html.theme-cyber .aero-spinner-ring-inner {
+    background: none;
+    border: 2px solid var(--cy-line);
+    border-top-color: var(--cy-green);
+    border-left-color: var(--cy-green);
+    box-shadow: none;
+    filter: none;
+}
+
+html.theme-cyber .aero-spinner-orb {
+    background: #000000;
+    border: 2px solid var(--cy-green);
+    box-shadow: 0 0 14px rgba(0, 255, 65, 0.5);
+    animation: none;
+}
+
+html.theme-cyber .aero-spinner-orb::after {
+    background: var(--cy-green);
+    border-radius: 0;
+    width: 12px;
+    height: 2px;
+    top: 6px;
+    left: 6px;
+    transform: none;
+}
+
+html.theme-cyber .aero-loading-badge {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .aero-loading-dot {
+    background: var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .aero-loading-text {
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+    text-shadow: none;
+}
+
+html.theme-cyber .status-orb,
+html.theme-cyber .status-orb.connecting,
+html.theme-cyber .orb-dot,
+html.theme-cyber .orb-red,
+html.theme-cyber .orb-green,
+html.theme-cyber .orb-yellow,
+html.theme-cyber .orb-blue {
+    box-shadow: none;
+    filter: none;
+}

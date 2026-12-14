@@ -1,0 +1,237 @@
+/*
+ * CONFIGURAÇÕES — painel preto, abas e chips em bloco verde.
+ */
+
+html.theme-cyber .modal-settings {
+    background: var(--cy-black);
+    border: 2px solid var(--cy-green);
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.22);
+    color: var(--cy-text);
+}
+
+html.theme-cyber .settings-header {
+    background: var(--cy-panel);
+    border-bottom: 2px solid var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .settings-title {
+    font-family: var(--cy-mono);
+    color: var(--cy-green);
+    text-shadow: var(--cy-glow);
+}
+
+html.theme-cyber .settings-tabs {
+    background: #000000;
+    border-bottom: 1px solid var(--cy-line);
+    gap: 0;
+}
+
+html.theme-cyber .settings-tab-btn {
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--cy-line-soft);
+    font-family: var(--cy-mono);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cy-muted);
+    box-shadow: none;
+}
+
+html.theme-cyber .settings-tab-btn.active {
+    background: var(--cy-green);
+    color: #000000;
+}
+
+html.theme-cyber .settings-panels,
+html.theme-cyber .settings-panel {
+    background: var(--cy-black);
+    color: var(--cy-text);
+}
+
+html.theme-cyber .settings-panel.active {
+    background: var(--cy-black);
+}
+
+html.theme-cyber .settings-field-label {
+    font-family: var(--cy-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .settings-help {
+    font-family: var(--cy-mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .settings-info {
+    background: var(--cy-panel-2);
+    border: 1px solid var(--cy-line);
+    border-left: 3px solid var(--cy-green);
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    color: var(--cy-text);
+    box-shadow: none;
+}
+
+html.theme-cyber .filter-chip,
+html.theme-cyber .settings-filter-grid .filter-chip {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+    font-family: var(--cy-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cy-text);
+    box-shadow: none;
+}
+
+html.theme-cyber .filter-chip:hover,
+html.theme-cyber .filter-chip.focused,
+html.theme-cyber .filter-chip:focus {
+    border-color: var(--cy-green);
+    color: var(--cy-green);
+    outline: none;
+}
+
+html.theme-cyber .filter-chip.active {
+    background: var(--cy-green);
+    border-color: var(--cy-green);
+    color: #000000;
+    box-shadow: none;
+}
+
+html.theme-cyber .settings-zoom-value {
+    font-family: var(--cy-mono);
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: var(--cy-green);
+    text-shadow: var(--cy-glow);
+}
+
+html.theme-cyber .btn-modal {
+    border-radius: 0;
+    text-shadow: none;
+    box-shadow: none;
+    font-family: var(--cy-mono);
+    font-size: 11.5px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+html.theme-cyber .btn-modal-load,
+html.theme-cyber .btn-modal-connect {
+    background: var(--cy-green);
+    border: 1px solid var(--cy-green);
+    color: #000000;
+}
+
+html.theme-cyber .btn-modal-load:hover,
+html.theme-cyber .btn-modal-connect:hover {
+    background: var(--cy-green-hot);
+    border-color: var(--cy-green-hot);
+    color: #000000;
+    transform: none;
+    box-shadow: 0 0 14px rgba(0, 255, 65, 0.45);
+}
+
+html.theme-cyber .btn-modal-cancel {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    color: var(--cy-green);
+}
+
+html.theme-cyber .btn-modal-cancel:hover {
+    background: #06170c;
+    border-color: var(--cy-green);
+    color: var(--cy-green);
+}
+
+html.theme-cyber .account-row,
+html.theme-cyber .account-item,
+html.theme-cyber .account-card,
+html.theme-cyber .playlist-option,
+html.theme-cyber .remote-profile-card {
+    background: var(--cy-panel-2);
+    border: 1px solid var(--cy-line);
+    color: var(--cy-text);
+    box-shadow: none;
+}
+
+html.theme-cyber .account-row.active,
+html.theme-cyber .account-item.active,
+html.theme-cyber .account-card.active,
+html.theme-cyber .playlist-option.active,
+html.theme-cyber .remote-profile-card.active {
+    border-color: var(--cy-green);
+    background: #06170c;
+}
+
+html.theme-cyber .settings-remote-map,
+html.theme-cyber .settings-remote-list,
+html.theme-cyber .settings-reminders-list {
+    background: var(--cy-panel-2);
+    border: 1px solid var(--cy-line);
+    color: var(--cy-text);
+}
+
+/* Cartão do tema (grade de temas) */
+html.theme-cyber .theme-grid {
+    gap: 10px;
+}
+
+html.theme-cyber .theme-card {
+    background: var(--cy-panel);
+    border: 1px solid var(--cy-line);
+    box-shadow: none;
+}
+
+html.theme-cyber .theme-card:hover {
+    background: #06170c;
+    border-color: var(--cy-green);
+}
+
+html.theme-cyber .theme-card.remote-focused,
+html.theme-cyber .theme-card:focus {
+    outline: 1px solid var(--cy-green);
+    outline-offset: 1px;
+}
+
+html.theme-cyber .theme-card.active {
+    border-color: var(--cy-green);
+    background: #06170c;
+    box-shadow: inset 0 0 0 1px var(--cy-green);
+}
+
+html.theme-cyber .theme-card-name {
+    font-family: var(--cy-mono);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .theme-card-desc {
+    font-family: var(--cy-mono);
+    font-size: 10.5px;
+    line-height: 1.45;
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .theme-card-badge {
+    background: var(--cy-green);
+    color: #000000;
+    font-family: var(--cy-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+html.theme-cyber .theme-preview {
+    border: 1px solid var(--cy-line);
+    box-shadow: none;
+}

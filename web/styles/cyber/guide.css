@@ -1,0 +1,251 @@
+/*
+ * GUIA (EPG) — grade de terminal: cabeçalho preto com moldura verde,
+ * linhas pares mais escuras e programa focado em verde cheio.
+ */
+
+html.theme-cyber .epg-guide-screen {
+    background: var(--cy-black);
+    color: var(--cy-text);
+}
+
+html.theme-cyber .epg-header {
+    height: 118px;
+    padding: 12px 24px 10px;
+    background: var(--cy-panel);
+    border-bottom: 2px solid var(--cy-green);
+    color: var(--cy-text);
+}
+
+html.theme-cyber .epg-header::after,
+html.theme-cyber .epg-header::before {
+    display: none;
+}
+
+html.theme-cyber .epg-header-watermark {
+    color: #06230f;
+    font-family: var(--cy-mono);
+    letter-spacing: 10px;
+    opacity: 1;
+}
+
+html.theme-cyber .epg-network-brand {
+    font-family: var(--cy-mono);
+    font-size: 15px;
+    letter-spacing: 5px;
+    color: var(--cy-green);
+    text-shadow: var(--cy-glow);
+}
+
+html.theme-cyber .epg-show-headline {
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--cy-muted);
+    text-shadow: none;
+}
+
+html.theme-cyber .cyclone-logo {
+    background: #000000;
+    border: 2px solid var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .cyclone-logo img {
+    filter: grayscale(1) brightness(1.2) contrast(1.2);
+}
+
+html.theme-cyber .epg-pip-box {
+    border: 2px solid var(--cy-green);
+    background: #000000;
+    box-shadow: none;
+}
+
+html.theme-cyber .epg-subbar {
+    background: #000000;
+    border-bottom: 1px solid var(--cy-line);
+}
+
+html.theme-cyber .epg-subbar-item {
+    font-family: var(--cy-mono);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+    text-shadow: none;
+}
+
+html.theme-cyber .epg-notice-box {
+    background: var(--cy-panel-2);
+    border: none;
+    border-left: 3px solid var(--cy-green);
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--cy-muted);
+    box-shadow: none;
+}
+
+html.theme-cyber .epg-playlist-bar {
+    background: #000000;
+    border-bottom: 1px solid var(--cy-line);
+}
+
+html.theme-cyber .epg-playlist-chip {
+    background: var(--cy-black);
+    border: 1px solid var(--cy-line);
+    font-family: var(--cy-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cy-muted);
+    box-shadow: none;
+}
+
+html.theme-cyber .epg-playlist-chip.active {
+    background: var(--cy-green);
+    border-color: var(--cy-green);
+    color: #000000;
+    box-shadow: none;
+}
+
+html.theme-cyber .epg-grid-container {
+    background: var(--cy-black);
+    box-shadow: none;
+}
+
+html.theme-cyber .epg-grid-time-row {
+    background: var(--cy-panel);
+    border-bottom: 2px solid var(--cy-line);
+}
+
+html.theme-cyber .epg-time-date-header,
+html.theme-cyber .epg-time-slot-header {
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+    background: transparent;
+    border-right: 1px solid var(--cy-line-soft);
+    text-shadow: none;
+}
+
+html.theme-cyber .epg-grid-body {
+    background: var(--cy-black);
+}
+
+html.theme-cyber .epg-row {
+    border-bottom: 1px solid var(--cy-line-soft);
+}
+
+html.theme-cyber .epg-row:nth-child(even) {
+    background-color: #020602;
+}
+
+html.theme-cyber .epg-channel-cell {
+    background: var(--cy-panel);
+    border-right: 2px solid var(--cy-line);
+    color: var(--cy-text);
+}
+
+html.theme-cyber .epg-channel-cell .cell-ch-num {
+    font-family: var(--cy-mono);
+    font-size: 18px;
+    color: var(--cy-green);
+    text-shadow: none;
+}
+
+html.theme-cyber .epg-channel-cell .cell-ch-name {
+    font-family: var(--cy-mono);
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: var(--cy-text);
+    text-shadow: none;
+}
+
+html.theme-cyber .epg-row.now-playing .epg-channel-cell {
+    background: #06170c;
+    border-left: 3px solid var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .epg-row.now-playing .cell-ch-num {
+    color: var(--cy-green) !important;
+    text-shadow: var(--cy-glow) !important;
+}
+
+html.theme-cyber .epg-row.now-playing .cell-ch-name::after {
+    content: ' • NO AR';
+    color: var(--cy-green);
+    text-shadow: none;
+}
+
+html.theme-cyber .epg-program-block {
+    background: var(--cy-panel-2);
+    border-right: 1px solid var(--cy-line);
+    font-family: var(--cy-mono);
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    color: var(--cy-text);
+}
+
+html.theme-cyber .epg-program-block.epg-no-info {
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .epg-program-block.epg-no-info.epg-program-block {
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .epg-program-block.selected,
+html.theme-cyber .epg-program-block.focused,
+html.theme-cyber .epg-program-block:focus {
+    background: var(--cy-green);
+    color: #000000;
+    box-shadow: none;
+    outline: none;
+}
+
+html.theme-cyber .epg-block-time {
+    font-family: var(--cy-mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--cy-green-dim);
+    text-shadow: none;
+}
+
+html.theme-cyber .epg-program-block.selected .epg-block-time,
+html.theme-cyber .epg-program-block.focused .epg-block-time {
+    color: #000000;
+}
+
+html.theme-cyber .epg-bottom-bar {
+    background: var(--cy-panel);
+    border-top: 2px solid var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .epg-channels-filter {
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .epg-bottom-hints .remote-hint-item {
+    background: transparent;
+    border: none;
+    padding: 0 6px;
+    font-family: var(--cy-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cy-text);
+}
+
+html.theme-cyber .epg-bottom-hints .orb-dot {
+    width: 10px;
+    height: 10px;
+    box-shadow: none;
+}

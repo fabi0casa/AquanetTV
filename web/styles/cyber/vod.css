@@ -1,0 +1,340 @@
+/*
+ * FILMES E SÉRIES — catálogo preto, cartões com moldura verde e
+ * foco em verde cheio. Sem poster brilhante, sem curva.
+ */
+
+html.theme-cyber .modal-vod-screen {
+    background: var(--cy-black);
+    color: var(--cy-text);
+}
+
+html.theme-cyber .vod-header {
+    background: var(--cy-panel);
+    border-bottom: 2px solid var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-header-icon {
+    width: 36px;
+    height: 36px;
+    background: #000000;
+    border: 2px solid var(--cy-green);
+    color: var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-title {
+    font-family: var(--cy-mono);
+    color: var(--cy-green);
+    text-shadow: var(--cy-glow);
+}
+
+html.theme-cyber .vod-search {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-search input {
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--cy-green);
+    background: transparent;
+}
+
+html.theme-cyber .vod-search input::placeholder {
+    color: var(--cy-green-dim);
+}
+
+html.theme-cyber .vod-search-icon {
+    color: var(--cy-green);
+}
+
+html.theme-cyber .vod-search-clear {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    color: var(--cy-green);
+}
+
+html.theme-cyber .vod-tabs {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-tab-btn {
+    background: transparent;
+    border: none;
+    font-family: var(--cy-mono);
+    font-size: 11.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cy-muted);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-tab-btn.active {
+    background: var(--cy-green);
+    color: #000000;
+    box-shadow: none;
+}
+
+html.theme-cyber .btn-close-modal {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    color: var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .btn-close-modal:hover,
+html.theme-cyber .btn-close-modal:focus {
+    background: var(--cy-green);
+    border-color: var(--cy-green);
+    color: #000000;
+}
+
+html.theme-cyber .vod-body {
+    background: var(--cy-black);
+}
+
+html.theme-cyber .vod-categories {
+    background: var(--cy-panel-2);
+    border-right: 2px solid var(--cy-line);
+    gap: 0;
+}
+
+html.theme-cyber .vod-category-btn {
+    border: none;
+    border-bottom: 1px solid var(--cy-line-soft);
+    background: transparent;
+    font-family: var(--cy-mono);
+    font-size: 11.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cy-text);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-category-btn:hover {
+    background: #06170c;
+    color: var(--cy-green);
+    border-color: var(--cy-line-soft);
+}
+
+html.theme-cyber .vod-category-btn.active {
+    background: var(--cy-green);
+    border-color: var(--cy-green);
+    color: #000000;
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-category-count {
+    background: #000000;
+    color: var(--cy-green);
+    font-family: var(--cy-mono);
+}
+
+html.theme-cyber .vod-category-btn.active .vod-category-count {
+    background: #000000;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .vod-content {
+    background: var(--cy-black);
+}
+
+html.theme-cyber .vod-status,
+html.theme-cyber .vod-page-label,
+html.theme-cyber .vod-card-meta {
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    color: var(--cy-muted);
+}
+
+html.theme-cyber .vod-card {
+    background: var(--cy-panel);
+    border: 1px solid var(--cy-line);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-card:hover,
+html.theme-cyber .vod-card.focused,
+html.theme-cyber .vod-card:focus {
+    border-color: var(--cy-green);
+    box-shadow: 0 0 0 1px var(--cy-green), 0 0 16px rgba(0, 255, 65, 0.3);
+    transform: none;
+    outline: none;
+}
+
+html.theme-cyber .vod-card-title {
+    padding: 8px 10px;
+    font-family: var(--cy-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.5px;
+    color: var(--cy-text);
+    background: #000000;
+}
+
+html.theme-cyber .vod-card.focused .vod-card-title,
+html.theme-cyber .vod-card:focus .vod-card-title {
+    color: var(--cy-green);
+}
+
+html.theme-cyber .vod-poster,
+html.theme-cyber .vod-poster-fallback {
+    background: #030703;
+    color: var(--cy-green-dim);
+    filter: saturate(0.35) contrast(1.05);
+}
+
+html.theme-cyber .vod-card.focused .vod-poster {
+    filter: saturate(0.7) contrast(1.1) brightness(1.05);
+}
+
+html.theme-cyber .vod-page-btn {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    font-family: var(--cy-mono);
+    font-size: 11.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-page-btn:not(:disabled):hover {
+    background: var(--cy-green);
+    color: #000000;
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-episode-btn {
+    background: var(--cy-panel);
+    border: 1px solid var(--cy-line);
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    color: var(--cy-text);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-episode-btn:hover,
+html.theme-cyber .vod-episode-btn.focused {
+    background: #06170c;
+    border-color: var(--cy-green);
+    color: var(--cy-green);
+}
+
+/* Player de VOD */
+html.theme-cyber .vod-player-screen {
+    background: #000000;
+}
+
+html.theme-cyber .vod-player-topbar {
+    background: var(--cy-panel);
+    border-bottom: 1px solid var(--cy-green);
+}
+
+html.theme-cyber .vod-player-title {
+    font-family: var(--cy-mono);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .vod-progress-track {
+    background: #06170c;
+    border: 1px solid var(--cy-line);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-progress-buffer {
+    background: var(--cy-line);
+}
+
+html.theme-cyber .vod-progress-fill {
+    background: var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-progress-thumb {
+    background: var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-progress-time {
+    font-family: var(--cy-mono);
+    color: var(--cy-green);
+}
+
+html.theme-cyber .vod-player-controls {
+    background: var(--cy-panel);
+    border-top: 1px solid var(--cy-green);
+}
+
+html.theme-cyber .vod-player-btn {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+    font-family: var(--cy-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cy-text);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-player-btn:hover,
+html.theme-cyber .vod-player-btn.focused {
+    background: var(--cy-green);
+    border-color: var(--cy-green);
+    color: #000000;
+}
+
+/* Próximo episódio */
+html.theme-cyber .vod-next-box {
+    background: var(--cy-panel);
+    border: 2px solid var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-next-eyebrow {
+    font-family: var(--cy-mono);
+    letter-spacing: 3px;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .vod-next-title {
+    font-family: var(--cy-mono);
+    color: #ffffff;
+}
+
+html.theme-cyber .vod-next-count {
+    font-family: var(--cy-mono);
+    color: var(--cy-green);
+    text-shadow: var(--cy-glow);
+}
+
+html.theme-cyber .vod-next-track {
+    background: #06170c;
+    border: 1px solid var(--cy-line);
+}
+
+html.theme-cyber .vod-next-track-fill {
+    background: var(--cy-green);
+}
+
+html.theme-cyber .vod-next-btn {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    font-family: var(--cy-mono);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .vod-next-btn-primary {
+    background: var(--cy-green);
+    color: #000000;
+}

@@ -214,6 +214,8 @@
   "settings.themes.yellowaero.desc": "Honey sky, wheat at the horizon, yellow glass and gold buttons: the 2007 Aero in yellow, with bubbles in the corners.",
   "settings.themes.redaero.name": "Red Aero",
   "settings.themes.redaero.desc": "Red sky, embers at the horizon, coral glass and red buttons: the 2007 Aero in red, with bubbles in the corners.",
+  "settings.themes.cyber.name": "Cyber",
+  "settings.themes.cyber.desc": "Hacker terminal: absolute black and strong green, all square corners, channel bar on the right side and mini guide on the left side.",
   "settings.themes.help": "The theme only changes the app's appearance. Channels, accounts and settings stay the same, and the switch is immediate.",
   "settings.language.title": "App language",
   "settings.language.help": "The switch is immediate. Channels, accounts and settings stay the same.",

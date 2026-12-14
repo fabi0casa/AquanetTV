@@ -1,0 +1,75 @@
+/*
+ * OSD — volume, digitação de canal e brilho de fósforo.
+ */
+
+html.theme-cyber .osd-volume-popup {
+    background: var(--cy-panel);
+    border: 2px solid var(--cy-green);
+    box-shadow: 0 0 22px rgba(0, 255, 65, 0.28);
+}
+
+html.theme-cyber .osd-volume-popup::before {
+    display: none;
+}
+
+html.theme-cyber .osd-vol-icon-bubble {
+    background: #000000;
+    border: 2px solid var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .osd-vol-icon-img {
+    filter: grayscale(1) brightness(1.6);
+}
+
+html.theme-cyber .osd-vol-bar-track {
+    width: 18px;
+    background: #030703;
+    border: 1px solid var(--cy-green-dim);
+    box-shadow: none;
+}
+
+html.theme-cyber .osd-vol-bar-fill {
+    background: var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .osd-vol-bar-fill::before {
+    background: var(--cy-green-hot);
+    opacity: 1;
+}
+
+html.theme-cyber .osd-vol-badge {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    box-shadow: none;
+}
+
+html.theme-cyber .osd-vol-text {
+    font-family: var(--cy-mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--cy-green);
+    text-shadow: none;
+}
+
+html.theme-cyber .osd-vol-text.muted {
+    color: var(--cy-muted);
+    text-shadow: none;
+}
+
+/* Digitação de canal */
+html.theme-cyber .osd-channel-entry {
+    background: #000000;
+    border: 2px solid var(--cy-green);
+    box-shadow: 0 0 22px rgba(0, 255, 65, 0.28);
+    font-family: var(--cy-mono);
+    font-size: 44px;
+    letter-spacing: 6px;
+    color: var(--cy-green);
+    text-shadow: var(--cy-glow);
+}
+
+html.theme-cyber .osd-cursor-blink {
+    color: var(--cy-green);
+}

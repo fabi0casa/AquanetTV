@@ -11,6 +11,7 @@
   - `web/styles/frutiger/`: overrides do tema Frutiger Aero, sempre escopados em `html.theme-frutiger`.
   - `web/styles/yellowaero/`: overrides do tema Yellow Aero (amarelo), sempre escopados em `html.theme-yellowaero`.
   - `web/styles/redaero/`: overrides do tema Red Aero (vermelho), sempre escopados em `html.theme-redaero`.
+  - `web/styles/cyber/`: overrides do tema Cyber (preto e verde), sempre escopados em `html.theme-cyber`.
   - `web/media/`: papéis de parede dos temas Aero; o bundle embute cópia reduzida como data URI.
   - `web/app/`: controlador `RetroTVController` dividido por responsabilidade.
   - `web/iptv/`: clientes IPTV, parsers e renderização do canvas.

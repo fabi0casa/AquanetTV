@@ -1,0 +1,102 @@
+/*
+ * TECLADO NA TELA — painel preto e teclas em bloco verde.
+ */
+
+html.theme-cyber .system-keyboard-panel {
+    background: var(--cy-panel);
+    border: 2px solid var(--cy-green);
+    box-shadow: none;
+    font-family: var(--cy-mono);
+}
+
+html.theme-cyber .system-keyboard-label {
+    font-family: var(--cy-mono);
+    letter-spacing: 2px;
+    color: var(--cy-green);
+}
+
+html.theme-cyber .system-keyboard-preview {
+    background: #000000;
+    border: 1px solid var(--cy-green);
+    box-shadow: none;
+    font-family: var(--cy-mono);
+    color: var(--cy-green);
+}
+
+html.theme-cyber .system-keyboard-placeholder {
+    color: var(--cy-green-dim);
+}
+
+html.theme-cyber .system-keyboard-caret {
+    background: var(--cy-green);
+}
+
+html.theme-cyber .system-keyboard-done {
+    background: var(--cy-green);
+    border: 1px solid var(--cy-green);
+    color: #000000;
+    font-family: var(--cy-mono);
+    font-size: 14px;
+    letter-spacing: 2px;
+    box-shadow: none;
+}
+
+html.theme-cyber .system-keyboard-done.focused,
+html.theme-cyber .system-keyboard-done:active {
+    outline: 2px solid var(--cy-green-hot);
+    outline-offset: 1px;
+}
+
+html.theme-cyber .system-keyboard-key {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+    color: var(--cy-text);
+    font-family: var(--cy-mono);
+    font-size: 22px;
+    box-shadow: none;
+}
+
+html.theme-cyber .system-keyboard-key:active,
+html.theme-cyber .system-keyboard-key.focused {
+    background: var(--cy-green);
+    border-color: var(--cy-green);
+    color: #000000;
+    outline: none;
+}
+
+html.theme-cyber .system-keyboard-key-action {
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+html.theme-cyber .system-keyboard-key-shift.active,
+html.theme-cyber .system-keyboard-key-symbols.active {
+    background: var(--cy-green);
+    border-color: var(--cy-green);
+    color: #000000;
+}
+
+html.theme-cyber .system-keyboard-key-backspace,
+html.theme-cyber .system-keyboard-key-clear {
+    background: var(--cy-panel-2);
+    border: 1px dashed var(--cy-green-dim);
+    color: var(--cy-green);
+    font-size: 14px;
+}
+
+html.theme-cyber .system-keyboard-suggestion {
+    background: #000000;
+    border: 1px solid var(--cy-line);
+    color: var(--cy-text);
+    font-family: var(--cy-mono);
+    font-size: 18px;
+    box-shadow: none;
+}
+
+html.theme-cyber .system-keyboard-suggestion:active,
+html.theme-cyber .system-keyboard-suggestion.focused {
+    background: var(--cy-green);
+    border-color: var(--cy-green);
+    color: #000000;
+    outline: none;
+}

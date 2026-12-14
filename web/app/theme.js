@@ -5,7 +5,7 @@
     'use strict';
 
     const { asset } = window.AquanetAppContext;
-    const THEMES = ['aquanet', 'dorfic', 'frutiger', 'yellowaero', 'redaero'];
+    const THEMES = ['aquanet', 'dorfic', 'frutiger', 'yellowaero', 'redaero', 'cyber'];
 
     function normalizeTheme(id) {
         return THEMES.indexOf(id) >= 0 ? id : 'aquanet';
