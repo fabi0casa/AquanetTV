@@ -1,0 +1,63 @@
+/*
+ * CARGA — anel, orbe e selo em blocos pastel com traço preto.
+ */
+
+html.theme-neobrutalism .aero-spinner-ring,
+html.theme-neobrutalism .aero-spinner-ring-inner {
+    background: none;
+    border: 3px solid var(--nb-ink);
+    border-top-color: var(--nb-pink-hot);
+    border-left-color: var(--nb-pink-hot);
+    box-shadow: none;
+    filter: none;
+}
+
+html.theme-neobrutalism .aero-spinner-orb {
+    background: var(--nb-yellow);
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow-sm);
+    animation: none;
+}
+
+html.theme-neobrutalism .aero-spinner-orb::after {
+    background: var(--nb-ink);
+    width: 14px;
+    height: 4px;
+    top: 8px;
+    left: 8px;
+    transform: none;
+}
+
+html.theme-neobrutalism .aero-loading-badge {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .aero-loading-dot {
+    background: var(--nb-pink-hot);
+    border: 1px solid var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .aero-loading-text {
+    font-family: var(--nb-body);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .status-orb,
+html.theme-neobrutalism .status-orb.connecting,
+html.theme-neobrutalism .orb-dot,
+html.theme-neobrutalism .orb-red,
+html.theme-neobrutalism .orb-green,
+html.theme-neobrutalism .orb-yellow,
+html.theme-neobrutalism .orb-blue {
+    border: 2px solid var(--nb-ink);
+    box-shadow: none;
+    filter: none;
+}

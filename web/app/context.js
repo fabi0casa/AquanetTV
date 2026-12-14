@@ -42,7 +42,8 @@
         }));
     }
 
-    // Ícones alternativos por tema (web/icons/dorfic, yellowaero, redaero, cyber).
+    // Ícones alternativos por tema (web/icons/dorfic, yellowaero, redaero, cyber,
+    // neobrutalism).
     // Só entram em cena quando a classe theme-<tema> está no <html>; o resto
     // continua em icons/.
     const THEME_ICONS = {
@@ -71,6 +72,14 @@
             'volume-zero.png': true
         },
         cyber: {
+            'aquanet-nosignal-1.png': true,
+            'aquanet-nosignal-2.png': true,
+            'volume-max.png': true,
+            'volume-med.png': true,
+            'volume-min.png': true,
+            'volume-zero.png': true
+        },
+        neobrutalism: {
             'aquanet-nosignal-1.png': true,
             'aquanet-nosignal-2.png': true,
             'volume-max.png': true,

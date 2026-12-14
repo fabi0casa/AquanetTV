@@ -183,6 +183,7 @@ O `bundle:web` embute HTML, CSS, JavaScript, ícones e hls.js em `bundledHtml.js
   - `web/styles/yellowaero/`: overrides do tema Yellow Aero (amarelo), sempre sob `html.theme-yellowaero`.
   - `web/styles/redaero/`: overrides do tema Red Aero (vermelho), sempre sob `html.theme-redaero`.
   - `web/styles/cyber/`: overrides do tema Cyber (preto e verde, painéis laterais), sempre sob `html.theme-cyber`.
+  - `web/styles/neobrutalism/`: overrides do tema Neo Brutalism (papel creme, blocos pastel e sombra dura), sempre sob `html.theme-neobrutalism`.
   - `web/media/`: papéis de parede dos temas Aero (embutidos no bundle como data URI).
   - `web/app/`: controlador principal dividido por responsabilidade (canais, player, guia, VOD, configurações, controle remoto e teclado).
   - `web/iptv/`: clientes IPTV, parser M3U/XMLTV, transformação de canais e feeds do canvas.

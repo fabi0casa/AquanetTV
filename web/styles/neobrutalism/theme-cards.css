@@ -1,0 +1,31 @@
+/* Miniatura do tema Neo Brutalism na grade de temas. */
+.theme-preview-neobrutalism {
+    background:
+        radial-gradient(rgba(20, 20, 20, 0.22) 1.2px, rgba(0, 0, 0, 0) 1.3px) 0 0 / 9px 9px,
+        #fff6df;
+    border: 3px solid #141414;
+    box-shadow: 4px 4px 0 #141414;
+}
+
+.theme-preview-neobrutalism::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 9px;
+    height: 7px;
+    background: #ffd93d;
+    border: 2px solid #141414;
+}
+
+.theme-preview-neobrutalism::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    right: 44px;
+    bottom: 9px;
+    height: 24px;
+    background: #ffb6d2;
+    border: 2px solid #141414;
+    box-shadow: 3px 3px 0 #141414;
+}

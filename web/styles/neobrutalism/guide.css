@@ -1,0 +1,247 @@
+/*
+ * GUIA (EPG) — grade de cartaz: cabeçalho creme com faixa preta,
+ * canais em papel e programa focado em bloco amarelo.
+ */
+
+html.theme-neobrutalism .epg-guide-screen {
+    background: var(--nb-cream);
+    color: var(--nb-text);
+}
+
+html.theme-neobrutalism .epg-header {
+    height: 118px;
+    padding: 12px 24px 10px;
+    background: var(--nb-paper);
+    border-bottom: 3px solid var(--nb-ink);
+    color: var(--nb-text);
+}
+
+html.theme-neobrutalism .epg-header::after,
+html.theme-neobrutalism .epg-header::before {
+    display: none;
+}
+
+html.theme-neobrutalism .epg-header-watermark {
+    color: rgba(20, 20, 20, 0.08);
+    font-family: var(--nb-font);
+    letter-spacing: 8px;
+    opacity: 1;
+}
+
+html.theme-neobrutalism .epg-network-brand {
+    font-family: var(--nb-font);
+    font-size: 17px;
+    letter-spacing: 1.5px;
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .epg-show-headline {
+    font-family: var(--nb-body);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .cyclone-logo {
+    background: var(--nb-yellow);
+    border: var(--nb-border-thin);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .cyclone-logo img {
+    filter: contrast(1.15) saturate(0.85);
+}
+
+html.theme-neobrutalism .epg-pip-box {
+    border: var(--nb-border);
+    background: var(--nb-paper);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .epg-subbar {
+    background: var(--nb-yellow);
+    border-bottom: 3px solid var(--nb-ink);
+}
+
+html.theme-neobrutalism .epg-subbar-item {
+    font-family: var(--nb-body);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .epg-notice-box {
+    background: var(--nb-lilac);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--nb-ink);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .epg-playlist-bar {
+    background: var(--nb-paper-2);
+    border-bottom: 3px solid var(--nb-ink);
+}
+
+html.theme-neobrutalism .epg-playlist-chip {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .epg-playlist-chip.active {
+    background: var(--nb-pink);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .epg-grid-container {
+    background: var(--nb-paper);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .epg-grid-time-row {
+    background: var(--nb-yellow);
+    border-bottom: 3px solid var(--nb-ink);
+}
+
+html.theme-neobrutalism .epg-time-date-header,
+html.theme-neobrutalism .epg-time-slot-header {
+    font-family: var(--nb-body);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    background: transparent;
+    border-right: 2px solid var(--nb-ink);
+}
+
+html.theme-neobrutalism .epg-grid-body {
+    background: var(--nb-paper);
+}
+
+html.theme-neobrutalism .epg-row {
+    border-bottom: 2px solid var(--nb-ink);
+}
+
+html.theme-neobrutalism .epg-row:nth-child(even) {
+    background-color: var(--nb-paper-2);
+}
+
+html.theme-neobrutalism .epg-channel-cell {
+    background: var(--nb-paper);
+    border-right: 3px solid var(--nb-ink);
+    color: var(--nb-text);
+}
+
+html.theme-neobrutalism .epg-channel-cell .cell-ch-num {
+    font-family: var(--nb-font);
+    font-size: 18px;
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .epg-channel-cell .cell-ch-name {
+    font-family: var(--nb-body);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .epg-row.now-playing .epg-channel-cell {
+    background: var(--nb-mint);
+    border-left: 8px solid var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .epg-row.now-playing .cell-ch-num {
+    color: var(--nb-ink) !important;
+    text-shadow: none !important;
+}
+
+html.theme-neobrutalism .epg-row.now-playing .cell-ch-name::after {
+    content: ' • NO AR';
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .epg-program-block {
+    background: var(--nb-paper);
+    border-right: 2px solid var(--nb-ink);
+    font-family: var(--nb-body);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .epg-program-block.epg-no-info,
+html.theme-neobrutalism .epg-program-block.epg-no-info.epg-program-block {
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .epg-program-block.selected,
+html.theme-neobrutalism .epg-program-block.focused,
+html.theme-neobrutalism .epg-program-block:focus {
+    background: var(--nb-yellow);
+    color: var(--nb-ink);
+    box-shadow: inset 0 0 0 3px var(--nb-ink);
+    outline: none;
+}
+
+html.theme-neobrutalism .epg-block-time {
+    font-family: var(--nb-body);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .epg-program-block.selected .epg-block-time,
+html.theme-neobrutalism .epg-program-block.focused .epg-block-time {
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .epg-bottom-bar {
+    background: var(--nb-paper);
+    border-top: 3px solid var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .epg-channels-filter {
+    font-family: var(--nb-body);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .epg-bottom-hints .remote-hint-item {
+    background: var(--nb-paper-2);
+    border: 2px solid var(--nb-ink);
+    padding: 3px 8px;
+    font-family: var(--nb-body);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .epg-bottom-hints .orb-dot {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--nb-ink);
+    box-shadow: none;
+}

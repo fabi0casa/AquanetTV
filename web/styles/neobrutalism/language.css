@@ -1,0 +1,60 @@
+/*
+ * IDIOMA — cartões de idioma do primeiro acesso e das configurações.
+ */
+
+html.theme-neobrutalism .language-grid {
+    gap: 14px;
+}
+
+html.theme-neobrutalism .language-card {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    box-shadow: var(--nb-shadow-sm);
+    color: var(--nb-text);
+}
+
+html.theme-neobrutalism .language-card:hover,
+html.theme-neobrutalism .language-card.focused,
+html.theme-neobrutalism .language-card:focus {
+    border-color: var(--nb-ink);
+    outline: none;
+    background: var(--nb-cream);
+}
+
+html.theme-neobrutalism .language-card.active {
+    background: var(--nb-yellow);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+    box-shadow: var(--nb-shadow);
+}
+
+html.theme-neobrutalism .language-card-code {
+    font-family: var(--nb-font);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .language-card-name {
+    font-family: var(--nb-body);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .language-card.active .language-card-code,
+html.theme-neobrutalism .language-card.active .language-card-name {
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .language-card-badge {
+    background: var(--nb-paper);
+    border: 2px solid var(--nb-ink);
+    font-family: var(--nb-body);
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .language-gate-card,
+html.theme-neobrutalism .zoom-gate-card {
+    padding: 24px 26px;
+}

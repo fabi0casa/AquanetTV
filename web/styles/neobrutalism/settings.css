@@ -1,0 +1,244 @@
+/*
+ * CONFIGURAÇÕES — painel de papel, abas em fita amarela e chips
+ * com traço preto e sombra dura.
+ */
+
+html.theme-neobrutalism .modal-settings {
+    background: var(--nb-paper);
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow-lg);
+    color: var(--nb-text);
+}
+
+html.theme-neobrutalism .settings-header {
+    background: var(--nb-yellow);
+    border-bottom: 3px solid var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .settings-title {
+    font-family: var(--nb-font);
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .settings-tabs {
+    background: var(--nb-paper-2);
+    border-bottom: 3px solid var(--nb-ink);
+    gap: 0;
+}
+
+html.theme-neobrutalism .settings-tab-btn {
+    background: transparent;
+    border: none;
+    border-right: 2px solid var(--nb-ink);
+    font-family: var(--nb-body);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .settings-tab-btn.active {
+    background: var(--nb-pink);
+    color: var(--nb-ink);
+    box-shadow: inset 0 -4px 0 var(--nb-ink);
+}
+
+html.theme-neobrutalism .settings-panels,
+html.theme-neobrutalism .settings-panel,
+html.theme-neobrutalism .settings-panel.active {
+    background: var(--nb-paper);
+    color: var(--nb-text);
+}
+
+html.theme-neobrutalism .settings-field-label {
+    font-family: var(--nb-body);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .settings-help {
+    font-family: var(--nb-body);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .settings-info {
+    background: var(--nb-lilac);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--nb-ink);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .filter-chip,
+html.theme-neobrutalism .settings-filter-grid .filter-chip {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .filter-chip:hover,
+html.theme-neobrutalism .filter-chip.focused,
+html.theme-neobrutalism .filter-chip:focus {
+    border-color: var(--nb-ink);
+    background: var(--nb-cream);
+    color: var(--nb-ink);
+    outline: none;
+}
+
+html.theme-neobrutalism .filter-chip.active {
+    background: var(--nb-yellow);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .settings-zoom-value {
+    font-family: var(--nb-font);
+    font-size: 17px;
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .btn-modal {
+    text-shadow: none;
+    font-family: var(--nb-body);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border: var(--nb-border-thin);
+}
+
+html.theme-neobrutalism .btn-modal-load,
+html.theme-neobrutalism .btn-modal-connect {
+    background: var(--nb-yellow);
+    border: var(--nb-border-thin);
+    color: var(--nb-ink);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .btn-modal-load:hover,
+html.theme-neobrutalism .btn-modal-connect:hover {
+    background: var(--nb-yellow-deep);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--nb-ink);
+}
+
+html.theme-neobrutalism .btn-modal-cancel {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    color: var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .btn-modal-cancel:hover {
+    background: var(--nb-pink);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .account-row,
+html.theme-neobrutalism .account-item,
+html.theme-neobrutalism .account-card,
+html.theme-neobrutalism .playlist-option,
+html.theme-neobrutalism .remote-profile-card {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    color: var(--nb-text);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .account-row.active,
+html.theme-neobrutalism .account-item.active,
+html.theme-neobrutalism .account-card.active,
+html.theme-neobrutalism .playlist-option.active,
+html.theme-neobrutalism .remote-profile-card.active {
+    border-color: var(--nb-ink);
+    background: var(--nb-mint);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .settings-remote-map,
+html.theme-neobrutalism .settings-remote-list,
+html.theme-neobrutalism .settings-reminders-list {
+    background: var(--nb-paper-2);
+    border: var(--nb-border-thin);
+    color: var(--nb-text);
+}
+
+/* Cartão do tema (grade de temas) */
+html.theme-neobrutalism .theme-grid {
+    gap: 16px;
+}
+
+html.theme-neobrutalism .theme-card {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .theme-card:hover {
+    background: var(--nb-cream);
+    border-color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .theme-card.remote-focused,
+html.theme-neobrutalism .theme-card:focus {
+    outline: 3px solid var(--nb-ink);
+    outline-offset: 2px;
+}
+
+html.theme-neobrutalism .theme-card.active {
+    border-color: var(--nb-ink);
+    background: var(--nb-cream);
+    box-shadow: var(--nb-shadow);
+}
+
+html.theme-neobrutalism .theme-card-name {
+    font-family: var(--nb-font);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .theme-card-desc {
+    font-family: var(--nb-body);
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .theme-card-badge {
+    background: var(--nb-yellow);
+    border: 2px solid var(--nb-ink);
+    color: var(--nb-ink);
+    font-family: var(--nb-body);
+    font-size: 9px;
+    font-weight: 800;
+}
+
+html.theme-neobrutalism .theme-preview {
+    border: 2px solid var(--nb-ink);
+    box-shadow: none;
+}

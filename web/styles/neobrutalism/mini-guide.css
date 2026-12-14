@@ -1,0 +1,180 @@
+/*
+ * MINI GUIA — vira uma JANELA fixa na lateral DIREITA.
+ * Cabeçalho amarelo, lista em papel e seleção em bloco amarelo
+ * com barra preta na frente.
+ */
+
+html.theme-neobrutalism .mini-guide-overlay {
+    top: 26px;
+    right: 26px;
+    bottom: 26px;
+    left: auto;
+    width: 420px;
+    height: auto;
+    max-height: none;
+    background: var(--nb-paper);
+    border: var(--nb-border);
+    box-shadow: -10px 10px 0 var(--nb-ink);
+    overflow: hidden;
+    transform: translateX(0);
+}
+
+html.theme-neobrutalism .mini-guide-overlay.hidden {
+    transform: translateX(125%);
+    opacity: 0;
+}
+
+html.theme-neobrutalism .mini-guide-header {
+    height: 48px;
+    padding: 0 14px;
+    background: var(--nb-yellow);
+    border-bottom: 3px solid var(--nb-ink);
+    font-family: var(--nb-font);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .mini-guide-header span[style] {
+    color: var(--nb-ink) !important;
+    font-family: var(--nb-body);
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+html.theme-neobrutalism .guide-antenna-icon {
+    filter: contrast(1.4);
+}
+
+html.theme-neobrutalism .mini-guide-list {
+    padding: 0;
+    background: var(--nb-paper);
+}
+
+html.theme-neobrutalism .mini-guide-item {
+    height: 48px;
+    padding: 7px 12px;
+    background: var(--nb-paper);
+    border-bottom: 2px solid var(--nb-ink);
+    border-left: none;
+}
+
+html.theme-neobrutalism .mini-guide-item:nth-child(even) {
+    background: var(--nb-paper-2);
+}
+
+html.theme-neobrutalism .mini-guide-item.now-playing {
+    background: var(--nb-mint);
+}
+
+html.theme-neobrutalism .mini-guide-item.selected,
+html.theme-neobrutalism .mini-guide-item:hover {
+    background: var(--nb-yellow);
+    border-left: 8px solid var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .mini-guide-item.now-playing.selected {
+    background: var(--nb-yellow-deep);
+    border-left: 8px solid var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .mini-guide-ch-left {
+    flex: 0 0 148px;
+    max-width: 148px;
+    border-right: 2px solid var(--nb-ink);
+}
+
+html.theme-neobrutalism .mini-guide-num {
+    font-family: var(--nb-font);
+    font-size: 17px;
+    letter-spacing: 0;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .mini-guide-title {
+    font-family: var(--nb-body);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .mini-guide-prog,
+html.theme-neobrutalism .mini-guide-prog-text {
+    font-family: var(--nb-body);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .mini-guide-status-badge {
+    background: var(--nb-lilac);
+    border: 2px solid var(--nb-ink);
+    font-family: var(--nb-body);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .mini-guide-item.selected .mini-guide-num,
+html.theme-neobrutalism .mini-guide-item.selected .mini-guide-title,
+html.theme-neobrutalism .mini-guide-item.selected .mini-guide-prog,
+html.theme-neobrutalism .mini-guide-item.selected .mini-guide-prog-text {
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .mini-guide-item.selected .mini-guide-status-badge {
+    background: var(--nb-paper);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .mini-guide-logo-slot {
+    background: var(--nb-paper-2);
+    border: 2px solid var(--nb-ink);
+}
+
+html.theme-neobrutalism .mini-guide-logo,
+html.theme-neobrutalism .mini-guide-logo-fallback {
+    filter: contrast(1.25);
+}
+
+html.theme-neobrutalism .mini-guide-empty {
+    font-family: var(--nb-body);
+    font-weight: 700;
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .mini-guide-fav {
+    color: var(--nb-ink);
+}
+
+@media (max-width: 1100px) {
+    html.theme-neobrutalism .mini-guide-overlay {
+        width: 340px;
+    }
+}
+
+@media (max-width: 900px) {
+    html.theme-neobrutalism .mini-guide-overlay {
+        top: 14px;
+        right: 14px;
+        bottom: 14px;
+        width: 300px;
+        box-shadow: -6px 6px 0 var(--nb-ink);
+    }
+
+    html.theme-neobrutalism .mini-guide-ch-left {
+        flex: 0 0 110px;
+        max-width: 110px;
+    }
+}

@@ -1,0 +1,110 @@
+/*
+ * TECLADO NA TELA — painel de papel e teclas em bloco com traço grosso.
+ */
+
+html.theme-neobrutalism .system-keyboard-panel {
+    background: var(--nb-paper);
+    border-top: var(--nb-border);
+    box-shadow: none;
+    font-family: var(--nb-body);
+}
+
+html.theme-neobrutalism .system-keyboard-label {
+    font-family: var(--nb-body);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .system-keyboard-preview {
+    background: var(--nb-paper-2);
+    border: var(--nb-border-thin);
+    box-shadow: none;
+    font-family: var(--nb-body);
+    font-weight: 700;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .system-keyboard-placeholder {
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .system-keyboard-caret {
+    background: var(--nb-ink);
+}
+
+html.theme-neobrutalism .system-keyboard-done {
+    background: var(--nb-mint);
+    border: var(--nb-border-thin);
+    color: var(--nb-ink);
+    font-family: var(--nb-body);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .system-keyboard-done.focused,
+html.theme-neobrutalism .system-keyboard-done:active {
+    background: var(--nb-yellow);
+    outline: 3px solid var(--nb-ink);
+    outline-offset: 1px;
+}
+
+html.theme-neobrutalism .system-keyboard-key {
+    background: var(--nb-paper);
+    border: 2px solid var(--nb-ink);
+    color: var(--nb-ink);
+    font-family: var(--nb-body);
+    font-size: 22px;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .system-keyboard-key:active,
+html.theme-neobrutalism .system-keyboard-key.focused {
+    background: var(--nb-yellow);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+    outline: none;
+}
+
+html.theme-neobrutalism .system-keyboard-key-action {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+html.theme-neobrutalism .system-keyboard-key-shift.active,
+html.theme-neobrutalism .system-keyboard-key-symbols.active {
+    background: var(--nb-lilac);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .system-keyboard-key-backspace,
+html.theme-neobrutalism .system-keyboard-key-clear {
+    background: var(--nb-pink);
+    border: 2px solid var(--nb-ink);
+    color: var(--nb-ink);
+    font-size: 14px;
+}
+
+html.theme-neobrutalism .system-keyboard-suggestion {
+    background: var(--nb-paper);
+    border: 2px solid var(--nb-ink);
+    color: var(--nb-ink);
+    font-family: var(--nb-body);
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .system-keyboard-suggestion:active,
+html.theme-neobrutalism .system-keyboard-suggestion.focused {
+    background: var(--nb-yellow);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+    outline: none;
+}

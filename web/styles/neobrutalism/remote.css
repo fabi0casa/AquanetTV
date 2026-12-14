@@ -1,0 +1,140 @@
+/*
+ * CONTROLE — tela de primeiro acesso, painel flutuante e teclas.
+ */
+
+html.theme-neobrutalism .remote-gate-card {
+    background: var(--nb-paper);
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow-lg);
+    color: var(--nb-text);
+}
+
+html.theme-neobrutalism .remote-gate-badge {
+    background: var(--nb-yellow);
+    border: 2px solid var(--nb-ink);
+    font-family: var(--nb-body);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .remote-gate-subtitle,
+html.theme-neobrutalism .remote-gate-hint,
+html.theme-neobrutalism .remote-gate-foot,
+html.theme-neobrutalism .remote-gate-empty,
+html.theme-neobrutalism .remote-gate-detect-status,
+html.theme-neobrutalism .remote-gate-probe-question {
+    font-family: var(--nb-body);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .remote-gate-detect,
+html.theme-neobrutalism .remote-gate-probe,
+html.theme-neobrutalism .remote-gate-model-badges,
+html.theme-neobrutalism .remote-gate-catalog {
+    background: var(--nb-paper-2);
+    border: var(--nb-border-thin);
+    color: var(--nb-text);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .remote-gate-detect-title,
+html.theme-neobrutalism .remote-gate-probe-step,
+html.theme-neobrutalism .remote-gate-detect-step {
+    font-family: var(--nb-body);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .remote-gate-btn,
+html.theme-neobrutalism .remote-gate-link,
+html.theme-neobrutalism .remote-gate-card button {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .remote-gate-btn.primary,
+html.theme-neobrutalism .remote-gate-card button.focused,
+html.theme-neobrutalism .remote-gate-btn:focus {
+    background: var(--nb-yellow);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+    outline: none;
+}
+
+html.theme-neobrutalism .remote-gate-model-badge {
+    background: var(--nb-paper);
+    border: 2px solid var(--nb-ink);
+    font-family: var(--nb-body);
+    font-weight: 700;
+    color: var(--nb-ink);
+}
+
+/* Painel flutuante do controle */
+html.theme-neobrutalism .remote-control-panel {
+    background: var(--nb-paper);
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow);
+}
+
+html.theme-neobrutalism .remote-drag-bar {
+    background: var(--nb-yellow);
+    border-bottom: 3px solid var(--nb-ink);
+}
+
+html.theme-neobrutalism .remote-brand-text {
+    font-family: var(--nb-font);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .remote-toggle-btn {
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .remote-led {
+    background-color: var(--nb-pink-hot);
+    border: 2px solid var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .dpad-btn,
+html.theme-neobrutalism .dpad-center-ok,
+html.theme-neobrutalism .btn-remote-pill,
+html.theme-neobrutalism .btn-remote-power {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    color: var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .dpad-btn:hover,
+html.theme-neobrutalism .dpad-center-ok:hover,
+html.theme-neobrutalism .btn-remote-pill:hover,
+html.theme-neobrutalism .btn-remote-pill.focused {
+    background: var(--nb-yellow);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .floating-remote-launcher {
+    background: var(--nb-yellow);
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .floating-remote-logo {
+    filter: contrast(1.3);
+}

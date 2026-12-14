@@ -1,0 +1,103 @@
+/*
+ * LINHAS DE AJUSTE — caixas de marcação, teste de controle e mapa de teclas.
+ */
+
+html.theme-neobrutalism .settings-check-row,
+html.theme-neobrutalism .remote-map-row,
+html.theme-neobrutalism .remote-test-status,
+html.theme-neobrutalism .remote-profile-status,
+html.theme-neobrutalism .remote-detect-panel {
+    background: var(--nb-paper-2);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--nb-text);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .settings-check-row input {
+    accent-color: var(--nb-pink-hot);
+}
+
+html.theme-neobrutalism .remote-test-status.active,
+html.theme-neobrutalism .remote-profile-status.needs-review {
+    border-color: var(--nb-ink);
+    background: var(--nb-pink);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .remote-map-row {
+    border-bottom: 2px solid var(--nb-ink);
+}
+
+html.theme-neobrutalism .remote-profile-name {
+    font-family: var(--nb-body);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .remote-profile-tag {
+    border: 2px solid var(--nb-ink);
+    background: var(--nb-paper);
+    font-family: var(--nb-body);
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .remote-profile-badge.is-active {
+    background: var(--nb-yellow);
+    border: 2px solid var(--nb-ink);
+    color: var(--nb-ink);
+    font-family: var(--nb-body);
+    font-weight: 800;
+}
+
+html.theme-neobrutalism .remote-profile-badge.is-detected {
+    border: 2px solid var(--nb-ink);
+    background: var(--nb-mint);
+    color: var(--nb-ink);
+    font-family: var(--nb-body);
+    font-weight: 800;
+}
+
+html.theme-neobrutalism .remote-detect-step {
+    font-family: var(--nb-body);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .remote-detect-question,
+html.theme-neobrutalism .remote-detect-help,
+html.theme-neobrutalism .remote-detect-status,
+html.theme-neobrutalism .remote-detect-result-text {
+    font-family: var(--nb-body);
+    font-weight: 700;
+    color: var(--nb-text);
+}
+
+html.theme-neobrutalism .remote-detect-close,
+html.theme-neobrutalism .remote-detect-skip {
+    background: var(--nb-paper);
+    border: 2px solid var(--nb-ink);
+    font-family: var(--nb-body);
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .remote-detect-result {
+    border: var(--nb-border-thin);
+    background: var(--nb-mint);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .remote-profile-img {
+    border: 2px solid var(--nb-ink);
+    filter: contrast(1.1);
+}

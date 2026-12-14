@@ -1,0 +1,237 @@
+/*
+ * TELAS DE ENTRADA — idioma, zoom, controle, login e avisos.
+ * Papel creme, cartão com traço grosso e sombra dura.
+ */
+
+html.theme-neobrutalism .language-gate,
+html.theme-neobrutalism .zoom-gate,
+html.theme-neobrutalism .remote-gate,
+html.theme-neobrutalism .remote-learn,
+html.theme-neobrutalism .system-keyboard,
+html.theme-neobrutalism .reminder-popup,
+html.theme-neobrutalism .quick-actions {
+    background: rgba(255, 246, 223, 0.97);
+}
+
+html.theme-neobrutalism .language-gate-card,
+html.theme-neobrutalism .zoom-gate-card,
+html.theme-neobrutalism .remote-gate-card,
+html.theme-neobrutalism .remote-learn-card,
+html.theme-neobrutalism .reminder-card,
+html.theme-neobrutalism .quick-actions-card,
+html.theme-neobrutalism .modal-playlist-selector,
+html.theme-neobrutalism #modal-login.modal-satellite-login,
+html.theme-neobrutalism .modal-satellite-login {
+    background: var(--nb-paper);
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow-lg);
+    color: var(--nb-text);
+}
+
+/* Login do provedor */
+html.theme-neobrutalism .modal-login-title {
+    font-family: var(--nb-font);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .modal-login-clock {
+    font-family: var(--nb-body);
+    font-weight: 800;
+    color: var(--nb-ink);
+    background: var(--nb-yellow);
+    border: var(--nb-border-thin);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .modal-login-intro,
+html.theme-neobrutalism .login-accounts-label,
+html.theme-neobrutalism .login-accounts-divider span,
+html.theme-neobrutalism .login-status-text {
+    font-family: var(--nb-body);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .login-provider-tabs {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    gap: 0;
+}
+
+html.theme-neobrutalism .login-tab-btn {
+    background: transparent;
+    border: none;
+    border-right: 2px solid var(--nb-ink);
+    font-family: var(--nb-body);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .login-tab-btn.active {
+    background: var(--nb-pink);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .login-field-group label {
+    font-family: var(--nb-body);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .login-field-group input {
+    background: var(--nb-paper-2);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-weight: 700;
+    color: var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .login-field-group input:focus {
+    background: #ffffff;
+    border-color: var(--nb-ink);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--nb-yellow);
+}
+
+html.theme-neobrutalism .login-field-group input::placeholder {
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .login-accounts,
+html.theme-neobrutalism .login-status-box {
+    background: var(--nb-paper-2);
+    border: var(--nb-border-thin);
+    color: var(--nb-text);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .language-gate-title,
+html.theme-neobrutalism .zoom-gate-title,
+html.theme-neobrutalism .remote-gate-title,
+html.theme-neobrutalism .remote-learn-title,
+html.theme-neobrutalism .reminder-title {
+    font-family: var(--nb-font);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .language-gate-subtitle,
+html.theme-neobrutalism .zoom-gate-subtitle,
+html.theme-neobrutalism .remote-gate-subtitle,
+html.theme-neobrutalism .language-gate-hint,
+html.theme-neobrutalism .zoom-gate-hint,
+html.theme-neobrutalism .remote-learn-help,
+html.theme-neobrutalism .quick-actions-help,
+html.theme-neobrutalism .modal-description {
+    font-family: var(--nb-body);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .language-option,
+html.theme-neobrutalism .language-card,
+html.theme-neobrutalism .zoom-gate-btn,
+html.theme-neobrutalism .remote-gate-btn,
+html.theme-neobrutalism .remote-learn-option,
+html.theme-neobrutalism .quick-actions button {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .language-option.active,
+html.theme-neobrutalism .language-card.active,
+html.theme-neobrutalism .zoom-gate-btn.primary,
+html.theme-neobrutalism .remote-gate-btn.primary {
+    background: var(--nb-yellow);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .zoom-gate-value {
+    font-family: var(--nb-font);
+    font-size: 22px;
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .zoom-gate-preview {
+    background: var(--nb-paper-2);
+    border: var(--nb-border-thin);
+}
+
+html.theme-neobrutalism .zoom-gate-preview-bar {
+    background: var(--nb-pink-hot);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .system-keyboard-panel {
+    background: var(--nb-paper);
+    border-top: var(--nb-border);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .system-keyboard-key,
+html.theme-neobrutalism .system-keyboard-done {
+    background: var(--nb-paper);
+    border: 2px solid var(--nb-ink);
+    font-family: var(--nb-body);
+    font-weight: 700;
+    color: var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .system-keyboard-key.focused,
+html.theme-neobrutalism .system-keyboard-key:hover,
+html.theme-neobrutalism .system-keyboard-done:hover {
+    background: var(--nb-yellow);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .system-keyboard-preview {
+    background: var(--nb-paper-2);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-weight: 700;
+    color: var(--nb-ink);
+}
+
+/* Carga: anel e selo */
+html.theme-neobrutalism .loading-spinner,
+html.theme-neobrutalism .aero-spinner-orb {
+    border-color: var(--nb-ink) !important;
+    border-top-color: var(--nb-pink-hot) !important;
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .loading-badge,
+html.theme-neobrutalism .aero-loading-badge {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    box-shadow: none;
+}

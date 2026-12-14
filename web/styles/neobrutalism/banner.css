@@ -1,0 +1,295 @@
+/*
+ * BARRA DE CANAL (aba INFO) — vira uma JANELA solta no alto da esquerda.
+ * Papel creme, barra de título amarela com os três quadradinhos e
+ * sombra dura preta. Nada de vidro, nada de curva.
+ */
+
+html.theme-neobrutalism .channel-info-banner {
+    top: 26px;
+    left: 26px;
+    right: auto;
+    width: 540px;
+    height: auto;
+    max-height: calc(100% - 52px);
+    padding: 46px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: var(--nb-paper);
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow-lg);
+    overflow-y: auto;
+    overflow-x: hidden;
+    transform: translateX(0);
+}
+
+html.theme-neobrutalism .channel-info-banner.hidden {
+    transform: translateX(-125%);
+    opacity: 0;
+}
+
+/* Brilho de vidro fora */
+html.theme-neobrutalism .channel-info-banner::after {
+    display: none;
+    animation: none;
+}
+
+/* Barra de título da janela */
+html.theme-neobrutalism .channel-info-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background-color: var(--nb-yellow);
+    background-image:
+        linear-gradient(var(--nb-ink), var(--nb-ink)),
+        linear-gradient(var(--nb-ink), var(--nb-ink)),
+        linear-gradient(var(--nb-ink), var(--nb-ink));
+    background-repeat: no-repeat;
+    background-size: 9px 9px;
+    background-position: calc(100% - 15px) 11px, calc(100% - 31px) 11px, calc(100% - 47px) 11px;
+    border-bottom: 3px solid var(--nb-ink);
+    z-index: 3;
+}
+
+html.theme-neobrutalism .banner-top-row,
+html.theme-neobrutalism .banner-middle-row,
+html.theme-neobrutalism .banner-bottom-row {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 12px;
+    overflow: visible;
+}
+
+html.theme-neobrutalism .banner-top-row::before {
+    display: none;
+}
+
+html.theme-neobrutalism .banner-channel-badge {
+    max-width: none;
+    gap: 14px;
+    align-items: center;
+}
+
+/* Logo em bloco menta */
+html.theme-neobrutalism .logo-orb {
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    background: var(--nb-mint);
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .logo-orb svg circle {
+    fill: var(--nb-mint);
+}
+
+html.theme-neobrutalism .logo-orb svg path {
+    fill: var(--nb-ink);
+}
+
+html.theme-neobrutalism .channel-num-name {
+    gap: 2px;
+}
+
+html.theme-neobrutalism .channel-num-name .ch-num {
+    font-family: var(--nb-font);
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 0;
+    line-height: 1;
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .channel-num-name .ch-code {
+    font-family: var(--nb-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--nb-muted);
+}
+
+/* Programa: faixa rosa de cartaz */
+html.theme-neobrutalism .banner-program-title {
+    order: 1;
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 10px 12px;
+    margin: 0;
+    background: var(--nb-pink);
+    border: var(--nb-border-thin);
+    box-shadow: var(--nb-shadow-sm);
+    text-align: left;
+    font-family: var(--nb-font);
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+/* Etiqueta de áudio: menta girada de leve */
+html.theme-neobrutalism .banner-audio-lang {
+    order: 0;
+    align-self: flex-start;
+    margin: 0;
+    padding: 4px 10px;
+    background: var(--nb-mint);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    transform: rotate(-2deg);
+}
+
+html.theme-neobrutalism .banner-middle-row {
+    padding-top: 14px;
+    border-top: 3px solid var(--nb-ink);
+}
+
+/* Blocos de informação empilhados */
+html.theme-neobrutalism .banner-info-segment {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 12px;
+    background: var(--nb-paper-2);
+    border: var(--nb-border-thin);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+html.theme-neobrutalism .banner-time-current,
+html.theme-neobrutalism .banner-time-slot,
+html.theme-neobrutalism .banner-rating {
+    min-width: 0;
+    font-family: var(--nb-body);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .banner-icons-group {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    width: 100%;
+}
+
+html.theme-neobrutalism .skeuo-icon {
+    width: 30px;
+    height: 30px;
+    opacity: 1;
+    filter: contrast(1.2);
+}
+
+html.theme-neobrutalism .banner-bottom-row {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 3px solid var(--nb-ink);
+}
+
+html.theme-neobrutalism .banner-favorites-tag {
+    width: 100%;
+    padding: 7px 10px;
+    background: var(--nb-yellow);
+    border: var(--nb-border-thin);
+    box-shadow: var(--nb-shadow-sm);
+    font-family: var(--nb-body);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .banner-remote-hints {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+html.theme-neobrutalism .remote-hint-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .remote-hint-item .orb-dot {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+    border: 2px solid var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .profile-key-chip {
+    font-family: var(--nb-body);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    background: var(--nb-lilac);
+    border: 2px solid var(--nb-ink);
+    color: var(--nb-ink);
+}
+
+@media (max-width: 1100px) {
+    html.theme-neobrutalism .channel-info-banner {
+        width: 430px;
+    }
+}
+
+@media (max-width: 900px) {
+    html.theme-neobrutalism .channel-info-banner {
+        top: 14px;
+        left: 14px;
+        width: 320px;
+        padding: 40px 14px 16px;
+        max-height: calc(100% - 28px);
+        box-shadow: var(--nb-shadow);
+    }
+
+    html.theme-neobrutalism .channel-num-name .ch-num {
+        font-size: 26px;
+    }
+
+    html.theme-neobrutalism .banner-program-title {
+        font-size: 15px;
+    }
+}

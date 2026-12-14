@@ -1,0 +1,30 @@
+/*
+ * SCROLLBARS do Neo Brutalism: trilho creme e polegar amarelo, reto.
+ */
+
+html.theme-neobrutalism {
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+html.theme-neobrutalism *::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+html.theme-neobrutalism *::-webkit-scrollbar-track {
+    background: var(--nb-cream);
+    border-left: 2px solid var(--nb-ink);
+}
+
+html.theme-neobrutalism *::-webkit-scrollbar-thumb {
+    background: var(--nb-yellow);
+    border: 2px solid var(--nb-ink);
+}
+
+html.theme-neobrutalism *::-webkit-scrollbar-thumb:hover {
+    background: var(--nb-yellow-deep);
+}
+
+html.theme-neobrutalism *::-webkit-scrollbar-corner {
+    background: var(--nb-cream);
+}

@@ -1,0 +1,139 @@
+/*
+ * CONTAS SALVAS — cartões de papel com etiqueta colorida.
+ */
+
+html.theme-neobrutalism .account-card {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .account-card:hover {
+    background: var(--nb-cream);
+    border-color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .account-card.remote-focused,
+html.theme-neobrutalism .account-card:focus {
+    outline: 3px solid var(--nb-ink);
+    outline-offset: 2px;
+}
+
+html.theme-neobrutalism .account-card.active {
+    border-color: var(--nb-ink);
+    box-shadow: 0 0 0 2px var(--nb-ink), var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .account-card-type {
+    border: 2px solid var(--nb-ink);
+    background: var(--nb-lilac);
+    font-family: var(--nb-body);
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .account-card-badge {
+    background: var(--nb-yellow);
+    border: 2px solid var(--nb-ink);
+    color: var(--nb-ink);
+    font-family: var(--nb-body);
+    font-weight: 800;
+}
+
+html.theme-neobrutalism .account-card-url {
+    font-family: var(--nb-body);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .account-card-label {
+    font-family: var(--nb-body);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .account-card-value {
+    font-family: var(--nb-body);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .account-card-value.account-card-password {
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .account-card-eye {
+    background: var(--nb-paper-2);
+    border: 2px solid var(--nb-ink);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .account-card-eye:hover,
+html.theme-neobrutalism .account-card-eye.revealed {
+    background: var(--nb-yellow);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .account-card-eye.remote-focused {
+    outline: 3px solid var(--nb-ink);
+    outline-offset: 2px;
+}
+
+html.theme-neobrutalism .account-card-btn {
+    background: var(--nb-paper);
+    border: 2px solid var(--nb-ink);
+    font-family: var(--nb-body);
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .account-card-btn:hover,
+html.theme-neobrutalism .account-card-btn.remote-focused {
+    background: var(--nb-yellow);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+    outline: none;
+}
+
+html.theme-neobrutalism .account-card-btn.remove {
+    background: var(--nb-pink);
+    color: var(--nb-ink);
+    border-color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .account-empty {
+    font-family: var(--nb-body);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .login-accounts-label {
+    font-family: var(--nb-body);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .login-accounts-divider {
+    font-family: var(--nb-body);
+    font-weight: 700;
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .login-accounts-divider::before,
+html.theme-neobrutalism .login-accounts-divider::after {
+    background: var(--nb-ink);
+}

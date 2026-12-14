@@ -1,0 +1,178 @@
+/*
+ * AVISOS E LISTAS — atalhos do controle, lembretes e playlists.
+ */
+
+html.theme-neobrutalism .quick-actions-card {
+    background: var(--nb-paper);
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow);
+    color: var(--nb-text);
+}
+
+html.theme-neobrutalism .quick-actions-title {
+    font-family: var(--nb-font);
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .quick-actions-list button {
+    background: var(--nb-paper-2);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .quick-actions-list button:hover,
+html.theme-neobrutalism .quick-actions-list button.remote-focused,
+html.theme-neobrutalism .quick-actions-list button:focus {
+    background: var(--nb-yellow);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+    outline: none;
+}
+
+html.theme-neobrutalism .remote-learn-card {
+    background: var(--nb-paper);
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow);
+    color: var(--nb-text);
+}
+
+html.theme-neobrutalism .remote-learn-title {
+    font-family: var(--nb-font);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .remote-learn-key {
+    font-family: var(--nb-body);
+    font-weight: 800;
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .remote-learn-list button {
+    background: var(--nb-paper-2);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .remote-learn-list button.focused,
+html.theme-neobrutalism .remote-learn-list button:focus,
+html.theme-neobrutalism .remote-learn-list button:hover {
+    background: var(--nb-yellow);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+    outline: none;
+}
+
+html.theme-neobrutalism .reminder-card {
+    background: var(--nb-paper);
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow);
+    color: var(--nb-text);
+}
+
+html.theme-neobrutalism .reminder-title {
+    font-family: var(--nb-font);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .reminder-channel,
+html.theme-neobrutalism .reminder-time {
+    font-family: var(--nb-body);
+    font-weight: 700;
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .reminder-icon {
+    color: var(--nb-pink-hot);
+}
+
+/* Modal de playlists */
+html.theme-neobrutalism .modal-playlist-selector {
+    background: var(--nb-paper);
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow-lg);
+}
+
+html.theme-neobrutalism .playlist-card {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    color: var(--nb-text);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .playlist-card:hover,
+html.theme-neobrutalism .playlist-card.focused,
+html.theme-neobrutalism .playlist-card.active {
+    border-color: var(--nb-ink);
+    background: var(--nb-cream);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .playlist-title,
+html.theme-neobrutalism .playlist-desc {
+    font-family: var(--nb-body);
+    font-weight: 700;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .playlist-current-tag,
+html.theme-neobrutalism .playlist-action-badge {
+    background: var(--nb-mint);
+    border: 2px solid var(--nb-ink);
+    font-family: var(--nb-body);
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .playlist-action-badge.badge-select-active {
+    background: var(--nb-yellow);
+    color: var(--nb-ink);
+    border-color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .playlist-modal-quick-hint {
+    background: var(--nb-paper-2);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-weight: 700;
+    color: var(--nb-muted);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .playlist-modal-quick-hint strong {
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .playlist-flag-bubble {
+    background: var(--nb-paper);
+    border: 2px solid var(--nb-ink);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .epg-empty-state,
+html.theme-neobrutalism .mini-guide-empty {
+    font-family: var(--nb-body);
+    font-weight: 700;
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .epg-fav-star,
+html.theme-neobrutalism .mini-guide-fav {
+    color: var(--nb-pink-hot);
+    filter: none;
+}

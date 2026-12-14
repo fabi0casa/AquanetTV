@@ -1,0 +1,115 @@
+/*
+ * ===================================================================
+ * Neo Brutalism — Aquanet TV (tema "Neo Brutalism")
+ * -------------------------------------------------------------------
+ * Papel creme, blocos pastel (amarelo, rosa, menta, lilás) e traço
+ * preto grosso. Tudo em ângulo reto e com SOMBRA DURA deslocada,
+ * sem desfoque: a sombra é um bloco preto atrás do cartão.
+ *
+ *   • barra de canal = janela solta no alto da ESQUERDA;
+ *   • mini guia = janela fixa na lateral DIREITA;
+ *   • títulos em caixa alta e peso máximo (cara de cartaz).
+ *
+ * Tudo vive sob html.theme-neobrutalism.
+ * ===================================================================
+ */
+
+html.theme-neobrutalism {
+    /* Tinta e papel */
+    --nb-ink: #141414;
+    --nb-paper: #fffdf4;
+    --nb-paper-2: #fff6df;
+    --nb-cream: #ffeec2;
+    --nb-text: #141414;
+    --nb-muted: #5b5446;
+
+    /* Blocos pastel */
+    --nb-yellow: #ffd93d;
+    --nb-yellow-deep: #f0bf00;
+    --nb-pink: #ffb6d2;
+    --nb-pink-hot: #ff86b6;
+    --nb-lilac: #c9b8ff;
+    --nb-mint: #a6e8cd;
+    --nb-sky: #a8d8ff;
+
+    /* Traço e sombra dura */
+    --nb-border: 3px solid var(--nb-ink);
+    --nb-border-thin: 2px solid var(--nb-ink);
+    --nb-shadow: 8px 8px 0 var(--nb-ink);
+    --nb-shadow-sm: 4px 4px 0 var(--nb-ink);
+    --nb-shadow-lg: 12px 12px 0 var(--nb-ink);
+
+    --nb-font: 'Archivo Black', 'Arial Black', 'Haettenschweiler', 'Segoe UI', sans-serif;
+    --nb-body: 'Trebuchet MS', 'Segoe UI', Verdana, sans-serif;
+
+    --osd-font: var(--nb-font);
+    --osd-num-font: var(--nb-font);
+
+    /* Scrollbar de cartaz */
+    --scroll-track: var(--nb-cream);
+    --scroll-thumb: var(--nb-yellow);
+}
+
+/* Ângulo reto em tudo: nada de cantos arredondados */
+html.theme-neobrutalism *,
+html.theme-neobrutalism *::before,
+html.theme-neobrutalism *::after {
+    border-radius: 0 !important;
+}
+
+/* Sem vidro: os painéis são opacos */
+html.theme-neobrutalism .epg-header,
+html.theme-neobrutalism .vod-header,
+html.theme-neobrutalism .epg-grid-container,
+html.theme-neobrutalism .mini-guide-overlay,
+html.theme-neobrutalism .channel-info-banner,
+html.theme-neobrutalism .modal-settings,
+html.theme-neobrutalism .modal-vod-screen {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html.theme-neobrutalism,
+html.theme-neobrutalism body {
+    background-color: var(--nb-paper-2);
+    color: var(--nb-text);
+    font-family: var(--nb-body);
+}
+
+/* O AR: papel creme com malha de pontos */
+html.theme-neobrutalism #tv-app {
+    background-color: var(--nb-paper-2);
+    background-image: radial-gradient(rgba(20, 20, 20, 0.16) 1.5px, rgba(0, 0, 0, 0) 1.6px);
+    background-size: 22px 22px;
+}
+
+html.theme-neobrutalism .tv-screen-wrapper {
+    background-color: var(--nb-cream);
+    box-shadow: none;
+}
+
+/* Selo do cabeçalho: etiqueta amarela com traço preto */
+html.theme-neobrutalism .modal-header-badge {
+    background: var(--nb-yellow);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-font);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+/* Títulos de cartaz */
+html.theme-neobrutalism .modal-header-badge,
+html.theme-neobrutalism .epg-network-brand,
+html.theme-neobrutalism .vod-title,
+html.theme-neobrutalism .settings-title,
+html.theme-neobrutalism .language-gate-title,
+html.theme-neobrutalism .zoom-gate-title,
+html.theme-neobrutalism .remote-gate-title {
+    font-family: var(--nb-font);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}

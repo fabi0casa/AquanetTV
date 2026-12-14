@@ -1,0 +1,348 @@
+/*
+ * FILMES E SÉRIES — catálogo em papel, cartões com traço preto e
+ * sombra dura. Foco levanta o cartão, sem brilho.
+ */
+
+html.theme-neobrutalism .modal-vod-screen {
+    background: var(--nb-paper-2);
+    color: var(--nb-text);
+}
+
+html.theme-neobrutalism .vod-header {
+    background: var(--nb-paper);
+    border-bottom: 3px solid var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .vod-header-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--nb-lilac);
+    border: var(--nb-border-thin);
+    color: var(--nb-ink);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .vod-title {
+    font-family: var(--nb-font);
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .vod-search {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .vod-search input {
+    font-family: var(--nb-body);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--nb-ink);
+    background: transparent;
+}
+
+html.theme-neobrutalism .vod-search input::placeholder {
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .vod-search-icon {
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .vod-search-clear {
+    background: var(--nb-pink);
+    border: 2px solid var(--nb-ink);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .vod-tabs {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .vod-tab-btn {
+    background: transparent;
+    border: none;
+    border-right: 2px solid var(--nb-ink);
+    font-family: var(--nb-body);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .vod-tab-btn.active {
+    background: var(--nb-yellow);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .btn-close-modal {
+    background: var(--nb-pink);
+    border: var(--nb-border-thin);
+    color: var(--nb-ink);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .btn-close-modal:hover,
+html.theme-neobrutalism .btn-close-modal:focus {
+    background: var(--nb-pink-hot);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .vod-body {
+    background: var(--nb-paper-2);
+}
+
+html.theme-neobrutalism .vod-categories {
+    background: var(--nb-paper);
+    border-right: 3px solid var(--nb-ink);
+    gap: 0;
+}
+
+html.theme-neobrutalism .vod-category-btn {
+    border: none;
+    border-bottom: 2px solid var(--nb-ink);
+    background: transparent;
+    font-family: var(--nb-body);
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .vod-category-btn:hover {
+    background: var(--nb-lilac);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .vod-category-btn.active {
+    background: var(--nb-yellow);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .vod-category-count {
+    background: var(--nb-paper-2);
+    border: 2px solid var(--nb-ink);
+    color: var(--nb-ink);
+    font-family: var(--nb-body);
+    font-weight: 800;
+}
+
+html.theme-neobrutalism .vod-category-btn.active .vod-category-count {
+    background: var(--nb-paper);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .vod-content {
+    background: var(--nb-paper-2);
+}
+
+html.theme-neobrutalism .vod-status,
+html.theme-neobrutalism .vod-page-label,
+html.theme-neobrutalism .vod-card-meta {
+    font-family: var(--nb-body);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--nb-muted);
+}
+
+html.theme-neobrutalism .vod-card {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .vod-card:hover,
+html.theme-neobrutalism .vod-card.focused,
+html.theme-neobrutalism .vod-card:focus {
+    border-color: var(--nb-ink);
+    box-shadow: var(--nb-shadow);
+    transform: translate(-2px, -2px);
+    outline: none;
+}
+
+html.theme-neobrutalism .vod-card-title {
+    padding: 8px 10px;
+    font-family: var(--nb-body);
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--nb-ink);
+    background: var(--nb-paper);
+    border-top: 2px solid var(--nb-ink);
+}
+
+html.theme-neobrutalism .vod-card.focused .vod-card-title,
+html.theme-neobrutalism .vod-card:focus .vod-card-title {
+    background: var(--nb-yellow);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .vod-poster,
+html.theme-neobrutalism .vod-poster-fallback {
+    background: var(--nb-cream);
+    color: var(--nb-muted);
+    filter: saturate(0.9) contrast(1.05);
+}
+
+html.theme-neobrutalism .vod-card.focused .vod-poster {
+    filter: saturate(1.05) contrast(1.1);
+}
+
+html.theme-neobrutalism .vod-page-btn {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .vod-page-btn:not(:disabled):hover {
+    background: var(--nb-yellow);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .vod-episode-btn {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .vod-episode-btn:hover,
+html.theme-neobrutalism .vod-episode-btn.focused {
+    background: var(--nb-mint);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+}
+
+/* Player de VOD */
+html.theme-neobrutalism .vod-player-screen {
+    background: #141414;
+}
+
+html.theme-neobrutalism .vod-player-topbar {
+    background: var(--nb-paper);
+    border-bottom: 3px solid var(--nb-ink);
+}
+
+html.theme-neobrutalism .vod-player-title {
+    font-family: var(--nb-font);
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .vod-progress-track {
+    background: var(--nb-paper);
+    border: 2px solid var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .vod-progress-buffer {
+    background: var(--nb-cream);
+}
+
+html.theme-neobrutalism .vod-progress-fill {
+    background: var(--nb-pink-hot);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .vod-progress-thumb {
+    background: var(--nb-yellow);
+    border: 3px solid var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .vod-progress-time {
+    font-family: var(--nb-body);
+    font-weight: 800;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .vod-player-controls {
+    background: var(--nb-paper);
+    border-top: 3px solid var(--nb-ink);
+}
+
+html.theme-neobrutalism .vod-player-btn {
+    background: var(--nb-paper-2);
+    border: 2px solid var(--nb-ink);
+    font-family: var(--nb-body);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .vod-player-btn:hover,
+html.theme-neobrutalism .vod-player-btn.focused {
+    background: var(--nb-yellow);
+    border-color: var(--nb-ink);
+    color: var(--nb-ink);
+}
+
+/* Próximo episódio */
+html.theme-neobrutalism .vod-next-box {
+    background: var(--nb-paper);
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow);
+}
+
+html.theme-neobrutalism .vod-next-eyebrow {
+    font-family: var(--nb-body);
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .vod-next-title {
+    font-family: var(--nb-font);
+    color: var(--nb-ink);
+}
+
+html.theme-neobrutalism .vod-next-count {
+    font-family: var(--nb-font);
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .vod-next-track {
+    background: var(--nb-cream);
+    border: 2px solid var(--nb-ink);
+}
+
+html.theme-neobrutalism .vod-next-track-fill {
+    background: var(--nb-pink-hot);
+}
+
+html.theme-neobrutalism .vod-next-btn {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    font-family: var(--nb-body);
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--nb-ink);
+    box-shadow: var(--nb-shadow-sm);
+}
+
+html.theme-neobrutalism .vod-next-btn-primary {
+    background: var(--nb-yellow);
+    color: var(--nb-ink);
+}

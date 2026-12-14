@@ -1,0 +1,75 @@
+/*
+ * OSD — volume, digitação de canal e brilho.
+ * Blocos de papel com traço preto e sombra dura.
+ */
+
+html.theme-neobrutalism .osd-volume-popup {
+    background: var(--nb-paper);
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow);
+}
+
+html.theme-neobrutalism .osd-volume-popup::before {
+    display: none;
+}
+
+html.theme-neobrutalism .osd-vol-icon-bubble {
+    background: var(--nb-yellow);
+    border: var(--nb-border-thin);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .osd-vol-icon-img {
+    filter: contrast(1.3);
+}
+
+html.theme-neobrutalism .osd-vol-bar-track {
+    width: 20px;
+    background: var(--nb-cream);
+    border: 2px solid var(--nb-ink);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .osd-vol-bar-fill {
+    background: var(--nb-pink-hot);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .osd-vol-bar-fill::before {
+    background: var(--nb-yellow);
+    opacity: 1;
+}
+
+html.theme-neobrutalism .osd-vol-badge {
+    background: var(--nb-paper);
+    border: var(--nb-border-thin);
+    box-shadow: none;
+}
+
+html.theme-neobrutalism .osd-vol-text {
+    font-family: var(--nb-font);
+    font-size: 13px;
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .osd-vol-text.muted {
+    color: var(--nb-muted);
+    text-shadow: none;
+}
+
+/* Digitação de canal */
+html.theme-neobrutalism .osd-channel-entry {
+    background: var(--nb-yellow);
+    border: var(--nb-border);
+    box-shadow: var(--nb-shadow);
+    font-family: var(--nb-font);
+    font-size: 44px;
+    letter-spacing: 2px;
+    color: var(--nb-ink);
+    text-shadow: none;
+}
+
+html.theme-neobrutalism .osd-cursor-blink {
+    color: var(--nb-ink);
+}
