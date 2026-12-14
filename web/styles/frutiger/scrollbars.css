@@ -2,6 +2,11 @@
  * Barras de rolagem: trilho de vidro, polegar ciano.
  * A lista cobre os mesmos contêineres do DORFic, sem mudar medidas.
  */
+html.theme-frutiger {
+    --scroll-thumb: #7ecdf2;
+    --scroll-track: rgba(18, 84, 132, 0.28);
+}
+
 html.theme-frutiger .epg-grid-body,
 html.theme-frutiger .mini-guide-list,
 html.theme-frutiger .settings-panels,

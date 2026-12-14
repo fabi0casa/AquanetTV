@@ -22,6 +22,7 @@
                 this.applyVideoFilter();
                 this.applyScreenEffect();
                 this.applyTheme();
+                this.renderZoomValue();
                 this.setSettingsTab(tab || this.settingsTab || 'account');
             },
     

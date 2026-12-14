@@ -1,8 +1,14 @@
 /* ===================================================================
    BARRAS DE ROLAGEM — mesmo estilo fino do guia, nos demais contêineres
    =================================================================== */
+:root {
+    --scroll-thumb: #2672bd;
+    --scroll-track: #05244c;
+}
+
 .vod-categories,
 .vod-content,
+.vod-grid,
 .settings-panels,
 .settings-remote-list,
 .settings-reminders-list,
@@ -10,7 +16,78 @@
 .modal-satellite-login,
 .account-list,
 .login-accounts-list,
+.playlist-options-list,
+.epg-playlist-bar,
+.epg-grid-body,
+.mini-guide-list,
+.language-gate-card,
+.zoom-gate-card,
 #tv-app {
     scrollbar-width: thin;
-    scrollbar-color: #2672bd #05244c;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+/* LG webOS e Chromium antigo não conhecem scrollbar-width/color: o visual
+   da barra vem destes seletores. A lista cobre todo contêiner que rola. */
+.vod-categories::-webkit-scrollbar,
+.vod-content::-webkit-scrollbar,
+.vod-grid::-webkit-scrollbar,
+.settings-panels::-webkit-scrollbar,
+.settings-remote-list::-webkit-scrollbar,
+.settings-reminders-list::-webkit-scrollbar,
+.login-status-box::-webkit-scrollbar,
+.modal-satellite-login::-webkit-scrollbar,
+.account-list::-webkit-scrollbar,
+.login-accounts-list::-webkit-scrollbar,
+.playlist-options-list::-webkit-scrollbar,
+.epg-playlist-bar::-webkit-scrollbar,
+.epg-grid-body::-webkit-scrollbar,
+.mini-guide-list::-webkit-scrollbar,
+.language-gate-card::-webkit-scrollbar,
+.zoom-gate-card::-webkit-scrollbar,
+#tv-app::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.vod-categories::-webkit-scrollbar-track,
+.vod-content::-webkit-scrollbar-track,
+.vod-grid::-webkit-scrollbar-track,
+.settings-panels::-webkit-scrollbar-track,
+.settings-remote-list::-webkit-scrollbar-track,
+.settings-reminders-list::-webkit-scrollbar-track,
+.login-status-box::-webkit-scrollbar-track,
+.modal-satellite-login::-webkit-scrollbar-track,
+.account-list::-webkit-scrollbar-track,
+.login-accounts-list::-webkit-scrollbar-track,
+.playlist-options-list::-webkit-scrollbar-track,
+.epg-playlist-bar::-webkit-scrollbar-track,
+.epg-grid-body::-webkit-scrollbar-track,
+.mini-guide-list::-webkit-scrollbar-track,
+.language-gate-card::-webkit-scrollbar-track,
+.zoom-gate-card::-webkit-scrollbar-track,
+#tv-app::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+    border-radius: 4px;
+}
+
+.vod-categories::-webkit-scrollbar-thumb,
+.vod-content::-webkit-scrollbar-thumb,
+.vod-grid::-webkit-scrollbar-thumb,
+.settings-panels::-webkit-scrollbar-thumb,
+.settings-remote-list::-webkit-scrollbar-thumb,
+.settings-reminders-list::-webkit-scrollbar-thumb,
+.login-status-box::-webkit-scrollbar-thumb,
+.modal-satellite-login::-webkit-scrollbar-thumb,
+.account-list::-webkit-scrollbar-thumb,
+.login-accounts-list::-webkit-scrollbar-thumb,
+.playlist-options-list::-webkit-scrollbar-thumb,
+.epg-playlist-bar::-webkit-scrollbar-thumb,
+.epg-grid-body::-webkit-scrollbar-thumb,
+.mini-guide-list::-webkit-scrollbar-thumb,
+.language-gate-card::-webkit-scrollbar-thumb,
+.zoom-gate-card::-webkit-scrollbar-thumb,
+#tv-app::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 4px;
 }

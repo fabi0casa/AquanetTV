@@ -19,6 +19,7 @@
             if (this.isGuideOpen && this.pipFeed) {
                 this.pipFeed.setChannelType('static');
                 this.pipFeed.setVideoSource(null);
+                this.detachGuidePreview();
             }
             this.isChannelInNoSignalState = true;
         },
@@ -57,6 +58,7 @@
                 if (this.isGuideOpen && this.pipFeed) {
                     this.pipFeed.setChannelType('iptv');
                     this.pipFeed.setVideoSource(this.customVideo);
+                    this.attachGuidePreview();
                 }
             };
 

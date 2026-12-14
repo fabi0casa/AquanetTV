@@ -92,8 +92,24 @@ html.theme-frutiger .orb-dot {
     width: 9px;
     height: 9px;
     border: none;
-    background: radial-gradient(circle at 34% 28%, #ffffff 0%, #7ff0ff 48%, #17a6c6 100%);
-    box-shadow: 0 0 8px rgba(60, 214, 246, 0.9);
+    box-shadow: 0 1px 3px rgba(3, 34, 62, 0.4);
+}
+
+/* As teclas coloridas do controle mantêm a cor delas, mesmo no azul. */
+html.theme-frutiger .orb-red {
+    background: radial-gradient(circle at 34% 28%, #ffd6d2 0%, #e5483c 48%, #a1150a 100%);
+}
+
+html.theme-frutiger .orb-green {
+    background: radial-gradient(circle at 34% 28%, #d8fbd4 0%, #3ec46a 48%, #157c3b 100%);
+}
+
+html.theme-frutiger .orb-yellow {
+    background: radial-gradient(circle at 34% 28%, #fffbd0 0%, #f2c200 48%, #9c7c00 100%);
+}
+
+html.theme-frutiger .orb-blue {
+    background: radial-gradient(circle at 34% 28%, #d8eeff 0%, #2f8fe0 48%, #14568f 100%);
 }
 
 html.theme-frutiger .profile-key-chip {

@@ -92,8 +92,24 @@ html.theme-redaero .orb-dot {
     width: 9px;
     height: 9px;
     border: none;
-    background: radial-gradient(circle at 34% 28%, #ff2a1b 0%, #ff6660 48%, #dd0700 100%);
-    box-shadow: 0 0 8px rgba(255, 58, 51, 1);
+    box-shadow: 0 1px 3px rgba(66, 13, 11, 0.45);
+}
+
+/* As teclas coloridas do controle mantêm a cor delas, mesmo no vermelho. */
+html.theme-redaero .orb-red {
+    background: radial-gradient(circle at 34% 28%, #ffd6d2 0%, #e5483c 48%, #a1150a 100%);
+}
+
+html.theme-redaero .orb-green {
+    background: radial-gradient(circle at 34% 28%, #d8fbd4 0%, #3ec46a 48%, #157c3b 100%);
+}
+
+html.theme-redaero .orb-yellow {
+    background: radial-gradient(circle at 34% 28%, #fffbd0 0%, #f2c200 48%, #9c7c00 100%);
+}
+
+html.theme-redaero .orb-blue {
+    background: radial-gradient(circle at 34% 28%, #d8eeff 0%, #2f8fe0 48%, #14568f 100%);
 }
 
 html.theme-redaero .profile-key-chip {

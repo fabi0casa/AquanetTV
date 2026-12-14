@@ -2,6 +2,11 @@
  * Barras de rolagem do DORFic: mesmo estilo fino do tema (trilho vinho,
  * polegar creme) aplicado aos contêineres que ainda não tinham regra.
  */
+html.theme-dorfic {
+    --scroll-thumb: #ffd682;
+    --scroll-track: rgba(120, 34, 0, 0.45);
+}
+
 html.theme-dorfic .vod-content,
 html.theme-dorfic .settings-remote-list,
 html.theme-dorfic .settings-reminders-list,

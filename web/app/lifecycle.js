@@ -52,6 +52,12 @@
                     return;
                 }
 
+                // Depois do idioma e antes do controle: tamanho da interface.
+                if (!this.store.getSettings().uiZoomDone) {
+                    this.openZoomGate();
+                    return;
+                }
+
                 if (this.remoteProfileState && !this.remoteProfileState.setupDone) {
                     this.openRemoteGate();
                     return;

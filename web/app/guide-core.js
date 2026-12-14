@@ -33,6 +33,8 @@
                     this.pipFeed.resize();
                     this.pipFeed.setChannelType(current ? current.type : 'static');
                 }
+                // webOS não copia vídeo para o canvas: usa o próprio player.
+                this.attachGuidePreview();
             },
     
             closeGuide() {
@@ -41,6 +43,7 @@
                 this.epgGuide.classList.add('hidden');
                 this.isGuideOpen = false;
                 this.guidePlaylistFocus = -1;
+                this.detachGuidePreview();
                 if (this.pipFeed) this.pipFeed.stop();
                 this.setActiveScreen('tv');
                 const ch = this.channels[this.currentChannelIndex];

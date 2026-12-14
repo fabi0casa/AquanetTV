@@ -34,6 +34,18 @@
                     btn.addEventListener('click', () => this.toggleScreenEffect(btn.getAttribute('data-screen-effect')));
                 });
     
+                document.querySelectorAll('#settings-zoom-row [data-ui-zoom]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const action = btn.getAttribute('data-ui-zoom');
+                        if (action === 'reset') {
+                            if (window.AquanetUiScale) window.AquanetUiScale.reset();
+                            this.renderZoomValue();
+                        } else {
+                            this.applyZoomAction(action);
+                        }
+                    });
+                });
+
                 document.querySelectorAll('#theme-grid [data-theme-choice]').forEach(card => {
                     card.addEventListener('click', () => this.setTheme(card.getAttribute('data-theme-choice')));
                 });
